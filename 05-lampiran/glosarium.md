@@ -1394,6 +1394,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 ## J
 
+<a id="jackson-3"></a>**Jackson 3** — Generasi utama terbaru library JSON bawaan Spring Boot 4 (`tools.jackson.databind.*`) dengan arsitektur immutable builder (`JsonMapper`), dukungan tanggal/waktu `java.time` native tanpa modul terpisah, serta penanganan nilai angka dan string ISO 8601 yang ketat secara default.
+
+- Lihat juga: [Serialization](#serialization), [ISO 8601](#iso-8601), [DTO](#dto)
+
 <a id="jacoco"></a>**JaCoCo** (Java Code Coverage) — Tool standar pengukuran cakupan bytecode di ekosistem Java dan Maven (`jacoco-maven-plugin`) untuk menghasilkan laporan coverage line/branch serta menetapkan ambang batas kualitas pada fase `mvn verify`.
 
 - Lihat juga: [Code coverage](#code-coverage), [JUnit Jupiter](#junit-jupiter), [Maven](#maven)
@@ -1467,6 +1471,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="keyed-services"></a>**Keyed services** — Fitur container DI bawaan .NET 8+ (`AddKeyedSingleton`, `AddKeyedScoped`, `AddKeyedTransient`) untuk mendaftarkan beberapa implementasi interface yang sama dengan pembeda kunci (`[FromKeyedServices("email")]`), menjadi padanan langsung `@Qualifier` di Spring.
 
 - Lihat juga: [Qualifier](#qualifier), [Injection token](#injection-token), [Dependency injection](#dependency-injection)
+
+<a id="keyset-pagination"></a>**Keyset pagination** — Nama lain dari cursor pagination berbasis kolom terurut (`WHERE (created_at, id) < (...)` atau nilai key terakhir terindeks) yang menjaga performa `O(log N)` tetap konstan di halaman dalam sekaligus menghindari duplikasi/lompatan baris akibat data baru masuk.
+
+- Lihat juga: [Cursor pagination](#cursor-pagination), [Pagination](#pagination), [Offset pagination](#offset-pagination)
 
 <a id="kiss"></a>**KISS** (Keep It Simple, Stupid) — Prinsip untuk memilih solusi paling sederhana yang menyelesaikan masalah, sebelum menambah lapisan abstraksi.
 
@@ -1613,6 +1621,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="mapping"></a>**Mapping** — Menyalin data dari satu bentuk ke bentuk lain, misalnya dari entity ke DTO. Materi ini mengutamakan mapping manual yang eksplisit; library seperti MapStruct (Java) dibahas sebagai opsi, sedangkan AutoMapper (.NET) kini berlisensi komersial.
 
 - Lihat juga: [DTO](#dto), [Entity](#entity)
+
+<a id="mapstruct"></a>**MapStruct** — Generator kode mapping compile-time untuk Java yang membuat implementasi pemindahan data Entity ke DTO berupa pemanggilan getter/constructor biasa tanpa refleksi runtime, cocok dipertimbangkan hanya ketika proyek memiliki puluhan DTO datar berukuran besar.
+
+- Lihat juga: [Mapping](#mapping), [DTO](#dto), [Record](#record)
 
 <a id="mass-assignment"></a>**Mass assignment** — Celah keamanan ketika aplikasi menyalin semua field dari request langsung ke entity, sehingga penyerang bisa mengubah field yang seharusnya tidak boleh (misalnya `role` atau `balance`). Dicegah dengan DTO yang hanya berisi field yang diizinkan.
 
@@ -1870,6 +1882,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="offset"></a>**Offset** — Di Kafka, nomor urut message dalam sebuah partition. Consumer menyimpan offset terakhir yang sudah diproses agar bisa melanjutkan dari sana. (Untuk arti di pagination, lihat [Pagination](#pagination).)
 
 - Lihat juga: [Partition](#partition), [Consumer group](#consumer-group)
+
+<a id="offset-pagination"></a>**Offset pagination** — Teknik memecah daftar hasil memakai nomor halaman atau posisi awal dan jumlah batas (`LIMIT/OFFSET`), ergonomis untuk loncat ke halaman acak dan UI bernomor namun melambat di halaman dalam karena database memindai lalu membuang baris sebelumnya.
+
+- Lihat juga: [Pagination](#pagination), [Keyset pagination](#keyset-pagination), [Cursor pagination](#cursor-pagination)
 
 <a id="oidc"></a>**OIDC** (OpenID Connect) — Lapisan identitas di atas OAuth 2.0 yang menambahkan ID token, sehingga aplikasi tahu siapa pengguna yang login. Dipakai untuk SSO dengan penyedia identitas seperti Keycloak dan Microsoft Entra ID.
 
@@ -2287,6 +2303,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [URI](#uri), [REST](#rest), [Representasi](#representation), [F05: Resource, representasi, dan REST](../00-fondasi/F05-desain-rest-api/README.md#resource-representasi-dan-rest)
 
+<a id="responseentity"></a>**ResponseEntity** — Wrapper HTTP generik milik Spring MVC/WebFlux (`ResponseEntity<T>`) untuk mengendalikan secara presisi status code (`201 Created`, `204 No Content`), HTTP header kustom (`Location`, `ETag`), dan body JSON dari metode `@RestController`.
+
+- Lihat juga: [REST](#rest), [Controller](#controller), [TypedResults](#typedresults)
+
 <a id="rest"></a>**REST** (Representational State Transfer) — Gaya arsitektur API yang memodelkan data sebagai resource dengan URI, dimanipulasi lewat HTTP method standar, dan bersifat stateless.
 
 - Lihat juga: [API](#api), [HTTP method](#http-method), [Endpoint](#endpoint), [OpenAPI](#openapi)
@@ -2323,6 +2343,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: `[Route]`/`[HttpGet]` atau `app.MapGet()`; Spring Boot: `@RequestMapping`/`@GetMapping`; NestJS: `@Controller('path')` dengan `@Get()`.
 - Lihat juga: [Endpoint](#endpoint), [Controller](#controller)
+
+<a id="route-group"></a>**Route group** — Fitur Minimal API ASP.NET Core (`MapGroup("/api/v{version:apiVersion}/...")`) untuk mengelompokkan prefix URL, endpoint filter, otorisasi, dan konfigurasi OpenAPI/API versioning bersama bagi sekumpulan endpoint terkait.
+
+- Lihat juga: [Route](#route), [Minimal APIs](#minimal-apis), [API versioning](#api-versioning)
 
 <a id="row-level-security"></a>**Row-Level Security** (RLS) — Fitur PostgreSQL (dan SQL Server) untuk membatasi baris mana yang bisa dibaca atau diubah sebuah sesi database berdasarkan policy. Di SaaS multi-tenant, RLS menjadi lapisan pertahanan agar data tenant tidak bocor walaupun ada query yang lupa difilter.
 
@@ -2807,6 +2831,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="type-stripping"></a>**Type stripping** — Mekanisme bawaan Node.js 26 untuk menjalankan berkas `.ts` secara langsung dengan mengganti anotasi tipe erasable menjadi spasi kosong sebelum diserahkan ke V8, tanpa menggeser nomor baris dan tanpa menjalankan type checking.
 
 - Lihat juga: [Type erasure](#type-erasure), [`tsconfig.json`](#tsconfig), [V8](#v8)
+
+<a id="typedresults"></a>**TypedResults** — Kelas pabrik static milik ASP.NET Core Minimal APIs (`TypedResults.Ok(...)`, `TypedResults.Created(...)`, `TypedResults.NotFound()`) yang mengembalikan union hasil ber-tipe kuat (`Results<Ok<T>, NotFound>`) sehingga compiler memeriksa kecocokan respons sekaligus OpenAPI dapat mengekstrak skema status code secara otomatis.
+
+- Lihat juga: [Minimal APIs](#minimal-apis), [ResponseEntity](#responseentity), [OpenAPI](#openapi)
 
 ---
 

@@ -10,7 +10,7 @@ Anatomi framework, dependency injection, configuration, REST API, validation, re
 | 17 | [Mengenal framework & anatomi project](17-mengenal-framework-dan-anatomi-project/README.md) | 3 jam | Draft |
 | 18 | [Dependency Injection & IoC](18-dependency-injection-dan-ioc/README.md) | 5 jam | Draft |
 | 19 | [Configuration & environment](19-configuration-dan-environment/README.md) | 4 jam | Draft |
-| 20 | [REST API: routing, DTO, pagination & versioning](20-rest-api-routing-dto-pagination-dan-versioning/README.md) | 5 jam | Belum ditulis |
+| 20 | [REST API: routing, DTO, pagination & versioning](20-rest-api-routing-dto-pagination-dan-versioning/README.md) | 5 jam | Draft |
 | 21 | [Validation, error handling & dokumentasi API](21-validation-error-handling-dan-dokumentasi-api/README.md) | 5 jam | Belum ditulis |
 | 22 | [Request pipeline & cross-cutting concerns](22-request-pipeline-dan-cross-cutting-concerns/README.md) | 5 jam | Belum ditulis |
 | 23 | [Data access 1: ORM & migrations](23-data-access-orm-dan-migrations/README.md) | 6 jam | Belum ditulis |

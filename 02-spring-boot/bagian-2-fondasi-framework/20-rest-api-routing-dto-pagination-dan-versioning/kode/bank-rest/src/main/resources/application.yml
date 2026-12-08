@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: bank-rest-api
+  threads:
+    virtual:
+      enabled: true
+  jackson:
+    default-property-inclusion: non_null

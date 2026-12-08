@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Belajar.RestApi/Belajar.RestApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Belajar.RestApi.Tests/Belajar.RestApi.Tests.csproj" />
+  </Folder>
+</Solution>
