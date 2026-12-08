@@ -236,6 +236,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: service yang didaftarkan di `IServiceCollection`; Spring Boot: bean; NestJS: provider.
 - Lihat juga: [Dependency injection](#dependency-injection), [IoC](#ioc), [Provider](#provider)
 
+<a id="bean-lifecycle"></a>**Bean lifecycle** — Tahap hidup sebuah object terkelola di IoC container mulai dari instansiasi, injeksi dependency, inisialisasi (`@PostConstruct` di Spring / `onModuleInit` di NestJS), pemakaian saat runtime, hingga pembersihan (`@PreDestroy` / `onApplicationShutdown` atau `Dispose()` di .NET).
+
+- Lihat juga: [Bean](#bean), [Graceful shutdown](#graceful-shutdown), [IoC container](#ioc-container)
+
 <a id="bff"></a>**BFF** (Backend for Frontend) — Pola arsitektur di mana setiap jenis client (misalnya web admin dan aplikasi mobile) punya backend tipis sendiri yang menyesuaikan bentuk data, agregasi, dan autentikasi untuk client tersebut, alih-alih semua client memakai satu API generik.
 
 - Lihat juga: [API gateway](#api-gateway), [Microservices](#microservices)
@@ -357,6 +361,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Eventual consistency](#eventual-consistency), [NoSQL](#nosql)
 
+<a id="captive-dependency"></a>**Captive dependency** — Bug DI ketika service berumur panjang (`Singleton`) menyimpan ketergantungan berumur pendek (`Scoped` atau `Transient`) melalui constructor injection sehingga object pendek tersebut terperangkap hidup selama aplikasi berjalan dan kehilangan isolasi per request.
+
+- Di tiga framework: ASP.NET Core: dicegah lewat `ValidateScopes`; Spring Boot: dicegah memakai `ObjectProvider<T>` saat singleton meminta prototype; NestJS: provider `DEFAULT` yang bergantung ke `Scope.REQUEST` otomatis terpromosikan menjadi request-scoped.
+- Lihat juga: [Lifetime](#lifetime), [Singleton](#singleton), [Dependency injection](#dependency-injection)
+
 <a id="casting"></a>**Casting** — Konversi tipe nilai secara eksplisit di dalam kode (misalnya `(int) totalLong` atau `(decimal) qty`), yang bisa menyebabkan pemotongan nilai (narrowing) jika ukuran target lebih kecil dari sumbernya.
 
 - Lihat juga: [Type coercion](#type-coercion), [Overflow](#overflow), [Value type dan reference type](#value-type)
@@ -410,6 +419,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: `Microsoft.Extensions.Http.Resilience` (dibangun di atas Polly); Spring Boot: Resilience4j; NestJS: library cockatiel.
 - Lihat juga: [Resilience](#resilience), [Retry](#retry), [Timeout](#timeout)
+
+<a id="circular-dependency"></a>**Circular dependency** — Kondisi ketika dua komponen atau modul saling membutuhkan satu sama lain (A bergantung ke B, dan B bergantung ke A) sehingga IoC container tidak dapat menentukan urutan instansiasi constructor. Umumnya diselesaikan dengan merancang ulang arsitektur lewat komponen ketiga, atau sebagai jalan darurat di NestJS memakai `forwardRef()`.
+
+- Lihat juga: [forwardRef](#forwardref), [Dependency injection](#dependency-injection), [Module](#module)
 
 <a id="claim"></a>**Claim** — Pernyataan tentang identitas pengguna yang dibawa token, misalnya `sub` (ID pengguna), `email`, atau `role`. Otorisasi sering memeriksa claim ini.
 
@@ -494,6 +507,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [ExecutorService](#executorservice), [Task](#task), [Promise](#promise)
 
+<a id="component-scanning"></a>**Component scanning** — Mekanisme Spring Boot (diaktifkan lewat `@SpringBootApplication`) untuk memindai package akar dan sub-package-nya mencari class beranotasi stereotype (`@Component`, `@Service`, `@Repository`, `@RestController`) lalu mendaftarkannya otomatis sebagai bean di `ApplicationContext`.
+
+- Lihat juga: [Bean](#bean), [IoC container](#ioc-container), [Package-by-feature](#package-by-feature)
+
 <a id="composition-over-inheritance"></a>**Composition over inheritance** — Prinsip desain yang menyarankan menyusun perilaku dengan menggabungkan object lain (composition) alih-alih mewarisi class induk. Hasilnya lebih fleksibel dan tidak terikat hierarki yang kaku.
 
 - Lihat juga: [Inheritance](#inheritance), [SOLID](#solid)
@@ -505,6 +522,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="concurrenthashmap"></a>**ConcurrentHashMap** — Implementasi `Map` thread-safe berkinerja tinggi di Java (`java.util.concurrent.ConcurrentHashMap`) yang mempartisi penguncian per segmen/bucket dengan operasi atomik aman seperti `compute` dan `merge`. Padanan di C# adalah `ConcurrentDictionary<TKey, TValue>`.
 
 - Lihat juga: [Thread safety](#thread-safety), [HashMap](#hashmap), [Concurrency](#concurrency)
+
+<a id="conditional-bean"></a>**Conditional bean** — Bean Spring yang hanya dibuat bila syarat tertentu terpenuhi saat startup lewat anotasi seperti `@ConditionalOnProperty`, `@ConditionalOnMissingBean`, atau `@Profile`. Fondasi utama fitur auto-configuration serta pengaktifan implementasi palsu vs produksi.
+
+- Lihat juga: [Auto-configuration](#auto-configuration), [Profile](#profile), [Bean](#bean)
 
 <a id="conditional-request"></a>**Conditional request** (request bersyarat) — Request yang hanya dijalankan penuh bila syarat di header terpenuhi, misalnya `If-Match` atau `If-None-Match`.
 
@@ -564,6 +585,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Pagination](#pagination), [Index](#index), [F05: Pagination](../00-fondasi/F05-desain-rest-api/README.md#pagination)
 
+<a id="custom-provider"></a>**Custom provider** — Cara mendaftarkan provider di NestJS di luar deklarasi class standar memakai objek `{ provide, useClass | useValue | useFactory | useExisting }`, sehingga IoC container dapat menyuntikkan nilai konstan, alias, implementasi dinamis, atau factory asinkron.
+
+- Lihat juga: [Provider](#provider), [Injection token](#injection-token), [Factory](#factory)
+
 <a id="configuration"></a>**Konfigurasi** (configuration) — Nilai yang mengatur perilaku aplikasi tanpa mengubah kode, seperti connection string, URL service lain, dan batas waktu. Biasanya berbeda per environment.
 
 - Di tiga framework: ASP.NET Core: `IConfiguration` dengan `appsettings.json` dan environment variable; Spring Boot: `application.yml`/`application.properties` dan `Environment`; NestJS: `@nestjs/config` dengan `ConfigService`.
@@ -581,6 +606,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="constructor"></a>**Constructor** — Method khusus yang dipanggil saat object dibuat untuk menginisialisasi state-nya. Constructor juga menjadi tempat dependency diterima pada constructor injection.
 
 - Lihat juga: [Class](#class), [Dependency injection](#dependency-injection)
+
+<a id="constructor-injection"></a>**Constructor injection** — Pola penyuntikan dependency melalui parameter constructor (dengan field `readonly` atau `final`) sehingga dependensi bersifat wajib sejak object dibuat, aman terhadap immutability, dan mudah diuji dengan unit test murni tanpa container framework.
+
+- Lihat juga: [Constructor](#constructor), [Dependency injection](#dependency-injection), [Service locator](#service-locator)
 
 <a id="consumer"></a>**Consumer** — Komponen yang menerima dan memproses message dari queue atau topic.
 
@@ -1002,6 +1031,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Primary key](#primary-key), [Normalisasi](#normalisasi)
 
+<a id="forwardref"></a>**forwardRef** — Fungsi helper NestJS (`forwardRef(() => TargetClass)`) yang menunda evaluasi referensi class atau module guna memutus siklus `circular dependency` saat kompilasi runtime JavaScript, dipakai hanya bila refaktor arsitektur memisahkan modul belum memungkinkan.
+
+- Lihat juga: [Circular dependency](#circular-dependency), [Module](#module), [Dependency injection](#dependency-injection)
+
 <a id="framework"></a>**Framework** — Kerangka siap pakai yang menentukan struktur aplikasi dan memanggil kode Anda pada titik-titik tertentu (inversion of control). Bedanya dengan library: Anda memanggil library, sedangkan framework memanggil kode Anda.
 
 - Lihat juga: [Library](#library), [IoC](#ioc)
@@ -1406,6 +1439,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="keycloak"></a>**Keycloak** — Identity and access management open source yang menyediakan login, SSO, dan manajemen user, role, serta client lewat standar OIDC, OAuth 2.0, dan SAML. Di materi ini dijalankan dari `infra/docker-compose.yml` sebagai identity provider lokal.
 
 - Lihat juga: [OIDC](#oidc), [OAuth 2.0](#oauth-2-0), [SSO](#sso), [RBAC](#rbac)
+
+<a id="keyed-services"></a>**Keyed services** — Fitur container DI bawaan .NET 8+ (`AddKeyedSingleton`, `AddKeyedScoped`, `AddKeyedTransient`) untuk mendaftarkan beberapa implementasi interface yang sama dengan pembeda kunci (`[FromKeyedServices("email")]`), menjadi padanan langsung `@Qualifier` di Spring.
+
+- Lihat juga: [Qualifier](#qualifier), [Injection token](#injection-token), [Dependency injection](#dependency-injection)
 
 <a id="kiss"></a>**KISS** (Keep It Simple, Stupid) — Prinsip untuk memilih solusi paling sederhana yang menyelesaikan masalah, sebelum menambah lapisan abstraksi.
 
@@ -2073,6 +2110,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 ## Q
 
+<a id="qualifier"></a>**Qualifier** — Anotasi Spring (`@Qualifier("namaBean")`) untuk memilih satu bean spesifik ketika terdapat lebih dari satu implementasi interface yang sama di `ApplicationContext`, menghindari `NoUniqueBeanDefinitionException`.
+
+- Di tiga framework: ASP.NET Core: `[FromKeyedServices]` (`keyed services`); Spring Boot: `@Qualifier` dan `@Primary`; NestJS: `injection token`.
+- Lihat juga: [Keyed services](#keyed-services), [Injection token](#injection-token), [Bean](#bean)
+
 <a id="query"></a>**Query** — Perintah untuk mengambil (atau dalam arti luas, memanipulasi) data dari database, misalnya `SELECT` di SQL. Dalam CQRS, query berarti operasi baca yang tidak mengubah state.
 
 - Lihat juga: [SQL](#sql), [CQRS](#cqrs), [Query plan](#query-plan)
@@ -2362,6 +2404,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: service discovery Aspire; Spring Boot: DNS Kubernetes atau Spring Cloud (Eureka); NestJS: DNS Kubernetes.
 - Lihat juga: [Microservices](#microservices), [Kubernetes](#kubernetes)
+
+<a id="service-locator"></a>**Service locator** — Anti-pattern ketika sebuah class meminta dependency-nya langsung ke container (`IServiceProvider.GetRequiredService<T>()` atau `ApplicationContext.getBean(...)`) di tengah method bisnis alih-alih menerima kontrak lewat constructor, sehingga ketergantungan tersembunyi dan unit test jauh lebih rapuh.
+
+- Lihat juga: [Constructor injection](#constructor-injection), [Dependency injection](#dependency-injection), [IoC container](#ioc-container)
 
 <a id="session"></a>**Session** — State login atau data pengguna yang disimpan di server dan dihubungkan ke client lewat cookie berisi session ID. Alternatifnya adalah token yang dibawa client di setiap request.
 

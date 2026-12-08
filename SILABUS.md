@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 18 | 36 |
-| 02 · Track Spring Boot | 54 | 0 | 18 | 36 |
-| 03 · Track NestJS | 54 | 0 | 18 | 36 |
+| 01 · Track ASP.NET Core | 54 | 0 | 19 | 35 |
+| 02 · Track Spring Boot | 54 | 0 | 19 | 35 |
+| 03 · Track NestJS | 54 | 0 | 19 | 35 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 55 | 123 |
+| **Total** | 188 | 10 | 58 | 120 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -102,7 +102,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 - **[17 · Mengenal framework & anatomi project](01-aspnet-core/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Draft
   - Sejarah singkat: .NET Framework → .NET Core → .NET · dotnet new webapi dan struktur project · Program.cs, WebApplication builder, generic host · Kestrel dan reverse proxy · Request pipeline dan environment (Development/Production) · Hot reload
-- **[18 · Dependency Injection & IoC](01-aspnet-core/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Belum ditulis
+- **[18 · Dependency Injection & IoC](01-aspnet-core/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Draft
   - Konsep IoC dan DI · IServiceCollection dan lifetime Singleton/Scoped/Transient · Captive dependency dan scope validation · Keyed services dan factory registration · Anti-pattern service locator · Konvensi extension method AddXxx()
 - **[19 · Configuration & environment](01-aspnet-core/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Belum ditulis
   - Configuration provider: appsettings.json, environment variable, command line · appsettings.{Environment}.json · Options pattern (IOptions, IOptionsSnapshot, IOptionsMonitor) dan validasi saat startup · User Secrets · Konvensi 12-factor
@@ -245,7 +245,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 - **[17 · Mengenal framework & anatomi project](02-spring-boot/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Draft
   - Spring Framework vs Spring Boot · Spring Initializr dan struktur project · Auto-configuration dan starter · @SpringBootApplication dan embedded Tomcat · DevTools · Package-by-feature vs package-by-layer
-- **[18 · Dependency Injection & IoC](02-spring-boot/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Belum ditulis
+- **[18 · Dependency Injection & IoC](02-spring-boot/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Draft
   - IoC container dan ApplicationContext · Component scanning: @Component, @Service, @Repository · @Configuration dan @Bean · Constructor injection (kenapa bukan field injection) · Bean scope, @Qualifier, @Primary · @Profile, conditional bean, bean lifecycle
 - **[19 · Configuration & environment](02-spring-boot/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Belum ditulis
   - application.yml/.properties · Profiles · Urutan prioritas property dan externalized config · @ConfigurationProperties dengan validasi; @Value dan keterbatasannya · Secrets: environment variable, pengantar Vault
@@ -388,7 +388,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 - **[17 · Mengenal framework & anatomi project](03-nestjs/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Draft
   - Filosofi NestJS (opinionated, terinspirasi Angular) · Nest CLI: nest new, nest generate · main.ts dan bootstrap · Module, controller, provider · Platform Express vs Fastify · ESM vs CommonJS di NestJS 12
-- **[18 · Dependency Injection & IoC](03-nestjs/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Belum ditulis
+- **[18 · Dependency Injection & IoC](03-nestjs/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Draft
   - Provider dan @Injectable · Module: imports, exports, providers · Custom provider: useClass, useValue, useFactory, useExisting · Injection token · Scope DEFAULT/REQUEST/TRANSIENT dan dampaknya · Dynamic module (forRoot/forRootAsync), circular dependency dan forwardRef
 - **[19 · Configuration & environment](03-nestjs/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Belum ditulis
   - @nestjs/config, .env, ConfigService · Validasi environment dengan Standard Schema (Zod) · Config namespace dan typed config · Konfigurasi per environment

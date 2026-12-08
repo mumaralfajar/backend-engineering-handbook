@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: bank-kenari-di
+  threads:
+    virtual:
+      enabled: true
+
+bank:
+  audit:
+    mode: strict
