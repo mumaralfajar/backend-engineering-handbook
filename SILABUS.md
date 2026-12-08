@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 9 | 45 |
-| 02 · Track Spring Boot | 54 | 0 | 9 | 45 |
-| 03 · Track NestJS | 54 | 0 | 9 | 45 |
+| 01 · Track ASP.NET Core | 54 | 0 | 10 | 44 |
+| 02 · Track Spring Boot | 54 | 0 | 10 | 44 |
+| 03 · Track NestJS | 54 | 0 | 10 | 44 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 28 | 150 |
+| **Total** | 188 | 10 | 31 | 147 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -81,7 +81,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Class vs object · Field dan property (auto-property, init, required) · Constructor dan primary constructor · Access modifier dan static member · struct vs class, pengantar record · Object initializer
 - **[08 · OOP 2: inheritance, polymorphism & interface](01-aspnet-core/bagian-1-bahasa-csharp/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Draft
   - Inheritance dan base · virtual, override, sealed · Abstract class · Interface dan default interface method · Polymorphism dan composition over inheritance · Method dari object: Equals, GetHashCode, ToString
-- **[09 · Error handling](01-aspnet-core/bagian-1-bahasa-csharp/09-error-handling/README.md)** · 4 jam · Belum ditulis
+- **[09 · Error handling](01-aspnet-core/bagian-1-bahasa-csharp/09-error-handling/README.md)** · 4 jam · Draft
   - Hierarki exception · try/catch/finally dan exception filter (when) · throw vs throw ex · Custom exception · using, IDisposable, IAsyncDisposable · Kapan exception vs Result pattern
 - **[10 · Generics & null safety](01-aspnet-core/bagian-1-bahasa-csharp/10-generics-dan-null-safety/README.md)** · 5 jam · Belum ditulis
   - Generic class, method, interface · Constraint (where) · Covariance dan contravariance (in/out) · Nullable value type (int?) · Nullable reference types dan warning-nya · Null-forgiving operator dan pola null-safe
@@ -224,7 +224,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Class dan object · Field, constructor, this · Access modifier dan package · Getter/setter dan encapsulation · static dan record · Object lifecycle dan pengantar garbage collection
 - **[08 · OOP 2: inheritance, polymorphism & interface](02-spring-boot/bagian-1-bahasa-java/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Draft
   - extends dan super · Method overriding dan @Override · Abstract class · Interface (default dan static method) · Sealed class/interface · Polymorphism, composition over inheritance, method dari Object
-- **[09 · Error handling](02-spring-boot/bagian-1-bahasa-java/09-error-handling/README.md)** · 4 jam · Belum ditulis
+- **[09 · Error handling](02-spring-boot/bagian-1-bahasa-java/09-error-handling/README.md)** · 4 jam · Draft
   - Hierarki Throwable · Checked vs unchecked exception · try/catch/finally dan multi-catch · try-with-resources dan AutoCloseable · Custom exception dan cause chaining · Kapan exception vs Result pattern
 - **[10 · Generics & null safety](02-spring-boot/bagian-1-bahasa-java/10-generics-dan-null-safety/README.md)** · 5 jam · Belum ditulis
   - Generic class dan method · Bounded type dan wildcard (PECS) · Type erasure · null dan NullPointerException · Optional (dan kapan tidak memakainya) · JSpecify (@Nullable, @NullMarked) di Spring Framework 7
@@ -367,7 +367,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Class, constructor, field · Access modifier (public/private/protected) dan #private · Parameter properties · Getter/setter dan static · interface vs type alias · Object literal vs class
 - **[08 · OOP 2: inheritance, polymorphism & interface](03-nestjs/bagian-1-bahasa-typescript/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Draft
   - extends dan super · Method overriding · Abstract class dan implements · Structural typing (duck typing) · Polymorphism dan mixin · Composition over inheritance
-- **[09 · Error handling](03-nestjs/bagian-1-bahasa-typescript/09-error-handling/README.md)** · 4 jam · Belum ditulis
+- **[09 · Error handling](03-nestjs/bagian-1-bahasa-typescript/09-error-handling/README.md)** · 4 jam · Draft
   - Error dan subclass-nya · try/catch/finally · Custom error class dan cause · Error di Promise dan async (unhandled rejection) · Result/Either pattern · using declaration (explicit resource management)
 - **[10 · Generics & null safety](03-nestjs/bagian-1-bahasa-typescript/10-generics-dan-null-safety/README.md)** · 5 jam · Belum ditulis
   - Generic function, class, interface · Constraint (extends) · strictNullChecks · Union, intersection, type narrowing · Utility types (Partial, Pick, Omit, Record), keyof, typeof · Pengantar mapped type dan conditional type

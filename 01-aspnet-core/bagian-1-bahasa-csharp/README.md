@@ -15,7 +15,7 @@ Mengajarkan bahasa pemrograman dari nol: dari variabel sampai concurrency, testi
 | 06 | [String, tanggal-waktu, angka & uang](06-string-tanggal-waktu-angka-dan-uang/README.md) | 5 jam | Draft |
 | 07 | [OOP 1: class, object & encapsulation](07-oop-class-object-dan-encapsulation/README.md) | 4 jam | Draft |
 | 08 | [OOP 2: inheritance, polymorphism & interface](08-oop-inheritance-polymorphism-dan-interface/README.md) | 4 jam | Draft |
-| 09 | [Error handling](09-error-handling/README.md) | 4 jam | Belum ditulis |
+| 09 | [Error handling](09-error-handling/README.md) | 4 jam | Draft |
 | 10 | [Generics & null safety](10-generics-dan-null-safety/README.md) | 5 jam | Belum ditulis |
 | 11 | [Functional programming & immutability](11-functional-programming-dan-immutability/README.md) | 5 jam | Belum ditulis |
 | 12 | [Pattern matching & fitur modern](12-pattern-matching-dan-fitur-modern/README.md) | 4 jam | Belum ditulis |

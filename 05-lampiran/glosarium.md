@@ -172,6 +172,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Value type dan reference type](#value-type), [Null safety](#null-safety)
 
+<a id="autocloseable"></a>**AutoCloseable** — Interface standar Java (`java.lang.AutoCloseable`) dengan method `close()` yang dipanggil otomatis oleh blok `try-with-resources` ketika blok selesai maupun melempar exception. Menjamin resource I/O, koneksi, atau stream selalu ditutup deterministik tanpa kebocoran handle.
+
+- Di tiga bahasa: Java: `AutoCloseable` dengan `try-with-resources`; C#: `IDisposable` / `IAsyncDisposable` dengan `using` / `await using`; TypeScript: `Disposable` (`Symbol.dispose`) / `AsyncDisposable` dengan `using` / `await using`.
+- Lihat juga: [try-with-resources](#try-with-resources), [IDisposable](#idisposable), [Explicit resource management](#explicit-resource-management)
+
 <a id="availability"></a>**Availability** (ketersediaan) — Persentase waktu sebuah layanan bisa dipakai.
 
 - Lihat juga: [CIA triad](#cia-triad), [Single point of failure](#single-point-of-failure), [SLI dan SLO](#sli-slo), [F10: Sync: bertanya lalu menunggu](../00-fondasi/F10-peta-arsitektur-backend/README.md#sync-bertanya-lalu-menunggu)
@@ -319,6 +324,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Type coercion](#type-coercion), [Overflow](#overflow), [Value type dan reference type](#value-type)
 
+<a id="cause-chaining"></a>**Cause chaining** — Membungkus exception lapisan rendah (seperti `IOException` atau `FormatKliringCheckedException`) ke dalam exception domain atau layanan sambil mempertahankan objek penyebab aslinya melalui constructor (`InnerException` di C#, `getCause()` di Java, `{ cause }` di JavaScript ES2022+). Penting agar konteks diagnostik akar masalah tidak hilang saat error naik ke log server.
+
+- Lihat juga: [Exception](#exception), [Stack trace](#stack-trace)
+
 <a id="cdc"></a>**CDC** (Change Data Capture) — Teknik menangkap setiap perubahan data di database (biasanya dari transaction log) dan mengalirkannya sebagai event ke sistem lain. Debezium adalah tool CDC populer yang dipakai bersama Kafka.
 
 - Lihat juga: [Outbox pattern](#outbox-pattern), [Message broker](#message-broker)
@@ -339,6 +348,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: `ChangeTracker` di EF Core (dimatikan per query dengan `AsNoTracking()`); Spring Boot: persistence context JPA dengan dirty checking; NestJS: Prisma tidak punya change tracking, setiap perubahan ditulis eksplisit lewat `update()`.
 - Lihat juga: [ORM](#orm), [Unit of work](#unit-of-work)
+
+<a id="checked-exception"></a>**Checked exception** — Subclass `java.lang.Exception` selain `RuntimeException` di Java yang dipaksa oleh compiler untuk ditangkap dalam `try/catch` atau dideklarasikan di signature method dengan `throws`. Hanya cocok jika pemanggil memang dapat memulihkan situasi secara bermakna; dalam aplikasi Spring Boot modern exception domain lazimnya memakai unchecked exception (`RuntimeException`).
+
+- Lihat juga: [Unchecked exception](#unchecked-exception), [Throwable](#throwable), [Exception](#exception)
 
 <a id="cia-triad"></a>**CIA triad** — Tiga tujuan dasar keamanan informasi: confidentiality (kerahasiaan), integrity (keutuhan), dan availability (ketersediaan).
 
@@ -790,6 +803,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Exception handling global](#exception-handling-global), [Result pattern](#result-pattern)
 
+<a id="exception-filter"></a>**Exception filter** — Klausa kondisi `when (...)` pada blok `catch` di C# (misalnya `catch (StokGudangException ex) when (ex.KodeError == "STOK_HABIS")`). Jika syaratnya bernilai `false`, CLR langsung melompat mencari handler berikutnya tanpa membongkar stack frame (stack unwinding) dan menjaga stack trace tetap utuh.
+
+- Lihat juga: [Exception](#exception), [Stack trace](#stack-trace)
+
 <a id="exception-handling-global"></a>**Exception handling global** — Satu tempat terpusat yang menangkap exception dari semua endpoint dan mengubahnya menjadi response error yang konsisten.
 
 - Di tiga framework: ASP.NET Core: `IExceptionHandler` dengan `UseExceptionHandler()`; Spring Boot: `@RestControllerAdvice` dengan `@ExceptionHandler`; NestJS: exception filter (`@Catch()`) yang didaftarkan global.
@@ -810,6 +827,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="expand-contract"></a>**Expand/contract migration** — Teknik migrasi skema database tanpa downtime dalam beberapa tahap: tambahkan struktur baru (expand), pindahkan aplikasi dan data secara bertahap, lalu hapus struktur lama (contract).
 
 - Lihat juga: [Migration](#migration), [Zero-downtime deployment](#zero-downtime-deployment)
+
+<a id="explicit-resource-management"></a>**Explicit resource management** — Fitur ECMAScript/TypeScript modern (didukung native di Node.js 26) memakai deklarasi `using` dan `await using` bersama method `[Symbol.dispose]()` / `[Symbol.asyncDispose]()` agar resource dibersihkan secara deterministik tepat ketika variabel keluar dari scope.
+
+- Di tiga bahasa: C#: `using` (`IDisposable`) / `await using` (`IAsyncDisposable`); Java: `try-with-resources` (`AutoCloseable`); TypeScript: `using` / `await using`.
+- Lihat juga: [AutoCloseable](#autocloseable), [IDisposable](#idisposable)
 
 ---
 
@@ -1040,6 +1062,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Timezone](#timezone), [UTC](#utc), [ZonedDateTime](#zoneddatetime)
 
+<a id="iasyncdisposable"></a>**IAsyncDisposable** — Interface .NET (`System.IAsyncDisposable`) dengan method `ValueTask DisposeAsync()` yang dipanggil oleh `await using` untuk membersihkan koneksi database, stream jaringan, atau lock terdistribusi yang proses penutupannya membutuhkan operasi I/O asynchronous tanpa memblokir thread.
+
+- Lihat juga: [IDisposable](#idisposable), [Explicit resource management](#explicit-resource-management), [asynchronous](#asynchronous)
+
 <a id="icollection"></a>**ICollection** — Interface generic di .NET (`ICollection<T>`) yang memperluas `IEnumerable<T>` dengan properti `Count` serta operasi mutasi (`Add`, `Remove`, `Clear`, `Contains`). Varian baca-saja tanpa mutasi adalah `IReadOnlyCollection<T>`.
 
 - Lihat juga: [IEnumerable](#ienumerable), [IList](#ilist), [Collection](#collection)
@@ -1055,6 +1081,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="idempotent-consumer"></a>**Idempotent consumer** — Consumer message yang aman menerima message yang sama lebih dari sekali, biasanya dengan mencatat ID message yang sudah diproses.
 
 - Lihat juga: [Exactly-once semantics](#exactly-once), [Outbox pattern](#outbox-pattern)
+
+<a id="idisposable"></a>**IDisposable** — Interface .NET (`System.IDisposable`) dengan method `Dispose()` yang otomatis dijalankan pada akhir scope deklarasi `using` (baik selesai normal maupun saat terjadi exception) untuk melepaskan file handle, koneksi socket, atau lock sinkron secara deterministik.
+
+- Lihat juga: [IAsyncDisposable](#iasyncdisposable), [AutoCloseable](#autocloseable), [Explicit resource management](#explicit-resource-management)
 
 <a id="idor"></a>**IDOR** (Insecure Direct Object Reference) — Celah ketika pengguna bisa mengakses object milik orang lain dengan mengganti ID, karena authorization per object tidak diperiksa.
 
@@ -2149,6 +2179,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Heap](#heap), [Thread](#thread)
 
+<a id="stack-trace"></a>**Stack trace** — Daftar berurut pemanggilan method (frame) yang sedang aktif pada titik saat exception dilempar atau dibuat. Sangat krusial saat debugging production, tetapi pembuatan stack trace berbiaya CPU mahal sehingga exception tidak cocok dipakai untuk alur kontrol validasi rutin.
+
+- Lihat juga: [Exception](#exception), [Call stack](#call-stack), [Result pattern](#result-pattern)
+
 <a id="staging-area"></a>**Staging area** (index) — Daftar isi untuk commit berikutnya di Git, diisi dengan `git add`.
 
 - Lihat juga: [Working tree](#working-tree), [Commit](#commit), [F03: Tiga area: working tree, staging area, dan riwayat](../00-fondasi/F03-git-dan-github/README.md#tiga-area-working-tree-staging-area-dan-riwayat)
@@ -2273,6 +2307,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga bahasa: .NET: `ThreadPool` (dipakai oleh `Task`); Java: `ExecutorService`; Node.js: thread pool libuv untuk operasi tertentu seperti file system dan kriptografi.
 - Lihat juga: [Thread](#thread), [Virtual threads](#virtual-threads)
 
+<a id="throwable"></a>**Throwable** — Root superclass dari semua kondisi error dan exception di Java (`java.lang.Throwable`). Terbagi menjadi dua cabang utama: `Error` (kesalahan fatal tingkat JVM seperti `OutOfMemoryError` yang tidak boleh ditangkap rutin) dan `Exception` (checked exception maupun `RuntimeException` unchecked).
+
+- Lihat juga: [Exception](#exception), [Checked exception](#checked-exception), [Unchecked exception](#unchecked-exception)
+
 <a id="timeout"></a>**Timeout** — Batas waktu maksimum menunggu sebuah operasi. Tanpa timeout, satu dependency yang lambat bisa menghabiskan semua thread atau koneksi.
 
 - Lihat juga: [Resilience](#resilience), [Circuit breaker](#circuit-breaker), [HTTP client](#http-client)
@@ -2331,6 +2369,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Nullish coalescing](#nullish-coalescing), [Type coercion](#type-coercion), [Control flow](#control-flow)
 
+<a id="try-with-resources"></a>**try-with-resources** — Sintaks Java (`try (Resource r = ...) { ... }`) yang otomatis menutup setiap objek `AutoCloseable` dengan urutan terbalik dari deklarasinya saat blok berakhir. Jika blok `try` dan `.close()` sama-sama melempar exception, error dari `.close()` dilampirkan ke error utama via `getSuppressed()`.
+
+- Lihat juga: [AutoCloseable](#autocloseable), [Exception](#exception)
+
 <a id="tsconfig"></a>**`tsconfig.json`** — Berkas konfigurasi compiler TypeScript (`tsc`) yang menentukan target ECMAScript, strategi resolusi modul (`nodenext`), aturan ketelitian tipe (`strict`), serta definisi tipe global seperti `"types": ["node"]`.
 
 - Lihat juga: [Compiler](#compiler), [Type stripping](#type-stripping)
@@ -2371,6 +2413,14 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="ubiquitous-language"></a>**Ubiquitous language** — Dalam DDD, kosakata bersama antara developer dan pakar bisnis yang dipakai secara konsisten di percakapan, dokumen, dan kode di dalam satu bounded context.
 
 - Lihat juga: [DDD](#ddd), [Bounded context](#bounded-context)
+
+<a id="unchecked-exception"></a>**Unchecked exception** — Subclass `RuntimeException` di Java (serta seluruh exception di C# dan TypeScript) yang tidak dipaksa oleh compiler untuk dideklarasikan pada klausa `throws`. Cocok untuk pelanggaran bug program atau error infrastruktur/domain di Spring Boot agar signature layer service tetap bersih.
+
+- Lihat juga: [Checked exception](#checked-exception), [Throwable](#throwable), [Exception](#exception)
+
+<a id="unhandled-rejection"></a>**Unhandled rejection** — Kondisi ketika sebuah `Promise` berakhir ditolak (rejected) tanpa pernah ditangani lewat `await` dalam blok `try/catch` maupun `.catch()`. Di Node.js modern, unhandled rejection langsung menghentikan proses aplikasi (crash-fail fast) untuk mencegah server berjalan dalam state korup.
+
+- Lihat juga: [Promise](#promise), [Asynchronous](#asynchronous), [Exception](#exception)
 
 <a id="unicode"></a>**Unicode** — Standar yang memberi nomor unik (code point, ditulis seperti U+00E9) untuk karakter dari berbagai sistem tulisan.
 
