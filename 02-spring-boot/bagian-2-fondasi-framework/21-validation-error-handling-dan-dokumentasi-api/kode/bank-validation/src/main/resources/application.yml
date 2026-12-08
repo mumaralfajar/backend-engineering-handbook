@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: bank-validation
+  mvc:
+    problemdetails:
+      enabled: true
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html

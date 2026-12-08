@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 19 · Configuration & environment (NestJS 12 ESM)
+# Test Runner · Modul 19 · Configuration & environment (NestJS 12 ESM)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

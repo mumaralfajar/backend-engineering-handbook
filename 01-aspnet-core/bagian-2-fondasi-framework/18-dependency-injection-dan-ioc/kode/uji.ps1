@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 18 · Dependency Injection & IoC (ASP.NET Core 10)
+# Test Runner · Modul 18 · Dependency Injection & IoC (ASP.NET Core 10)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 18 · Dependency Injection & IoC (NestJS 12 ESM)
+# Test Runner · Modul 18 · Dependency Injection & IoC (NestJS 12 ESM)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

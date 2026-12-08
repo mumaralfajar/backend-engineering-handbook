@@ -240,6 +240,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Bean](#bean), [Graceful shutdown](#graceful-shutdown), [IoC container](#ioc-container)
 
+<a id="bean-validation"></a>**Bean Validation** — Spesifikasi standar Java (`jakarta.validation`, dulu JSR 380, dengan implementasi referensi Hibernate Validator) untuk mendeklarasikan aturan validasi berbasis anotasi seperti `@NotBlank`, `@Positive`, dan custom `@Constraint` pada DTO atau parameter controller, lalu mengeksekusinya via `@Valid` atau `@Validated` di Spring Boot.
+
+- Di tiga framework: ASP.NET Core: `DataAnnotations` atau `FluentValidation`; Spring Boot: `spring-boot-starter-validation` (Jakarta Bean Validation); NestJS: `StandardSchemaValidationPipe` (Zod) atau `class-validator`.
+- Lihat juga: [Validation](#validation), [DataAnnotations](#data-annotations), [Problem Details](#problem-details)
+
 <a id="bff"></a>**BFF** (Backend for Frontend) — Pola arsitektur di mana setiap jenis client (misalnya web admin dan aplikasi mobile) punya backend tipis sendiri yang menyesuaikan bentuk data, agregasi, dan autentikasi untuk client tersebut, alih-alih semua client memakai satu API generik.
 
 - Lihat juga: [API gateway](#api-gateway), [Microservices](#microservices)
@@ -431,6 +436,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="class"></a>**Class** — Cetak biru yang mendefinisikan data (field/property) dan perilaku (method) sebuah object. Dari satu class bisa dibuat banyak object.
 
 - Lihat juga: [Object](#object), [OOP](#oop), [Constructor](#constructor)
+
+<a id="class-validator"></a>**class-validator** — Library validasi TypeScript berbasis decorator (`@IsString()`, `@Min()`, `@IsUUID()`) yang berpasangan dengan `class-transformer` dan `ValidationPipe` bawaan NestJS pada codebase klasik; pada proyek baru NestJS 12, pendekatan deklaratif tanpa runtime decorator metadata ini sering digantikan oleh Standard Schema bersama Zod.
+
+- Lihat juga: [ValidationPipe](#validation-pipe), [Standard Schema](#standard-schema), [Validation](#validation)
 
 <a id="classpath"></a>**Classpath** — Daftar direktori dan arsip `.jar` tempat `javac` dan JVM mencari file `.class` beserta library dependency saat kompilasi maupun runtime.
 
@@ -649,6 +658,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: class turunan `ControllerBase` dengan `[ApiController]` (atau Minimal APIs sebagai alternatif tanpa controller); Spring Boot: `@RestController`; NestJS: class dengan `@Controller()`.
 - Lihat juga: [Route](#route), [Endpoint](#endpoint), [Minimal APIs](#minimal-apis)
 
+<a id="controller-advice"></a>**ControllerAdvice** — Anotasi Spring MVC (`@ControllerAdvice` atau `@RestControllerAdvice`) untuk menyatukan penanganan exception (`@ExceptionHandler`), inisialisasi binder, dan pembentukan respons terpusat lintas seluruh controller, misalnya memetakan error domain menjadi `ProblemDetail` RFC 9457.
+
+- Di tiga framework: ASP.NET Core: `IExceptionHandler`; Spring Boot: `@RestControllerAdvice` + `@ExceptionHandler`; NestJS: global `ExceptionFilter` (`@Catch()`).
+- Lihat juga: [IExceptionHandler](#iexceptionhandler), [Exception filter](#exception-filter), [Problem Details](#problem-details)
+
 <a id="correlation-id"></a>**Correlation ID** — ID unik yang ditempel pada sebuah request dan diteruskan ke semua log serta panggilan service lanjutan, sehingga seluruh jejak satu request bisa ditelusuri.
 
 - Di tiga framework: ASP.NET Core: `HttpContext.TraceIdentifier` atau `Activity` (trace ID) dengan logging scope; Spring Boot: MDC (Mapped Diagnostic Context); NestJS: `AsyncLocalStorage` (mis. lewat nestjs-cls).
@@ -685,6 +699,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="data-oriented-programming"></a>**Data-oriented programming** (DOP) — Paradigma pemodelan domain di Java modern yang memisahkan data immutable (`record`) serta himpunan varian tertutup (`sealed interface`) dari fungsi pemroses pola (`switch` + `record pattern`) sehingga compiler menjamin exhaustiveness tanpa pewarisan perilaku yang gemuk.
 
 - Lihat juga: [Record](#record), [Pattern matching](#pattern-matching), [Switch expression](#switch-expression)
+
+<a id="data-annotations"></a>**DataAnnotations** — Kumpulan atribut validasi standar di namespace `System.ComponentModel.DataAnnotations` .NET (seperti `[Required]`, `[StringLength]`, `[Range]`, `[RegularExpression]`) serta `IValidatableObject`, yang mulai .NET 10 dijalankan otomatis pada endpoint Minimal APIs saat `builder.Services.AddValidation()` aktif.
+
+- Lihat juga: [Validation](#validation), [FluentValidation](#fluentvalidation), [Bean Validation](#bean-validation)
 
 <a id="relational-database"></a>**Database relasional** — Database yang menyimpan data dalam tabel yang saling berhubungan lewat key, dengan aturan yang ditegakkan database.
 
@@ -1047,6 +1065,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [BigDecimal](#bigdecimal), [Minor unit](#minor-unit)
 
+<a id="fluentvalidation"></a>**FluentValidation** — Library validasi .NET yang memisahkan aturan validasi dari model DTO melalui kelas `AbstractValidator<T>` dengan API fluent yang ekspresif, sangat cocok untuk aturan lintas-field kompleks atau pengujian unit terpisah di luar atribut `DataAnnotations`.
+
+- Lihat juga: [DataAnnotations](#data-annotations), [Validation](#validation), [DTO](#dto)
+
 <a id="foreign-key"></a>**Foreign key** — Kolom yang merujuk ke primary key tabel lain untuk menyatakan relasi, dan dijaga database agar tidak menunjuk ke data yang tidak ada.
 
 - Lihat juga: [Primary key](#primary-key), [Normalisasi](#normalisasi)
@@ -1293,6 +1315,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="ienumerable"></a>**IEnumerable** — Interface paling dasar di .NET (`IEnumerable<T>`) untuk struktur data yang bisa diiterasi satu per satu menggunakan `foreach`. Tidak menjamin jumlah elemen sudah ada di memori karena sumbernya bisa berupa generator malas (deferred execution), sehingga iterasi berulang dapat memicu eksekusi ulang atau query ganda.
 
 - Lihat juga: [Deferred execution](#deferred-execution), [ICollection](#icollection), [IList](#ilist), [LINQ](#linq)
+
+<a id="iexceptionhandler"></a>**IExceptionHandler** — Interface standar di ASP.NET Core (`Microsoft.AspNetCore.Diagnostics.IExceptionHandler`) yang dipanggil secara berantai oleh middleware `UseExceptionHandler()` untuk menangkap exception secara terstruktur dan menulis respons HTTP seperti `ProblemDetails` RFC 9457.
+
+- Lihat juga: [ControllerAdvice](#controller-advice), [Exception filter](#exception-filter), [Problem Details](#problem-details)
 
 <a id="il"></a>**IL** (Intermediate Language) — Kode perantara portabel hasil kompilasi C# oleh compiler Roslyn yang disimpan di dalam assembly `.dll` lalu dieksekusi oleh CLR melalui RyuJIT.
 
@@ -2323,6 +2349,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Load balancer](#load-balancer), [API gateway](#api-gateway), [Ingress](#ingress)
 
+<a id="rfc-9457"></a>**RFC 9457** — Standar IETF terbaru (memperbarui RFC 7807) untuk format JSON terstruktur error HTTP bertipe media `application/problem+json` dengan properti standar `type`, `title`, `status`, `detail`, `instance`, serta field ekstensi seperti `errors` dan `traceId`.
+
+- Lihat juga: [Problem Details](#problem-details), [IExceptionHandler](#iexceptionhandler), [ControllerAdvice](#controller-advice)
+
 <a id="rollback"></a>**Rollback** — (1) Membatalkan semua perubahan dalam transaksi database. (2) Mengembalikan deployment ke versi sebelumnya saat versi baru bermasalah.
 
 - Lihat juga: [Transaksi](#transaksi), [Deployment](#deployment)
@@ -2387,6 +2417,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="scalability"></a>**Scalability** — Kemampuan sistem menangani beban yang bertambah. Vertical scaling menambah kapasitas satu mesin; horizontal scaling menambah jumlah instance, dan mensyaratkan aplikasi yang stateless.
 
 - Lihat juga: [Stateless](#stateless), [HPA](#hpa), [Load balancer](#load-balancer)
+
+<a id="scalar-ui"></a>**Scalar UI** — Tampilan dokumentasi API interaktif modern yang membaca dokumen spesifikasi OpenAPI (di ASP.NET Core melalui paket `Scalar.AspNetCore` bersama `Microsoft.AspNetCore.OpenApi`), menyediakan pengujian request langsung dan contoh kode klien tanpa perlu boilerplate Swagger klasik.
+
+- Lihat juga: [OpenAPI](#openapi), [Swagger UI](#swagger-ui)
 
 <a id="scheduler"></a>**Scheduler** — Komponen yang menjalankan pekerjaan pada waktu atau interval tertentu. Di cluster dengan banyak instance, perlu dipastikan job tidak berjalan ganda (misalnya dengan ShedLock di Spring).
 
@@ -2646,6 +2680,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [SBOM](#sbom), [CI/CD](#ci-cd), [Lockfile](#lockfile)
 
+<a id="swagger-ui"></a>**Swagger UI** — Tampilan web interaktif yang merender spesifikasi OpenAPI (`swagger.json` / `/v3/api-docs` / `/docs-json`) agar developer dapat menelusuri skema endpoint serta mencoba request secara langsung dari browser, lazim dipakai bersama `springdoc-openapi` di Spring Boot maupun `@nestjs/swagger` di NestJS.
+
+- Lihat juga: [OpenAPI](#openapi), [Scalar UI](#scalar-ui)
+
 <a id="switch-expression"></a>**Switch expression** — Bentuk ekspresi percabangan modern (C# 8+ dan Java 14+/21+) yang mengevaluasi langsung menjadi satu nilai, tidak mengalami fall-through antar-cabang, serta diperiksa exhaustiveness oleh compiler.
 
 - Lihat juga: [Pattern matching](#pattern-matching), [Exhaustiveness](#exhaustiveness), [Control flow](#control-flow)
@@ -2902,6 +2940,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: DataAnnotations dan validasi bawaan Minimal APIs di .NET 10, atau FluentValidation; Spring Boot: Jakarta Bean Validation (`@Valid`, `@NotBlank`); NestJS: pipe validasi berbasis Standard Schema (misalnya Zod), atau `ValidationPipe` dengan class-validator di codebase lama.
 - Lihat juga: [Pipe](#pipe), [Standard Schema](#standard-schema), [Invariant](#invariant)
+
+<a id="validation-pipe"></a>**ValidationPipe** — Pipe bawaan NestJS yang memvalidasi dan mentransformasi payload DTO berbasis decorator `class-validator` serta `class-transformer` (dengan opsi penting `whitelist`, `forbidNonWhitelisted`, dan `errorFormat`), berdampingan dengan `StandardSchemaValidationPipe` yang diperkenalkan di NestJS untuk validasi skema seperti Zod.
+
+- Lihat juga: [Pipe](#pipe), [class-validator](#class-validator), [Standard Schema](#standard-schema)
 
 <a id="value-object"></a>**Value object** — Dalam DDD, object yang didefinisikan oleh nilainya, bukan identitasnya, dan bersifat immutable, misalnya `Money(100000, "IDR")` atau `Npwp`. Dua value object dengan nilai sama dianggap sama.
 

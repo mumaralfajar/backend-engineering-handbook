@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 20 · REST API (Spring Boot 4.2.0 / Java 25)
+# Test Runner · Modul 20 · REST API (Spring Boot 4.2.0 / Java 25)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0
