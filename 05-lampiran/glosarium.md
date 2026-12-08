@@ -52,6 +52,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: policy-based authorization dengan `IAuthorizationHandler`; Spring Boot: `@PreAuthorize` dengan ekspresi SpEL atau `PermissionEvaluator`; NestJS: guard ditambah library CASL.
 - Lihat juga: [RBAC](#rbac), [Authorization](#authorization), [Policy](#policy)
 
+<a id="abortcontroller"></a>**AbortController** — API standar Web/Node.js (`AbortController` dan `AbortSignal`) untuk membatalkan operasi asynchronous kooperatif seperti request `fetch`, stream, atau pemrosesan antrean secara terkontrol melalui `controller.abort()` dan pemeriksaan `signal.throwIfAborted()`.
+
+- Di tiga bahasa: TypeScript/Node.js: `AbortController` / `AbortSignal`; C#: `CancellationTokenSource` / `CancellationToken`; Java: `Thread.interrupt()` atau pembatalan `StructuredTaskScope` / `CompletableFuture.cancel()`.
+- Lihat juga: [CancellationToken](#cancellationtoken), [Promise](#promise), [Asynchronous](#asynchronous)
+
 <a id="abstract-class"></a>**Abstract class** — Class yang tidak bisa dibuat object-nya secara langsung dan dipakai sebagai dasar bagi class turunan. Abstract class boleh berisi method yang sudah punya implementasi dan method abstrak yang wajib diimplementasikan oleh turunannya.
 
 - Lihat juga: [Inheritance](#inheritance), [Interface](#interface), [Polymorphism](#polymorphism)
@@ -140,6 +145,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="asynchronous"></a>**Asynchronous** — Gaya eksekusi di mana program memulai sebuah operasi (misalnya query database atau panggilan HTTP) lalu melanjutkan pekerjaan lain tanpa menunggu operasi itu selesai. Penting untuk backend karena sebagian besar waktu request habis untuk menunggu I/O.
 
 - Lihat juga: [async/await](#async-await), [Concurrency](#concurrency), [Thread](#thread)
+
+<a id="asynclocalstorage"></a>**AsyncLocalStorage** — API Node.js (`node:async_hooks`) untuk menyimpan konteks per-request (seperti correlation ID atau tenant ID) yang mengalir otomatis menembus rantai `async/await` dan `Promise` tanpa mengoper argumen parameter ke setiap fungsi. Padanan modernnya di Java adalah `ScopedValue`.
+
+- Lihat juga: [ScopedValue](#scopedvalue), [Asynchronous](#asynchronous), [Correlation ID](#correlation-id)
 
 <a id="at-least-once"></a>**At-least-once delivery** — Jaminan bahwa message dikirim minimal satu kali, sehingga consumer bisa menerimanya lebih dari sekali.
 
@@ -320,6 +329,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Blue-green deployment](#blue-green-deployment), [Feature flag](#feature-flag)
 
+<a id="cancellationtoken"></a>**CancellationToken** — Token ringan di .NET (dipicu lewat `CancellationTokenSource`) untuk menyebarkan sinyal pembatalan secara kooperatif ke operasi async (`Task.Delay`, query database EF Core, HTTP request) sehingga resource cepat dibebaskan saat request klien terputus atau timeout.
+
+- Lihat juga: [AbortController](#abortcontroller), [Task](#task), [Asynchronous](#asynchronous)
+
 <a id="cap-theorem"></a>**CAP theorem** — Teorema yang menyatakan bahwa saat terjadi partisi jaringan (P), sistem terdistribusi harus memilih antara konsistensi (C, semua node melihat data yang sama) dan ketersediaan (A, setiap request tetap dilayani).
 
 - Lihat juga: [Eventual consistency](#eventual-consistency), [NoSQL](#nosql)
@@ -441,6 +454,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Bytecode](#bytecode), [JIT](#jit), [Runtime](#runtime)
 
+<a id="completablefuture"></a>**CompletableFuture** — Implementasi `Future` dan `CompletionStage` di Java untuk menyusun pipeline komputasi asynchronous non-blocking secara komposisional (`supplyAsync`, `thenApply`, `thenCombine`, `allOf`, `exceptionally`).
+
+- Lihat juga: [ExecutorService](#executorservice), [Task](#task), [Promise](#promise)
+
 <a id="composition-over-inheritance"></a>**Composition over inheritance** — Prinsip desain yang menyarankan menyusun perilaku dengan menggabungkan object lain (composition) alih-alih mewarisi class induk. Hasilnya lebih fleksibel dan tidak terikat hierarki yang kaku.
 
 - Lihat juga: [Inheritance](#inheritance), [SOLID](#solid)
@@ -448,6 +465,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="concurrency"></a>**Concurrency** — Kemampuan menangani banyak pekerjaan dalam rentang waktu yang sama, baik secara bergantian maupun benar-benar paralel. Di backend, concurrency juga berarti banyak request mengubah data yang sama pada saat bersamaan.
 
 - Lihat juga: [Thread](#thread), [Race condition](#race-condition), [Optimistic locking](#optimistic-locking)
+
+<a id="concurrenthashmap"></a>**ConcurrentHashMap** — Implementasi `Map` thread-safe berkinerja tinggi di Java (`java.util.concurrent.ConcurrentHashMap`) yang mempartisi penguncian per segmen/bucket dengan operasi atomik aman seperti `compute` dan `merge`. Padanan di C# adalah `ConcurrentDictionary<TKey, TValue>`.
+
+- Lihat juga: [Thread safety](#thread-safety), [HashMap](#hashmap), [Concurrency](#concurrency)
 
 <a id="conditional-request"></a>**Conditional request** (request bersyarat) — Request yang hanya dijalankan penuh bila syarat di header terpenuhi, misalnya `If-Match` atau `If-None-Match`.
 
@@ -850,6 +871,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Race condition](#race-condition), [Migration](#migration), [Index](#index)
 
+<a id="executorservice"></a>**ExecutorService** — Kontrak pengelola eksekusi tugas concurrent di `java.util.concurrent` (seperti pool tetap atau `Executors.newVirtualThreadPerTaskExecutor()`) yang memisahkan pengiriman tugas dari pengelolaan lifecycle thread serta mengimplementasikan `AutoCloseable` sejak Java 19.
+
+- Lihat juga: [Thread pool](#thread-pool), [Virtual threads](#virtual-threads), [CompletableFuture](#completablefuture)
+
 <a id="exhaustiveness"></a>**Exhaustiveness** — Jaminan compiler bahwa cabang `switch` atau pola pencabangan telah menangani seluruh kemungkinan nilai yang sah (misalnya union type atau sealed hierarchy), sehingga kasus yang terlewat langsung memicu error kompilasi.
 
 - Lihat juga: [Switch expression](#switch-expression), [Pattern matching](#pattern-matching)
@@ -1107,6 +1132,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="iasyncdisposable"></a>**IAsyncDisposable** — Interface .NET (`System.IAsyncDisposable`) dengan method `ValueTask DisposeAsync()` yang dipanggil oleh `await using` untuk membersihkan koneksi database, stream jaringan, atau lock terdistribusi yang proses penutupannya membutuhkan operasi I/O asynchronous tanpa memblokir thread.
 
 - Lihat juga: [IDisposable](#idisposable), [Explicit resource management](#explicit-resource-management), [asynchronous](#asynchronous)
+
+<a id="iasyncenumerable"></a>**IAsyncEnumerable** — Interface .NET (`IAsyncEnumerable<T>`) untuk aliran data asynchronous yang diproduksi bertahap dengan `yield return` async lalu dikonsumsi tanpa memblokir thread memakai `await foreach`, sangat cocok dipadukan bersama `Channel<T>` atau streaming hasil query database.
+
+- Lihat juga: [IAsyncDisposable](#iasyncdisposable), [Asynchronous](#asynchronous), [Task](#task)
 
 <a id="icollection"></a>**ICollection** — Interface generic di .NET (`ICollection<T>`) yang memperluas `IEnumerable<T>` dengan properti `Count` serta operasi mutasi (`Add`, `Remove`, `Clear`, `Contains`). Varian baca-saja tanpa mutasi adalah `IReadOnlyCollection<T>`.
 
@@ -1470,6 +1499,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="microservices"></a>**Microservices** — Gaya arsitektur yang memecah sistem menjadi service kecil yang di-deploy terpisah, masing-masing punya data sendiri dan berkomunikasi lewat jaringan. Memberi otonomi tim dan skalabilitas, dengan biaya kompleksitas operasional yang besar.
 
 - Lihat juga: [Modular monolith](#modular-monolith), [Monolith](#monolith), [API gateway](#api-gateway), [Saga](#saga)
+
+<a id="microtask"></a>**Microtask** — Antrean tugas prioritas tinggi di event loop JavaScript/Node.js (seperti callback `.then()` Promise dan `queueMicrotask`) yang seluruhnya selalu dikuras habis terlebih dahulu sesudah call stack kosong sebelum event loop memproses macrotask timer berikutnya (`setTimeout`).
+
+- Lihat juga: [Event loop](#event-loop), [Promise](#promise), [Asynchronous](#asynchronous)
 
 <a id="middleware"></a>**Middleware** — Komponen yang memproses request dan response secara berantai di dalam pipeline, misalnya logging, autentikasi, atau penanganan error. Setiap middleware bisa meneruskan ke middleware berikutnya atau menghentikan rantai. Urutan pendaftarannya penting.
 
@@ -2117,6 +2150,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Closure](#closure), [Hoisting](#hoisting)
 
+<a id="scopedvalue"></a>**ScopedValue** — Fitur standar Java 25 (`java.lang.ScopedValue`, JEP 506) yang menggantikan `ThreadLocal` mutable untuk membagikan data immutable terikat cakupan blok secara aman bagi jutaan virtual thread tanpa kebocoran memori pool.
+
+- Lihat juga: [Virtual threads](#virtual-threads), [Structured concurrency](#structured-concurrency), [AsyncLocalStorage](#asynclocalstorage)
+
 <a id="sdk"></a>**SDK** (Software Development Kit) — Paket lengkap berisi compiler, runtime, library standar, dan utilitas CLI untuk membangun serta menjalankan aplikasi di suatu platform, misalnya .NET SDK atau JDK.
 
 - Lihat juga: [Runtime](#runtime), [CLI](#cli), [Build tool](#build-tool)
@@ -2322,6 +2359,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Interface](#interface)
 
+<a id="structured-concurrency"></a>**Structured concurrency** — Model konkurensi di mana masa hidup seluruh sub-tugas yang di-fork di dalam suatu blok (`try (var scope = StructuredTaskScope.open())` pada JDK 25 preview JEP 505) selalu dibatasi dan diselesaikan atau dibatalkan sebelum keluar dari blok induknya, mencegah thread yatim (orphan).
+
+- Lihat juga: [Virtual threads](#virtual-threads), [ScopedValue](#scopedvalue), [ExecutorService](#executorservice)
+
 <a id="structured-logging"></a>**Structured logging** — Menulis log sebagai data terstruktur (biasanya JSON) dengan field bernama, bukan kalimat bebas, sehingga mudah dicari dan difilter di tool seperti Loki.
 
 - Di tiga framework: ASP.NET Core: message template `ILogger` dengan Serilog; Spring Boot: dukungan structured logging bawaan (format JSON) sejak Spring Boot 3.4; NestJS: Pino.
@@ -2350,6 +2391,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="tag"></a>**Tag** — (1) Di Git: penunjuk bernama yang menandai satu commit secara tetap, misalnya nomor rilis. (2) Di container: label versi pada image yang bisa dipindahkan penerbitnya ke isi lain.
 
 - Lihat juga: [Digest](#digest), [Image](#image), [Semantic versioning](#semantic-versioning), [F08: Image, layer, dan registry](../00-fondasi/F08-docker-dasar/README.md#image-layer-dan-registry)
+
+<a id="task"></a>**Task** — Objek representasi operasi asynchronous di .NET (`Task` tanpa nilai balik dan `Task<TResult>` dengan nilai balik) yang berjalan non-blocking pada ThreadPool serta dapat ditunggu memakai `await`, dikombinasikan via `Task.WhenAll`/`WhenAny`, atau dibatalkan lewat `CancellationToken`.
+
+- Di tiga bahasa: C#: `Task` / `Task<T>` / `ValueTask<T>`; Java: `CompletableFuture<T>` / `Future<T>`; TypeScript: `Promise<T>`.
+- Lihat juga: [async/await](#async-await), [ValueTask](#valuetask), [Promise](#promise), [CompletableFuture](#completablefuture)
 
 <a id="tcp-udp"></a>**TCP dan UDP** — TCP adalah transport berorientasi koneksi yang menyampaikan byte berurutan dan mengirim ulang yang hilang. UDP mengirim datagram tanpa koneksi dan tanpa jaminan sampai atau urutan.
 
@@ -2400,6 +2446,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga bahasa: .NET: `ThreadPool` (dipakai oleh `Task`); Java: `ExecutorService`; Node.js: thread pool libuv untuk operasi tertentu seperti file system dan kriptografi.
 - Lihat juga: [Thread](#thread), [Virtual threads](#virtual-threads)
+
+<a id="thread-safety"></a>**Thread safety** — Sifat suatu class, koleksi, atau operasi yang tetap menjaga kebenaran dan konsistensi state ketika diakses serentak oleh banyak thread secara paralel tanpa menimbulkan race condition atau korupsi data, misalnya lewat `System.Threading.Lock`, `Interlocked`, `ReentrantLock`, atau `ConcurrentHashMap`.
+
+- Lihat juga: [Race condition](#race-condition), [Concurrency](#concurrency), [ConcurrentHashMap](#concurrenthashmap)
 
 <a id="throwable"></a>**Throwable** — Root superclass dari semua kondisi error dan exception di Java (`java.lang.Throwable`). Terbagi menjadi dua cabang utama: `Error` (kesalahan fatal tingkat JVM seperti `OutOfMemoryError` yang tidak boleh ditangkap rutin) dan `Exception` (checked exception maupun `RuntimeException` unchecked).
 
@@ -2579,6 +2629,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="value-type"></a>**Value type dan reference type** — Value type menyimpan nilainya langsung dan disalin saat di-assign (misalnya `int`, `decimal`, `struct` di C#; tipe primitif di Java). Reference type menyimpan referensi ke object di heap, sehingga dua variabel bisa menunjuk object yang sama.
 
 - Lihat juga: [Heap](#heap), [Stack](#stack), [Autoboxing](#autoboxing)
+
+<a id="valuetask"></a>**ValueTask** — Struct pembungkus di .NET (`ValueTask<TResult>`) untuk method async yang pada jalur cepat (fast-path) sering selesai seketika secara sinkron dari cache memori tanpa perlu mengalokasikan objek `Task` baru di heap. Wajib di-`await` tepat sekali dan tidak boleh di-`.Result` saat belum selesai.
+
+- Lihat juga: [Task](#task), [async/await](#async-await), [Value type dan reference type](#value-type)
 
 <a id="varargs"></a>**Varargs** (`params` / rest parameter) — Mekanisme menerima argumen dalam jumlah bervariasi pada posisi parameter terakhir suatu method atau function (C#: `params ReadOnlySpan<T>` / `params T[]`; Java: `T...`; TypeScript: `...args: T[]`).
 

@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 13 | 41 |
-| 02 · Track Spring Boot | 54 | 0 | 13 | 41 |
-| 03 · Track NestJS | 54 | 0 | 13 | 41 |
+| 01 · Track ASP.NET Core | 54 | 0 | 14 | 40 |
+| 02 · Track Spring Boot | 54 | 0 | 14 | 40 |
+| 03 · Track NestJS | 54 | 0 | 14 | 40 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 40 | 138 |
+| **Total** | 188 | 10 | 43 | 135 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -89,7 +89,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Delegate, Func, Action · Lambda · LINQ (method syntax dan query syntax), deferred execution · Extension method · record dan with expression · Immutability
 - **[12 · Pattern matching & fitur modern](01-aspnet-core/bagian-1-bahasa-csharp/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Draft
   - Type, property, relational, dan list pattern · Switch expression · Collection expression dan required member · Extension members (C# 14) · Raw string literal · Sorotan fitur C# terbaru
-- **[13 · Asynchronous & concurrency](01-aspnet-core/bagian-1-bahasa-csharp/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Belum ditulis
+- **[13 · Asynchronous & concurrency](01-aspnet-core/bagian-1-bahasa-csharp/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Draft
   - Thread dan thread pool · Task/Task<T>, async/await · CancellationToken, Task.WhenAll/WhenAny · Deadlock dan ConfigureAwait · Thread safety: lock, Interlocked, concurrent collections · Channel<T> dan IAsyncEnumerable<T>
 - **[14 · Package, build tool & struktur project](01-aspnet-core/bagian-1-bahasa-csharp/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Belum ditulis
   - Solution (.slnx) dan project (.csproj), project reference · NuGet dan versioning · Central Package Management (Directory.Packages.props) dan Directory.Build.props · Konfigurasi build (Debug/Release) dan dotnet publish · Konvensi struktur folder (src/, tests/)
@@ -232,7 +232,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Lambda dan functional interface (Function, Predicate, Supplier, Consumer) · Method reference · Stream API: map, filter, reduce, collect, Collectors · Lazy evaluation dan Stream Gatherers · record dan immutability
 - **[12 · Pattern matching & fitur modern](02-spring-boot/bagian-1-bahasa-java/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Draft
   - Pattern matching instanceof · Record pattern · Pattern matching for switch dengan sealed hierarchy (data-oriented programming) · Unnamed variable _ · Primitive pattern (preview) · Sorotan fitur Java 21–25
-- **[13 · Asynchronous & concurrency](02-spring-boot/bagian-1-bahasa-java/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Belum ditulis
+- **[13 · Asynchronous & concurrency](02-spring-boot/bagian-1-bahasa-java/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Draft
   - Thread dan Runnable · ExecutorService, Future, CompletableFuture · Virtual threads (Project Loom) dan pinning · Sinkronisasi: synchronized, ReentrantLock, atomic, concurrent collections · Structured concurrency (preview) dan scoped values
 - **[14 · Package, build tool & struktur project](02-spring-boot/bagian-1-bahasa-java/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Belum ditulis
   - Maven: pom.xml, koordinat, dependency scope · Lifecycle dan plugin, multi-module, Maven Wrapper · Gradle (Kotlin DSL) sebagai pembanding · JAR, classpath, pengantar module system (JPMS) · Konvensi src/main/java
@@ -375,7 +375,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Function sebagai first-class citizen · Higher-order function · map, filter, reduce · Immutability: spread, Object.freeze, readonly · Pure function · Pengantar currying dan composition
 - **[12 · Pattern matching & fitur modern](03-nestjs/bagian-1-bahasa-typescript/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Draft
   - Discriminated union dan exhaustive check dengan never · Type guard dan assertion function · satisfies · Template literal type · Decorator: experimental vs standar TC39 (fondasi NestJS)
-- **[13 · Asynchronous & concurrency](03-nestjs/bagian-1-bahasa-typescript/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Belum ditulis
+- **[13 · Asynchronous & concurrency](03-nestjs/bagian-1-bahasa-typescript/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Draft
   - Single-threaded dan event loop: call stack, task queue, microtask · Callback dan callback hell · Promise: then, all, allSettled, race · async/await dan error handling · AbortController · Worker threads untuk beban CPU-bound
 - **[14 · Package, build tool & struktur project](03-nestjs/bagian-1-bahasa-typescript/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Belum ditulis
   - package.json, scripts, semver, lockfile · npm vs pnpm · ESM vs CommonJS · tsconfig.json: target, module, strict · Linting dan formatting · Struktur folder dan pengantar pnpm workspace
