@@ -114,6 +114,16 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Hashing](#hashing), [Salt](#salt), [F09: Password: hashing yang sengaja lambat](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#password-hashing-yang-sengaja-lambat)
 
+<a id="array"></a>**Array** — Struktur data berisi deretan elemen bertipe sama (atau terkelola dalam satu blok indeks berurutan `0..n-1`) dengan akses acak `O(1)` berdasarkan indeks. Di C# dan Java ukuran array bersifat tetap setelah dialokasikan; di JavaScript/TypeScript array berukuran dinamis dan mendukung method fungsional maupun non-mutating.
+
+- Di tiga bahasa: C#: `T[]` serta array multidimensi `T[,]`; Java: `T[]` serta `T[][]`; TypeScript: `T[]` dan `readonly T[]`.
+- Lihat juga: [List](#list), [Collection](#collection), [Big-O notation](#big-o)
+
+<a id="arraylist"></a>**ArrayList** — Implementasi `List` berbasis array internal yang ukurannya bertumbuh otomatis ketika kapasitas penuh. Membaca elemen berdasarkan indeks berlangsung `O(1)`, sedangkan menyisipkan atau menghapus di tengah memerlukan pergeseran elemen `O(n)`.
+
+- Di tiga bahasa: C#: `List<T>` sebagai padanan langsung `ArrayList` bertipe generic (hindari class lama non-generic `ArrayList`); Java: `java.util.ArrayList<E>`; TypeScript: array bawaan `T[]`.
+- Lihat juga: [Array](#array), [List](#list), [LinkedList](#linkedlist)
+
 <a id="aspire"></a>**Aspire** — Stack dari Microsoft untuk mengorkestrasi aplikasi terdistribusi .NET saat development dan deployment: satu project AppHost mendeskripsikan service, database, dan broker, lalu menjalankannya beserta dashboard telemetry. Di materi ini dipakai di track ASP.NET Core.
 
 - Lihat juga: [Observability](#observability), [Service discovery](#service-discovery), [Docker Compose](#docker-compose)
@@ -587,9 +597,19 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [CI/CD](#ci-cd), [Zero-downtime deployment](#zero-downtime-deployment), [Kubernetes](#kubernetes)
 
+<a id="deque"></a>**Deque** (Double-Ended Queue) — Struktur data antrean dua ujung yang mengizinkan tambah dan ambil elemen secara `O(1)` di depan maupun di belakang, sehingga dapat dipakai sebagai FIFO queue maupun LIFO stack.
+
+- Di tiga bahasa: C#: `Queue<T>` dan `Stack<T>` dipisah (atau `LinkedList<T>` untuk kedua ujung); Java: `ArrayDeque<E>` mengimplementasikan interface `Deque<E>` (menggantikan class lama `Stack`); TypeScript: `Array<T>` atau circular buffer saat antrean berukuran besar.
+- Lihat juga: [Queue](#queue), [Stack](#stack), [LinkedList](#linkedlist)
+
 <a id="design-pattern"></a>**Design pattern** — Solusi umum yang sudah teruji untuk masalah desain yang berulang, seperti Factory, Strategy, Observer, dan Adapter. Pattern adalah kosakata bersama, bukan template yang wajib dipakai.
 
 - Lihat juga: [SOLID](#solid), [Decorator](#decorator), [Singleton](#singleton)
+
+<a id="dictionary"></a>**Dictionary** — Struktur data pasangan key-value dengan pencarian, penyisipan, dan penghapusan key rata-rata `O(1)` menggunakan hash table. Setiap key harus unik.
+
+- Di tiga bahasa: C#: `Dictionary<TKey, TValue>` (diperiksa aman dengan `TryGetValue`); Java: `Map<K, V>` seperti `HashMap<K, V>`; TypeScript: `Map<K, V>` atau `Record<K, V>` untuk key literal terbatas.
+- Lihat juga: [Map](#map), [HashMap](#hashmap), [Hashing](#hashing)
 
 <a id="digest"></a>**Digest** (image digest) — Sidik jari isi image (sha256) yang selalu menunjuk isi yang persis sama.
 
@@ -697,6 +717,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Konfigurasi](#configuration), [12-factor app](#twelve-factor-app)
 
+<a id="equals"></a>**equals** — Method di Java (dan `Equals` di C#) untuk membandingkan kesetaraan nilai dua object, bukan sekadar membandingkan alamat referensi memory (`==`). Jika dua object dianggap setara lewat `equals`, keduanya wajib menghasilkan nilai `hashCode` yang sama agar `HashMap` dan `HashSet` bekerja benar.
+
+- Lihat juga: [hashCode](#hashcode), [HashMap](#hashmap), [Record](#record)
+
 <a id="erd"></a>**ERD** (Entity-Relationship Diagram) — Gambar tabel (entity) beserta hubungan di antaranya.
 
 - Lihat juga: [Database relasional](#relational-database), [Foreign key](#foreign-key), [F06: Model relasional dan ERD](../00-fondasi/F06-database-relasional-dan-sql/README.md#model-relasional-dan-erd)
@@ -788,6 +812,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Library](#library), [IoC](#ioc)
 
+<a id="frozen-collection"></a>**Frozen collection** — Struktur data immutable di .NET 8+ (`FrozenDictionary<TKey, TValue>` dan `FrozenSet<T>`) yang memakan sedikit waktu di awal untuk menyusun layout memori optimal demi mempercepat operasi baca dan lookup berulang. Cocok untuk konfigurasi atau katalog yang dibangun sekali saat startup.
+
+- Lihat juga: [Immutable collection](#immutable-collection), [Dictionary](#dictionary), [Collection](#collection)
+
 <a id="functional-interface"></a>**Functional interface** — Interface Java yang hanya punya satu method abstrak, sehingga bisa diisi dengan lambda, misalnya `Function<T,R>`, `Predicate<T>`, dan `Supplier<T>`. Padanannya di C# adalah delegate (`Func`, `Action`).
 
 - Lihat juga: [Lambda](#lambda), [Higher-order function](#higher-order-function)
@@ -848,10 +876,23 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 ## H
 
+<a id="hashcode"></a>**hashCode** — Nilai integer hasil perhitungan dari isi object yang dipakai struktur data berbasis hash (`HashMap`, `HashSet`, `Dictionary`) untuk menentukan bucket penyimpanan dengan cepat. Di Java dan C#, meng-override `equals` tanpa meng-override `hashCode` (`GetHashCode`) merusak lookup key.
+
+- Lihat juga: [equals](#equals), [Hashing](#hashing), [HashMap](#hashmap)
+
 <a id="hashing"></a>**Hashing** — Mengubah data menjadi nilai dengan panjang tetap secara satu arah; tidak bisa dikembalikan ke aslinya. Password disimpan dalam bentuk hash dengan algoritma khusus yang sengaja lambat dan memakai salt, seperti Argon2, bcrypt, atau PBKDF2.
 
 - Di tiga framework: ASP.NET Core: `PasswordHasher<TUser>` di ASP.NET Core Identity; Spring Boot: `PasswordEncoder` (mis. `BCryptPasswordEncoder`, `Argon2PasswordEncoder`); NestJS: package argon2 atau bcrypt.
 - Lihat juga: [Encryption](#encryption), [Authentication](#authentication)
+
+<a id="hashmap"></a>**HashMap** — Implementasi `Map` berbasis hash table dengan akses key rata-rata `O(1)` tanpa jaminan urutan elemen saat diiterasi. Di Java, pre-sizing sebaiknya memakai `HashMap.newHashMap(expectedSize)` dan key custom wajib mengimplementasikan kontrak `equals` serta `hashCode`.
+
+- Lihat juga: [Map](#map), [LinkedHashMap](#linkedhashmap), [TreeMap](#treemap), [hashCode](#hashcode)
+
+<a id="hashset"></a>**HashSet** — Implementasi `Set` berbasis hash table yang menjaga keunikan elemen dengan operasi pengecekan keanggotaan (`Contains` / `contains`) rata-rata `O(1)` tanpa menjamin urutan.
+
+- Di tiga bahasa: C#: `HashSet<T>`; Java: `HashSet<E>`; TypeScript: `Set<T>`.
+- Lihat juga: [Set](#set), [TreeSet](#treeset), [Big-O notation](#big-o)
 
 <a id="hateoas"></a>**HATEOAS** (hypermedia) — Batasan REST: server memberi tahu aksi berikutnya yang mungkin dilakukan lewat tautan di response.
 
@@ -954,6 +995,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 ## I
 
+<a id="icollection"></a>**ICollection** — Interface generic di .NET (`ICollection<T>`) yang memperluas `IEnumerable<T>` dengan properti `Count` serta operasi mutasi (`Add`, `Remove`, `Clear`, `Contains`). Varian baca-saja tanpa mutasi adalah `IReadOnlyCollection<T>`.
+
+- Lihat juga: [IEnumerable](#ienumerable), [IList](#ilist), [Collection](#collection)
+
 <a id="idempotency"></a>**Idempotency** — Sifat operasi yang memberi hasil sama walaupun dijalankan berkali-kali. Penting karena jaringan bisa gagal dan client akan mengulang request; transfer uang yang terkirim dua kali adalah bug serius.
 
 - Lihat juga: [Idempotency key](#idempotency-key), [HTTP method](#http-method), [Idempotent consumer](#idempotent-consumer)
@@ -970,9 +1015,17 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Authorization](#authorization), [Data scoping](#data-scoping), [F09: 3. Menganggap "sudah login" sama dengan "berhak"](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#3-menganggap-sudah-login-sama-dengan-berhak)
 
+<a id="ienumerable"></a>**IEnumerable** — Interface paling dasar di .NET (`IEnumerable<T>`) untuk struktur data yang bisa diiterasi satu per satu menggunakan `foreach`. Tidak menjamin jumlah elemen sudah ada di memori karena sumbernya bisa berupa generator malas (deferred execution), sehingga iterasi berulang dapat memicu eksekusi ulang atau query ganda.
+
+- Lihat juga: [Deferred execution](#deferred-execution), [ICollection](#icollection), [IList](#ilist), [LINQ](#linq)
+
 <a id="il"></a>**IL** (Intermediate Language) — Kode perantara portabel hasil kompilasi C# oleh compiler Roslyn yang disimpan di dalam assembly `.dll` lalu dieksekusi oleh CLR melalui RyuJIT.
 
 - Lihat juga: [CLR](#clr), [RyuJIT](#ryujit), [Bytecode](#bytecode), [F01: Source code ke machine code](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#source-code--machine-code-compiler-vs-interpreter-vs-jit)
+
+<a id="ilist"></a>**IList** — Interface generic di .NET (`IList<T>`) yang memperluas `ICollection<T>` dengan akses berbasis indeks (`this[int index]`, `IndexOf`, `Insert`, `RemoveAt`). Untuk parameter atau return type baca-saja yang butuh indeks dan `Count`, pilih `IReadOnlyList<T>`.
+
+- Lihat juga: [IEnumerable](#ienumerable), [ICollection](#icollection), [List](#list)
 
 <a id="image"></a>**Image** (container image) — Paket read-only berisi aplikasi, runtime, dan file sistem yang dibutuhkan untuk menjalankan container. Image tersusun dari layer dan disimpan di registry.
 
@@ -983,6 +1036,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga bahasa: C#: `record`, `init`, `readonly`; Java: `record`, `final`, `List.of()`; TypeScript: `readonly`, `as const`, `Object.freeze()`.
 - Lihat juga: [Record](#record), [Value object](#value-object)
+
+<a id="immutable-collection"></a>**Immutable collection** — Collection yang isinya tidak dapat diubah setelah dibuat; operasi seperti menambah atau menghapus elemen mengembalikan snapshot baru sambil tetap mempertahankan versi lama, atau langsung menolak mutasi dengan exception (`UnsupportedOperationException`).
+
+- Di tiga bahasa: C#: `ImmutableArray<T>`, `ImmutableList<T>`, `ImmutableDictionary<TKey, TValue>`; Java: `List.of()`, `Set.of()`, `Map.of()`, `List.copyOf()`; TypeScript: tipe compile-time `readonly T[]`, `ReadonlyMap`, `ReadonlySet` serta runtime `Object.freeze()`.
+- Lihat juga: [Immutability](#immutability), [Frozen collection](#frozen-collection), [readonly](#readonly)
 
 <a id="index"></a>**Index** — Struktur data tambahan di database yang mempercepat pencarian pada kolom tertentu, dengan biaya ruang penyimpanan dan penulisan yang sedikit lebih lambat.
 
@@ -1144,9 +1202,23 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [.gitignore](#gitignore), [Encoding](#encoding), [F03: Line ending dan .gitattributes](../00-fondasi/F03-git-dan-github/README.md#line-ending-dan-gitattributes)
 
+<a id="linkedhashmap"></a>**LinkedHashMap** — Implementasi `Map` di Java yang menggabungkan hash table dan doubly-linked list sehingga mempertahankan urutan penyisipan key secara deterministik dengan lookup tetap rata-rata `O(1)`. Mendukung juga interface `SequencedMap` untuk akses ujung depan dan belakang.
+
+- Lihat juga: [Map](#map), [HashMap](#hashmap), [Sequenced collection](#sequenced-collections)
+
+<a id="linkedlist"></a>**LinkedList** — Struktur data rantai node dengan pointer ke elemen berikutnya dan sebelumnya (doubly-linked list). Sisip atau hapus di posisi yang node-nya sudah dipegang berlangsung `O(1)`, tetapi akses acak berdasarkan indeks maupun pencarian butuh `O(n)` dan lokalisasi cache CPU-nya jauh lebih buruk dibanding array.
+
+- Di tiga bahasa: C#: `LinkedList<T>`; Java: `LinkedList<E>` (di kebanyakan kasus `ArrayDeque` lebih cepat); TypeScript: jarang dipakai di aplikasi web standar dibanding array atau `Map`.
+- Lihat juga: [ArrayList](#arraylist), [Deque](#deque), [Big-O notation](#big-o)
+
 <a id="linq"></a>**LINQ** (Language-Integrated Query) — Fitur C# untuk menulis query terhadap collection atau database dengan sintaks bahasa, misalnya `orders.Where(o => o.Total > 0)`. EF Core menerjemahkan LINQ menjadi SQL. Padanannya di Java adalah Stream API.
 
 - Lihat juga: [Deferred execution](#deferred-execution), [Stream](#stream), [ORM](#orm)
+
+<a id="list"></a>**List** — Struktur data urutan elemen yang mengizinkan duplikat, menjaga indeks posisi, dan dapat bertumbuh ukurannya secara dinamis sesuai kebutuhan.
+
+- Di tiga bahasa: C#: `List<T>` dan `IReadOnlyList<T>`; Java: `List<E>` dengan implementasi utama `ArrayList<E>` serta `List.of()`; TypeScript: `T[]` atau `readonly T[]`.
+- Lihat juga: [Array](#array), [ArrayList](#arraylist), [Collection](#collection)
 
 <a id="llm"></a>**LLM** (Large Language Model) — Model AI yang dilatih dengan teks dalam jumlah sangat besar untuk memahami dan menghasilkan bahasa. Dipakai lewat API (misalnya Azure OpenAI) atau dijalankan lokal (misalnya Ollama).
 
@@ -1190,6 +1262,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 ---
 
 ## M
+
+<a id="map"></a>**Map** — Struktur data abstrak untuk menyimpan pasangan key unik dan value dengan lookup cepat berdasarkan key. Di Java `Map` menerima hampir semua tipe reference sebagai key, sedangkan di JavaScript/TypeScript `Map` menerima key bertipe apa pun tanpa tercemar key bawaan prototype object.
+
+- Di tiga bahasa: C#: `Dictionary<TKey, TValue>`; Java: `Map<K, V>` (`HashMap`, `LinkedHashMap`, `TreeMap`); TypeScript: `Map<K, V>` dan `Record<K, V>`.
+- Lihat juga: [Dictionary](#dictionary), [HashMap](#hashmap), [WeakMap](#weakmap)
 
 <a id="mapping"></a>**Mapping** — Menyalin data dari satu bentuk ke bentuk lain, misalnya dari entity ke DTO. Materi ini mengutamakan mapping manual yang eksplisit; library seperti MapStruct (Java) dibahas sebagai opsi, sedangkan AutoMapper (.NET) kini berlisensi komersial.
 
@@ -1578,6 +1655,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [gRPC](#grpc), [Serialization](#serialization)
 
+<a id="prototype-pollution"></a>**Prototype pollution** — Celah keamanan dan bug logika di JavaScript/TypeScript ketika input pengguna yang memakai key seperti `__proto__`, `constructor`, atau `toString` menimpa atau berbenturan dengan properti prototype object. Mengganti dictionary object polos `{}` dengan `Map` atau memeriksa `Object.hasOwn()` mencegah celah ini.
+
+- Lihat juga: [Map](#map), [Structural typing](#structural-typing)
+
 <a id="provider"></a>**Provider** — Di NestJS, apa pun yang bisa di-inject oleh DI container: service, repository, factory, atau nilai. Biasanya class dengan `@Injectable()`, atau custom provider dengan `useClass`, `useValue`, `useFactory`, dan `useExisting`.
 
 - Di tiga framework: ASP.NET Core: service terdaftar di `IServiceCollection`; Spring Boot: bean; NestJS: provider.
@@ -1652,6 +1733,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="read-model"></a>**Read model** — Representasi data yang dioptimalkan khusus untuk dibaca (misalnya tabel ringkasan atau dokumen yang sudah didenormalisasi), terpisah dari model untuk menulis.
 
 - Lihat juga: [CQRS](#cqrs), [Projection](#projection)
+
+<a id="readonly"></a>**readonly** — Modifier atau pembatas tipe agar property, field, array (`readonly T[]`), atau collection tidak dapat dimutasi ulang setelah diinisialisasi. Di TypeScript pemeriksaan `readonly` dan `as const` berlangsung di compile time dan dihapus saat build ke JavaScript.
+
+- Lihat juga: [Immutability](#immutability), [Immutable collection](#immutable-collection), [Type stripping](#type-stripping)
 
 <a id="rebase"></a>**Rebase** — Memutar ulang commit sebuah branch di atas commit lain, menghasilkan commit baru dan riwayat lurus.
 
@@ -1829,6 +1914,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Package manager](#package-manager), [Backward compatibility](#backward-compatibility)
 
+<a id="sequenced-collections"></a>**Sequenced collection** — Hierarki interface standar sejak Java 21 (`SequencedCollection`, `SequencedSet`, dan `SequencedMap`) untuk collection yang memiliki urutan encounter terdefinisi. Menyediakan method seragam seperti `getFirst()`, `getLast()`, `reversed()`, dan `firstEntry()`.
+
+- Lihat juga: [Collection](#collection), [LinkedHashMap](#linkedhashmap), [List](#list)
+
 <a id="sequential-scan"></a>**Sequential scan** — Cara database membaca data dengan menelusuri seluruh baris tabel.
 
 - Lihat juga: [Index](#index), [Query plan](#query-plan), [F06: Index](../00-fondasi/F06-database-relasional-dan-sql/README.md#index)
@@ -1863,6 +1952,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="session-fixation"></a>**Session fixation** — Serangan yang membuat korban memakai session ID yang sudah diketahui penyerang.
 
 - Lihat juga: [Session](#session), [Cookie](#cookie), [F09: Session vs token](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#session-vs-token)
+
+<a id="set"></a>**Set** — Struktur data himpunan yang menjamin tidak ada elemen duplikat di dalamnya dan menyediakan operasi himpunan seperti irisan maupun selisih.
+
+- Di tiga bahasa: C#: `HashSet<T>` dan `SortedSet<T>`; Java: `HashSet<E>`, `LinkedHashSet<E>`, dan `TreeSet<E>`; TypeScript: `Set<T>`.
+- Lihat juga: [HashSet](#hashset), [TreeSet](#treeset), [Collection](#collection)
 
 <a id="shell"></a>**Shell** — Program yang menafsirkan perintah yang diketik lalu menjalankannya, misalnya PowerShell atau bash.
 
@@ -2078,6 +2172,14 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: `SaveChanges()` (transaksi implisit) atau `Database.BeginTransaction()`; Spring Boot: `@Transactional`; NestJS: `prisma.$transaction()`.
 - Lihat juga: [ACID](#acid), [Isolation level](#isolation-level), [Unit of work](#unit-of-work)
 
+<a id="treemap"></a>**TreeMap** — Implementasi `Map` dan `SequencedMap` di Java berbasis Red-Black tree yang menyimpan seluruh key dalam keadaan terurut dengan kompleksitas akses `O(log n)` serta mendukung pencarian rentang (`subMap`, `ceilingEntry`). Padanannya di C# adalah `SortedDictionary<TKey, TValue>`.
+
+- Lihat juga: [Map](#map), [HashMap](#hashmap), [TreeSet](#treeset), [Big-O notation](#big-o)
+
+<a id="treeset"></a>**TreeSet** — Implementasi `Set` dan `SequencedSet` di Java berbasis pohon seimbang yang menjaga elemen tetap unik sekaligus terurut dengan kompleksitas `O(log n)`. Padanannya di C# adalah `SortedSet<T>`.
+
+- Lihat juga: [Set](#set), [HashSet](#hashset), [TreeMap](#treemap)
+
 <a id="trunk-based-development"></a>**Trunk-based development** — Strategi branching di mana developer sering menggabungkan perubahan kecil ke satu branch utama (trunk), dengan branch fitur berumur pendek. Alternatif dari GitFlow yang memakai banyak branch jangka panjang.
 
 - Lihat juga: [Branch](#branch), [Feature flag](#feature-flag)
@@ -2093,6 +2195,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="ttl"></a>**TTL** (Time To Live) — Batas umur sebuah data (misalnya entri cache atau message) sebelum dianggap kedaluwarsa dan dihapus.
 
 - Lihat juga: [Cache](#cache), [Redis](#redis)
+
+<a id="tuple"></a>**Tuple** — Struktur data urutan tetap berukuran kecil yang dapat menggabungkan elemen berbeda tipe tanpa perlu mendeklarasikan class khusus. Cocok untuk return ganda berumur pendek di satu modul, bukan kontrak API publik yang panjang.
+
+- Di tiga bahasa: C#: ValueTuple `(string Kode, decimal Harga)`; Java: tidak punya tuple bawaan, gunakan `record`; TypeScript: tuple posisi atau berlabel `[kode: string, tarifSen: number]`.
+- Lihat juga: [Record](#record), [Array](#array)
 
 <a id="type-coercion"></a>**Type coercion** — Konversi tipe nilai secara implisit oleh bahasa saat membandingkan atau mengoperasikan dua tipe berbeda, misalnya `"5" == 5` bernilai `true` di JavaScript (sehingga selalu wajib memakai `===` di TypeScript).
 
@@ -2198,6 +2305,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 ---
 
 ## W
+
+<a id="weakmap"></a>**WeakMap** — Struktur map di JavaScript/TypeScript yang menyimpan key hanya berupa object (bukan primitif) dengan referensi lemah sehingga key tidak mencegah garbage collector membersihkan object tersebut saat sudah tidak dipakai di luar map. Karena alasan itu `WeakMap` tidak bisa diiterasi dengan loop dan dipakai untuk cache metadata per object.
+
+- Di tiga bahasa: TypeScript: `WeakMap<K, V>`; C#: `ConditionalWeakTable<TKey, TValue>`; Java: `WeakHashMap<K, V>`.
+- Lihat juga: [Map](#map), [Garbage collection](#garbage-collection), [Memory leak](#memory-leak)
 
 <a id="webhook"></a>**Webhook** — Panggilan HTTP yang dikirim sistem lain ke endpoint Anda saat sebuah event terjadi, misalnya payment gateway memberi tahu pembayaran berhasil. Webhook wajib diverifikasi signature-nya, diproses secara idempotent, dan dijawab cepat.
 

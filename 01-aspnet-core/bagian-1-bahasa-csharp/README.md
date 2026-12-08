@@ -11,7 +11,7 @@ Mengajarkan bahasa pemrograman dari nol: dari variabel sampai concurrency, testi
 | 02 | [Variabel, tipe data & operator](02-variabel-tipe-data-dan-operator/README.md) | 4 jam | Draft |
 | 03 | [Control flow](03-control-flow/README.md) | 3 jam | Draft |
 | 04 | [Method & function](04-method-dan-function/README.md) | 4 jam | Draft |
-| 05 | [Collections & struktur data](05-collections-dan-struktur-data/README.md) | 5 jam | Belum ditulis |
+| 05 | [Collections & struktur data](05-collections-dan-struktur-data/README.md) | 5 jam | Draft |
 | 06 | [String, tanggal-waktu, angka & uang](06-string-tanggal-waktu-angka-dan-uang/README.md) | 5 jam | Belum ditulis |
 | 07 | [OOP 1: class, object & encapsulation](07-oop-class-object-dan-encapsulation/README.md) | 4 jam | Belum ditulis |
 | 08 | [OOP 2: inheritance, polymorphism & interface](08-oop-inheritance-polymorphism-dan-interface/README.md) | 4 jam | Belum ditulis |
