@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 19 | 35 |
-| 02 · Track Spring Boot | 54 | 0 | 19 | 35 |
-| 03 · Track NestJS | 54 | 0 | 19 | 35 |
+| 01 · Track ASP.NET Core | 54 | 0 | 20 | 34 |
+| 02 · Track Spring Boot | 54 | 0 | 20 | 34 |
+| 03 · Track NestJS | 54 | 0 | 20 | 34 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 58 | 120 |
+| **Total** | 188 | 10 | 61 | 117 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -104,7 +104,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Sejarah singkat: .NET Framework → .NET Core → .NET · dotnet new webapi dan struktur project · Program.cs, WebApplication builder, generic host · Kestrel dan reverse proxy · Request pipeline dan environment (Development/Production) · Hot reload
 - **[18 · Dependency Injection & IoC](01-aspnet-core/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Draft
   - Konsep IoC dan DI · IServiceCollection dan lifetime Singleton/Scoped/Transient · Captive dependency dan scope validation · Keyed services dan factory registration · Anti-pattern service locator · Konvensi extension method AddXxx()
-- **[19 · Configuration & environment](01-aspnet-core/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Belum ditulis
+- **[19 · Configuration & environment](01-aspnet-core/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Draft
   - Configuration provider: appsettings.json, environment variable, command line · appsettings.{Environment}.json · Options pattern (IOptions, IOptionsSnapshot, IOptionsMonitor) dan validasi saat startup · User Secrets · Konvensi 12-factor
 - **[20 · REST API: routing, DTO, pagination & versioning](01-aspnet-core/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/README.md)** · 5 jam · Belum ditulis
   - Controllers vs Minimal APIs (kapan memilih) · Routing, route constraint, route groups · Model binding ([FromBody], [FromQuery], ...) · DTO dan mapping manual, System.Text.Json, TypedResults · Pagination (offset vs cursor), filtering, sorting · API versioning (Asp.Versioning)
@@ -247,7 +247,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Spring Framework vs Spring Boot · Spring Initializr dan struktur project · Auto-configuration dan starter · @SpringBootApplication dan embedded Tomcat · DevTools · Package-by-feature vs package-by-layer
 - **[18 · Dependency Injection & IoC](02-spring-boot/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Draft
   - IoC container dan ApplicationContext · Component scanning: @Component, @Service, @Repository · @Configuration dan @Bean · Constructor injection (kenapa bukan field injection) · Bean scope, @Qualifier, @Primary · @Profile, conditional bean, bean lifecycle
-- **[19 · Configuration & environment](02-spring-boot/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Belum ditulis
+- **[19 · Configuration & environment](02-spring-boot/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Draft
   - application.yml/.properties · Profiles · Urutan prioritas property dan externalized config · @ConfigurationProperties dengan validasi; @Value dan keterbatasannya · Secrets: environment variable, pengantar Vault
 - **[20 · REST API: routing, DTO, pagination & versioning](02-spring-boot/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/README.md)** · 5 jam · Belum ditulis
   - @RestController, @GetMapping dkk, @PathVariable, @RequestParam, @RequestBody · ResponseEntity · DTO dengan record dan mapping (manual/MapStruct) · Jackson 3 dan konvensi JSON · Pagination (Pageable, offset vs cursor) · API versioning bawaan Spring Framework 7
@@ -390,7 +390,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Filosofi NestJS (opinionated, terinspirasi Angular) · Nest CLI: nest new, nest generate · main.ts dan bootstrap · Module, controller, provider · Platform Express vs Fastify · ESM vs CommonJS di NestJS 12
 - **[18 · Dependency Injection & IoC](03-nestjs/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Draft
   - Provider dan @Injectable · Module: imports, exports, providers · Custom provider: useClass, useValue, useFactory, useExisting · Injection token · Scope DEFAULT/REQUEST/TRANSIENT dan dampaknya · Dynamic module (forRoot/forRootAsync), circular dependency dan forwardRef
-- **[19 · Configuration & environment](03-nestjs/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Belum ditulis
+- **[19 · Configuration & environment](03-nestjs/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Draft
   - @nestjs/config, .env, ConfigService · Validasi environment dengan Standard Schema (Zod) · Config namespace dan typed config · Konfigurasi per environment
 - **[20 · REST API: routing, DTO, pagination & versioning](03-nestjs/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/README.md)** · 5 jam · Belum ditulis
   - @Controller, @Get dkk, @Param, @Query, @Body · DTO, serialization, response shaping · Status code dan header · Pagination (offset vs cursor), filtering, sorting · Versioning (URI, header, media type)

@@ -1,0 +1,5 @@
+bank:
+  profiledemo:
+    mode-name: base-default
+    timeout-ms: 5000
+    rate-idr: "2500.00"

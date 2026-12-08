@@ -535,6 +535,14 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Generic](#generic), [Mapped type](#mapped-type), [Type narrowing](#type-narrowing)
 
+<a id="config-namespace"></a>**Config namespace** — Fitur di `@nestjs/config` memakai `registerAs(nama, factory)` untuk mengelompokkan konfigurasi terkait menjadi objek terstruktur yang terisolasi dan type-safe via `ConfigType<typeof ...>`.
+
+- Lihat juga: [Configuration](#configuration), [Options pattern](#options-pattern), [Injection token](#injection-token)
+
+<a id="configuration-properties"></a>**ConfigurationProperties** — Anotasi Spring Boot (`@ConfigurationProperties(prefix = "...")`) untuk mengikat sekelompok properti YAML/environment ke class atau Java `record` immutable secara type-safe lengkap dengan Bean Validation (`@Validated`).
+
+- Lihat juga: [Configuration](#configuration), [Relaxed binding](#relaxed-binding), [Fail-fast](#fail-fast)
+
 <a id="constraint"></a>**Constraint** — Aturan data yang ditegakkan database, misalnya `NOT NULL`, `UNIQUE`, `CHECK`, primary key, dan foreign key.
 
 - Lihat juga: [Primary key](#primary-key), [Foreign key](#foreign-key), [Invariant](#invariant), [F06: Model relasional dan ERD](../00-fondasi/F06-database-relasional-dan-sql/README.md#model-relasional-dan-erd)
@@ -826,6 +834,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [DDD](#ddd), [Aggregate](#aggregate)
 
+<a id="dotenv"></a>**Dotenv** (`.env`) — File teks berisi pasangan `KEY=VALUE` untuk menyuntikkan environment variable secara mudah saat pengembangan lokal; tidak boleh menyimpan rahasia production dan wajib masuk `.gitignore`.
+
+- Lihat juga: [Environment variable](#environment-variable), [Twelve-factor app](#twelve-factor-app), [Secret management](#secret-management)
+
 <a id="dry"></a>**DRY** (Don't Repeat Yourself) — Prinsip agar setiap pengetahuan atau aturan bisnis punya satu sumber kebenaran di kode. Bukan berarti setiap kode yang mirip harus digabung; duplikasi kebetulan sering lebih murah daripada abstraksi yang salah.
 
 - Lihat juga: [KISS](#kiss), [YAGNI](#yagni), [SOLID](#solid)
@@ -985,6 +997,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [LINQ](#linq), [Deferred execution](#deferred-execution)
 
+<a id="externalized-configuration"></a>**Externalized configuration** — Prinsip memisahkan seluruh nilai konfigurasi dari kode sumber dan artefak build ke sumber luar (environment variable, file YAML per profil, atau secret store) agar satu build yang sama bisa berjalan di berbagai environment.
+
+- Lihat juga: [Twelve-factor app](#twelve-factor-app), [Environment variable](#environment-variable), [Configuration](#configuration)
+
 ---
 
 ## F
@@ -1001,6 +1017,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="fail-closed"></a>**Fail closed** — Menolak akses saat pemeriksaan keamanan gagal atau error. Kebalikannya, fail open, adalah anti-pattern.
 
 - Lihat juga: [Deny by default](#deny-by-default), [Exception](#exception), [F09: 4. Fail open saat terjadi error](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#4-fail-open-saat-terjadi-error)
+
+<a id="fail-fast"></a>**Fail-fast** — Strategi menghentikan startup atau operasi segera ketika konfigurasi wajib hilang atau tidak valid (misalnya `ValidateOnStart()` di ASP.NET Core, `@Validated` di Spring Boot, dan Zod `validate` di NestJS) daripada membiarkan aplikasi menyala dalam keadaan pincang.
+
+- Lihat juga: [Fail closed](#fail-closed), [Validation](#validation), [Options pattern](#options-pattern)
 
 <a id="fake"></a>**Fake** — Test double berupa implementasi fungsional sederhana tetapi ringkas untuk pengujian (misalnya repository berbasis `Map` atau `Dictionary` di memori, atau `Clock` / `TimeProvider` tiruan) agar unit test berjalan deterministik dalam hitungan milidetik tanpa database sungguhan.
 
@@ -1353,6 +1373,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="ioc-container"></a>**IoC container** — Komponen inti framework yang mengelola instansiasi object, resolver graph ketergantungan lewat constructor injection, serta lifetime/scope setiap dependency (`IServiceProvider` di ASP.NET Core, `ApplicationContext` di Spring Boot, dan sistem module injector di NestJS).
 
 - Lihat juga: [IoC](#ioc), [Dependency injection](#dependency-injection), [Lifetime](#lifetime)
+
+<a id="ioptionsmonitor"></a>**IOptionsMonitor** — Interface Options pattern di .NET dengan lifetime singleton yang selalu mengembalikan nilai terbaru melalui `.CurrentValue` dan menyediakan event `.OnChange(...)` saat sumber konfigurasi di-reload tanpa perlu me-restart server.
+
+- Lihat juga: [Options pattern](#options-pattern), [Configuration](#configuration), [IoC container](#ioc-container)
 
 <a id="ip-address"></a>**IP address** — Alamat sebuah network interface di jaringan; IPv4 32 bit, IPv6 128 bit.
 
@@ -2219,6 +2243,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Call stack](#call-stack), [Overflow](#overflow)
 
+<a id="relaxed-binding"></a>**Relaxed binding** — Fitur Spring Boot yang mencocokkan berbagai gaya penamaan kunci konfigurasi (kebab-case `max-daily-limit`, camelCase `maxDailyLimit`, maupun uppercase env `MAX_DAILY_LIMIT`) ke property yang sama pada `@ConfigurationProperties`.
+
+- Lihat juga: [ConfigurationProperties](#configuration-properties), [Environment variable](#environment-variable)
+
 <a id="remote"></a>**Remote** — Repository Git lain yang terhubung dengan repository lokal, biasanya di server; nama default-nya `origin`.
 
 - Lihat juga: [Repository](#repository), [Branch](#branch), [F03: Remote: fetch, pull, dan push](../00-fondasi/F03-git-dan-github/README.md#remote-fetch-pull-dan-push)
@@ -2822,6 +2850,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [REST](#rest), [Route](#route)
 
+<a id="user-secrets"></a>**User Secrets** — Penyimpanan terisolasi milik .NET SDK (`dotnet user-secrets`) di direktori profil pengguna lokal luar folder Git agar developer dapat menyimpan rahasia pengembangan tanpa risiko ter-commit ke repository.
+
+- Lihat juga: [Secret management](#secret-management), [Configuration](#configuration), [Dotenv](#dotenv)
+
 <a id="utc"></a>**UTC** (Coordinated Universal Time) — Standar waktu acuan global ber-offset nol tanpa daylight saving time yang menjadi sumber kebenaran wajib untuk penyimpanan timestamp database, log aplikasi, serta penjadwalan backend lintas region.
 
 - Lihat juga: [Instant](#instant), [ISO 8601](#iso-8601), [IANA timezone](#iana-timezone)
@@ -2859,6 +2891,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="varargs"></a>**Varargs** (`params` / rest parameter) — Mekanisme menerima argumen dalam jumlah bervariasi pada posisi parameter terakhir suatu method atau function (C#: `params ReadOnlySpan<T>` / `params T[]`; Java: `T...`; TypeScript: `...args: T[]`).
 
 - Lihat juga: [Method overloading](#method-overloading)
+
+<a id="vault"></a>**Vault** (HashiCorp Vault) — Sistem secret management terpusat untuk menyimpan, mengenkripsi, membatasi akses, dan merotasi rahasia dinamis seperti API key, kredensial database, dan sertifikat pada lingkungan production.
+
+- Lihat juga: [Secret management](#secret-management), [Externalized configuration](#externalized-configuration)
 
 <a id="vector-search"></a>**Vector search** — Pencarian berdasarkan kemiripan embedding (jarak antarvektor), bukan kecocokan kata kunci. Bisa dilakukan di PostgreSQL dengan pgvector, SQL Server 2025, Azure AI Search, atau database vektor khusus.
 
@@ -2990,6 +3026,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="zero-downtime-deployment"></a>**Zero-downtime deployment** — Deployment versi baru tanpa membuat layanan tidak tersedia bagi pengguna, dengan strategi seperti rolling update, blue-green, atau canary, ditambah migrasi database yang kompatibel ke belakang.
 
 - Lihat juga: [Rolling update](#rolling-update), [Blue-green deployment](#blue-green-deployment), [Canary release](#canary-release), [Expand/contract migration](#expand-contract)
+
+<a id="zod"></a>**Zod** — Library schema dan validasi TypeScript-first yang kompatibel penuh dengan spesifikasi Standard Schema v1 (`~standard.validate`), populer dipakai untuk memvalidasi environment variable startup di NestJS serta DTO input API.
+
+- Lihat juga: [Standard Schema](#standard-schema), [Validation](#validation), [Fail-fast](#fail-fast)
 
 <a id="zoneddatetime"></a>**ZonedDateTime** — Tipe tanggal-waktu lengkap dengan pengidentifikasi zona waktu IANA (seperti `Asia/Jakarta` dan `+07:00`) di `java.time.ZonedDateTime` dan `Temporal.ZonedDateTime`, dipakai ketika perhitungan aturan lokal seperti jam cut-off kliring atau penambahan hari harus menghormati aturan kalender zona tersebut.
 

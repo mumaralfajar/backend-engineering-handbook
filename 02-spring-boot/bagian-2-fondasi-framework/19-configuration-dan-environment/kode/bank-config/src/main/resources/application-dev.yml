@@ -1,0 +1,7 @@
+bank:
+  transfer:
+    max-daily-limit-idr: "50000000.00"
+  gateway:
+    endpoint-url: http://localhost:8090/bifast-sim
+    timeout-ms: 1500
+    api-key: dev-local-placeholder-token

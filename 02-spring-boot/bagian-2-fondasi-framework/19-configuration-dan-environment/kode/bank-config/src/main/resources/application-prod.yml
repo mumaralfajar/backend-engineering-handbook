@@ -1,0 +1,9 @@
+bank:
+  transfer:
+    max-daily-limit-idr: "1000000000.00"
+    fee:
+      flat-idr: "2500.00"
+  gateway:
+    endpoint-url: https://bifast.bankkenari.example
+    timeout-ms: 4000
+    api-key: ${BANK_GATEWAY_API_KEY:}

@@ -1,0 +1,4 @@
+bank:
+  profiledemo:
+    mode-name: staging-partner
+    timeout-ms: 2000
