@@ -7,7 +7,7 @@ Mengajarkan bahasa pemrograman dari nol: dari variabel sampai concurrency, testi
 
 | # | Modul | Estimasi | Status |
 |---|---|---|---|
-| 01 | [Persiapan & program pertama](01-persiapan-dan-program-pertama/README.md) | 3 jam | Belum ditulis |
+| 01 | [Persiapan & program pertama](01-persiapan-dan-program-pertama/README.md) | 3 jam | Draft |
 | 02 | [Variabel, tipe data & operator](02-variabel-tipe-data-dan-operator/README.md) | 4 jam | Belum ditulis |
 | 03 | [Control flow](03-control-flow/README.md) | 3 jam | Belum ditulis |
 | 04 | [Method & function](04-method-dan-function/README.md) | 4 jam | Belum ditulis |

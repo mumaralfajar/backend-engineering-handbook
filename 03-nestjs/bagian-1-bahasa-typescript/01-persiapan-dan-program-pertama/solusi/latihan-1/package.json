@@ -1,0 +1,16 @@
+{
+  "name": "belajar-persiapan-latihan-1",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "start": "node kartu-slot.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}

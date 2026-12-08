@@ -371,6 +371,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Branch](#branch), [Transaksi](#transaksi), [Rollback](#rollback)
 
+<a id="compact-source-file"></a>**Compact source file** — Fitur resmi Java 25 (JEP 512) yang membolehkan program satu file ditulis tanpa pembungkus `class` dan `package` serta memakai method `void main()` bersama `java.lang.IO`.
+
+- Lihat juga: [JDK](#jdk), [JShell](#jshell)
+
 <a id="compiler"></a>**Compiler** — Program yang menerjemahkan source code ke bentuk lain sebelum dijalankan: ke bytecode (`javac`), ke IL (compiler C# Roslyn), atau ke JavaScript (`tsc`).
 
 - Lihat juga: [Bytecode](#bytecode), [JIT](#jit), [Runtime](#runtime)
@@ -748,6 +752,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: Microsoft.FeatureManagement; Spring Boot dan NestJS: tidak ada fitur bawaan, umumnya memakai SDK OpenFeature atau layanan feature flag.
 - Lihat juga: [Canary release](#canary-release), [Konfigurasi](#configuration)
 
+<a id="file-based-app"></a>**File-based app** — Fitur bawaan .NET 10 yang memungkinkan satu berkas `.cs` dijalankan langsung via `dotnet run app.cs` memakai directive `#:property` atau `#:package` tanpa file `.csproj`, serta bisa dikonversi memakai `dotnet project convert`.
+
+- Lihat juga: [Top-level statements](#top-level-statements), [CLR](#clr)
+
 <a id="foreign-key"></a>**Foreign key** — Kolom yang merujuk ke primary key tabel lain untuk menyatakan relasi, dan dijaga database agar tidak menunjuk ke data yang tidak ada.
 
 - Lihat juga: [Primary key](#primary-key), [Normalisasi](#normalisasi)
@@ -880,6 +888,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: `dotnet watch`; Spring Boot: Spring Boot DevTools; NestJS: `nest start --watch`.
 - Lihat juga: [Build](#build)
 
+<a id="hotspot"></a>**HotSpot** — Implementasi JVM standar yang menjalankan bytecode lewat interpreter sambil memantau bagian kode yang sering dipanggil, lalu mengompilasinya melalui JIT compiler (C1 dan C2) menjadi instruksi mesin asli.
+
+- Lihat juga: [JVM](#jvm), [JIT](#jit), [Bytecode](#bytecode)
+
 <a id="hpa"></a>**HPA** (Horizontal Pod Autoscaler) — Object Kubernetes yang menambah atau mengurangi jumlah pod secara otomatis berdasarkan metric seperti pemakaian CPU.
 
 - Lihat juga: [Kubernetes](#kubernetes), [Pod](#pod), [Scalability](#scalability)
@@ -929,6 +941,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="idor"></a>**IDOR** (Insecure Direct Object Reference) — Celah ketika pengguna bisa mengakses object milik orang lain dengan mengganti ID, karena authorization per object tidak diperiksa.
 
 - Lihat juga: [Authorization](#authorization), [Data scoping](#data-scoping), [F09: 3. Menganggap "sudah login" sama dengan "berhak"](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#3-menganggap-sudah-login-sama-dengan-berhak)
+
+<a id="il"></a>**IL** (Intermediate Language) — Kode perantara portabel hasil kompilasi C# oleh compiler Roslyn yang disimpan di dalam assembly `.dll` lalu dieksekusi oleh CLR melalui RyuJIT.
+
+- Lihat juga: [CLR](#clr), [RyuJIT](#ryujit), [Bytecode](#bytecode), [F01: Source code ke machine code](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#source-code--machine-code-compiler-vs-interpreter-vs-jit)
 
 <a id="image"></a>**Image** (container image) — Paket read-only berisi aplikasi, runtime, dan file sistem yang dibutuhkan untuk menjalankan container. Image tersusun dari layer dan disimpan di registry.
 
@@ -995,6 +1011,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 ## J
 
+<a id="jdk"></a>**JDK** (Java Development Kit) — Paket lengkap pengembangan Java yang berisi runtime JVM, library kelas standar, compiler `javac`, `javap`, `jshell`, dan `jlink`.
+
+- Lihat juga: [JVM](#jvm), [JRE](#jre), [Bytecode](#bytecode)
+
 <a id="jit"></a>**JIT** (Just-In-Time compilation) — Teknik runtime yang meng-compile bytecode atau IL menjadi machine code saat program berjalan, sehingga bisa dioptimalkan berdasarkan pola pemakaian nyata. CLR, JVM (HotSpot), dan V8 semuanya memakai JIT.
 
 - Lihat juga: [Bytecode](#bytecode), [Runtime](#runtime), [Native AOT](#native-aot)
@@ -1002,6 +1022,14 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="join"></a>**JOIN** — Operasi SQL yang menggabungkan baris dari dua tabel atau lebih berdasarkan kolom yang berelasi, misalnya `INNER JOIN` dan `LEFT JOIN`.
 
 - Lihat juga: [SQL](#sql), [Foreign key](#foreign-key)
+
+<a id="jre"></a>**JRE** (Java Runtime Environment) — Lingkungan eksekusi yang berisi JVM dan library kelas standar Java tanpa alat pengembangan (`javac`); sejak Java 11 tidak lagi dirilis sebagai paket terpisah dan dapat dirangkai khusus memakai `jlink`.
+
+- Lihat juga: [JDK](#jdk), [JVM](#jvm)
+
+<a id="jshell"></a>**JShell** — Alat REPL interaktif bawaan JDK untuk mengetik dan langsung melihat hasil ekspresi serta deklarasi Java tanpa membuat file sumber terlebih dahulu.
+
+- Lihat juga: [REPL](#repl), [JDK](#jdk)
 
 <a id="json"></a>**JSON** (JavaScript Object Notation) — Format teks untuk pertukaran data yang paling umum di web API.
 
@@ -1600,6 +1628,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Repository](#repository), [Branch](#branch), [F03: Remote: fetch, pull, dan push](../00-fondasi/F03-git-dan-github/README.md#remote-fetch-pull-dan-push)
 
+<a id="repl"></a>**REPL** (Read-Eval-Print Loop) — Mode eksekusi interaktif baris perintah yang langsung membaca ekspresi, mengevaluasinya, lalu mencetak hasilnya secara seketika (misalnya `jshell` di Java dan `node` tanpa argumen di Node.js).
+
+- Lihat juga: [JShell](#jshell), [CLI](#cli)
+
 <a id="replica"></a>**Replica** — Salinan data di server lain untuk ketahanan dan kapasitas. Pada asynchronous replication, penulisan dijawab tanpa menunggu replica, sehingga replica bisa tertinggal.
 
 - Lihat juga: [Eventual consistency](#eventual-consistency), [Network partition](#network-partition), [F07: Sistem terdistribusi dan replikasi](../00-fondasi/F07-nosql-dan-caching/README.md#sistem-terdistribusi-dan-replikasi)
@@ -1656,6 +1688,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Blue-green deployment](#blue-green-deployment), [Zero-downtime deployment](#zero-downtime-deployment)
 
+<a id="roslyn"></a>**Roslyn** — Platform compiler resmi .NET yang membaca source code C#, memeriksa sintaks dan tipe statis, lalu mengompilasinya menjadi IL di dalam assembly `.dll`.
+
+- Lihat juga: [IL](#il), [CLR](#clr), [Compiler](#compiler)
+
 <a id="route"></a>**Route** (routing) — Aturan yang memetakan URL dan HTTP method ke handler tertentu.
 
 - Di tiga framework: ASP.NET Core: `[Route]`/`[HttpGet]` atau `app.MapGet()`; Spring Boot: `@RequestMapping`/`@GetMapping`; NestJS: `@Controller('path')` dengan `@Get()`.
@@ -1668,6 +1704,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="runtime"></a>**Runtime** — Lingkungan yang menjalankan program dan menyediakan layanan seperti manajemen memory, JIT, dan library standar: CLR untuk .NET, JVM untuk Java, dan Node.js (dengan engine V8) untuk JavaScript/TypeScript.
 
 - Lihat juga: [JIT](#jit), [Garbage collection](#garbage-collection), [Bytecode](#bytecode)
+
+<a id="ryujit"></a>**RyuJIT** — JIT compiler resmi pada .NET runtime (CLR) yang menerjemahkan Intermediate Language (IL) menjadi instruksi mesin CPU target saat method dijalankan.
+
+- Lihat juga: [JIT](#jit), [CLR](#clr), [IL](#il)
 
 ---
 
@@ -1947,6 +1987,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Message broker](#message-broker), [Partition](#partition), [Consumer group](#consumer-group), [Pub/sub](#pub-sub)
 
+<a id="top-level-statements"></a>**Top-level statements** — Gaya penulisan C# (sejak C# 9) yang membolehkan pernyataan program langsung ditulis di `Program.cs` tanpa membungkusnya di dalam `class Program` dan method `Main` secara manual.
+
+- Lihat juga: [File-based app](#file-based-app), [Roslyn](#roslyn)
+
 <a id="transaksi"></a>**Transaksi** (database transaction) — Sekelompok operasi database yang diperlakukan sebagai satu kesatuan: semuanya berhasil (commit) atau semuanya dibatalkan (rollback).
 
 - Di tiga framework: ASP.NET Core: `SaveChanges()` (transaksi implisit) atau `Database.BeginTransaction()`; Spring Boot: `@Transactional`; NestJS: `prisma.$transaction()`.
@@ -1956,17 +2000,25 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Branch](#branch), [Feature flag](#feature-flag)
 
+<a id="tsconfig"></a>**`tsconfig.json`** — Berkas konfigurasi compiler TypeScript (`tsc`) yang menentukan target ECMAScript, strategi resolusi modul (`nodenext`), aturan ketelitian tipe (`strict`), serta definisi tipe global seperti `"types": ["node"]`.
+
+- Lihat juga: [Compiler](#compiler), [Type stripping](#type-stripping)
+
 <a id="ttl"></a>**TTL** (Time To Live) — Batas umur sebuah data (misalnya entri cache atau message) sebelum dianggap kedaluwarsa dan dihapus.
 
 - Lihat juga: [Cache](#cache), [Redis](#redis)
 
-<a id="type-erasure"></a>**Type erasure** — Perilaku generics Java di mana informasi tipe generic dihapus saat compile, sehingga `List<String>` dan `List<Integer>` sama di runtime. Berbeda dengan .NET yang mempertahankan tipe generic di runtime.
+<a id="type-erasure"></a>**Type erasure** — (1) Di Java: perilaku generics di mana informasi argumen tipe dihapus saat kompilasi (`List<String>` dan `List<Integer>` sama di runtime), berbeda dengan .NET yang mempertahankannya. (2) Di TypeScript: proses pembuangan seluruh anotasi tipe statis (`interface`, `type`, `: string`) saat berubah menjadi JavaScript, sehingga tipe tidak lagi ada di memori saat runtime.
 
-- Lihat juga: [Generic](#generic)
+- Lihat juga: [Generic](#generic), [Type stripping](#type-stripping)
 
 <a id="type-inference"></a>**Type inference** — Kemampuan compiler menentukan tipe variabel dari nilainya tanpa ditulis eksplisit, misalnya `var` di C# dan Java, atau `const` di TypeScript.
 
 - Lihat juga: [Generic](#generic), [Null safety](#null-safety)
+
+<a id="type-stripping"></a>**Type stripping** — Mekanisme bawaan Node.js 26 untuk menjalankan berkas `.ts` secara langsung dengan mengganti anotasi tipe erasable menjadi spasi kosong sebelum diserahkan ke V8, tanpa menggeser nomor baris dan tanpa menjalankan *type checking*.
+
+- Lihat juga: [Type erasure](#type-erasure), [`tsconfig.json`](#tsconfig), [V8](#v8)
 
 ---
 
