@@ -15,7 +15,7 @@ node --test ".\*.test.ts"
 
 ## Kenapa solusinya begini
 
-- **Semua anotasi tipe (`export interface KartuSlot` dan `: string`) berada di bagian *erasable*** sehingga Node.js 26 langsung mengikis tipe saat memuat file tanpa compiler tambahan.
+- **Semua anotasi tipe (`export interface KartuSlot` dan `: string`) berada di bagian erasable** sehingga Node.js 26 langsung mengikis tipe saat memuat file tanpa compiler tambahan.
 - **`hargaSen` memakai bilangan bulat sen** untuk mencegah kesalahan representasi floating-point pada nilai mata uang.
 
 ## Versi dependency

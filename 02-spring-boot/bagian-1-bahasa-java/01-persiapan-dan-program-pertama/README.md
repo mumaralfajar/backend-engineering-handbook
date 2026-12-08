@@ -5,7 +5,7 @@
 >
 > **Prasyarat:** [F01 · Cara kerja komputer & program](../../../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md), [F02 · Terminal & lingkungan kerja](../../../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md), serta instalasi JDK 25 LTS dan IDE sesuai [SETUP.md bagian 5](../../../SETUP.md#5-track-spring-boot-jdk-25-dan-maven).
 
-Modul ini menuntun Anda menyiapkan JDK 25, memahami peran JVM dan bytecode di balik eksekusi program Java, menggunakan JShell untuk eksperimen cepat, serta menulis dan men-debug program perbankan sederhana baik dalam gaya ringkas Java 25 (*compact source file*) maupun struktur class ber-package standar industri. Pemahaman ini menjadi fondasi wajib sebelum Anda mempelajari sintaks Java mendalam maupun menjalankan aplikasi Spring Boot nanti.
+Modul ini menuntun Anda menyiapkan JDK 25, memahami peran JVM dan bytecode di balik eksekusi program Java, menggunakan JShell untuk eksperimen cepat, serta menulis dan men-debug program perbankan sederhana baik dalam gaya ringkas Java 25 (compact source file) maupun struktur class ber-package standar industri. Pemahaman ini menjadi fondasi wajib sebelum Anda mempelajari sintaks Java mendalam maupun menjalankan aplikasi Spring Boot nanti.
 
 ---
 
@@ -17,7 +17,7 @@ Setelah menyelesaikan modul ini, Anda dapat:
 2. Membedakan fungsi JDK, JRE, dan JVM dalam ekosistem Java modern.
 3. Menjelaskan alur kompilasi dan eksekusi Java: source code `.java` → `javac` → bytecode `.class` → JVM → HotSpot JIT compiler, serta menginspeksi bytecode lewat `javap -c`.
 4. Menjalankan kode Java melalui tiga cara: `javac -d` + `java -cp`, eksekusi langsung file sumber tunggal atau multi-file, dan sesi interaktif JShell.
-5. Membedakan penggunaan *compact source file* serta *instance `main` method* (Java 25) dengan class penuh ber-package untuk project tim.
+5. Membedakan penggunaan compact source file serta instance `main` method (Java 25) dengan class penuh ber-package untuk project tim.
 6. Memasang breakpoint dan memeriksa nilai variabel melalui debugger IDE.
 
 ---
@@ -26,13 +26,13 @@ Setelah menyelesaikan modul ini, Anda dapat:
 
 ### Masalah yang diselesaikan
 
-Bayangkan Anda masuk ke tim *digital banking* atau *payment hub* **Bank Rekaan Nusantara** yang membangun backend menggunakan Java dan Spring Boot. Pada hari pertama, Anda mendapat kode yang ditulis oleh banyak insinyur: ada berkas `src/main/java/com/example/.../*.java`, build memakai Maven Wrapper, skrip diagnostik kecil tanpa deklarasi `class`, serta pesan kesalahan di mesin CI yang menyebut ketidaksesuaian versi bytecode `class file version 69.0`.
+Bayangkan Anda masuk ke tim digital banking atau payment hub **Bank Rekaan Nusantara** yang membangun backend menggunakan Java dan Spring Boot. Pada hari pertama, Anda mendapat kode yang ditulis oleh banyak insinyur: ada berkas `src/main/java/com/example/.../*.java`, build memakai Maven Wrapper, skrip diagnostik kecil tanpa deklarasi `class`, serta pesan kesalahan di mesin CI yang menyebut ketidaksesuaian versi bytecode `class file version 69.0`.
 
 Jika Anda langsung menyalin kode Spring Boot tanpa paham lapisan dasar Java, empat kendala berikut hampir selalu menghambat Anda:
 
 - **Jebakan versi Java tidak sinkron di Windows:** Di laptop banyak developer Windows, perintah `java -version` menampilkan Java 8 dari installer Oracle lama sementara `JAVA_HOME` menunjuk ke JDK 21 atau 25. Akibatnya program yang berhasil di-compile di IDE justru gagal dijalankan di terminal.
 - **Bingung perbedaan `.java` vs `.class` dan peran `-cp`:** Anda menyalin file `.java` mentah atau mencoba menjalankan `java File.java` di project penuh padahal struktur package membutuhkan kompilasi ke direktori terpisah dan pengaturan classpath yang benar.
-- **Menghabiskan waktu mengompilasi ulang hanya untuk menguji rumus kecil:** Untuk mencoba perhitungan bunga harian dengan `BigDecimal` atau memformat zona waktu `Asia/Jakarta`, developer pemula kerap membuat class lengkap berulang kali padahal Java sudah menyediakan JShell serta *compact source file*.
+- **Menghabiskan waktu mengompilasi ulang hanya untuk menguji rumus kecil:** Untuk mencoba perhitungan bunga harian dengan `BigDecimal` atau memformat zona waktu `Asia/Jakarta`, developer pemula kerap membuat class lengkap berulang kali padahal Java sudah menyediakan JShell serta compact source file.
 - **Kesulitan membaca kode gaya lama vs Java 25:** Tutorial modern memakai `void main()` tanpa `public static`, sedangkan codebase perbankan tetap memakai `public static void main(String[] args)` beserta deklarasi `package`.
 
 Modul ini merapikan seluruh fondasi tersebut dengan **Java 25 LTS** (Eclipse Temurin) sebagai baseline utama.
@@ -81,9 +81,9 @@ flowchart LR
 
 Mari telusuri langkah demi langkah dari kiri ke kanan:
 
-1. **Kompilasi dengan `javac`:** Compiler membaca teks `.java`, memeriksa aturan tata bahasa dan kecocokan tipe data (misalnya mencegah teks dijumlahkan langsung dengan `BigDecimal`), lalu mengeluarkan berkas **bytecode** biner berekstensi `.class`. Setiap berkas `.class` diawali empat byte ajaib `0xCA 0xFE 0xBA 0xBE` (*magic number*) beserta angka versi bytecode (`69` untuk Java 25). Prinsip legendaris *"Write Once, Run Anywhere"* lahir di tahap ini: bytecode `.class` yang di-compile di Windows x64 dapat berjalan identik di container Linux ARM64.
-2. **Memuat dan Memverifikasi di JVM:** Saat perintah `java` dijalankan, **ClassLoader** mencari file `.class` di folder atau berkas `.jar` yang terdaftar dalam *classpath*. Sebelum satu baris pun dijalankan, **Bytecode Verifier** memastikan instruksi stack dan tipe di dalam `.class` valid sehingga tidak merusak memory JVM.
-3. **Eksekusi Hibrida oleh HotSpot JIT:** Implementasi JVM standar yang kita pakai di Temurin bernama **HotSpot**. Pada ratusan pemanggilan pertama, HotSpot menjalankan instruksi bytecode lewat **interpreter** agar aplikasi cepat menyala tanpa menunggu waktu kompilasi awal yang lama, sambil mencatat method mana yang paling sering dieksekusi (*hot spot*). Ketika sebuah method dipanggil berulang ribuan kali (misalnya loop validasi mutasi rekening), compiler **Just-In-Time (JIT)** meng-compile method tersebut menjadi instruksi mesin asli lewat dua tingkat (**C1** cepat untuk optimasi dasar, lalu **C2** agresif untuk performa puncak jangka panjang).
+1. **Kompilasi dengan `javac`:** Compiler membaca teks `.java`, memeriksa aturan tata bahasa dan kecocokan tipe data (misalnya mencegah teks dijumlahkan langsung dengan `BigDecimal`), lalu mengeluarkan berkas **bytecode** biner berekstensi `.class`. Setiap berkas `.class` diawali empat byte ajaib `0xCA 0xFE 0xBA 0xBE` (magic number) beserta angka versi bytecode (`69` untuk Java 25). Prinsip legendaris "Write Once, Run Anywhere" lahir di tahap ini: bytecode `.class` yang di-compile di Windows x64 dapat berjalan identik di container Linux ARM64.
+2. **Memuat dan Memverifikasi di JVM:** Saat perintah `java` dijalankan, **ClassLoader** mencari file `.class` di folder atau berkas `.jar` yang terdaftar dalam classpath. Sebelum satu baris pun dijalankan, **Bytecode Verifier** memastikan instruksi stack dan tipe di dalam `.class` valid sehingga tidak merusak memory JVM.
+3. **Eksekusi Hibrida oleh HotSpot JIT:** Implementasi JVM standar yang kita pakai di Temurin bernama **HotSpot**. Pada ratusan pemanggilan pertama, HotSpot menjalankan instruksi bytecode lewat **interpreter** agar aplikasi cepat menyala tanpa menunggu waktu kompilasi awal yang lama, sambil mencatat method mana yang paling sering dieksekusi (hot spot). Ketika sebuah method dipanggil berulang ribuan kali (misalnya loop validasi mutasi rekening), compiler **Just-In-Time (JIT)** meng-compile method tersebut menjadi instruksi mesin asli lewat dua tingkat (**C1** cepat untuk optimasi dasar, lalu **C2** agresif untuk performa puncak jangka panjang).
 
 Untuk membuktikan bahwa bytecode bukanlah mitos, Anda dapat membongkar isi berkas `.class` dengan disassembler bawaan JDK: `javap -c`. Perintah tersebut menampilkan daftar instruksi rendah JVM seperti `aload_0`, `invokespecial`, dan `invokevirtual` yang dipahami mesin virtual.
 
@@ -91,17 +91,17 @@ Untuk membuktikan bahwa bytecode bukanlah mitos, Anda dapat membongkar isi berka
 
 Dalam pekerjaan sehari-hari di Bagian I sampai nanti masuk Maven di Modul 14, ada tiga cara utama berinteraksi dengan kode Java:
 
-1. **Mode klasik (`javac -d` + `java -cp`):** Anda menjalankan compiler secara eksplisit untuk menyimpan file `.class` hasil kompilasi ke direktori terpisah (misalnya `-d out`), lalu menjalankan class utama memakai opsi `-cp` (*classpath*) dengan menyebut nama lengkap package plus nama class (`com.example.belajar.persiapan.RingkasanRekening`). Memisahkan output kompilasi ke folder khusus sangat penting agar direktori kode sumber tetap bersih.
+1. **Mode klasik (`javac -d` + `java -cp`):** Anda menjalankan compiler secara eksplisit untuk menyimpan file `.class` hasil kompilasi ke direktori terpisah (misalnya `-d out`), lalu menjalankan class utama memakai opsi `-cp` (classpath) dengan menyebut nama lengkap package plus nama class (`com.example.belajar.persiapan.RingkasanRekening`). Memisahkan output kompilasi ke folder khusus sangat penting agar direktori kode sumber tetap bersih.
 2. **Eksekusi source code langsung (single-file & multi-file):** Sejak Java 11, perintah `java Halo.java` dapat mengeksekusi satu berkas sumber langsung ke memory tanpa perlu mengetik `javac` terpisah atau menyisakan `.class` di disk. Sejak **Java 22 (JEP 458)** dan berlanjut penuh di Java 25, kemampuan ini diperluas mendukung **program multi-file**: selama file utama merujuk ke file `.java` lain di pohon sumber yang sama (misalnya `SimulasiSetoran.java` memanggil `FormatRupiah.java`), JVM meng-compile file yang dibutuhkan di memory secara otomatis saat startup.
 3. **JShell (Java Shell REPL):** Hadir sejak Java 9, JShell menyediakan sesi **REPL (Read-Eval-Print Loop)** interaktif. Anda mengetik ekspresi Java, deklarasi variabel `BigDecimal`, atau percobaan method `Instant` satu baris demi satu baris dan langsung melihat hasilnya tanpa membuat file `.java` terlebih dahulu. Ini cara tercepat untuk menguji perilaku API baru di library standar JDK.
 
-### *Compact source files* & *instance main method* (Java 25 / JEP 512)
+### Compact source file & instance main method (Java 25 / JEP 512)
 
 Selama hampir tiga dekade, program Java terkecil selalu memaksa pemula menyalin lima baris pembungkus yang terasa asing sebelum mempelajari logika apa pun: `public class ...`, `public static void main(String[] args)`, dan `System.out.println(...)`.
 
 Mulai **Java 25 (JEP 512 — fitur resmi GA)**, Java menyederhanakan langkah awal lewat dua fitur yang bekerja bersama:
 
-1. **Compact source files:** Di dalam satu file `.java` mandiri tanpa deklarasi `package` maupun pembungkus `class`, Anda cukup menulis variabel dan method langsung di level file. Di balik layar compiler menciptakan sebuah *implicit class* anonim untuk file tersebut.
+1. **Compact source file:** Di dalam satu file `.java` mandiri tanpa deklarasi `package` maupun pembungkus `class`, Anda cukup menulis variabel dan method langsung di level file. Di balik layar compiler menciptakan sebuah implicit class anonim untuk file tersebut.
 2. **Instance `main` method & kelas `java.lang.IO`:** Method masuk tidak lagi wajib `public`, `static`, atau menerima parameter `(String[] args)` bila tidak memakainya. Cukup `void main()` saja, dan untuk mencetak ke konsol tersedia kelas baru `java.lang.IO` (`IO.println(...)`, `IO.print(...)`, `IO.readln(...)`) yang otomatis diimpor tanpa perlu menulis `import` atau `System.out`.
 
 ```java
@@ -133,8 +133,8 @@ Kapan memakai gaya ringkas vs gaya klasik? **Compact source file** ideal untuk b
 
 Membaca kode yang berjalan langkah demi langkah jauh lebih cepat menemukan akar bug dibanding menebar `System.out.println` ke puluhan file:
 
-- **IntelliJ IDEA:** Klik margin kiri sebelah nomor baris untuk menyalakan titik merah (**breakpoint**), klik ikon serangga hijau (*Debug*) sebelah method `main`, lalu pakai **F8 (*Step Over*)** untuk maju satu baris, **F7 (*Step Into*)** untuk masuk ke method yang dipanggil, **F9 (*Resume*)** untuk melanjut ke breakpoint berikutnya, serta **Alt+F8 (*Evaluate Expression*)** guna mencoba perhitungan ekspresi `saldo.add(setoran)` tepat di tengah status jeda saat runtime.
-- **VS Code (Extension Pack for Java):** Klik margin kiri untuk memasang breakpoint (`F9`), tekan **F5** pada berkas `.java` (atau klik lens *Debug* di atas method `main`), lalu pantau panel **Variables** dan **Call Stack** dengan pintasan **F10** (*Step Over*) dan **F11** (*Step Into*).
+- **IntelliJ IDEA:** Klik margin kiri sebelah nomor baris untuk menyalakan titik merah (**breakpoint**), klik ikon serangga hijau (**Debug**) sebelah method `main`, lalu pakai **F8** (**Step Over**) untuk maju satu baris, **F7** (**Step Into**) untuk masuk ke method yang dipanggil, **F9** (**Resume**) untuk melanjut ke breakpoint berikutnya, serta **Alt+F8** (**Evaluate Expression**) guna mencoba perhitungan ekspresi `saldo.add(setoran)` tepat di tengah status jeda saat runtime.
+- **VS Code (Extension Pack for Java):** Klik margin kiri untuk memasang breakpoint (`F9`), tekan **F5** pada berkas `.java` (atau klik lens `Debug` di atas method `main`), lalu pantau panel `Variables` dan `Call Stack` dengan pintasan **F10** (**Step Over**) dan **F11** (**Step Into**).
 
 ---
 
@@ -155,7 +155,7 @@ javac --version
 > [!NOTE]
 > Jika `$env:JAVA_HOME` sudah menunjuk ke JDK 25 tetapi `java --version` masih menampilkan versi lama akibat entri Oracle `javapath` di System `PATH`, jalankan langkah perbaikan permanen di [SETUP.md bagian 5.6](../../../SETUP.md#56-jebakan-folder-oracle-javapath-mendahului-path-user), atau untuk sementara di sesi PowerShell aktif saja ketik: `$env:Path = "$env:JAVA_HOME\bin;$env:Path"`.
 
-### Langkah 2 · Menjalankan program Java 25 (*compact source file*)
+### Langkah 2 · Menjalankan program Java 25 (compact source file)
 
 Simpan berkas `compact/HaloNasabah.java` seperti yang sudah Anda lihat di bagian Konsep sebelumnya. Perhatikan kita tetap memodelkan saldo rekening memakai `BigDecimal` dari string literal (`new BigDecimal("2500000")`) untuk menjaga presisi angka perbankan. Jalankan file tersebut langsung dari terminal tanpa memanggil `javac`:
 
@@ -315,7 +315,7 @@ SEMUA LULUS (8/8 pemeriksaan Modul 01 Java).
 1. **Pisahkan direktori sumber (`src/`) dari direktori hasil kompilasi (`out/` atau `target/`).** Jangan pernah menjalankan `javac` di folder yang sama dengan file `.java` tanpa `-d`, karena file `.class` akan berserakan di antara kode sumber dan rawan ikut ter-commit ke Git. Di project Maven (dibahas di Modul 14), seluruh bytecode otomatis masuk ke folder `target/`.
 2. **Nama folder wajib mengikuti hierarki `package` dan nama file publik wajib sama persis dengan nama `class`.** Class `public final class RingkasanRekening` di `package com.example.belajar.persiapan;` wajib disimpan di jalur `com/example/belajar/persiapan/RingkasanRekening.java`. Aturan ini menjaga navigasi codebase besar tetap seragam lintas IDE dan CI.
 3. **Gunakan `BigDecimal` dari `String` untuk seluruh kalkulasi keuangan perbankan dan `Instant` (UTC) untuk stempel waktu.** Meskipun `new BigDecimal(0.1)` tampak ringkas, literal `0.1` adalah `double` biner yang sudah cacat presisinya sebelum sempat diterima konstruktor `BigDecimal`! Selalu tulis `new BigDecimal("0.1")`.
-4. **Pastikan build CI mengunci versi target bytecode dan memakai Maven Wrapper (`./mvnw`).** Seperti dijelaskan di [SETUP.md](../../../SETUP.md#maven-wrapper), mengunci versi JDK di CI dan memakai wrapper menghindari kasus *"jalan di laptop saya, gagal di server CI"*.
+4. **Pastikan build CI mengunci versi target bytecode dan memakai Maven Wrapper (`./mvnw`).** Seperti dijelaskan di [SETUP.md](../../../SETUP.md#maven-wrapper), mengunci versi JDK di CI dan memakai wrapper menghindari kasus "jalan di laptop saya, gagal di server CI".
 
 > [!IMPORTANT]
 > **Di production:** server build dan container Docker tidak mengandalkan `PATH` manual laptop Anda. Image runtime memakai base JDK/JRE spesifik yang di-pin (misalnya Eclipse Temurin JDK 25 untuk build stage dan runtime minimal non-root untuk final stage), sementara berkas `.class` hasil kompilasi dikemas bersama dependency ke dalam JAR/artefak yang tidak pernah di-edit langsung di server.
@@ -360,7 +360,7 @@ Akibatnya, nilai di memori menjadi `0.036500000000000002164934898019055356271564
 BigDecimal sukuBunga = new BigDecimal("0.0365");
 ```
 
-### 3. Menganggap *compact source file* bisa di-import dari class lain atau mencampur dua `main` berbenturan
+### 3. Menganggap compact source file bisa di-import dari class lain atau mencampur dua `main` berbenturan
 
 Sebagian pengembang baru mencoba memakai file tanpa deklarasi class (`HaloNasabah.java`) lalu memanggilnya dari class ber-package di project multi-file.
 
@@ -370,7 +370,7 @@ package com.example.belajar;
 void main() { IO.println("Tidak valid!"); }
 ```
 
-Akibatnya, compiler menolak (`class, interface, enum, or record expected`): *compact source file* JEP 512 secara spesifikasi tidak boleh memiliki deklarasi `package` dan class implisitnya tidak dimaksudkan untuk di-import oleh berkas eksternal.
+Akibatnya, compiler menolak (`class, interface, enum, or record expected`): compact source file JEP 512 secara spesifikasi tidak boleh memiliki deklarasi `package` dan class implisitnya tidak dimaksudkan untuk di-import oleh berkas eksternal.
 
 ```java
 // Benar: bila file butuh package atau ingin dipakai ulang oleh file lain, tulis class & package eksplisit
@@ -392,8 +392,8 @@ public final class LayananSaldo {
 
 Dalam ekosistem perbankan, telekomunikasi, dan BUMN di Indonesia, kestabilan platform Java bertumpu pada arsitektur JVM dan disiplin tooling ini:
 
-- **Peran `javap` dan kesesuaian versi bytecode:** Saat terjadi masalah upgrade library di pipeline korporasi (misalnya dependency pihak ketiga menargetkan Java 21 sementara project memakai Java 25), memahami angka *class file version* di bytecode mempercepat diagnosis tanpa perlu menerka.
-- **Standar ketelitian uang dan waktu sejak hari pertama:** Layanan *payment hub*, *loan origination*, dan *core ledger* selalu memaksakan `BigDecimal` (dengan `RoundingMode` eksplisit sesuai aturan akuntansi bank) serta penyimpanan UTC (`Instant`) di backend sebelum ditampilkan menurut zona nasabah. Membiasakan tipe ini sejak program baris pertama membuat transisi ke domain perbankan di Spring Boot terasa alami.
+- **Peran `javap` dan kesesuaian versi bytecode:** Saat terjadi masalah upgrade library di pipeline korporasi (misalnya dependency pihak ketiga menargetkan Java 21 sementara project memakai Java 25), memahami angka `class file version` di bytecode mempercepat diagnosis tanpa perlu menerka.
+- **Standar ketelitian uang dan waktu sejak hari pertama:** Layanan payment hub, loan origination, dan core ledger selalu memaksakan `BigDecimal` (dengan `RoundingMode` eksplisit sesuai aturan akuntansi bank) serta penyimpanan UTC (`Instant`) di backend sebelum ditampilkan menurut zona nasabah. Membiasakan tipe ini sejak program baris pertama membuat transisi ke domain perbankan di Spring Boot terasa alami.
 - **JShell & file tunggal untuk investigasi:** Engineer senior kerap menggunakan JShell untuk memverifikasi pola `DateTimeFormatter` standar ISO/BI atau perilaku encoding karakter pesan ISO 8583 sebelum menuliskan kode unit test penuh di dalam project Maven.
 
 ---
@@ -402,7 +402,7 @@ Dalam ekosistem perbankan, telekomunikasi, dan BUMN di Indonesia, kestabilan pla
 
 Kerjakan seluruh latihan di folder pribadi Anda di luar folder `kode/` dan `solusi/`. Setelah selesai mencoba dan memverifikasi hasilnya, bandingkan dengan solusi referensi di [solusi/latihan-1/](solusi/latihan-1/README.md) sampai `latihan-4/`.
 
-1. **[Dasar]** Tulis program *compact source file* (`KartuNasabah.java`) memakai fitur Java 25 (`void main()` dan `IO.println`) tanpa deklarasi `class` atau `package` yang menyimpan nama nasabah fiktif, jenis produk `Tabungan Rencana`, rekening `1002-0045-12`, dan saldo `BigDecimal`, lalu mencetak status `[AKTIF]` bila saldo `>= 500000` atau `[DI BAWAH MINIMUM]` jika kurang.
+1. **[Dasar]** Tulis program compact source file (`KartuNasabah.java`) memakai fitur Java 25 (`void main()` dan `IO.println`) tanpa deklarasi `class` atau `package` yang menyimpan nama nasabah fiktif, jenis produk `Tabungan Rencana`, rekening `1002-0045-12`, dan saldo `BigDecimal`, lalu mencetak status `[AKTIF]` bila saldo `>= 500000` atau `[DI BAWAH MINIMUM]` jika kurang.
    - *Kriteria selesai:* perintah `java .\KartuNasabah.java` berjalan langsung tanpa error dan mencetak `[AKTIF]` pada saldo `3750000`.
 2. **[Menengah]** Buat program ber-package `com.example.belajar.persiapan.KalkulatorBungaHarian` yang di-compile dengan `javac -d` dan dijalankan lewat `java -cp`. Program menerima 2 argumen CLI (`<saldo>` dan `<sukuBungaPersen>`), lalu menghitung bunga harian `(saldo * (persen / 100)) / 365` memakai `BigDecimal` dengan pembulatan eksplisit `RoundingMode.HALF_UP` hingga 2 angka di belakang koma. Tolak argumen kurang, negatif, atau bukan angka dengan pesan ke `System.err` dan `System.exit(1)`.
    - *Kriteria selesai:* memanggil `10000000 3.65` menghasilkan bunga harian tepat `1000.00`; memanggil tanpa argumen mengembalikan exit code `1`.
@@ -416,8 +416,8 @@ Kerjakan seluruh latihan di folder pribadi Anda di luar folder `kode/` dan `solu
 ## Ringkasan
 
 - **JDK** menyatukan **JVM**, library standar, dan tool developer (`javac`, `javap`, `jshell`, `jlink`). Developer wajib memasang JDK (dalam kurikulum ini **Eclipse Temurin 25 LTS**).
-- `javac` mengompilasi `.java` ke **bytecode** portabel `.class`, lalu **HotSpot JVM** memuatnya melalui ClassLoader dan meng-compile *hot path* ke kode mesin native melalui JIT compiler (`C1`/`C2`).
-- Java 25 GA menghadirkan *compact source files* dan `java.lang.IO` untuk eksperimen cepat, sementara aplikasi multi-file, testable, dan Spring Boot tetap memakai deklarasi `package` serta `class` eksplisit.
+- `javac` mengompilasi `.java` ke **bytecode** portabel `.class`, lalu **HotSpot JVM** memuatnya melalui ClassLoader dan meng-compile hot path ke kode mesin native melalui JIT compiler (`C1`/`C2`).
+- Java 25 GA menghadirkan compact source file dan `java.lang.IO` untuk eksperimen cepat, sementara aplikasi multi-file, testable, dan Spring Boot tetap memakai deklarasi `package` serta `class` eksplisit.
 - `javac -d` memisahkan berkas `.class` dari `.java`, dan `java -cp` wajib menerima nama package plus nama class lengkap.
 - Nilai uang sejak hari pertama memakai `BigDecimal` dari `String`, dan waktu dihitung dari `Instant` (UTC).
 

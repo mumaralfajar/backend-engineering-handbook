@@ -175,7 +175,7 @@ Materi ini ditulis bertahap. Progres per modul (Belum ditulis, Draft, Selesai) d
 | 7 | Bagian VI–VII × 3 + capstone M5 (final) | 21 modul | Belum dimulai |
 | 8 | 04-perbandingan, 05-lampiran, review konsistensi menyeluruh | 9 modul + lampiran | Belum dimulai |
 
-Setiap fase diakhiri dengan review sebelum lanjut ke fase berikutnya. Fase 0 dan Fase 1 telah lulus review: generator kerangka (`node scripts/generate-kerangka.mjs --check`), seluruh pengujian `00-fondasi` (`F01`–`F10`), serta *smoke test* profil Docker `infra/` (`nest`, `spring`, `aspnet`) lulus. Konfigurasi `JAVA_HOME` scope User telah diarahkan ke JDK 25 sesuai [SETUP.md bagian 5.4–5.6](SETUP.md#54-set-java_home-dan-path-scope-user) (pembersihan entri Java lama di Machine PATH bersifat opsional dengan hak Administrator bila belum dijalankan di mesin lokal).
+Setiap fase diakhiri dengan review sebelum lanjut ke fase berikutnya. Fase 0 dan Fase 1 telah lulus review: generator kerangka (`node scripts/generate-kerangka.mjs --check`), seluruh pengujian `00-fondasi` (`F01`–`F10`), serta smoke test profil Docker `infra/` (`nest`, `spring`, `aspnet`) lulus. Konfigurasi `JAVA_HOME` scope User telah diarahkan ke JDK 25 sesuai [SETUP.md bagian 5.4–5.6](SETUP.md#54-set-java_home-dan-path-scope-user) (pembersihan entri Java lama di Machine PATH bersifat opsional dengan hak Administrator bila belum dijalankan di mesin lokal).
 
 ---
 

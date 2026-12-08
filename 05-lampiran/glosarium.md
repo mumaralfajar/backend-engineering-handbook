@@ -232,6 +232,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [API versioning](#api-versioning), [Backward compatibility](#backward-compatibility), [F05: Versioning](../00-fondasi/F05-desain-rest-api/README.md#versioning)
 
+<a id="breakpoint"></a>**Breakpoint** — Penanda pada baris kode tertentu untuk menghentikan eksekusi sementara saat program dijalankan di debugger, agar Anda bisa memeriksa nilai variabel dan urutan pemanggilan method.
+
+- Lihat juga: [Stack](#stack), [Runtime](#runtime)
+
 <a id="build"></a>**Build** — Proses mengubah source code menjadi artefak yang bisa dijalankan atau di-deploy: compile, menyalin resource, dan mengemas (misalnya DLL, JAR, atau folder `dist/`).
 
 - Di tiga framework: ASP.NET Core: `dotnet build` dan `dotnet publish`; Spring Boot: `./mvnw package`; NestJS: `nest build` (memanggil compiler TypeScript).
@@ -328,6 +332,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="class"></a>**Class** — Cetak biru yang mendefinisikan data (field/property) dan perilaku (method) sebuah object. Dari satu class bisa dibuat banyak object.
 
 - Lihat juga: [Object](#object), [OOP](#oop), [Constructor](#constructor)
+
+<a id="classpath"></a>**Classpath** — Daftar direktori dan arsip `.jar` tempat `javac` dan JVM mencari file `.class` beserta library dependency saat kompilasi maupun runtime.
+
+- Lihat juga: [Bytecode](#bytecode), [JVM](#jvm)
 
 <a id="clean-architecture"></a>**Clean Architecture** — Gaya arsitektur yang menempatkan domain dan use case di pusat, sementara framework, database, dan UI berada di lapisan luar. Aturan utamanya (dependency rule): dependency hanya boleh mengarah ke dalam.
 
@@ -1103,6 +1111,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Framework](#framework), [Package manager](#package-manager)
 
+<a id="libuv"></a>**libuv** — Library C multi-platform yang menjadi fondasi I/O non-blocking dan event loop di balik Node.js untuk operasi jaringan, berkas, dan thread pool.
+
+- Lihat juga: [Event loop](#event-loop), [V8](#v8)
+
 <a id="lifetime"></a>**Lifetime** (scope) — Lama hidup sebuah object yang dikelola DI container: satu untuk seluruh aplikasi, satu per request, atau baru setiap kali diminta. Salah memilih lifetime bisa menyebabkan kebocoran data antar-request.
 
 - Di tiga framework: ASP.NET Core: `Singleton`, `Scoped`, `Transient`; Spring Boot: scope `singleton` (default), `prototype`, `request`; NestJS: `Scope.DEFAULT`, `Scope.REQUEST`, `Scope.TRANSIENT`.
@@ -1443,6 +1455,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: SQL mentah dengan hint `UPDLOCK` di SQL Server; Spring Boot: `@Lock(LockModeType.PESSIMISTIC_WRITE)` (menghasilkan `SELECT ... FOR UPDATE`); NestJS: `SELECT ... FOR UPDATE` lewat `$queryRaw` di dalam `$transaction`.
 - Lihat juga: [Optimistic locking](#optimistic-locking), [Lock](#lock), [Deadlock](#deadlock)
 
+<a id="phantom-dependency"></a>**Phantom dependency** — Kondisi pada package manager yang meratakan `node_modules`, di mana kode dapat meng-import paket yang tidak tercantum di `package.json` proyek sendiri dan berisiko gagal saat paket induk berubah. pnpm mencegahnya lewat struktur `node_modules` terisolasi.
+
+- Lihat juga: [Dependency](#dependency), [Package manager](#package-manager), [Lockfile](#lockfile)
+
 <a id="pid-1"></a>**PID 1** — Process utama di dalam container; container hidup selama process ini hidup.
 
 - Lihat juga: [Container](#container), [Signal](#signal), [Graceful shutdown](#graceful-shutdown), [F08: Lifecycle container](../00-fondasi/F08-docker-dasar/README.md#lifecycle-container)
@@ -1741,6 +1757,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Migration](#migration), [Validation](#validation), [Standard Schema](#standard-schema)
 
+<a id="sdk"></a>**SDK** (Software Development Kit) — Paket lengkap berisi compiler, runtime, library standar, dan utilitas CLI untuk membangun serta menjalankan aplikasi di suatu platform, misalnya .NET SDK atau JDK.
+
+- Lihat juga: [Runtime](#runtime), [CLI](#cli), [Build tool](#build-tool)
+
 <a id="sealed"></a>**Sealed** — Penanda bahwa sebuah class tidak boleh diturunkan (C# `sealed`), atau hanya boleh diturunkan oleh class yang disebutkan secara eksplisit (Java `sealed ... permits`). Di Java, sealed hierarchy memungkinkan `switch` yang exhaustive.
 
 - Lihat juga: [Pattern matching](#pattern-matching), [Inheritance](#inheritance)
@@ -2016,7 +2036,7 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Generic](#generic), [Null safety](#null-safety)
 
-<a id="type-stripping"></a>**Type stripping** — Mekanisme bawaan Node.js 26 untuk menjalankan berkas `.ts` secara langsung dengan mengganti anotasi tipe erasable menjadi spasi kosong sebelum diserahkan ke V8, tanpa menggeser nomor baris dan tanpa menjalankan *type checking*.
+<a id="type-stripping"></a>**Type stripping** — Mekanisme bawaan Node.js 26 untuk menjalankan berkas `.ts` secara langsung dengan mengganti anotasi tipe erasable menjadi spasi kosong sebelum diserahkan ke V8, tanpa menggeser nomor baris dan tanpa menjalankan type checking.
 
 - Lihat juga: [Type erasure](#type-erasure), [`tsconfig.json`](#tsconfig), [V8](#v8)
 

@@ -5,7 +5,7 @@
 >
 > **Prasyarat:** [F01 · Cara kerja komputer & program](../../../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md), [F02 · Terminal & lingkungan kerja](../../../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md), serta instalasi Node.js 26 LTS, pnpm, dan VS Code sesuai [SETUP.md bagian 6](../../../SETUP.md#6-track-nestjs-nodejs-26-dan-pnpm).
 
-Modul ini membekali Anda langkah demi langkah menyiapkan Node.js 26 LTS, pnpm, dan compiler TypeScript 7 (`tsc`), memahami hubungan V8, Node.js, dan *type stripping* native, menyusun konfigurasi `tsconfig.json` yang aman, serta menjalankan dan men-debug program penjadwalan booking pertama Anda. Fondasi ini sangat menentukan karena aplikasi NestJS di Bagian II bergantung penuh pada disiplin konfigurasi TypeScript dan sistem modul ESM Node.js.
+Modul ini membekali Anda langkah demi langkah menyiapkan Node.js 26 LTS, pnpm, dan compiler TypeScript 7 (`tsc`), memahami hubungan V8, Node.js, dan type stripping native, menyusun konfigurasi `tsconfig.json` yang aman, serta menjalankan dan men-debug program penjadwalan booking pertama Anda. Fondasi ini sangat menentukan karena aplikasi NestJS di Bagian II bergantung penuh pada disiplin konfigurasi TypeScript dan sistem modul ESM Node.js.
 
 ---
 
@@ -14,10 +14,10 @@ Modul ini membekali Anda langkah demi langkah menyiapkan Node.js 26 LTS, pnpm, d
 Setelah menyelesaikan modul ini, Anda dapat:
 
 1. Memverifikasi kesiapan Node.js 26 LTS dan pnpm serta memahami kenapa Corepack tidak lagi dipakai.
-2. Menjelaskan perbedaan peran JavaScript dan TypeScript, termasuk konsep *type erasure* saat runtime.
+2. Menjelaskan perbedaan peran JavaScript dan TypeScript, termasuk konsep type erasure saat runtime.
 3. Menjelaskan alur kerja mesin V8 (Ignition, Maglev/TurboFan JIT), runtime Node.js (libuv), serta memakai Node REPL untuk eksperimen cepat.
 4. Menyusun konfigurasi `tsconfig.json` dan `tsconfig.build.json` modern untuk `module: "nodenext"`, `strict: true`, serta `"types": ["node"]` pada TypeScript 7.
-5. Menjalankan berkas `.ts` secara langsung memakai *type stripping* Node.js 26 sekaligus memahami batasan sintaks non-erasable dan kewajiban menjalankan `tsc --noEmit`.
+5. Menjalankan berkas `.ts` secara langsung memakai type stripping Node.js 26 sekaligus memahami batasan sintaks non-erasable dan kewajiban menjalankan `tsc --noEmit`.
 6. Memasang breakpoint dan menjalankan sesi debug berkas `.ts` di VS Code.
 
 ---
@@ -51,11 +51,11 @@ Dua catatan penting ekosistem modern yang kerap membingungkan bila membaca pandu
 1. **Corepack tidak lagi dibundel sejak Node.js 25.** Panduan lama menyuruh mengetik `corepack enable` setelah menginstal Node. Di Node.js 26, pasang `pnpm` secara langsung lewat `winget install -e --id pnpm.pnpm` (atau `npm install -g pnpm`).
 2. **pnpm sebagai package manager standar track ini.** Dibandingkan `npm`, pnpm menyimpan setiap versi paket satu kali di store global dan menautkannya secara ketat lewat hardlink/symlink ke `node_modules/`. Hasilnya jauh lebih hemat disk dan mencegah **phantom dependency** (mengimpor library yang sebenarnya tidak Anda catat di `package.json`).
 
-### JavaScript vs TypeScript dan konsep *type erasure*
+### JavaScript vs TypeScript dan konsep type erasure
 
-**JavaScript** adalah bahasa pemrograman berjenis *dynamic typing*: tipe data baru diketahui ketika nilai masuk ke variabel saat kode sedang dieksekusi oleh browser atau Node.js. Fleksibel untuk skrip pendek, tetapi berisiko tinggi pada backend bernilai finansial.
+**JavaScript** adalah bahasa pemrograman berjenis dynamic typing: tipe data baru diketahui ketika nilai masuk ke variabel saat kode sedang dieksekusi oleh browser atau Node.js. Fleksibel untuk skrip pendek, tetapi berisiko tinggi pada backend bernilai finansial.
 
-**TypeScript** bukan mesin eksekusi baru yang menggantikan JavaScript. Ia adalah lapisan sistem tipe statis di atas sintaks JavaScript. Tugas utamanya memeriksa kontrak antardata **sebelum** kode dijalankan (pada tahap *editor tooling* dan *type checking* di CI).
+**TypeScript** bukan mesin eksekusi baru yang menggantikan JavaScript. Ia adalah lapisan sistem tipe statis di atas sintaks JavaScript. Tugas utamanya memeriksa kontrak antardata **sebelum** kode dijalankan (pada tahap editor tooling dan type checking di CI).
 
 Ketika kode TypeScript diubah menjadi kode siap eksekusi untuk Node.js, seluruh deklarasi tipe (`interface`, `type`, parameter `: number`, dan `import type`) dibuang total karena mesin V8 hanya mengeksekusi JavaScript standar. Proses pelucutan informasi tipe statis dari kode sumber inilah yang disebut **type erasure**. Konsekuensinya sangat penting untuk selalu diingat: pada saat runtime, sebuah `interface SlotBooking` **tidak lagi eksis di memori**! Tipe statis melindungi kode sebelum dijalankan, tetapi data eksternal yang datang dari body HTTP atau database tetap wajib divalidasi di runtime (yang nanti Anda pelajari memakai Zod di Bagian II).
 
@@ -78,7 +78,7 @@ Mari lihat peran masing-masing komponen saat program TypeScript/Node.js Anda bek
 
 1. **V8 Engine:** Mesin JavaScript open source buatan Google (juga dipakai Chromium/Chrome). V8 mengompilasi kode JavaScript Anda ke bytecode internal V8 melalui **Ignition** interpreter agar startup secepat kilat, lalu menyadap fungsi yang dipanggil berulang ke compiler **JIT (Maglev / TurboFan)** untuk mengoptimalkannya menjadi instruksi mesin CPU x64/ARM64. V8 sendiri hanya mengerti bahasa inti ECMAScript (`Array`, `Map`, `Promise`, `Date`) — ia tidak tahu apa-apa tentang cara membaca berkas disk, membuka port TCP HTTP, atau membaca variabel lingkungan sistem operasi.
 2. **Runtime Node.js + `libuv`:** Membungkus V8 dengan library C/C++ dan **event loop `libuv`** agar JavaScript dapat berjalan sebagai server backend penuh (`node:fs`, `node:http`, `node:crypto`, `process.env`, `node:test`).
-3. **Node REPL (*Read-Eval-Print Loop*):** Cukup ketik `node` di terminal tanpa nama berkas untuk membuka prompt interaktif `>`. Anda bisa langsung menguji perilaku `Math.trunc`, format tanggal `Intl.DateTimeFormat`, atau ekspresi regular secara instan, lalu mengetik `.exit` saat selesai.
+3. **Node REPL (Read-Eval-Print Loop):** Cukup ketik `node` di terminal tanpa nama berkas untuk membuka prompt interaktif `>`. Anda bisa langsung menguji perilaku `Math.trunc`, format tanggal `Intl.DateTimeFormat`, atau ekspresi regular secara instan, lalu mengetik `.exit` saat selesai.
 
 ### TypeScript compiler (`tsc`) dan anatomi `tsconfig.json`
 
@@ -112,11 +112,11 @@ Pahami alasan di balik setiap properti penting pada konfigurasi di atas:
 - **`module: "nodenext"` & `moduleResolution: "nodenext"`**: Menyelaraskan cara `tsc` mencari dan menyelesaikan path modul agar 100% cocok dengan aturan **ECMAScript Modules (ESM)** asli di Node.js modern (`"type": "module"` di `package.json`).
 - **`types: ["node"]`**: **Sangat krusial sejak TypeScript 6/7!** Pada versi TypeScript lama, seluruh paket di `node_modules/@types/*` otomatis dimuat ke ruang global. Mulai TypeScript 7, `types` secara bawaan kosong (`[]`) agar lebih cepat dan prediktif. Jika baris ini lupa ditulis, `tsc` akan menolak `process`, `console` konteks Node, maupun impor `node:test` dengan error `TS2591`.
 - **`noEmit: true` + `allowImportingTsExtensions: true`**: Mengizinkan Anda menulis `import ... from "./format-jadwal.ts"` memakai ekstensi `.ts` asli agar bisa dieksekusi langsung oleh Node.js 26 sambil tetap memeriksa tipe lewat `tsc --noEmit`.
-- **`erasableSyntaxOnly: true` & `verbatimModuleSyntax: true`**: Melarang sintaks non-erasable TypeScript lama (seperti `enum` runtime dan `namespace` berisi nilai) serta memaksa import tipe ditulis eksplisit sebagai `import type`. Kedua aturan ini memastikan berkas sumber Anda kompatibel murni dengan *type stripping* Node.js 26.
+- **`erasableSyntaxOnly: true` & `verbatimModuleSyntax: true`**: Melarang sintaks non-erasable TypeScript lama (seperti `enum` runtime dan `namespace` berisi nilai) serta memaksa import tipe ditulis eksplisit sebagai `import type`. Kedua aturan ini memastikan berkas sumber Anda kompatibel murni dengan type stripping Node.js 26.
 
 Lalu bagaimana jika kita ingin menghasilkan folder JavaScript `dist/` untuk server container tanpa mengubah kenyamanan impor `.ts` di source? Kita cukup menambahkan berkas pendamping `tsconfig.build.json` yang mewarisi (`extends`) setelan utama dan mengaktifkan **`rewriteRelativeImportExtensions: true`**, yang otomatis mengubah `./format-jadwal.ts` menjadi `./format-jadwal.js` pada berkas keluaran di `dist/`!
 
-### Eksekusi langsung `.ts` di Node.js 26 (*native type stripping*) dan batasannya
+### Eksekusi langsung `.ts` di Node.js 26 (native type stripping) dan batasannya
 
 Sejak Node.js 22 eksperimental lalu stabil penuh secara default di Node.js 24 dan **Node.js 26 LTS**, Anda dapat menjalankan program TypeScript langsung tanpa tool pihak ketiga seperti `ts-node` atau `tsx`:
 
@@ -124,19 +124,19 @@ Sejak Node.js 22 eksperimental lalu stabil penuh secara default di Node.js 24 da
 node .\src\halo-booking.ts
 ```
 
-Saat memuat berkas `.ts`, Node.js mengganti setiap bagian anotasi tipe dengan spasi kosong (*type stripping*) tanpa menggeser nomor baris sehingga stack trace error tetap menunjuk tepat ke nomor baris asli berkas `.ts` Anda!
+Saat memuat berkas `.ts`, Node.js mengganti setiap bagian anotasi tipe dengan spasi kosong (type stripping) tanpa menggeser nomor baris sehingga stack trace error tetap menunjuk tepat ke nomor baris asli berkas `.ts` Anda!
 
 Namun ada **dua batasan kritis** yang wajib Anda kuasai sejak hari pertama:
 
 1. **Node.js 26 hanya menghapus tipe, BUKAN memeriksa tipe!** Jika Anda secara keliru mengirim string ke parameter yang seharusnya `number`, `node src/file.ts` tetap nekat berjalan selama sintaks JavaScript-nya sah. Oleh karena itu, langkah **`tsc --noEmit` wajib tetap dijalankan di editor dan pipeline CI**.
-2. **Sintaks TypeScript yang menghasilkan kode runtime baru tidak didukung oleh type stripping murni.** Contoh sintaks non-erasable meliputi `enum` klasik, `namespace` dengan logika runtime, dan *constructor parameter properties* (`constructor(private readonly service: BookingService)`). Nanti di Bagian II saat Anda masuk ke NestJS yang memakai decorator serta class DI metadata, Anda tetap memakai compiler/bundler TypeScript atau flag transpiler standar. Untuk seluruh modul Bahasa di Bagian I yang mengaktifkan `"erasableSyntaxOnly": true`, kita memakai pola modern seperti string literal union (`type Status = "TERKONFIRMASI" | "DIBATALKAN"`) yang jauh lebih ringkas dan aman di kedua mode.
+2. **Sintaks TypeScript yang menghasilkan kode runtime baru tidak didukung oleh type stripping murni.** Contoh sintaks non-erasable meliputi `enum` klasik, `namespace` dengan logika runtime, dan parameter property di constructor (`constructor(private readonly service: BookingService)`). Nanti di Bagian II saat Anda masuk ke NestJS yang memakai decorator serta class DI metadata, Anda tetap memakai compiler/bundler TypeScript atau flag transpiler standar. Untuk seluruh modul Bahasa di Bagian I yang mengaktifkan `"erasableSyntaxOnly": true`, kita memakai pola modern seperti string literal union (`type Status = "TERKONFIRMASI" | "DIBATALKAN"`) yang jauh lebih ringkas dan aman di kedua mode.
 
 ### Debugging berkas `.ts` di VS Code
 
-Dibanding menumpuk puluhan `console.log`, VS Code dapat memasang breakpoint langsung pada berkas `.ts` Anda berkat kestabilan nomor baris milik *type stripping* Node.js 26 maupun source maps bila memakai `dist/`:
+Dibanding menumpuk puluhan `console.log`, VS Code dapat memasang breakpoint langsung pada berkas `.ts` Anda berkat kestabilan nomor baris milik type stripping Node.js 26 maupun source maps bila memakai `dist/`:
 
 - Letakkan kursor pada baris di editor dan tekan **F9** (atau klik di kiri nomor baris) untuk memasang **breakpoint**.
-- Gunakan terminal **JavaScript Debug Terminal** bawaan VS Code (buka panel Terminal → klik tanda panah `v` di sebelah ikon `+` → pilih *JavaScript Debug Terminal*), lalu jalankan `node .\src\ringkasan-slot.ts studio-senja-rekaan` atau `pnpm test` seperti biasa! VS Code otomatis menempelkan debugger dan berhenti di breakpoint `.ts` Anda tanpa perlu konfigurasi rumit.
+- Gunakan terminal **JavaScript Debug Terminal** bawaan VS Code (buka panel Terminal → klik tanda panah `v` di sebelah ikon `+` → pilih **JavaScript Debug Terminal**), lalu jalankan `node .\src\ringkasan-slot.ts studio-senja-rekaan` atau `pnpm test` seperti biasa! VS Code otomatis menempelkan debugger dan berhenti di breakpoint `.ts` Anda tanpa perlu konfigurasi rumit.
 - Untuk skenario berulang dengan argumen tertentu, simpan profil di `.vscode/launch.json` sehingga tim cukup menekan **F5**.
 
 ---
@@ -446,7 +446,7 @@ Akibatnya, meskipun `@types/node` sudah terpasang di `package.json`, `tsc` versi
 Pemula melihat `node src/halo-booking.ts` berjalan sukses dan langsung beranggapan seluruh kode sudah bebas bug tipe.
 
 ```typescript
-// File: contoh-salah.ts (Pseudo-code, salah)
+// Pseudo-code (salah — mengandalkan node tanpa tsc --noEmit)
 function tambahMenit(awal: number, tambah: number): number {
   return awal + tambah;
 }
@@ -456,9 +456,9 @@ console.log(tambahMenit(10, "30" as any));
 
 Akibatnya, `node` menggugurkan tipe saat startup dan mengeksekusi penjumlahan JS biasa `"10" + "30"` (atau `10 + "30" = "1030"`!), menyebabkan hitungan durasi slot atau harga di runtime melenceng tanpa pernah memberi peringatan. Perbaikan yang benar adalah menghapus seluruh `as any` dan mewajibkan `tsc --noEmit` lulus di setiap perubahan kode.
 
-### 3. Memakai sintaks TypeScript non-erasable pada proyek *type stripping*
+### 3. Memakai sintaks TypeScript non-erasable pada proyek type stripping
 
-Menulis `enum` TypeScript klasik atau *parameter properties* membuat berkas `.ts` gagal dieksekusi oleh `node` secara langsung:
+Menulis `enum` TypeScript klasik atau parameter property di constructor membuat berkas `.ts` gagal dieksekusi oleh `node` secara langsung:
 
 ```typescript
 // Pseudo-code (salah untuk mode erasableSyntaxOnly / Node native runner)
@@ -508,9 +508,9 @@ Kerjakan seluruh latihan di folder pribadi Anda di luar folder `kode/` dan `solu
 ## Ringkasan
 
 - **Node.js 26 LTS** membungkus mesin **V8** (Ignition + JIT) bersama event loop **`libuv`** untuk menjalankan JavaScript/TypeScript di server, dengan **pnpm** sebagai package manager ketat pilihan track ini.
-- **TypeScript** memberi verifikasi tipe statis sebelum program berjalan dan seluruh anotasi tipenya dihapus (*type erasure*) saat berubah menjadi JavaScript untuk runtime.
+- **TypeScript** memberi verifikasi tipe statis sebelum program berjalan dan seluruh anotasi tipenya dihapus (type erasure) saat berubah menjadi JavaScript untuk runtime.
 - Pada **TypeScript 7**, selalu cantumkan `"types": ["node"]` pada `tsconfig.json` agar tipe global dan modul inti Node (`process`, `node:test`) dikenali oleh `tsc`.
-- Node.js 26 dapat mengeksekusi file `.ts` secara langsung via *type stripping* untuk sintaks yang kompatibel dengan `"erasableSyntaxOnly": true`, namun pemeriksaan `tsc --noEmit` tetap wajib dijalankan karena Node tidak melakukan *type checking*.
+- Node.js 26 dapat mengeksekusi file `.ts` secara langsung via type stripping untuk sintaks yang kompatibel dengan `"erasableSyntaxOnly": true`, namun pemeriksaan `tsc --noEmit` tetap wajib dijalankan karena Node tidak melakukan type checking.
 - Nilai uang sejak modul pertama di TypeScript memakai integer minor unit (sen), waktu dihitung dalam UTC sebelum ditampilkan ke zona WIB, dan keluaran kegagalan CLI memakai `console.error` + `process.exitCode`.
 
 ---

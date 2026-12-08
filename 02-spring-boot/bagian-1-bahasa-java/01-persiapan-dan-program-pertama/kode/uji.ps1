@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 01 · Persiapan & program pertama (Spring Boot / Java 25)
+# Test Runner · Modul 01 · Persiapan & program pertama (Spring Boot / Java 25)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

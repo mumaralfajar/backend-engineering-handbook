@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 01 · Persiapan & program pertama (NestJS / TypeScript)
+# Test Runner · Modul 01 · Persiapan & program pertama (NestJS / TypeScript)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

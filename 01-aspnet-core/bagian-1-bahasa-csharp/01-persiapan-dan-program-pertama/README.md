@@ -5,7 +5,7 @@
 >
 > **Prasyarat:** [F01 · Cara kerja komputer & program](../../../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md), [F02 · Terminal & lingkungan kerja](../../../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md), serta instalasi .NET 10 SDK dan IDE sesuai [SETUP.md bagian 4](../../../SETUP.md#4-track-aspnet-core-net-10-sdk).
 
-Modul ini mengajak Anda menyiapkan lingkungan kerja C# dan .NET 10, memahami perjalanan sebaris kode C# sampai dieksekusi prosesor, serta menulis dan men-debug tiga program pertama: skrip file tunggal (*file-based app*), project console dengan *top-level statements*, dan project dengan method `Main` eksplisit. Bekal ini penting agar perintah `dotnet` CLI, struktur `.csproj`, dan pesan kesalahan kompilasi tidak terasa seperti kotak hitam saat nanti Anda membangun API ASP.NET Core.
+Modul ini mengajak Anda menyiapkan lingkungan kerja C# dan .NET 10, memahami perjalanan sebaris kode C# sampai dieksekusi prosesor, serta menulis dan men-debug tiga program pertama: skrip file tunggal (file-based app), project console dengan top-level statements, dan project dengan method `Main` eksplisit. Bekal ini penting agar perintah `dotnet` CLI, struktur `.csproj`, dan pesan kesalahan kompilasi tidak terasa seperti kotak hitam saat nanti Anda membangun API ASP.NET Core.
 
 ---
 
@@ -16,8 +16,8 @@ Setelah menyelesaikan modul ini, Anda dapat:
 1. Memverifikasi kesiapan .NET 10 SDK dan memilih IDE yang tepat untuk pengembangan C# di Windows.
 2. Menjelaskan alur kompilasi dan eksekusi .NET: source code C# → compiler Roslyn → Intermediate Language (IL) → Common Language Runtime (CLR) → JIT compiler.
 3. Menggunakan perintah inti `dotnet` CLI (`new`, `build`, `run`, `clean`, dan opsi `-c Release` / `--no-build`) untuk mengelola project console.
-4. Membedakan penulisan program C# menggunakan *top-level statements*, method `Main` eksplisit, dan file `.csproj` dasar.
-5. Menjalankan skrip C# tunggal secara langsung menggunakan fitur *file-based app* .NET 10 dan mengonversinya menjadi project standar memakai `dotnet project convert`.
+4. Membedakan penulisan program C# menggunakan top-level statements, method `Main` eksplisit, dan file `.csproj` dasar.
+5. Menjalankan skrip C# tunggal secara langsung menggunakan fitur file-based app .NET 10 dan mengonversinya menjadi project standar memakai `dotnet project convert`.
 6. Memasang breakpoint dan memeriksa nilai variabel melalui debugger di VS Code (atau Visual Studio / Rider).
 
 ---
@@ -33,7 +33,7 @@ Jika Anda langsung melompat ke `dotnet new webapi` tanpa mengenal fondasi di baw
 - **Bingung membaca file project:** Anda tidak tahu fungsi `<Nullable>enable</Nullable>`, `<TargetFramework>net10.0</TargetFramework>`, atau folder `bin/` dan `obj/` yang muncul tiba-tiba.
 - **Salah memilih SDK vs runtime:** Program jalan di laptop, tetapi gagal di server build karena yang terpasang di server hanyalah runtime tanpa compiler SDK.
 - **Bergantung pada hasil tebak saat error:** Ketika aplikasi berhenti diam-diam atau membuang nilai nol tanpa pesan jelas, developer yang tidak memahami debugger dan exit code menghabiskan waktu menebak-nebak dengan puluhan baris `Console.WriteLine`.
-- **Kesulitan membaca kode warisan korporasi:** Kode .NET modern sering memakai *top-level statements* yang ringkas, sedangkan codebase perusahaan lama memakai `namespace`, `class Program`, dan `static int Main(string[] args)`. Anda perlu mengenal keduanya sejak hari pertama.
+- **Kesulitan membaca kode warisan korporasi:** Kode .NET modern sering memakai top-level statements yang ringkas, sedangkan codebase perusahaan lama memakai `namespace`, `class Program`, dan `static int Main(string[] args)`. Anda perlu mengenal keduanya sejak hari pertama.
 
 Modul ini menyelesaikan keempat celah tersebut dari dasar, dengan memakai .NET 10 LTS dan C# 14 sebagai baseline kerja.
 
@@ -80,13 +80,13 @@ flowchart LR
 Tahap pertama berlangsung di mesin developer atau server CI saat Anda menjalankan `dotnet build`:
 
 1. **Compiler Roslyn** membaca file sumber `.cs` beserta aturan di `.csproj`. Roslyn memeriksa sintaks, mencocokkan seluruh tipe data, memvalidasi peringatan nullable, lalu berhenti jika ada kesalahan ketik atau ketidakcocokan tipe.
-2. Jika lolos pemeriksaan, Roslyn menerjemahkan kode C# menjadi **Intermediate Language (IL)** (sering disebut juga CIL, Common Intermediate Language) di dalam file `.dll` (*managed assembly*). File IL bersifat portabel lintas arsitektur CPU: file `.dll` yang sama persis bisa di-copy ke server Linux x64 maupun container ARM64 tanpa mengulang penulisan kode.
+2. Jika lolos pemeriksaan, Roslyn menerjemahkan kode C# menjadi **Intermediate Language (IL)** (sering disebut juga CIL, Common Intermediate Language) di dalam file `.dll` (managed assembly). File IL bersifat portabel lintas arsitektur CPU: file `.dll` yang sama persis bisa di-copy ke server Linux x64 maupun container ARM64 tanpa mengulang penulisan kode.
 
 Tahap kedua berlangsung ketika program dijalankan dengan `dotnet run` atau `dotnet NamaApp.dll`:
 
 1. **CLR (Common Language Runtime)** memuat file `.dll`, membaca metadata tipe, mengelola alokasi heap dan Garbage Collector secara otomatis, lalu menyerahkan potongan kode IL yang akan dipanggil ke compiler berikutnya.
 2. **JIT (Just-In-Time) compiler** bernama **RyuJIT** menerjemahkan method IL menjadi instruksi mesin asli yang cocok persis dengan prosesor komputer yang sedang menjalankan aplikasi. Hanya method yang benar-benar dipanggil saja yang di-compile oleh JIT, lalu hasilnya disimpan di memory agar pemanggilan berikutnya berjalan langsung dengan kecepatan native.
-3. Dengan mode **Tiered Compilation** modern, method yang sering dipanggil berulang (*hot path*) akan di-compile ulang sekali lagi di latar belakang dengan optimasi lebih agresif agar throughput API tetap tinggi dalam waktu lama.
+3. Dengan mode **Tiered Compilation** modern, method yang sering dipanggil berulang (hot path) akan di-compile ulang sekali lagi di latar belakang dengan optimasi lebih agresif agar throughput API tetap tinggi dalam waktu lama.
 
 Kenapa arsitektur dua tahap ini penting bagi backend developer? Karena arsitektur inilah yang memberi dua keuntungan sekaligus: pengecekan tipe statis yang ketat sebelum program berjalan (melalui Roslyn) dan pengelolaan memory otomatis plus optimasi khusus CPU target saat aplikasi melayani ribuan request di server (melalui CLR dan RyuJIT).
 
@@ -99,10 +99,9 @@ Seluruh siklus pembuatan, kompilasi, pengujian, dan publikasi aplikasi .NET berp
 - `dotnet run` secara bawaan menjalankan langkah build terlebih dahulu jika ada file yang berubah, lalu mengeksekusi hasil build.
 - `dotnet clean` membersihkan artefak build sebelumnya dari folder `bin/` dan `obj/`.
 
-Saat `dotnet new console` dijalankan, dua file utama akan muncul: `Program.cs` dan `<NamaProject>.csproj`. File `.csproj` menggunakan format XML ringkas bertipe SDK-style:
+Saat `dotnet new console` dijalankan, dua file utama akan muncul: `Program.cs` dan `<NamaProject>.csproj`. File `.csproj` menggunakan format XML ringkas bertipe SDK-style (contoh lengkapnya di `kode/gudang-top-level/Belajar.Persiapan.csproj`):
 
 ```xml
-<!-- File: gudang-top-level/Belajar.Persiapan.csproj -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -126,21 +125,21 @@ Setiap elemen di dalam `<PropertyGroup>` punya dampak langsung terhadap perilaku
 
 Selain `.csproj`, Anda juga akan melihat dua folder otomatis di dalam folder project: **`obj/`** berisi cache proses kompilasi bertahap dan file pembantu compiler, sedangkan **`bin/`** berisi hasil akhir `.dll` dan file konfigurasi runtime (`*.runtimeconfig.json`). Kedua folder ini selalu dihasilkan ulang dari kode sumber dan masuk ke `.gitignore` agar tidak memenuhi riwayat Git.
 
-### *Top-level statements* vs method `Main` eksplisit
+### Top-level statements vs method `Main` eksplisit
 
 Sebelum C# 9, setiap program C# sekecil apa pun wajib dibungkus di dalam `namespace`, `class Program`, dan method `static void Main(string[] args)`. Untuk program kecil atau contoh modul, kerangka pembungkus ini sering mengaburkan inti kode yang sedang dipelajari.
 
 Mulai C# 9 dan menjadi bawaan template console `.NET 6` sampai `.NET 10`, bahasa C# mendukung **top-level statements**: Anda cukup menulis pernyataan yang dapat dieksekusi langsung di file `Program.cs`. Di balik layar, compiler Roslyn tetap mensintesis class `Program` dan method entrypoint agar CLR tidak melihat perbedaan apa pun di dalam IL.
 
-Aturan penting *top-level statements* yang wajib Anda ingat:
+Aturan penting top-level statements yang wajib Anda ingat:
 
-1. Dalam satu project, hanya **satu** file `.cs` yang boleh berisi *top-level statements*. Jika dua file memiliki pernyataan langsung di tingkat teratas, compiler berhenti dengan error CS8802 karena tidak tahu mana yang menjadi titik masuk program.
+1. Dalam satu project, hanya **satu** file `.cs` yang boleh berisi top-level statements. Jika dua file memiliki pernyataan langsung di tingkat teratas, compiler berhenti dengan error CS8802 karena tidak tahu mana yang menjadi titik masuk program.
 2. Variabel `args` (`string[]`) tersedia secara implisit di dalam file tersebut untuk membaca argumen dari terminal, dan Anda dapat mengembalikan `int` melalui `return 0;` atau `return 1;` sebagai exit code ke sistem operasi.
 3. Deklarasi `class`, `record`, atau `struct` tambahan di file yang sama harus diletakkan **di bawah** pernyataan top-level.
 
 Di sisi lain, penulisan **method `Main` eksplisit** (`internal static class Program` + `private static int Main(string[] args)`) masih sangat umum Anda temui di codebase enterprise, tool CLI kompleks, serta contoh dokumentasi sebelum C# modern. Menulis `Main` secara eksplisit membuat batas class `Program`, visibilitas member, serta namespace induk terlihat terang tanpa sintaks implisit.
 
-### *File-based app* di .NET 10 dan konversinya (`dotnet project convert`)
+### File-based app di .NET 10 dan konversinya (`dotnet project convert`)
 
 Pada versi .NET sebelumnya, menjalankan satu skrip C# 25 baris untuk menghitung stok atau menguji API kecil tetap menuntut pembuatan folder dan file `.csproj` pendamping. Mulai **.NET 10 (GA)**, SDK menghadirkan **file-based app**: Anda dapat langsung menjalankan satu file `.cs` mandiri dengan perintah:
 
@@ -181,7 +180,7 @@ Selalu ingat bahwa debugging interaktif standar memakai konfigurasi **Debug** (b
 
 Semua kode di bagian ini tersimpan lengkap di folder [kode/](kode/README.md) modul ini. Sebaiknya Anda mengetik ulang kode di folder latihan pribadi Anda terlebih dahulu, lalu mencocokkan hasilnya dengan berkas di `kode/`.
 
-### Langkah 1 · Memverifikasi .NET 10 SDK dan membuat skrip *file-based*
+### Langkah 1 · Memverifikasi .NET 10 SDK dan membuat skrip file-based
 
 Buka PowerShell 7 di komputer Anda dan pastikan SDK .NET 10 terdeteksi sebelum memulai:
 
@@ -229,7 +228,7 @@ Jalankan langsung file tersebut tanpa membuat `.csproj`:
 dotnet run .\file-based\cek-stok.cs
 ```
 
-### Langkah 2 · Membuat project console dengan *top-level statements*
+### Langkah 2 · Membuat project console dengan top-level statements
 
 Ketika program perlu dikembangkan lebih jauh menjadi aplikasi terstruktur, buat project baru melalui CLI atau susun `.csproj` dan `Program.cs` seperti contoh pada `kode/gudang-top-level/`. Bila membuat dari nol lewat CLI:
 
@@ -240,7 +239,6 @@ dotnet new console -n BelajarPersiapan --framework net10.0
 Buka file project `kode/gudang-top-level/Belajar.Persiapan.csproj` dan pastikan opsi `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>` serta `<Nullable>enable</Nullable>` aktif:
 
 ```xml
-<!-- File: gudang-top-level/Belajar.Persiapan.csproj -->
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -253,7 +251,7 @@ Buka file project `kode/gudang-top-level/Belajar.Persiapan.csproj` dan pastikan 
 </Project>
 ```
 
-Isi `Program.cs` memakai *top-level statements* yang membaca parameter pertama baris perintah (`args`) untuk menentukan nama gudang, sekaligus mengonversi waktu UTC sistem ke zona waktu Indonesia Barat (`Asia/Jakarta`):
+Isi `Program.cs` memakai top-level statements yang membaca parameter pertama baris perintah (`args`) untuk menentukan nama gudang, sekaligus mengonversi waktu UTC sistem ke zona waktu Indonesia Barat (`Asia/Jakarta`):
 
 ```csharp
 // File: gudang-top-level/Program.cs
@@ -339,7 +337,7 @@ LULUS  solusi/latihan-4 (ValidasiPo)
 SEMUA LULUS (7/7 pemeriksaan Modul 01 C#).
 ```
 
-Bila ingin mencoba mengonversi skrip *file-based* menjadi project penuh di folder terpisah sementara (agar file di `kode/` tidak ikut berpindah), Anda dapat menyalin `cek-stok.cs` ke folder temp lalu menjalankan:
+Bila ingin mencoba mengonversi skrip file-based menjadi project penuh di folder terpisah sementara (agar file di `kode/` tidak ikut berpindah), Anda dapat menyalin `cek-stok.cs` ke folder temp lalu menjalankan:
 
 ```powershell
 dotnet project convert .\cek-stok.cs
@@ -430,7 +428,7 @@ Akibatnya, compiler membiarkan pemanggilan method pada variabel yang sebenarnya 
 
 Di perusahaan korporasi, asuransi, multifinance, dan manufaktur di Indonesia, .NET banyak dipilih karena kombinasi konsistensi tooling dan keteraturan struktur proyeknya. Saat Anda masuk ke repositori backend ASP.NET Core di tempat kerja:
 
-- **Struktur multi-era yang hidup berdampingan:** Codebase ERP atau aplikasi back-office berusia 5–10 tahun sering masih memiliki gaya lama (`Program.cs` dengan `Main` eksplisit di bagian Web host maupun utilitas CLI migrasi data), sementara modul microservice atau worker baru ditulis memakai *top-level statements* dan *Minimal APIs*. Mengenal kedua gaya membuat Anda langsung produktif saat membaca repositori kantor.
+- **Struktur multi-era yang hidup berdampingan:** Codebase ERP atau aplikasi back-office berusia 5–10 tahun sering masih memiliki gaya lama (`Program.cs` dengan `Main` eksplisit di bagian Web host maupun utilitas CLI migrasi data), sementara modul microservice atau worker baru ditulis memakai top-level statements dan Minimal API. Mengenal kedua gaya membuat Anda langsung produktif saat membaca repositori kantor.
 - **Standarisasi build di tim besar:** Hampir semua proyek profesional .NET memusatkan aturan seperti `<TargetFramework>net10.0</TargetFramework>`, `<Nullable>enable</Nullable>`, dan `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>` di file root bersama (`Directory.Build.props`) agar belasan project milik berbagai tim mengikuti standar mutu yang sama tanpa menyalin isi `.csproj` berkali-kali.
 - **Utility operasional berbasis `dotnet run file.cs`:** Di tim platform atau integrasi ERP, insinyur kerap menyimpan skrip diagnostik kecil satu file untuk mengecek konektivitas, menguji format dokumen XML faktur, atau menyimulasikan penghitungan saldo stok harian tanpa mencemari solution utama sebelum alat tersebut resmi dipromosikan via `dotnet project convert`.
 
@@ -440,9 +438,9 @@ Di perusahaan korporasi, asuransi, multifinance, dan manufaktur di Indonesia, .N
 
 Kerjakan seluruh latihan di folder pribadi Anda di luar folder `kode/` dan `solusi/`. Bandingkan solusi Anda dengan isi [folder solusi/](solusi/latihan-1/README.md) setelah selesai mencoba.
 
-1. **[Dasar]** Buat program *file-based app* (`KartuStok.cs`) yang mendeklarasikan `#:property Nullable=enable` di baris atas, lalu mencetak SKU, nama item furnitur fiktif, lokasi `Gudang Jepara`, jumlah stok, serta status `"KRITIS"` jika stok di bawah `5` atau `"AMAN"` jika `>= 5`.
+1. **[Dasar]** Buat program file-based app (`KartuStok.cs`) yang mendeklarasikan `#:property Nullable=enable` di baris atas, lalu mencetak SKU, nama item furnitur fiktif, lokasi `Gudang Jepara`, jumlah stok, serta status `"KRITIS"` jika stok di bawah `5` atau `"AMAN"` jika `>= 5`.
    - *Kriteria selesai:* perintah `dotnet run .\KartuStok.cs` berjalan tanpa membuat `.csproj`, menampilkan status `[KRITIS]` ketika stok bernilai `4`, dan lulus build tanpa warning.
-2. **[Menengah]** Buat project console `CekRestock.csproj` memakai *top-level statements* yang menerima 1 argumen opsional batas minimum stok dari CLI (default `5`), menyaring item furnitur di bawah batas tersebut, menghitung total nilai persediaan kritis memakai tipe `decimal`, serta menolak argumen negatif atau bukan angka.
+2. **[Menengah]** Buat project console `CekRestock.csproj` memakai top-level statements yang menerima 1 argumen opsional batas minimum stok dari CLI (default `5`), menyaring item furnitur di bawah batas tersebut, menghitung total nilai persediaan kritis memakai tipe `decimal`, serta menolak argumen negatif atau bukan angka.
    - *Kriteria selesai:* menjalankan `dotnet run -- -5` menulis pesan error ke `Console.Error` dan menghasilkan exit code `1`; menjalankan `dotnet run -- 5` menghitung jumlah item kritis dan nilai persediaan dengan benar (`exit code 0`).
 3. **[Menengah]** Buat project multi-file (`RingkasanGudang.csproj`, `Gudang.cs`, dan `Program.cs`) yang memisahkan record data gudang ke file terpisah di bawah satu `namespace`, memakai method `Main` eksplisit, memfilter gudang berdasarkan argumen kode gudang (`JPR-01` / `SBY-02`), dan mencetak timestamp saat ini dalam zona `Asia/Jakarta` (WIB) hasil konversi dari `DateTimeOffset.UtcNow`.
    - *Kriteria selesai:* build sukses dengan `<TreatWarningsAsErrors>true</TreatWarningsAsErrors>`, memasukkan kode `jpr-01` menampilkan data `JPR-01 (Jepara)` (`exit code 0`), dan kode gudang asing mengembalikan `exit code 1`.
@@ -456,7 +454,7 @@ Kerjakan seluruh latihan di folder pribadi Anda di luar folder `kode/` dan `solu
 - `.NET SDK` berisi compiler, CLI, dan runtime untuk pengembangan; server production hanya perlu runtime atau binary publish.
 - Compiler **Roslyn** memeriksa sintaks serta tipe data statis dari `.cs` menjadi **IL** di `.dll`, lalu **CLR** memuatnya dan **RyuJIT** meng-compile ke instruksi mesin spesifik CPU saat dibutuhkan.
 - File `.csproj` mengontrol versi `.NET`, mode eksekusi (`Exe`), `ImplicitUsings`, `Nullable`, serta `TreatWarningsAsErrors`.
-- C# modern menyediakan *top-level statements* dan *file-based app* (`dotnet run app.cs` serta `dotnet project convert`) untuk memulai cepat, sementara `Main` eksplisit tetap penting di codebase enterprise dan aplikasi multi-entry.
+- C# modern menyediakan top-level statements dan file-based app (`dotnet run app.cs` serta `dotnet project convert`) untuk memulai cepat, sementara `Main` eksplisit tetap penting di codebase enterprise dan aplikasi multi-entry.
 - Argumen aplikasi pada `dotnet run` selalu diletakkan sesudah tanda pemisah `--`, dan seluruh nilai uang wajib memakai tipe `decimal`.
 
 ---

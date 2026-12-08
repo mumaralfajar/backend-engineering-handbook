@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 01 · Persiapan & program pertama (ASP.NET Core / C#)
+# Test Runner · Modul 01 · Persiapan & program pertama (ASP.NET Core / C#)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

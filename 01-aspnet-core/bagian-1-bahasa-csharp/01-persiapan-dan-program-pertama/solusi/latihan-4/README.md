@@ -21,7 +21,7 @@ $LASTEXITCODE
 ## Kenapa solusinya begini
 
 - **Exit code berbeda (`0`, `1`, `2`)** memampukan skrip CI/scheduler membedakan apakah pengecekan sukses tanpa restock (`0`), gagal karena argumen salah (`1`), atau sukses memeriksa tetapi menemukan item yang perlu diterbitkan PO (`2`).
-- **`TryParseArgs`** memvalidasi seluruh flag CLI lebih awal sebelum memproses data persediaan (*fail fast*).
+- **`TryParseArgs`** memvalidasi seluruh flag CLI lebih awal sebelum memproses data persediaan (fail fast).
 
 ## Versi dependency
 
