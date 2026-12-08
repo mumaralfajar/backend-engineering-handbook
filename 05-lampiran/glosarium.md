@@ -291,6 +291,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Eventual consistency](#eventual-consistency), [NoSQL](#nosql)
 
+<a id="casting"></a>**Casting** — Konversi tipe nilai secara eksplisit di dalam kode (misalnya `(int) totalLong` atau `(decimal) qty`), yang bisa menyebabkan pemotongan nilai (narrowing) jika ukuran target lebih kecil dari sumbernya.
+
+- Lihat juga: [Type coercion](#type-coercion), [Overflow](#overflow), [Value type dan reference type](#value-type)
+
 <a id="cdc"></a>**CDC** (Change Data Capture) — Teknik menangkap setiap perubahan data di database (biasanya dari transaction log) dan mengalirkannya sebagai event ke sistem lain. Debezium adalah tool CDC populer yang dipakai bersama Kafka.
 
 - Lihat juga: [Outbox pattern](#outbox-pattern), [Message broker](#message-broker)
@@ -1334,6 +1338,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga bahasa: C#: nullable reference types (`string?`); Java: `Optional` dan annotation JSpecify (`@Nullable`, `@NullMarked`) yang dipakai Spring Framework 7; TypeScript: `strictNullChecks`.
 - Lihat juga: [Generic](#generic), [Type inference](#type-inference)
 
+<a id="nullish-coalescing"></a>**Nullish coalescing** — Operator untuk memberi nilai fallback hanya ketika sisi kiri bernilai null (atau `undefined` di JavaScript/TypeScript), tanpa menganggap angka `0`, `false`, atau string kosong sebagai kosong.
+
+- Di dua bahasa: C#: `??` dan `??=`; TypeScript: `??` dan `??=` (berbeda dari `||` yang memeriksa truthy/falsy).
+- Lihat juga: [Optional chaining](#optional-chaining), [Null safety](#null-safety)
+
 ---
 
 ## O
@@ -1384,6 +1393,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: kolom `rowversion` dengan `[Timestamp]` atau `IsRowVersion()`; Spring Boot: `@Version` di JPA; NestJS: kolom `version` yang dicek manual di klausa `where` Prisma.
 - Lihat juga: [Pessimistic locking](#pessimistic-locking), [Concurrency](#concurrency), [ETag](#etag)
+
+<a id="optional-chaining"></a>**Optional chaining** — Operator untuk mengakses properti atau method pada nilai yang mungkin null (`?.`) dengan aman, langsung mengembalikan null/`undefined` alih-alih melempar exception.
+
+- Di dua bahasa: C#: null-conditional operator `?.`; TypeScript: optional chaining `?.` (di Java biasanya ditangani dengan cek null eksplisit atau `Optional.map()`).
+- Lihat juga: [Nullish coalescing](#nullish-coalescing), [Null safety](#null-safety)
 
 <a id="options-pattern"></a>**Options pattern** — Pola yang mengikat bagian konfigurasi ke class bertipe, sehingga konfigurasi bisa divalidasi dan di-inject.
 
@@ -1818,6 +1832,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Terminal](#terminal), [CLI](#cli), [F02: Terminal, shell, dan perintah](../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md#terminal-shell-dan-perintah)
 
+<a id="short-circuit"></a>**Short-circuit evaluation** — Perilaku operator logika (`&&` dan `||`) yang langsung menghentikan evaluasi ekspresi sebelah kanan ketika hasil akhirnya sudah pasti dari sisi kiri, misalnya `user != null && user.isActive()`.
+
+- Lihat juga: [Null safety](#null-safety), [Optional chaining](#optional-chaining)
+
 <a id="signal"></a>**Signal** (SIGTERM, SIGKILL) — Pesan singkat dari sistem operasi ke process; SIGTERM meminta berhenti dengan rapi, SIGKILL mematikan paksa.
 
 - Lihat juga: [PID 1](#pid-1), [Graceful shutdown](#graceful-shutdown), [F08: Lifecycle container](../00-fondasi/F08-docker-dasar/README.md#lifecycle-container)
@@ -1974,6 +1992,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: Testcontainers for .NET; Spring Boot: Testcontainers for Java dengan `@ServiceConnection`; NestJS: Testcontainers for Node.js.
 - Lihat juga: [Integration test](#integration-test), [Container](#container)
 
+<a id="text-block"></a>**Text block** — String literal multi-baris berpembatas tiga tanda kutip (`"""`) yang menjaga indentasi dan baris baru lebih rapi untuk template SQL, JSON, atau format resi (Java text block dan C# raw string literal).
+
+- Lihat juga: [Encoding](#encoding), [SQL](#sql)
+
 <a id="thread"></a>**Thread** — Jalur eksekusi di dalam sebuah proses. Satu proses bisa punya banyak thread yang berbagi memory, sehingga perlu sinkronisasi agar tidak terjadi race condition.
 
 - Lihat juga: [Thread pool](#thread-pool), [Virtual threads](#virtual-threads), [Concurrency](#concurrency), [Event loop](#event-loop)
@@ -2027,6 +2049,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="ttl"></a>**TTL** (Time To Live) — Batas umur sebuah data (misalnya entri cache atau message) sebelum dianggap kedaluwarsa dan dihapus.
 
 - Lihat juga: [Cache](#cache), [Redis](#redis)
+
+<a id="type-coercion"></a>**Type coercion** — Konversi tipe nilai secara implisit oleh bahasa saat membandingkan atau mengoperasikan dua tipe berbeda, misalnya `"5" == 5` bernilai `true` di JavaScript (sehingga selalu wajib memakai `===` di TypeScript).
+
+- Lihat juga: [Casting](#casting), [Type erasure](#type-erasure)
 
 <a id="type-erasure"></a>**Type erasure** — (1) Di Java: perilaku generics di mana informasi argumen tipe dihapus saat kompilasi (`List<String>` dan `List<Integer>` sama di runtime), berbeda dengan .NET yang mempertahankannya. (2) Di TypeScript: proses pembuangan seluruh anotasi tipe statis (`interface`, `type`, `: string`) saat berubah menjadi JavaScript, sehingga tipe tidak lagi ada di memori saat runtime.
 
@@ -2153,6 +2179,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="working-tree"></a>**Working tree** — Isi file di folder project seperti yang terlihat di editor, termasuk perubahan yang belum di-commit.
 
 - Lihat juga: [Staging area](#staging-area), [Commit](#commit), [F03: Tiga area: working tree, staging area, dan riwayat](../00-fondasi/F03-git-dan-github/README.md#tiga-area-working-tree-staging-area-dan-riwayat)
+
+<a id="wrapper-class"></a>**Wrapper class** — Class pembungkus objek di atas tipe primitif Java (`Integer` untuk `int`, `Long` untuk `long`, `Boolean` untuk `boolean`) agar primitif bisa dipakai di generic collection dan mendukung nilai `null`.
+
+- Lihat juga: [Autoboxing](#autoboxing), [Value type dan reference type](#value-type), [Null safety](#null-safety)
 
 <a id="writable-layer"></a>**Writable layer** — Lapisan tipis yang bisa ditulis di atas image, milik satu container, dan hilang saat container dihapus.
 
