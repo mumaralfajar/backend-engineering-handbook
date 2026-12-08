@@ -1,0 +1,17 @@
+{
+  "name": "@rekaan/domain",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/tarif.d.ts",
+      "default": "./dist/tarif.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"./test/*.test.ts\""
+  }
+}

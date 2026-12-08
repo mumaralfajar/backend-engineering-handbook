@@ -1,0 +1,9 @@
+{
+  "name": "@solusi/latihan3-modular",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./layanan": "./src/layanan.ts"
+  }
+}

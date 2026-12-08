@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Gudang.App/Gudang.App.csproj" />
+    <Project Path="src/Gudang.Domain/Gudang.Domain.csproj" />
+  </Folder>
+</Solution>

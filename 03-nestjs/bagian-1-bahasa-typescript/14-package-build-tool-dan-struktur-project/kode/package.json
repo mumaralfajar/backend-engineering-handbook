@@ -1,0 +1,21 @@
+{
+  "name": "belajar-modul-14-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.15.0",
+  "scripts": {
+    "build": "pnpm --filter @rekaan/domain build && pnpm --filter @rekaan/app build",
+    "typecheck": "pnpm --filter @rekaan/domain build && pnpm -r typecheck",
+    "test": "pnpm --filter @rekaan/domain build && pnpm -r test",
+    "lint": "biome lint packages",
+    "format:check": "biome format packages",
+    "check": "biome check packages",
+    "start": "pnpm --filter @rekaan/domain build && node ./packages/app/src/cli-workspace.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.0",
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

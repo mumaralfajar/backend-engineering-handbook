@@ -353,6 +353,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Cache](#cache), [Origin server](#origin-server), [Reverse proxy](#reverse-proxy), [F04: Reverse proxy, load balancer, dan CDN](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#reverse-proxy-load-balancer-dan-cdn)
 
+<a id="central-package-management"></a>**Central Package Management** (CPM) — Fitur NuGet di .NET yang memusatkan seluruh versi dependency dalam satu berkas `Directory.Packages.props` (`<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>`), sehingga file `.csproj` tiap project hanya mencantumkan `<PackageReference Include="..." />` tanpa atribut versi dan seluruh solution terhindar dari perbedaan versi paket.
+
+- Lihat juga: [NuGet](#nuget), [csproj](#csproj), [Solution (.slnx)](#solution-slnx)
+
 <a id="certificate-authority"></a>**Certificate authority** (CA) — Pihak tepercaya yang menerbitkan dan menandatangani sertifikat TLS.
 
 - Lihat juga: [Sertifikat TLS](#tls-certificate), [TLS](#tls), [F04: HTTPS, TLS, dan sertifikat](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#https-tls-dan-sertifikat)
@@ -446,6 +450,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Branch](#branch), [Transaksi](#transaksi), [Rollback](#rollback)
 
+<a id="commonjs"></a>**CommonJS** (CJS) — Sistem module klasik Node.js yang memakai pemuatan sinkron `require()` serta ekspor `module.exports`. Masih dijumpai di library lama dan skrip konfigurasi, sedangkan standar modern JavaScript dan NestJS 12 memakai ECMAScript Modules (ESM) dengan jembatan `createRequire(import.meta.url)` bila perlu memuat file `.cjs`.
+
+- Lihat juga: [ESM dan CommonJS](#esm), [Module](#module), [package.json](#package-json)
+
 <a id="compact-source-file"></a>**Compact source file** — Fitur resmi Java 25 (JEP 512) yang membolehkan program satu file ditulis tanpa pembungkus `class` dan `package` serta memakai method `void main()` bersama `java.lang.IO`.
 
 - Lihat juga: [JDK](#jdk), [JShell](#jshell)
@@ -511,6 +519,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="cpu-io-bound"></a>**CPU-bound dan I/O-bound** — Pekerjaan CPU-bound menghabiskan waktunya untuk menghitung; pekerjaan I/O-bound menghabiskan waktunya untuk menunggu input atau output, seperti disk dan jaringan.
 
 - Lihat juga: [Asynchronous](#asynchronous), [Worker threads](#worker-threads), [Event loop](#event-loop), [F01: Satu thread JavaScript, banyak pekerjaan](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#satu-thread-javascript-banyak-pekerjaan)
+
+<a id="csproj"></a>**csproj** — Berkas manifest project .NET berformat XML SDK-style yang mendefinisikan `<TargetFramework>`, `<OutputType>`, referensi antar-project (`<ProjectReference>`), serta paket pihak ketiga (`<PackageReference>`). Konfigurasi bersama beberapa `.csproj` umumnya ditarik ke `Directory.Build.props`.
+
+- Lihat juga: [Solution (.slnx)](#solution-slnx), [Central Package Management](#central-package-management), [Build tool](#build-tool)
 
 <a id="cte"></a>**CTE** (Common Table Expression) — Hasil antara bernama yang ditulis dengan `WITH` agar query bertahap lebih mudah dibaca.
 
@@ -689,6 +701,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: container bawaan, registrasi di `builder.Services` (`IServiceCollection`); Spring Boot: IoC container (`ApplicationContext`) dengan bean; NestJS: provider `@Injectable()` yang didaftarkan di `@Module()`.
 - Lihat juga: [IoC](#ioc), [Lifetime](#lifetime), [Bean](#bean), [Provider](#provider)
+
+<a id="dependency-scope"></a>**Dependency scope** — Aturan di `pom.xml` Maven (seperti `compile`, `test`, `runtime`, dan `provided`) yang menentukan kapan sebuah library tersedia pada classpath kompilasi, saat menjalankan test, dan apakah ikut dikemas ke artefak aplikasi.
+
+- Lihat juga: [Maven](#maven), [pom.xml](#pom-xml), [Classpath](#classpath)
 
 <a id="deployment"></a>**Deployment** — Proses memasang versi aplikasi ke lingkungan target (staging, production). Di Kubernetes, `Deployment` juga nama object yang mengelola replika pod.
 
@@ -983,6 +999,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: generic host dan `IHostApplicationLifetime`; Spring Boot: property `server.shutdown` dan lifecycle `SmartLifecycle`; NestJS: `app.enableShutdownHooks()` dan hook `onApplicationShutdown`.
 - Lihat juga: [Probe](#probe), [Kubernetes](#kubernetes)
 
+<a id="gradle"></a>**Gradle** — Build tool JVM berbasis task graph dan cache inkremental yang konfigurasi build-nya ditulis secara ringkas memakai Groovy atau Kotlin DSL (`build.gradle.kts`). Banyak dipakai di ekosistem Android maupun sebagai alternatif Maven pada project Spring Boot.
+
+- Lihat juga: [Maven](#maven), [Build tool](#build-tool), [JAR](#jar)
+
 <a id="graphql"></a>**GraphQL** — Bahasa query untuk API di mana client menentukan sendiri field yang dibutuhkan dalam satu request, berdasarkan schema yang bertipe.
 
 - Di tiga framework: ASP.NET Core: Hot Chocolate; Spring Boot: Spring for GraphQL (`@QueryMapping`); NestJS: `@nestjs/graphql` (`@Resolver()`).
@@ -1257,6 +1277,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 ## J
 
+<a id="jar"></a>**JAR** (Java Archive) — Format arsip berbasis ZIP yang membungkus file hasil kompilasi `.class`, resource konfigurasi, dan metadata `META-INF/MANIFEST.MF`. Aplikasi Spring Boot produksi biasa dikemas sebagai executable uber-JAR (fat JAR) agar memuat seluruh dependency di satu berkas.
+
+- Lihat juga: [Classpath](#classpath), [Bytecode](#bytecode), [Maven](#maven)
+
 <a id="jdk"></a>**JDK** (Java Development Kit) — Paket lengkap pengembangan Java yang berisi runtime JVM, library kelas standar, compiler `javac`, `javap`, `jshell`, dan `jlink`.
 
 - Lihat juga: [JVM](#jvm), [JRE](#jre), [Bytecode](#bytecode)
@@ -1268,6 +1292,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="join"></a>**JOIN** — Operasi SQL yang menggabungkan baris dari dua tabel atau lebih berdasarkan kolom yang berelasi, misalnya `INNER JOIN` dan `LEFT JOIN`.
 
 - Lihat juga: [SQL](#sql), [Foreign key](#foreign-key)
+
+<a id="jpms"></a>**JPMS** (Java Platform Module System) — Sistem modularisasi tingkat bahasa dan runtime sejak Java 9 yang dideklarasikan lewat file `module-info.java` (`exports` dan `requires`) untuk menegakkan batas enkapsulasi paket kuat dan dependency eksplisit antar-modul.
+
+- Lihat juga: [Module](#module), [Classpath](#classpath), [Package](#package)
 
 <a id="jre"></a>**JRE** (Java Runtime Environment) — Lingkungan eksekusi yang berisi JVM dan library kelas standar Java tanpa alat pengembangan (`javac`); sejak Java 11 tidak lagi dirilis sebagai paket terpisah dan dapat dirangkai khusus memakai `jlink`.
 
@@ -1383,6 +1411,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Deferred execution](#deferred-execution), [Stream](#stream), [ORM](#orm)
 
+<a id="linter"></a>**Linter** — Alat analisis statis yang memeriksa source code untuk mendeteksi potensi bug logika, pemakaian API terlarang, variabel tidak terpakai, serta penyimpangan standar tim sebelum kode dijalankan atau digabungkan lewat CI (misalnya Roslyn analyzers di .NET atau ESLint / Biome di TypeScript).
+
+- Lihat juga: [Compiler](#compiler), [Build tool](#build-tool)
+
 <a id="list"></a>**List** — Struktur data urutan elemen yang mengizinkan duplikat, menjaga indeks posisi, dan dapat bertumbuh ukurannya secara dinamis sesuai kebutuhan.
 
 - Di tiga bahasa: C#: `List<T>` dan `IReadOnlyList<T>`; Java: `List<E>` dengan implementasi utama `ArrayList<E>` serta `List.of()`; TypeScript: `T[]` atau `readonly T[]`.
@@ -1452,6 +1484,14 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="mass-assignment"></a>**Mass assignment** — Celah keamanan ketika aplikasi menyalin semua field dari request langsung ke entity, sehingga penyerang bisa mengubah field yang seharusnya tidak boleh (misalnya `role` atau `balance`). Dicegah dengan DTO yang hanya berisi field yang diizinkan.
 
 - Lihat juga: [DTO](#dto), [OWASP](#owasp)
+
+<a id="maven"></a>**Maven** — Build tool dan pengelola dependency standar ekosistem Java dari Apache yang berjalan berdasarkan deklarasi XML pada `pom.xml`, koordinat `groupId:artifactId:version`, konvensi folder `src/main/java`, serta lifecycle terstandar (`compile`, `test`, `package`, `verify`).
+
+- Lihat juga: [pom.xml](#pom-xml), [Maven Wrapper](#maven-wrapper), [Dependency scope](#dependency-scope), [Gradle](#gradle)
+
+<a id="maven-wrapper"></a>**Maven Wrapper** — Skrip `mvnw` / `mvnw.cmd` beserta konfigurasi `.mvn/wrapper/maven-wrapper.properties` yang disimpan bersama source code repository agar setiap developer dan runner CI otomatis memakai versi Apache Maven yang persis sama tanpa instalasi global manual.
+
+- Lihat juga: [Maven](#maven), [Build tool](#build-tool)
 
 <a id="mcp"></a>**MCP** (Model Context Protocol) — Protokol terbuka untuk menghubungkan aplikasi LLM dengan tool dan sumber data eksternal secara standar. Aplikasi Anda bisa menjadi MCP server (menyediakan tool) atau MCP client (memakai tool).
 
@@ -1631,6 +1671,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Database](#database), [CAP theorem](#cap-theorem), [Redis](#redis)
 
+<a id="nuget"></a>**NuGet** — Package manager resmi ekosistem .NET yang mendistribusikan library terkompilasi berformat `.nupkg`, mengelola pemulihan paket lewat `dotnet restore`, serta mendukung penguncian versi terpusat via Central Package Management.
+
+- Lihat juga: [Package manager](#package-manager), [Central Package Management](#central-package-management), [csproj](#csproj)
+
 <a id="null"></a>**NULL** — Penanda nilai yang tidak diketahui atau belum ada di SQL, berbeda dari nol dan string kosong.
 
 - Lihat juga: [SQL](#sql), [Null safety](#null-safety), [F06: Model relasional dan ERD](../00-fondasi/F06-database-relasional-dan-sql/README.md#model-relasional-dan-erd)
@@ -1747,6 +1791,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Access modifier](#access-modifier), [Module](#module), [Namespace](#namespace)
 
+<a id="package-json"></a>**package.json** — Berkas manifest JSON utama pada setiap proyek Node.js dan TypeScript yang mendefinisikan nama paket, versi semver, `"type": "module"`, titik masuk `"exports"`, daftar `scripts`, serta `dependencies` dan `devDependencies`.
+
+- Lihat juga: [pnpm](#pnpm), [Lockfile](#lockfile), [Semantic versioning](#semantic-versioning)
+
 <a id="package-manager"></a>**Package manager** — Tool untuk mengunduh, memasang, dan memperbarui library beserta versinya.
 
 - Di tiga framework: ASP.NET Core: NuGet; Spring Boot: Maven (repository Maven Central); NestJS: pnpm (atau npm) dengan registry npm.
@@ -1815,6 +1863,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Shell](#shell), [Pipe](#pipe), [F02: Pipe: merangkai perintah](../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md#pipe-merangkai-perintah)
 
+<a id="pnpm"></a>**pnpm** — Package manager Node.js yang menyimpan setiap versi paket satu kali di content-addressable store global dan menyusun `node_modules` via hardlink serta symlink non-datar agar instalasi hemat disk, cepat, bebas dari phantom dependency, serta siap mengelola monorepo via `pnpm-workspace.yaml`.
+
+- Lihat juga: [package.json](#package-json), [Phantom dependency](#phantom-dependency), [Lockfile](#lockfile), [Monorepo](#monorepo)
+
 <a id="pod"></a>**Pod** — Unit terkecil yang di-deploy di Kubernetes, berisi satu atau beberapa container yang berbagi jaringan dan storage.
 
 - Lihat juga: [Kubernetes](#kubernetes), [Deployment](#deployment)
@@ -1827,6 +1879,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="polymorphism"></a>**Polymorphism** — Kemampuan memperlakukan object dari class berbeda lewat tipe yang sama (class induk atau interface), dan masing-masing menjalankan perilakunya sendiri.
 
 - Lihat juga: [Inheritance](#inheritance), [Interface](#interface), [OOP](#oop)
+
+<a id="pom-xml"></a>**pom.xml** — Berkas konfigurasi Project Object Model berformat XML yang menjadi pusat kendali build Maven: deklarasi koordinat GAV (`groupId`, `artifactId`, `version`), pewarisan `<parent>`, daftar `<modules>`, `<dependencies>`, serta konfigurasi `<plugins>`.
+
+- Lihat juga: [Maven](#maven), [Dependency scope](#dependency-scope), [Maven Wrapper](#maven-wrapper)
 
 <a id="port"></a>**Port** — Angka 16 bit yang membedakan program atau layanan di satu alamat IP.
 
@@ -2272,6 +2328,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="solid"></a>**SOLID** — Lima prinsip desain berorientasi objek: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, dan Dependency Inversion.
 
 - Lihat juga: [Design pattern](#design-pattern), [Dependency injection](#dependency-injection), [DRY](#dry)
+
+<a id="solution-slnx"></a>**Solution (.slnx)** — Berkas solusi XML modern yang diperkenalkan sejak .NET 9–10 untuk menggantikan format `.sln` lawas berbasis GUID, berisi pengelompokan folder virtual serta daftar jalur relatif ke tiap project `.csproj` dalam satu workspace.
+
+- Lihat juga: [csproj](#csproj), [Central Package Management](#central-package-management), [Build tool](#build-tool)
 
 <a id="source-of-truth"></a>**Source of truth** — Tempat penyimpanan yang dianggap benar bila salinan datanya berbeda-beda.
 

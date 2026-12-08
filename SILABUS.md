@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 14 | 40 |
-| 02 · Track Spring Boot | 54 | 0 | 14 | 40 |
-| 03 · Track NestJS | 54 | 0 | 14 | 40 |
+| 01 · Track ASP.NET Core | 54 | 0 | 15 | 39 |
+| 02 · Track Spring Boot | 54 | 0 | 15 | 39 |
+| 03 · Track NestJS | 54 | 0 | 15 | 39 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 43 | 135 |
+| **Total** | 188 | 10 | 46 | 132 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -91,7 +91,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Type, property, relational, dan list pattern · Switch expression · Collection expression dan required member · Extension members (C# 14) · Raw string literal · Sorotan fitur C# terbaru
 - **[13 · Asynchronous & concurrency](01-aspnet-core/bagian-1-bahasa-csharp/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Draft
   - Thread dan thread pool · Task/Task<T>, async/await · CancellationToken, Task.WhenAll/WhenAny · Deadlock dan ConfigureAwait · Thread safety: lock, Interlocked, concurrent collections · Channel<T> dan IAsyncEnumerable<T>
-- **[14 · Package, build tool & struktur project](01-aspnet-core/bagian-1-bahasa-csharp/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Belum ditulis
+- **[14 · Package, build tool & struktur project](01-aspnet-core/bagian-1-bahasa-csharp/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Draft
   - Solution (.slnx) dan project (.csproj), project reference · NuGet dan versioning · Central Package Management (Directory.Packages.props) dan Directory.Build.props · Konfigurasi build (Debug/Release) dan dotnet publish · Konvensi struktur folder (src/, tests/)
 - **[15 · Unit testing & TDD dasar](01-aspnet-core/bagian-1-bahasa-csharp/15-unit-testing-dan-tdd-dasar/README.md)** · 4 jam · Belum ditulis
   - Kenapa testing dan piramida test · xUnit: [Fact] dan [Theory] · Pola Arrange-Act-Assert · Test double (stub, mock, fake) dengan NSubstitute · Siklus TDD red-green-refactor · Code coverage
@@ -234,7 +234,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Pattern matching instanceof · Record pattern · Pattern matching for switch dengan sealed hierarchy (data-oriented programming) · Unnamed variable _ · Primitive pattern (preview) · Sorotan fitur Java 21–25
 - **[13 · Asynchronous & concurrency](02-spring-boot/bagian-1-bahasa-java/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Draft
   - Thread dan Runnable · ExecutorService, Future, CompletableFuture · Virtual threads (Project Loom) dan pinning · Sinkronisasi: synchronized, ReentrantLock, atomic, concurrent collections · Structured concurrency (preview) dan scoped values
-- **[14 · Package, build tool & struktur project](02-spring-boot/bagian-1-bahasa-java/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Belum ditulis
+- **[14 · Package, build tool & struktur project](02-spring-boot/bagian-1-bahasa-java/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Draft
   - Maven: pom.xml, koordinat, dependency scope · Lifecycle dan plugin, multi-module, Maven Wrapper · Gradle (Kotlin DSL) sebagai pembanding · JAR, classpath, pengantar module system (JPMS) · Konvensi src/main/java
 - **[15 · Unit testing & TDD dasar](02-spring-boot/bagian-1-bahasa-java/15-unit-testing-dan-tdd-dasar/README.md)** · 4 jam · Belum ditulis
   - Kenapa testing dan piramida test · JUnit Jupiter: @Test dan @ParameterizedTest · Pola Arrange-Act-Assert dan AssertJ · Mockito · Siklus TDD red-green-refactor · Code coverage (JaCoCo)
@@ -377,7 +377,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Discriminated union dan exhaustive check dengan never · Type guard dan assertion function · satisfies · Template literal type · Decorator: experimental vs standar TC39 (fondasi NestJS)
 - **[13 · Asynchronous & concurrency](03-nestjs/bagian-1-bahasa-typescript/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Draft
   - Single-threaded dan event loop: call stack, task queue, microtask · Callback dan callback hell · Promise: then, all, allSettled, race · async/await dan error handling · AbortController · Worker threads untuk beban CPU-bound
-- **[14 · Package, build tool & struktur project](03-nestjs/bagian-1-bahasa-typescript/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Belum ditulis
+- **[14 · Package, build tool & struktur project](03-nestjs/bagian-1-bahasa-typescript/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Draft
   - package.json, scripts, semver, lockfile · npm vs pnpm · ESM vs CommonJS · tsconfig.json: target, module, strict · Linting dan formatting · Struktur folder dan pengantar pnpm workspace
 - **[15 · Unit testing & TDD dasar](03-nestjs/bagian-1-bahasa-typescript/15-unit-testing-dan-tdd-dasar/README.md)** · 4 jam · Belum ditulis
   - Kenapa testing dan piramida test · Vitest: describe, it, expect · Pola Arrange-Act-Assert · Mocking (vi.fn, vi.mock) · Siklus TDD red-green-refactor · Code coverage

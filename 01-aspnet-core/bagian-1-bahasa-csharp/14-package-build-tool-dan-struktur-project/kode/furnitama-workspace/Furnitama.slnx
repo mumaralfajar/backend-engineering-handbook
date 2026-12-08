@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Furnitama.Aplikasi/Furnitama.Aplikasi.csproj" />
+    <Project Path="src/Furnitama.Cli/Furnitama.Cli.csproj" />
+    <Project Path="src/Furnitama.Domain/Furnitama.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Furnitama.UnitCheck/Furnitama.UnitCheck.csproj" />
+  </Folder>
+</Solution>

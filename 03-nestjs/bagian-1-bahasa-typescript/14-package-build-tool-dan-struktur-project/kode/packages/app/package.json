@@ -1,0 +1,14 @@
+{
+  "name": "@rekaan/app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@rekaan/domain": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"./test/*.test.ts\""
+  }
+}
