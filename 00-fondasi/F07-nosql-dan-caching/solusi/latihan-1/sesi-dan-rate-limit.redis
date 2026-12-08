@@ -1,0 +1,37 @@
+# File: sesi-dan-rate-limit.redis
+FLUSHDB
+
+# 1. Sesi login sebagai hash dengan umur 30 menit (MULTI membuat keduanya satu paket).
+MULTI
+HSET session:abc123 userId u-17 name "Siti" role staff
+EXPIRE session:abc123 1800
+EXEC
+HGET session:abc123 name
+TTL session:abc123
+
+# 2. Rate limit: maksimal 5 request per 60 detik per pengguna.
+#    Enam kali "request". Request kedua mengulang paket yang sama untuk membuktikan
+#    bahwa EXPIRE ... NX tidak memperpanjang umur counter.
+MULTI
+INCR ratelimit:u-17
+EXPIRE ratelimit:u-17 60 NX
+EXEC
+MULTI
+INCR ratelimit:u-17
+EXPIRE ratelimit:u-17 60 NX
+EXEC
+# Request ke-3 sampai ke-6 disingkat: hanya INCR-nya.
+INCR ratelimit:u-17
+INCR ratelimit:u-17
+INCR ratelimit:u-17
+INCR ratelimit:u-17
+TTL ratelimit:u-17
+
+# 3. Papan peringkat penjualan, tiga teratas.
+ZADD sales:2026-12 7 KB-01 19 MS-02 4 MN-03 11 HS-04
+ZINCRBY sales:2026-12 20 MN-03
+ZRANGE sales:2026-12 0 2 REV WITHSCORES
+
+# 4. Logout.
+DEL session:abc123
+EXISTS session:abc123

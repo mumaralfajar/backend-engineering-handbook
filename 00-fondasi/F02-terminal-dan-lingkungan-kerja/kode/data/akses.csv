@@ -1,0 +1,13 @@
+waktu,method,path,status,durasi_ms
+2026-12-01T01:00:05Z,GET,/api/health,200,4
+2026-12-01T01:00:09Z,GET,/api/booking,200,120
+2026-12-01T01:00:14Z,POST,/api/booking,201,210
+2026-12-01T01:00:20Z,GET,/api/pelanggan,200,80
+2026-12-01T01:00:31Z,GET,/api/laporan,500,1900
+2026-12-01T01:00:42Z,POST,/api/booking,500,950
+2026-12-01T01:00:55Z,GET,/api/booking,200,100
+2026-12-01T01:01:03Z,GET,/api/pelanggan,404,20
+2026-12-01T01:01:11Z,GET,/api/laporan,503,2100
+2026-12-01T01:01:19Z,GET,/api/health,200,6
+2026-12-01T01:01:27Z,GET,/api/booking,200,140
+2026-12-01T01:01:38Z,GET,/api/laporan,200,1700

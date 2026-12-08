@@ -1,0 +1,44 @@
+# ── Umum ────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.env
+.env.*
+!.env.example
+
+# ── IDE ─────────────────────────────────
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.iml
+*.suo
+*.user
+*.swp
+
+# ── .NET ────────────────────────────────
+bin/
+obj/
+TestResults/
+*.nupkg
+artifacts/
+
+# ── Java ────────────────────────────────
+target/
+build/
+.gradle/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+hs_err_pid*
+
+# ── Node.js / TypeScript ────────────────
+node_modules/
+dist/
+coverage/
+.pnpm-store/
+*.tsbuildinfo
+
+# ── Infra lokal ─────────────────────────
+infra/data/

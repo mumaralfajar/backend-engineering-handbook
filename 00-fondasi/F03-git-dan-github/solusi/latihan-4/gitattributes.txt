@@ -1,0 +1,4 @@
+# Script untuk Linux wajib LF; script Windows tetap CRLF
+* text=auto eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf

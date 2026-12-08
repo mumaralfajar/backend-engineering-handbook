@@ -1,0 +1,14 @@
+{
+  "name": "belajar-internet-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "http": "node server-http.mjs",
+    "sertifikat": "node buat-sertifikat.mjs",
+    "https": "node server-https.mjs",
+    "proxy": "node proxy.mjs",
+    "test": "node --test \"test/*.test.mjs\""
+  }
+}

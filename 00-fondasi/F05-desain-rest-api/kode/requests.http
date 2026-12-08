@@ -1,0 +1,41 @@
+# File: requests.http
+# Jalankan server dulu (npm start), lalu klik "Send Request" (extension REST Client).
+@base = http://localhost:3000/v1
+
+### 1. Daftar produk dengan filter, sort, dan pagination
+GET {{base}}/products?maxPrice=30000&sort=priceIdr,-name&limit=2
+
+### 2. Ambil satu produk (catat header ETag)
+# @name produk
+GET {{base}}/products/prd-001
+
+### 3. Conditional GET: harapkan 304
+GET {{base}}/products/prd-001
+If-None-Match: {{produk.response.headers.etag}}
+
+### 4. Ubah harga dengan If-Match: 200 pertama kali, 412 bila diulang
+PATCH {{base}}/products/prd-001
+Content-Type: application/merge-patch+json
+If-Match: {{produk.response.headers.etag}}
+
+{ "priceIdr": 70000 }
+
+### 5. Buat pesanan: kirim dua kali, yang kedua diputar ulang
+POST {{base}}/orders
+Content-Type: application/json
+Idempotency-Key: pesanan-contoh-001
+
+{
+  "customerName": "Budi Santoso",
+  "items": [{ "productId": "prd-001", "quantity": 2 }]
+}
+
+### 6. Daftar pesanan, halaman pertama
+# @name halaman1
+GET {{base}}/orders?limit=2
+
+### 7. Halaman berikutnya (jalankan nomor 6 dulu)
+GET {{base}}/orders?limit=2&after={{halaman1.response.body.$.page.nextCursor}}
+
+### 8. Contoh error: sort tidak dikenal
+GET {{base}}/products?sort=secret

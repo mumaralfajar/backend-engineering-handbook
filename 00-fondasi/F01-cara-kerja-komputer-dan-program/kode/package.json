@@ -1,0 +1,12 @@
+{
+  "name": "belajar-cara-kerja-komputer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "test": "node --test"
+  }
+}

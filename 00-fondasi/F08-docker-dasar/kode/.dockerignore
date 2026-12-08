@@ -1,0 +1,4 @@
+# File: kode/.dockerignore
+# Kirim hanya yang dibutuhkan Dockerfile ke build context.
+*
+!app/

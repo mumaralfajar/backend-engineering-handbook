@@ -1,0 +1,32 @@
+# File: kode/compose.yaml
+name: belajar-f08
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-alpine:3.24.4}
+    environment:
+      SAPAAN: ${SAPAAN:-Halo dari Compose}
+    ports:
+      # Hanya bisa diakses dari komputer ini.
+      - "127.0.0.1:${WEB_PORT:-8088}:8080"
+    volumes:
+      - web-data:/data
+
+  pemantau:
+    image: ${BASE_IMAGE:-alpine:3.24.4}
+    # init menambahkan proses kecil sebagai PID 1 yang meneruskan signal.
+    init: true
+    # "web" adalah nama service, diterjemahkan oleh DNS internal Docker.
+    command:
+      - /bin/sh
+      - -c
+      - while true; do echo "web $$(wget -q -O - http://web:8080/health)"; sleep 5; done
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  web-data:

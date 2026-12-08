@@ -1,0 +1,14 @@
+{
+  "name": "belajar-desain-rest-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test",
+    "demo:pagination": "node demo/pagination-drift.mjs"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "belajar-nosql-caching",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=26" },
+  "scripts": {
+    "demo": "node demo.mjs",
+    "test": "node --test"
+  }
+}

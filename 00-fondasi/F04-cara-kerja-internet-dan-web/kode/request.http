@@ -1,0 +1,31 @@
+# File: kode/request.http
+# Jalankan server-http.mjs dulu, lalu klik "Send Request" (extension REST Client di VS Code).
+@asal = http://localhost:3000
+
+### Lihat apa yang diterima server
+GET {{asal}}/cermin
+Accept: application/json
+
+### Daftar jadwal
+GET {{asal}}/jadwal
+
+### Tambah jadwal
+POST {{asal}}/jadwal
+Content-Type: application/json
+
+{
+  "pelanggan": "Siti Aminah",
+  "jam": "10:30"
+}
+
+### Masuk (server membalas Set-Cookie)
+POST {{asal}}/masuk
+Content-Type: application/json
+
+{ "nama": "Siti Aminah" }
+
+### Profil (REST Client menyimpan cookie secara default)
+GET {{asal}}/profil
+
+### Katalog yang boleh di-cache
+GET {{asal}}/katalog

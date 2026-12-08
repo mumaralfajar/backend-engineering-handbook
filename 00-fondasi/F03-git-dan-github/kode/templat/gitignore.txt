@@ -1,0 +1,15 @@
+# File lokal yang berisi secret
+.env
+.env.*
+!.env.example
+
+# Hasil build dan dependency yang bisa dibuat ulang
+bin/
+obj/
+target/
+node_modules/
+dist/
+
+# Log dan file sementara
+*.log
+*.tmp

@@ -1,0 +1,14 @@
+{
+  "name": "belajar-keamanan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.7.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "demo": "node src/demo.js",
+    "tls": "node src/tls-info.js"
+  }
+}

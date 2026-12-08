@@ -1,0 +1,8 @@
+# File: solusi/latihan-3/Dockerfile.lambat
+ARG BASE_IMAGE=alpine:3.24.4
+FROM ${BASE_IMAGE}
+WORKDIR /app
+COPY . .
+# Pura-pura memasang dependency: lambat, dan hanya bergantung pada daftar-alat.txt.
+RUN sleep 5 && wc -l < daftar-alat.txt > jumlah-alat.txt
+CMD ["sh", "app.sh"]

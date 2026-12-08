@@ -1,0 +1,33 @@
+# File: redis/dasar.redis
+# Baris yang diawali # disaring sebelum dikirim ke redis-cli (lihat README).
+FLUSHDB
+SET product:KB-01:name "Keyboard"
+GET product:KB-01:name
+INCR product:KB-01:views
+INCR product:KB-01:views
+HSET product:KB-01 name "Keyboard" priceIdr 250000 stock 12
+HGET product:KB-01 priceIdr
+HINCRBY product:KB-01 stock -1
+HGETALL product:KB-01
+RPUSH queue:email order-1001 order-1002
+LPOP queue:email
+LRANGE queue:email 0 -1
+SADD product:KB-01:tags elektronik promo elektronik
+SCARD product:KB-01:tags
+SISMEMBER product:KB-01:tags promo
+ZADD bestseller 5 KB-01 12 MS-02 8 MN-03
+ZINCRBY bestseller 10 KB-01
+ZRANGE bestseller 0 1 REV WITHSCORES
+SET otp:budi 481516 EX 300
+TTL otp:budi
+TTL product:KB-01:name
+TTL tidak:ada
+SET otp:budi 234200
+TTL otp:budi
+EXPIRE otp:budi 300
+SET otp:budi 108000 KEEPTTL
+TTL otp:budi
+GET product:KB-01
+TYPE product:KB-01
+SCAN 0 MATCH product:* COUNT 100
+CONFIG GET maxmemory maxmemory-policy

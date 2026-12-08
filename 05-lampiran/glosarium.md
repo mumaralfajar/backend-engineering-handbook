@@ -1,0 +1,2205 @@
+<!-- status:draft -->
+# Glosarium istilah
+
+> Glosarium awal (Fase 0) · Diperbarui setiap kali sebuah modul memperkenalkan istilah baru
+
+← [Lampiran](README.md) · [Silabus](../SILABUS.md)
+
+## Cara memakai glosarium ini
+
+Glosarium ini adalah kamus bersama untuk seluruh materi: fondasi, ketiga track, capstone, dan modul perbandingan. Definisinya sengaja dibuat singkat. Penjelasan lengkap, contoh kode, dan trade-off ada di modul yang membahasnya.
+
+- **Cari berdasarkan huruf awal.** Pakai [daftar huruf](#daftar-huruf) di bawah, atau `Ctrl+F` di browser dan preview Markdown VS Code.
+- **Singkatan diurutkan menurut bentuk yang paling sering diucapkan.** Contoh: DTO ada di huruf D (bukan "Data Transfer Object"), JWT ada di huruf J. Bentuk panjangnya ditulis di dalam kurung.
+- **Baris "Di tiga framework"** memberi padanan konkret di ASP.NET Core, Spring Boot, dan NestJS. Padanan ini adalah titik awal untuk mencari di dokumentasi resmi, bukan klaim bahwa ketiganya bekerja persis sama. Kalau salah satu framework tidak punya padanan bawaan, hal itu disebutkan. Untuk konsep tingkat bahasa (misalnya record, lambda, atau Promise), barisnya diberi label "Di tiga bahasa" dan berisi padanan di C#, Java, dan TypeScript (atau runtime .NET, Java, dan Node.js).
+- **Baris "Lihat juga"** menautkan istilah yang saling berkaitan. Mengikuti tautan ini adalah cara yang baik untuk membangun peta konsep.
+- **Istilah domain dan regulasi Indonesia** (NIK, NPWP, QRIS, SNAP BI, dan sebagainya) dikumpulkan dalam satu tabel di [bagian akhir](#istilah-domain-dan-regulasi-indonesia), lengkap dengan saran penamaannya di kode.
+
+> [!NOTE]
+> Glosarium ini akan terus bertambah. Sesuai [panduan penulisan](../PANDUAN-PENULISAN.md) bagian 2.5, setiap istilah penting yang pertama kali muncul di sebuah modul harus didefinisikan di modul tersebut dan ditambahkan ke sini.
+
+### Ringkasan aturan istilah
+
+Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md#2-bahasa-dan-istilah). Intinya:
+
+1. **Patokan:** kalau developer Indonesia mengucapkannya dalam bahasa Inggris saat daily standup, tulis dalam bahasa Inggris. Karena itu glosarium ini memakai "middleware", "query", dan "cache", bukan terjemahannya.
+2. **Tanpa terjemahan paksa:** tulis interface (bukan antarmuka), library (bukan pustaka), query (bukan kueri), database (bukan basis data), exception (bukan pengecualian).
+3. **Imbuhan Indonesia + istilah Inggris dipisah tanda hubung:** di-deploy, di-cache, di-inject, meng-commit.
+4. **Tanpa jamak Inggris:** "beberapa endpoint", bukan "beberapa endpoints".
+5. **Backtick untuk kode:** identifier, nama file, perintah, dan nilai konfigurasi ditulis seperti `DbContext` atau `@Transactional`. Nama produk tidak memakai backtick dan ditulis sesuai ejaan resminya: ASP.NET Core, Spring Boot, NestJS, PostgreSQL, Kubernetes.
+6. **Istilah domain Indonesia** yang sudah alami (angsuran, faktur pajak, stok opname, tutup buku) tetap dalam bahasa Indonesia di teks. Di kode, identifier memakai bahasa Inggris, kecuali istilah resmi seperti `Nik`, `Npwp`, `Nitku`, dan `Qris` yang dipakai apa adanya.
+
+## Daftar huruf
+
+[0–9](#0-9) · [A](#a) · [B](#b) · [C](#c) · [D](#d) · [E](#e) · [F](#f) · [G](#g) · [H](#h) · [I](#i) · [J](#j) · [K](#k) · [L](#l) · [M](#m) · [N](#n) · [O](#o) · [P](#p) · [Q](#q) · [R](#r) · [S](#s) · [T](#t) · [U](#u) · [V](#v) · [W](#w) · [X](#x) · [Y](#y) · [Z](#z) · [Istilah domain dan regulasi Indonesia](#istilah-domain-dan-regulasi-indonesia)
+
+---
+
+<a id="0-9"></a>
+
+## 0–9
+
+<a id="twelve-factor-app"></a>**12-factor app** (twelve-factor app) — Kumpulan dua belas prinsip untuk membangun aplikasi yang mudah di-deploy dan di-scale, misalnya konfigurasi disimpan di environment variable, proses bersifat stateless, dan log diperlakukan sebagai aliran event. Prinsip ini menjadi acuan umum aplikasi cloud-native.
+
+- Lihat juga: [Konfigurasi](#configuration), [Environment variable](#environment-variable), [Stateless](#stateless)
+
+---
+
+## A
+
+<a id="abac"></a>**ABAC** (Attribute-Based Access Control) — Model otorisasi yang memutuskan akses berdasarkan atribut pengguna, resource, dan konteks, misalnya "staf boleh mengubah booking hanya di tenant-nya sendiri dan hanya sebelum jam mulai". Lebih fleksibel daripada RBAC, tetapi aturannya lebih sulit diaudit.
+
+- Di tiga framework: ASP.NET Core: policy-based authorization dengan `IAuthorizationHandler`; Spring Boot: `@PreAuthorize` dengan ekspresi SpEL atau `PermissionEvaluator`; NestJS: guard ditambah library CASL.
+- Lihat juga: [RBAC](#rbac), [Authorization](#authorization), [Policy](#policy)
+
+<a id="abstract-class"></a>**Abstract class** — Class yang tidak bisa dibuat object-nya secara langsung dan dipakai sebagai dasar bagi class turunan. Abstract class boleh berisi method yang sudah punya implementasi dan method abstrak yang wajib diimplementasikan oleh turunannya.
+
+- Lihat juga: [Inheritance](#inheritance), [Interface](#interface), [Polymorphism](#polymorphism)
+
+<a id="access-modifier"></a>**Access modifier** — Kata kunci yang mengatur dari mana sebuah class atau member boleh diakses, misalnya `public`, `private`, dan `protected`. C# juga punya `internal`, Java punya akses package-private (tanpa kata kunci), dan TypeScript punya `#private` untuk private sungguhan di runtime.
+
+- Lihat juga: [Encapsulation](#encapsulation)
+
+<a id="access-token"></a>**Access token** — Token berumur pendek yang dikirim client di setiap request (biasanya di header `Authorization: Bearer ...`) sebagai bukti bahwa ia sudah terautentikasi. Kalau bocor, dampaknya terbatas karena cepat kedaluwarsa.
+
+- Lihat juga: [Refresh token](#refresh-token), [JWT](#jwt), [OAuth 2.0](#oauth-2-0)
+
+<a id="acid"></a>**ACID** (Atomicity, Consistency, Isolation, Durability) — Empat jaminan transaksi database: semua langkah berhasil atau semua dibatalkan (atomicity), data tetap memenuhi aturan (consistency), transaksi yang berjalan bersamaan tidak saling mengacaukan (isolation), dan data yang sudah di-commit tidak hilang (durability).
+
+- Lihat juga: [Transaksi](#transaksi), [Isolation level](#isolation-level)
+
+<a id="ack"></a>**Ack** (acknowledgement) — Tanda dari consumer kepada broker bahwa message sudah selesai diproses.
+
+- Lihat juga: [Consumer](#consumer), [At-least-once delivery](#at-least-once), [Message broker](#message-broker), [F10: Async: menitipkan message](../00-fondasi/F10-peta-arsitektur-backend/README.md#async-menitipkan-message)
+
+<a id="adr"></a>**ADR** (Architecture Decision Record) — Dokumen pendek berisi konteks, pilihan yang dipertimbangkan, keputusan arsitektur, dan konsekuensinya.
+
+- Lihat juga: [Monolith](#monolith), [Microservices](#microservices), [F10: Monolith, modular monolith, dan microservices](../00-fondasi/F10-peta-arsitektur-backend/README.md#monolith-modular-monolith-dan-microservices)
+
+<a id="aggregate"></a>**Aggregate** — Dalam DDD, sekelompok entity dan value object yang diperlakukan sebagai satu kesatuan untuk perubahan data, dengan satu entity sebagai pintu masuk (aggregate root). Aggregate menjaga invariant bisnis, misalnya `Account` memastikan saldo tidak pernah negatif.
+
+- Lihat juga: [DDD](#ddd), [Entity](#entity), [Invariant](#invariant), [Value object](#value-object)
+
+<a id="allowlist"></a>**Allowlist** — Daftar eksplisit nilai yang diizinkan; nilai di luar daftar ditolak.
+
+- Lihat juga: [Validation](#validation), [Mass assignment](#mass-assignment), [F05: Filtering dan sorting](../00-fondasi/F05-desain-rest-api/README.md#filtering-dan-sorting)
+
+<a id="anemic-domain-model"></a>**Anemic domain model** — Model domain yang class-nya hanya berisi data (getter/setter) tanpa perilaku, sementara semua logika bisnis berada di service. Pendekatan ini sederhana, tetapi aturan bisnis mudah tersebar dan dilanggar. Lawannya adalah rich domain model.
+
+- Lihat juga: [DDD](#ddd), [Aggregate](#aggregate)
+
+<a id="annotation"></a>**Annotation** — Metadata yang ditempel pada class, method, atau field di Java dengan sintaks `@Nama`, misalnya `@RestController` atau `@Transactional`. Spring membaca annotation ini untuk menentukan perilaku. Padanannya di C# disebut attribute (`[ApiController]`) dan di TypeScript disebut decorator.
+
+- Lihat juga: [Attribute](#attribute), [Decorator](#decorator)
+
+<a id="anti-corruption-layer"></a>**Anti-corruption layer** (ACL) — Lapisan penerjemah antara sistem Anda dan sistem lain (sering sistem legacy atau pihak ketiga) agar model data dan istilah sistem luar tidak "mencemari" model domain Anda. Pola ini berasal dari DDD.
+
+- Lihat juga: [Bounded context](#bounded-context), [Strangler fig](#strangler-fig), [Legacy system](#legacy-system)
+
+<a id="api"></a>**API** (Application Programming Interface) — Kontrak yang menentukan bagaimana sebuah program bisa dipakai oleh program lain. Di materi ini, "API" paling sering berarti web API: kumpulan endpoint HTTP yang dipanggil oleh frontend, aplikasi mobile, atau sistem lain.
+
+- Lihat juga: [REST](#rest), [Endpoint](#endpoint), [OpenAPI](#openapi)
+
+<a id="api-gateway"></a>**API gateway** — Server yang menjadi pintu masuk tunggal ke banyak service di belakangnya. Gateway menangani routing, autentikasi, rate limiting, dan agregasi request, sehingga client tidak perlu mengenal setiap service.
+
+- Di tiga framework: ASP.NET Core: YARP; Spring Boot: Spring Cloud Gateway; NestJS: tidak ada gateway bawaan, biasanya aplikasi Nest ringan sebagai gateway atau produk terpisah.
+- Lihat juga: [Reverse proxy](#reverse-proxy), [Microservices](#microservices)
+
+<a id="api-versioning"></a>**API versioning** — Cara mengelola perubahan API tanpa merusak client lama, misalnya lewat URI (`/v1/orders`), header, atau media type. Versi baru dibuat saat ada perubahan yang tidak kompatibel (breaking change).
+
+- Di tiga framework: ASP.NET Core: library Asp.Versioning; Spring Boot: dukungan versioning bawaan Spring Framework 7 (atribut `version` pada request mapping); NestJS: `app.enableVersioning()`.
+- Lihat juga: [REST](#rest), [Backward compatibility](#backward-compatibility)
+
+<a id="argon2id"></a>**Argon2id** — Algoritma hashing password yang memory-hard (sengaja butuh banyak memory), anjuran utama OWASP.
+
+- Lihat juga: [Hashing](#hashing), [Salt](#salt), [F09: Password: hashing yang sengaja lambat](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#password-hashing-yang-sengaja-lambat)
+
+<a id="aspire"></a>**Aspire** — Stack dari Microsoft untuk mengorkestrasi aplikasi terdistribusi .NET saat development dan deployment: satu project AppHost mendeskripsikan service, database, dan broker, lalu menjalankannya beserta dashboard telemetry. Di materi ini dipakai di track ASP.NET Core.
+
+- Lihat juga: [Observability](#observability), [Service discovery](#service-discovery), [Docker Compose](#docker-compose)
+
+<a id="async-await"></a>**async/await** — Sintaks untuk menulis kode asynchronous seolah-olah berurutan. `await` "menunggu" hasil operasi tanpa memblokir thread, sehingga thread bisa melayani pekerjaan lain sementara I/O berjalan.
+
+- Di tiga framework: ASP.NET Core: `Task`/`Task<T>` dengan `async`/`await`; Spring Boot: Java tidak punya `async`/`await`, pendekatannya `CompletableFuture` atau virtual threads; NestJS: `Promise` dengan `async`/`await`.
+- Lihat juga: [Asynchronous](#asynchronous), [Promise](#promise), [Virtual threads](#virtual-threads), [Event loop](#event-loop)
+
+<a id="asynchronous"></a>**Asynchronous** — Gaya eksekusi di mana program memulai sebuah operasi (misalnya query database atau panggilan HTTP) lalu melanjutkan pekerjaan lain tanpa menunggu operasi itu selesai. Penting untuk backend karena sebagian besar waktu request habis untuk menunggu I/O.
+
+- Lihat juga: [async/await](#async-await), [Concurrency](#concurrency), [Thread](#thread)
+
+<a id="at-least-once"></a>**At-least-once delivery** — Jaminan bahwa message dikirim minimal satu kali, sehingga consumer bisa menerimanya lebih dari sekali.
+
+- Lihat juga: [Ack](#ack), [Idempotent consumer](#idempotent-consumer), [Exactly-once semantics](#exactly-once), [F10: Async: menitipkan message](../00-fondasi/F10-peta-arsitektur-backend/README.md#async-menitipkan-message)
+
+<a id="attribute"></a>**Attribute** — Metadata di C# yang ditulis dalam kurung siku, misalnya `[HttpGet]`, `[Authorize]`, atau `[Required]`. Framework membaca attribute untuk menentukan perilaku, mirip annotation di Java dan decorator di TypeScript.
+
+- Lihat juga: [Annotation](#annotation), [Decorator](#decorator)
+
+<a id="audit-trail"></a>**Audit trail** — Catatan kronologis yang tidak bisa diubah tentang siapa melakukan apa, kapan, dan terhadap data apa. Wajib di sistem keuangan dan sistem yang mengolah data pribadi.
+
+- Di tiga framework: ASP.NET Core: EF Core interceptor atau override `SaveChanges`; Spring Boot: Spring Data Auditing (`@CreatedBy`, `@LastModifiedDate`) dan Hibernate Envers; NestJS: interceptor atau Prisma Client extension.
+- Lihat juga: [Logging](#logging), [Event sourcing](#event-sourcing)
+
+<a id="authenticated-encryption"></a>**Authenticated encryption** — Encryption yang juga mendeteksi perubahan pada ciphertext, misalnya AES-GCM. Nilai acak sekali pakainya (IV) tidak boleh berulang untuk key yang sama.
+
+- Lihat juga: [Encryption](#encryption), [HMAC](#hmac), [F09: Encryption simetris: satu key](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#encryption-simetris-satu-key)
+
+<a id="authentication"></a>**Authentication** (autentikasi, authn) — Proses membuktikan identitas: "Anda siapa?". Contohnya login dengan password, token, atau sertifikat. Berbeda dengan authorization yang menjawab "Anda boleh melakukan apa?".
+
+- Di tiga framework: ASP.NET Core: `AddAuthentication()` dengan handler seperti JWT bearer, plus ASP.NET Core Identity; Spring Boot: Spring Security (`SecurityFilterChain`, `AuthenticationManager`); NestJS: Passport strategy dan guard.
+- Lihat juga: [Authorization](#authorization), [JWT](#jwt), [OIDC](#oidc), [MFA](#mfa)
+
+<a id="authorization"></a>**Authorization** (otorisasi, authz) — Proses menentukan apa yang boleh dilakukan oleh identitas yang sudah terautentikasi. Bisa berbasis role, claim, policy, atau atribut resource.
+
+- Di tiga framework: ASP.NET Core: `[Authorize]`, policy, dan `IAuthorizationHandler`; Spring Boot: `authorizeHttpRequests` dan method security `@PreAuthorize`; NestJS: guard dengan metadata (misalnya decorator `@Roles()` buatan sendiri) dan CASL.
+- Lihat juga: [Authentication](#authentication), [RBAC](#rbac), [ABAC](#abac), [Claim](#claim)
+
+<a id="auto-configuration"></a>**Auto-configuration** — Fitur Spring Boot yang otomatis membuat dan mengonfigurasi bean berdasarkan library yang ada di classpath dan property yang Anda set. Misalnya, menambahkan driver PostgreSQL dan Spring Data JPA membuat `DataSource` siap pakai tanpa kode konfigurasi.
+
+- Lihat juga: [Starter](#starter), [Bean](#bean)
+
+<a id="autoboxing"></a>**Autoboxing** — Konversi otomatis di Java dari tipe primitif ke wrapper class-nya (misalnya `int` ke `Integer`) dan sebaliknya (unboxing). Praktis, tetapi bisa menimbulkan `NullPointerException` saat meng-unbox nilai `null`.
+
+- Lihat juga: [Value type dan reference type](#value-type), [Null safety](#null-safety)
+
+<a id="availability"></a>**Availability** (ketersediaan) — Persentase waktu sebuah layanan bisa dipakai.
+
+- Lihat juga: [CIA triad](#cia-triad), [Single point of failure](#single-point-of-failure), [SLI dan SLO](#sli-slo), [F10: Sync: bertanya lalu menunggu](../00-fondasi/F10-peta-arsitektur-backend/README.md#sync-bertanya-lalu-menunggu)
+
+---
+
+## B
+
+<a id="background-job"></a>**Background job** — Pekerjaan yang dijalankan di luar siklus request-response, misalnya mengirim email, menghitung bunga harian, atau membuat laporan. Tujuannya agar response tetap cepat dan pekerjaan berat bisa di-retry.
+
+- Di tiga framework: ASP.NET Core: `BackgroundService`, Hangfire, Quartz.NET; Spring Boot: `@Scheduled`, `@Async`, Spring Batch; NestJS: `@nestjs/schedule` dan BullMQ.
+- Lihat juga: [Scheduler](#scheduler), [Queue](#queue), [Worker](#worker), [Cron expression](#cron-expression)
+
+<a id="backing-service"></a>**Backing service** — Layanan pendukung yang diakses aplikasi lewat jaringan, misalnya database, cache, queue, atau object storage.
+
+- Lihat juga: [12-factor app](#twelve-factor-app), [Konfigurasi](#configuration), [F10: 12-factor app](../00-fondasi/F10-peta-arsitektur-backend/README.md#12-factor-app)
+
+<a id="backoff"></a>**Backoff** — Strategi memberi jeda yang makin panjang di antara percobaan ulang (retry), misalnya 1 detik, 2 detik, 4 detik (exponential backoff), sering ditambah sedikit acak (jitter). Tujuannya agar sistem yang sedang bermasalah tidak dibanjiri request.
+
+- Lihat juga: [Retry](#retry), [Resilience](#resilience)
+
+<a id="backpressure"></a>**Backpressure** — Mekanisme agar penerima data yang lambat bisa memberi tahu pengirim untuk memperlambat, sehingga memory tidak meledak karena data menumpuk. Konsep ini muncul di Node.js streams dan Reactor (Spring WebFlux).
+
+- Lihat juga: [Stream](#stream), [Reactive programming](#reactive-programming)
+
+<a id="backward-compatibility"></a>**Backward compatibility** — Sifat perubahan yang tidak merusak pengguna versi lama. Menambah field opsional di response biasanya kompatibel; menghapus atau mengganti nama field tidak.
+
+- Lihat juga: [API versioning](#api-versioning), [Expand/contract migration](#expand-contract)
+
+<a id="bean"></a>**Bean** — Object yang dibuat, dikelola, dan di-inject oleh IoC container Spring. Bean didaftarkan lewat component scanning (`@Component`, `@Service`, `@Repository`) atau method `@Bean` di class `@Configuration`.
+
+- Di tiga framework: ASP.NET Core: service yang didaftarkan di `IServiceCollection`; Spring Boot: bean; NestJS: provider.
+- Lihat juga: [Dependency injection](#dependency-injection), [IoC](#ioc), [Provider](#provider)
+
+<a id="bff"></a>**BFF** (Backend for Frontend) — Pola arsitektur di mana setiap jenis client (misalnya web admin dan aplikasi mobile) punya backend tipis sendiri yang menyesuaikan bentuk data, agregasi, dan autentikasi untuk client tersebut, alih-alih semua client memakai satu API generik.
+
+- Lihat juga: [API gateway](#api-gateway), [Microservices](#microservices)
+
+<a id="big-o"></a>**Big-O notation** — Cara menyatakan bagaimana waktu atau memory sebuah algoritma tumbuh seiring bertambahnya data. Contoh: mencari di `List` adalah O(n), mencari di `HashSet` rata-rata O(1). Berguna untuk memilih struktur data yang tepat.
+
+- Lihat juga: [Collection](#collection), [Index](#index)
+
+<a id="bind-mount"></a>**Bind mount** — Pemetaan folder atau file di host ke sebuah path di dalam container.
+
+- Lihat juga: [Volume](#volume), [Container](#container), [F08: Menyimpan data: volume dan bind mount](../00-fondasi/F08-docker-dasar/README.md#menyimpan-data-volume-dan-bind-mount)
+
+<a id="bit-byte"></a>**Bit dan byte** — Bit adalah satuan data terkecil, bernilai 0 atau 1. Byte adalah delapan bit dan bisa menyimpan 256 nilai berbeda.
+
+- Lihat juga: [Heksadesimal](#heksadesimal), [Encoding](#encoding), [F01: Bit dan byte](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#bit-dan-byte)
+
+<a id="blind-index"></a>**Blind index** — Nilai turunan dari data terenkripsi, biasanya HMAC dengan key terpisah, yang disimpan di kolom sendiri agar data bisa dicari atau dicek keunikannya dengan pencocokan persis tanpa mendekripsi atau menyimpan plaintext. Contoh: mencari nasabah berdasarkan NIK yang dienkripsi di capstone Core Banking.
+
+- Lihat juga: [Encryption](#encryption), [Hashing](#hashing), [Index](#index)
+
+<a id="blue-green-deployment"></a>**Blue-green deployment** — Strategi deployment dengan dua lingkungan identik: versi lama (blue) melayani traffic sementara versi baru (green) disiapkan, lalu traffic dipindahkan sekaligus. Rollback cukup dengan memindahkan traffic kembali.
+
+- Lihat juga: [Canary release](#canary-release), [Rolling update](#rolling-update), [Zero-downtime deployment](#zero-downtime-deployment)
+
+<a id="bounded-context"></a>**Bounded context** — Dalam DDD, batas di mana sebuah model dan istilahnya punya arti yang konsisten. "Produk" di konteks Penjualan dan di konteks Gudang bisa punya atribut berbeda, dan itu wajar selama batasnya jelas.
+
+- Lihat juga: [DDD](#ddd), [Context map](#context-map), [Ubiquitous language](#ubiquitous-language), [Modular monolith](#modular-monolith)
+
+<a id="branch"></a>**Branch** — Cabang riwayat commit di Git yang memungkinkan Anda mengerjakan fitur atau perbaikan secara terpisah sebelum digabungkan (merge) ke branch utama.
+
+- Lihat juga: [Commit](#commit), [Pull request](#pull-request), [Trunk-based development](#trunk-based-development)
+
+<a id="breaking-change"></a>**Breaking change** — Perubahan pada kontrak API yang bisa membuat client lama gagal.
+
+- Lihat juga: [API versioning](#api-versioning), [Backward compatibility](#backward-compatibility), [F05: Versioning](../00-fondasi/F05-desain-rest-api/README.md#versioning)
+
+<a id="build"></a>**Build** — Proses mengubah source code menjadi artefak yang bisa dijalankan atau di-deploy: compile, menyalin resource, dan mengemas (misalnya DLL, JAR, atau folder `dist/`).
+
+- Di tiga framework: ASP.NET Core: `dotnet build` dan `dotnet publish`; Spring Boot: `./mvnw package`; NestJS: `nest build` (memanggil compiler TypeScript).
+- Lihat juga: [Build tool](#build-tool), [Compiler](#compiler), [CI/CD](#ci-cd)
+
+<a id="build-cache"></a>**Build cache** — Hasil langkah build image sebelumnya yang dipakai ulang bila input langkah tersebut tidak berubah.
+
+- Lihat juga: [Dockerfile](#dockerfile), [Layer](#layer), [F08: Dockerfile](../00-fondasi/F08-docker-dasar/README.md#dockerfile)
+
+<a id="build-context"></a>**Build context** — Kumpulan file yang diserahkan ke `docker build` dan bisa diambil oleh instruksi `COPY`.
+
+- Lihat juga: [Dockerfile](#dockerfile), [Image](#image), [F08: Dockerfile](../00-fondasi/F08-docker-dasar/README.md#dockerfile)
+
+<a id="build-tool"></a>**Build tool** — Program yang mengotomatiskan build: mengunduh dependency, compile, menjalankan test, dan mengemas hasil.
+
+- Di tiga framework: ASP.NET Core: dotnet CLI dan MSBuild (file `.csproj`); Spring Boot: Maven (`pom.xml`) atau Gradle; NestJS: package manager (pnpm/npm) dengan script di `package.json` dan Nest CLI.
+- Lihat juga: [Package manager](#package-manager), [Build](#build)
+
+<a id="bytecode"></a>**Bytecode** — Kode perantara hasil compile yang dijalankan oleh virtual machine, bukan langsung oleh CPU. Java meng-compile ke bytecode untuk JVM; .NET meng-compile ke IL (Intermediate Language) untuk CLR.
+
+- Lihat juga: [Runtime](#runtime), [JIT](#jit), [Compiler](#compiler)
+
+---
+
+## C
+
+<a id="cache"></a>**Cache** — Tempat penyimpanan sementara yang cepat untuk data yang sering dibaca, agar tidak perlu mengambil atau menghitung ulang dari sumber yang lambat. Tantangan utamanya adalah menjaga cache tetap sinkron dengan sumber (invalidasi).
+
+- Di tiga framework: ASP.NET Core: `IMemoryCache`, `HybridCache`, distributed cache dengan Redis; Spring Boot: Spring Cache abstraction (`@Cacheable`, `@CacheEvict`) dengan Caffeine atau Redis; NestJS: `@nestjs/cache-manager` dan `CacheInterceptor`.
+- Lihat juga: [Cache-aside](#cache-aside), [Cache stampede](#cache-stampede), [TTL](#ttl), [Redis](#redis)
+
+<a id="cache-aside"></a>**Cache-aside** — Pola caching yang paling umum: aplikasi mencari data di cache dulu, kalau tidak ada (cache miss) baru mengambil dari database lalu menyimpannya ke cache. Saat data berubah, entri cache dihapus atau diperbarui.
+
+- Lihat juga: [Cache](#cache), [Write-through](#write-through)
+
+<a id="cache-hit-miss"></a>**Cache hit dan cache miss** — Hit berarti data ditemukan di cache. Miss berarti tidak ditemukan sehingga harus diambil dari sumbernya.
+
+- Lihat juga: [Cache](#cache), [Hit ratio](#hit-ratio), [F07: Pola caching](../00-fondasi/F07-nosql-dan-caching/README.md#pola-caching)
+
+<a id="cache-stampede"></a>**Cache stampede** — Situasi ketika entri cache populer kedaluwarsa dan banyak request bersamaan langsung menyerbu database untuk membangunnya ulang. Dicegah dengan locking, refresh lebih awal, atau fitur bawaan seperti stampede protection di `HybridCache`.
+
+- Lihat juga: [Cache](#cache), [TTL](#ttl)
+
+<a id="callback"></a>**Callback** — Function yang dikirim sebagai argumen untuk dipanggil nanti, misalnya setelah operasi I/O selesai. Callback yang bersarang terlalu dalam disebut "callback hell", salah satu alasan lahirnya Promise dan `async`/`await`.
+
+- Lihat juga: [Promise](#promise), [Higher-order function](#higher-order-function)
+
+<a id="canary-release"></a>**Canary release** — Strategi deployment yang mengarahkan sebagian kecil traffic (misalnya 5%) ke versi baru terlebih dahulu, memantau metric-nya, lalu menaikkan porsinya bertahap bila aman.
+
+- Lihat juga: [Blue-green deployment](#blue-green-deployment), [Feature flag](#feature-flag)
+
+<a id="cap-theorem"></a>**CAP theorem** — Teorema yang menyatakan bahwa saat terjadi partisi jaringan (P), sistem terdistribusi harus memilih antara konsistensi (C, semua node melihat data yang sama) dan ketersediaan (A, setiap request tetap dilayani).
+
+- Lihat juga: [Eventual consistency](#eventual-consistency), [NoSQL](#nosql)
+
+<a id="cdc"></a>**CDC** (Change Data Capture) — Teknik menangkap setiap perubahan data di database (biasanya dari transaction log) dan mengalirkannya sebagai event ke sistem lain. Debezium adalah tool CDC populer yang dipakai bersama Kafka.
+
+- Lihat juga: [Outbox pattern](#outbox-pattern), [Message broker](#message-broker)
+
+<a id="cdn"></a>**CDN** (Content Delivery Network) — Jaringan server di banyak lokasi yang menyimpan salinan konten di dekat pengguna.
+
+- Lihat juga: [Cache](#cache), [Origin server](#origin-server), [Reverse proxy](#reverse-proxy), [F04: Reverse proxy, load balancer, dan CDN](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#reverse-proxy-load-balancer-dan-cdn)
+
+<a id="certificate-authority"></a>**Certificate authority** (CA) — Pihak tepercaya yang menerbitkan dan menandatangani sertifikat TLS.
+
+- Lihat juga: [Sertifikat TLS](#tls-certificate), [TLS](#tls), [F04: HTTPS, TLS, dan sertifikat](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#https-tls-dan-sertifikat)
+
+<a id="chain-of-trust"></a>**Chain of trust** — Rantai tanda tangan dari sertifikat server sampai root CA yang dipercaya client.
+
+- Lihat juga: [Certificate authority](#certificate-authority), [Sertifikat TLS](#tls-certificate), [F04: HTTPS, TLS, dan sertifikat](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#https-tls-dan-sertifikat)
+
+<a id="change-tracking"></a>**Change tracking** — Mekanisme ORM yang mencatat perubahan pada entity yang sudah dimuat, lalu otomatis membuat perintah `UPDATE` saat disimpan.
+
+- Di tiga framework: ASP.NET Core: `ChangeTracker` di EF Core (dimatikan per query dengan `AsNoTracking()`); Spring Boot: persistence context JPA dengan dirty checking; NestJS: Prisma tidak punya change tracking, setiap perubahan ditulis eksplisit lewat `update()`.
+- Lihat juga: [ORM](#orm), [Unit of work](#unit-of-work)
+
+<a id="cia-triad"></a>**CIA triad** — Tiga tujuan dasar keamanan informasi: confidentiality (kerahasiaan), integrity (keutuhan), dan availability (ketersediaan).
+
+- Lihat juga: [Availability](#availability), [Encryption](#encryption), [F09: CIA triad: apa yang sebenarnya dilindungi](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#cia-triad-apa-yang-sebenarnya-dilindungi)
+
+<a id="ci-cd"></a>**CI/CD** (Continuous Integration / Continuous Delivery atau Deployment) — Praktik mengotomatiskan build dan test setiap kali kode di-push (CI), lalu mengotomatiskan rilis ke lingkungan target (CD). Di materi ini memakai GitHub Actions.
+
+- Lihat juga: [Pipeline](#pipeline), [Supply chain security](#supply-chain-security)
+
+<a id="circuit-breaker"></a>**Circuit breaker** — Pola resilience yang berhenti memanggil service yang sedang gagal untuk sementara waktu ("sirkuit terbuka"), lalu mencoba lagi secara terbatas. Mencegah kegagalan merambat ke seluruh sistem.
+
+- Di tiga framework: ASP.NET Core: `Microsoft.Extensions.Http.Resilience` (dibangun di atas Polly); Spring Boot: Resilience4j; NestJS: library cockatiel.
+- Lihat juga: [Resilience](#resilience), [Retry](#retry), [Timeout](#timeout)
+
+<a id="claim"></a>**Claim** — Pernyataan tentang identitas pengguna yang dibawa token, misalnya `sub` (ID pengguna), `email`, atau `role`. Otorisasi sering memeriksa claim ini.
+
+- Lihat juga: [JWT](#jwt), [Authorization](#authorization)
+
+<a id="class"></a>**Class** — Cetak biru yang mendefinisikan data (field/property) dan perilaku (method) sebuah object. Dari satu class bisa dibuat banyak object.
+
+- Lihat juga: [Object](#object), [OOP](#oop), [Constructor](#constructor)
+
+<a id="clean-architecture"></a>**Clean Architecture** — Gaya arsitektur yang menempatkan domain dan use case di pusat, sementara framework, database, dan UI berada di lapisan luar. Aturan utamanya (dependency rule): dependency hanya boleh mengarah ke dalam.
+
+- Lihat juga: [Hexagonal architecture](#hexagonal-architecture), [Layered architecture](#layered-architecture), [Vertical Slice](#vertical-slice)
+
+<a id="cli"></a>**CLI** (Command-Line Interface) — Program yang dipakai lewat perintah teks di terminal, misalnya `dotnet`, `mvn`, `nest`, `docker`, dan `git`.
+
+- Lihat juga: [Build tool](#build-tool)
+
+<a id="closure"></a>**Closure** — Function yang "mengingat" variabel dari scope tempat ia dibuat, walaupun dipanggil di tempat lain. Sangat umum di JavaScript/TypeScript dan juga ada di lambda C# dan Java.
+
+- Lihat juga: [Lambda](#lambda), [Higher-order function](#higher-order-function)
+
+<a id="clr"></a>**CLR** (Common Language Runtime) — Mesin eksekusi .NET yang menjalankan hasil compile C#.
+
+- Lihat juga: [Runtime](#runtime), [JIT](#jit), [Garbage collection](#garbage-collection), [F01: Runtime: CLR, JVM, dan V8](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#runtime-clr-jvm-dan-v8)
+
+<a id="cluster"></a>**Cluster** — Sekumpulan mesin atau proses yang bekerja bersama sebagai satu sistem, misalnya cluster Kubernetes, cluster Kafka, atau beberapa instance aplikasi di belakang load balancer.
+
+- Lihat juga: [Kubernetes](#kubernetes), [Node](#node), [Scalability](#scalability)
+
+<a id="code-coverage"></a>**Code coverage** — Persentase baris atau cabang kode yang dieksekusi oleh test. Berguna untuk menemukan kode yang belum dites, tetapi coverage tinggi tidak menjamin test-nya bermutu.
+
+- Di tiga framework: ASP.NET Core: coverlet; Spring Boot: JaCoCo; NestJS: Vitest dengan provider `@vitest/coverage-v8` (`vitest run --coverage`).
+- Lihat juga: [Unit test](#unit-test), [Mutation testing](#mutation-testing)
+
+<a id="code-review"></a>**Code review** — Pemeriksaan perubahan kode oleh orang lain sebelum digabungkan.
+
+- Lihat juga: [Pull request](#pull-request), [F03: GitHub, pull request, dan code review](../00-fondasi/F03-git-dan-github/README.md#github-pull-request-dan-code-review)
+
+<a id="cold-start"></a>**Cold start** — Jeda saat platform serverless atau container harus menyalakan instance baru sebelum bisa melayani request pertama. Dipengaruhi ukuran aplikasi dan waktu startup runtime.
+
+- Lihat juga: [Serverless](#serverless), [Native AOT](#native-aot)
+
+<a id="collection"></a>**Collection** — Struktur data untuk menampung banyak elemen, seperti list, set, map/dictionary, dan queue.
+
+- Di tiga bahasa: C#: `List<T>`, `Dictionary<TKey,TValue>`, `HashSet<T>`; Java: Collections Framework (`List`, `Set`, `Map`); TypeScript: `Array`, `Map`, `Set`.
+- Lihat juga: [Generic](#generic), [Big-O notation](#big-o)
+
+<a id="commit"></a>**Commit** — Snapshot perubahan file yang disimpan di riwayat Git, lengkap dengan pesan dan penulisnya. Di konteks database, "commit" berarti menyelesaikan transaksi secara permanen.
+
+- Lihat juga: [Branch](#branch), [Transaksi](#transaksi), [Rollback](#rollback)
+
+<a id="compiler"></a>**Compiler** — Program yang menerjemahkan source code ke bentuk lain sebelum dijalankan: ke bytecode (`javac`), ke IL (compiler C# Roslyn), atau ke JavaScript (`tsc`).
+
+- Lihat juga: [Bytecode](#bytecode), [JIT](#jit), [Runtime](#runtime)
+
+<a id="composition-over-inheritance"></a>**Composition over inheritance** — Prinsip desain yang menyarankan menyusun perilaku dengan menggabungkan object lain (composition) alih-alih mewarisi class induk. Hasilnya lebih fleksibel dan tidak terikat hierarki yang kaku.
+
+- Lihat juga: [Inheritance](#inheritance), [SOLID](#solid)
+
+<a id="concurrency"></a>**Concurrency** — Kemampuan menangani banyak pekerjaan dalam rentang waktu yang sama, baik secara bergantian maupun benar-benar paralel. Di backend, concurrency juga berarti banyak request mengubah data yang sama pada saat bersamaan.
+
+- Lihat juga: [Thread](#thread), [Race condition](#race-condition), [Optimistic locking](#optimistic-locking)
+
+<a id="conditional-request"></a>**Conditional request** (request bersyarat) — Request yang hanya dijalankan penuh bila syarat di header terpenuhi, misalnya `If-Match` atau `If-None-Match`.
+
+- Lihat juga: [ETag](#etag), [Lost update](#lost-update), [F05: ETag dan request bersyarat](../00-fondasi/F05-desain-rest-api/README.md#etag-dan-request-bersyarat)
+
+<a id="constraint"></a>**Constraint** — Aturan data yang ditegakkan database, misalnya `NOT NULL`, `UNIQUE`, `CHECK`, primary key, dan foreign key.
+
+- Lihat juga: [Primary key](#primary-key), [Foreign key](#foreign-key), [Invariant](#invariant), [F06: Model relasional dan ERD](../00-fondasi/F06-database-relasional-dan-sql/README.md#model-relasional-dan-erd)
+
+<a id="content-negotiation"></a>**Content negotiation** — Mekanisme HTTP ketika client menyebut format yang diinginkan lewat header seperti `Accept`.
+
+- Lihat juga: [Header](#header), [Representasi](#representation), [F05: Versioning](../00-fondasi/F05-desain-rest-api/README.md#versioning)
+
+<a id="conventional-commits"></a>**Conventional Commits** — Spesifikasi format pesan commit `<type>(<scope>): <deskripsi>`.
+
+- Lihat juga: [Commit](#commit), [Semantic versioning](#semantic-versioning), [F03: Conventional Commits](../00-fondasi/F03-git-dan-github/README.md#conventional-commits)
+
+<a id="cookie"></a>**Cookie** — Data kecil yang diminta server untuk disimpan client lewat header `Set-Cookie` dan dikirim balik pada request berikutnya.
+
+- Lihat juga: [Session](#session), [CSRF](#csrf), [Header](#header), [F04: Cookie](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#cookie)
+
+<a id="cpu"></a>**CPU** (Central Processing Unit) — Bagian komputer yang menjalankan instruksi. CPU modern punya beberapa core, yaitu unit yang masing-masing menjalankan aliran instruksi sendiri.
+
+- Lihat juga: [RAM](#ram), [Thread](#thread), [CPU-bound dan I/O-bound](#cpu-io-bound), [F01: CPU, RAM, storage, dan sistem operasi](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#cpu-ram-storage-dan-sistem-operasi)
+
+<a id="cpu-io-bound"></a>**CPU-bound dan I/O-bound** — Pekerjaan CPU-bound menghabiskan waktunya untuk menghitung; pekerjaan I/O-bound menghabiskan waktunya untuk menunggu input atau output, seperti disk dan jaringan.
+
+- Lihat juga: [Asynchronous](#asynchronous), [Worker threads](#worker-threads), [Event loop](#event-loop), [F01: Satu thread JavaScript, banyak pekerjaan](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#satu-thread-javascript-banyak-pekerjaan)
+
+<a id="cte"></a>**CTE** (Common Table Expression) — Hasil antara bernama yang ditulis dengan `WITH` agar query bertahap lebih mudah dibaca.
+
+- Lihat juga: [Query](#query), [SQL](#sql), [F06: Subquery dan CTE](../00-fondasi/F06-database-relasional-dan-sql/README.md#subquery-dan-cte)
+
+<a id="cursor-pagination"></a>**Cursor pagination** — Pagination yang mengambil baris sesudah penanda baris terakhir yang sudah dibaca. Di database sering diwujudkan sebagai keyset pagination.
+
+- Lihat juga: [Pagination](#pagination), [Index](#index), [F05: Pagination](../00-fondasi/F05-desain-rest-api/README.md#pagination)
+
+<a id="configuration"></a>**Konfigurasi** (configuration) — Nilai yang mengatur perilaku aplikasi tanpa mengubah kode, seperti connection string, URL service lain, dan batas waktu. Biasanya berbeda per environment.
+
+- Di tiga framework: ASP.NET Core: `IConfiguration` dengan `appsettings.json` dan environment variable; Spring Boot: `application.yml`/`application.properties` dan `Environment`; NestJS: `@nestjs/config` dengan `ConfigService`.
+- Lihat juga: [Options pattern](#options-pattern), [Environment variable](#environment-variable), [Profile](#profile)
+
+<a id="connection-pooling"></a>**Connection pooling** — Teknik menyimpan sejumlah koneksi database yang sudah terbuka untuk dipakai ulang, karena membuka koneksi baru itu mahal. Ukuran pool yang salah adalah sumber masalah performa yang sering terjadi.
+
+- Di tiga framework: ASP.NET Core: pooling bawaan driver ADO.NET (mis. `Microsoft.Data.SqlClient`); Spring Boot: HikariCP (default); NestJS: pool bawaan Prisma/driver database.
+- Lihat juga: [Connection string](#connection-string)
+
+<a id="connection-string"></a>**Connection string** — Teks berisi informasi untuk terhubung ke database: host, port, nama database, user, dan password. Karena memuat secret, connection string production tidak boleh di-commit.
+
+- Lihat juga: [Secret management](#secret-management), [Konfigurasi](#configuration)
+
+<a id="constructor"></a>**Constructor** — Method khusus yang dipanggil saat object dibuat untuk menginisialisasi state-nya. Constructor juga menjadi tempat dependency diterima pada constructor injection.
+
+- Lihat juga: [Class](#class), [Dependency injection](#dependency-injection)
+
+<a id="consumer"></a>**Consumer** — Komponen yang menerima dan memproses message dari queue atau topic.
+
+- Lihat juga: [Producer](#producer), [Consumer group](#consumer-group), [Idempotent consumer](#idempotent-consumer)
+
+<a id="consumer-group"></a>**Consumer group** — Di Kafka, sekelompok consumer yang berbagi beban membaca sebuah topic: setiap partition hanya dibaca oleh satu consumer dalam grup yang sama.
+
+- Lihat juga: [Partition](#partition), [Topic](#topic), [Offset](#offset)
+
+<a id="container"></a>**Container** — Proses terisolasi yang membawa aplikasi beserta semua dependency-nya, sehingga berjalan sama di laptop, server CI, dan production. Lebih ringan daripada virtual machine karena berbagi kernel OS. (Jangan tertukar dengan "DI container", lihat [IoC](#ioc).)
+
+- Lihat juga: [Image](#image), [Dockerfile](#dockerfile), [Kubernetes](#kubernetes)
+
+<a id="context-map"></a>**Context map** — Diagram DDD yang memetakan hubungan antar-bounded context, misalnya siapa yang menjadi upstream/downstream dan di mana anti-corruption layer dipasang.
+
+- Lihat juga: [Bounded context](#bounded-context), [Anti-corruption layer](#anti-corruption-layer)
+
+<a id="contract-test"></a>**Contract test** — Test yang memastikan provider API dan consumer-nya sepakat tentang format request dan response, tanpa menjalankan seluruh sistem.
+
+- Di tiga framework: ASP.NET Core: PactNet; Spring Boot: Spring Cloud Contract; NestJS: Pact (`@pact-foundation/pact`).
+- Lihat juga: [Integration test](#integration-test), [Microservices](#microservices)
+
+<a id="controller"></a>**Controller** — Class yang menerima request HTTP pada route tertentu, memanggil logika aplikasi, lalu mengembalikan response.
+
+- Di tiga framework: ASP.NET Core: class turunan `ControllerBase` dengan `[ApiController]` (atau Minimal APIs sebagai alternatif tanpa controller); Spring Boot: `@RestController`; NestJS: class dengan `@Controller()`.
+- Lihat juga: [Route](#route), [Endpoint](#endpoint), [Minimal APIs](#minimal-apis)
+
+<a id="correlation-id"></a>**Correlation ID** — ID unik yang ditempel pada sebuah request dan diteruskan ke semua log serta panggilan service lanjutan, sehingga seluruh jejak satu request bisa ditelusuri.
+
+- Di tiga framework: ASP.NET Core: `HttpContext.TraceIdentifier` atau `Activity` (trace ID) dengan logging scope; Spring Boot: MDC (Mapped Diagnostic Context); NestJS: `AsyncLocalStorage` (mis. lewat nestjs-cls).
+- Lihat juga: [Distributed tracing](#distributed-tracing), [Structured logging](#structured-logging)
+
+<a id="cors"></a>**CORS** (Cross-Origin Resource Sharing) — Mekanisme browser yang mengizinkan atau menolak JavaScript dari satu origin (domain) memanggil API di origin lain. Server menentukan origin mana yang diizinkan lewat header response.
+
+- Di tiga framework: ASP.NET Core: `AddCors()` dan `UseCors()`; Spring Boot: konfigurasi CORS di Spring MVC atau Spring Security (`CorsConfigurationSource`); NestJS: `app.enableCors()`.
+- Lihat juga: [CSRF](#csrf), [Security header](#security-header)
+
+<a id="cqrs"></a>**CQRS** (Command Query Responsibility Segregation) — Pola yang memisahkan model untuk mengubah data (command) dari model untuk membaca data (query). Bisa sesederhana handler terpisah, atau sejauh database baca dan tulis yang berbeda.
+
+- Di tiga framework: ASP.NET Core: handler buatan sendiri (MediatR kini berlisensi komersial, jadi bukan jalur utama); Spring Boot: implementasi sendiri tanpa library; NestJS: `@nestjs/cqrs` (`CommandBus`, `QueryBus`, `EventBus`).
+- Lihat juga: [Read model](#read-model), [Event sourcing](#event-sourcing)
+
+<a id="cron-expression"></a>**Cron expression** — Format teks untuk jadwal berulang, misalnya `0 0 1 * * *` untuk "setiap hari pukul 01.00". Jumlah field dan artinya sedikit berbeda antar-library, jadi selalu cek dokumentasinya.
+
+- Di tiga framework: ASP.NET Core: Hangfire atau Quartz.NET; Spring Boot: `@Scheduled(cron = "...")`; NestJS: `@Cron()` dari `@nestjs/schedule`.
+- Lihat juga: [Scheduler](#scheduler), [Background job](#background-job)
+
+<a id="crud"></a>**CRUD** (Create, Read, Update, Delete) — Empat operasi dasar terhadap data. Banyak endpoint REST dasar memetakan langsung ke CRUD.
+
+- Lihat juga: [REST](#rest), [Repository](#repository)
+
+<a id="csrf"></a>**CSRF** (Cross-Site Request Forgery) — Serangan yang memanfaatkan cookie login korban agar browser mengirim request berbahaya ke aplikasi tanpa disadari. Relevan untuk autentikasi berbasis cookie, kurang relevan untuk API dengan bearer token.
+
+- Di tiga framework: ASP.NET Core: antiforgery (`AddAntiforgery()`); Spring Boot: proteksi CSRF bawaan Spring Security; NestJS: middleware pihak ketiga seperti csrf-csrf.
+- Lihat juga: [CORS](#cors), [Session](#session)
+
+---
+
+## D
+
+<a id="relational-database"></a>**Database relasional** — Database yang menyimpan data dalam tabel yang saling berhubungan lewat key, dengan aturan yang ditegakkan database.
+
+- Lihat juga: [Database](#database), [SQL](#sql), [Primary key](#primary-key), [F06: Model relasional dan ERD](../00-fondasi/F06-database-relasional-dan-sql/README.md#model-relasional-dan-erd)
+
+<a id="data-scoping"></a>**Data scoping** — Membatasi data yang bisa dilihat pengguna berdasarkan konteksnya, misalnya hanya data perusahaan atau tenant miliknya. Sebaiknya ditegakkan di satu tempat terpusat, bukan di setiap query.
+
+- Di tiga framework: ASP.NET Core: global query filter EF Core (`HasQueryFilter`); Spring Boot: Hibernate `@Filter` atau pengecekan di layer repository; NestJS: Prisma Client extension atau Row-Level Security PostgreSQL.
+- Lihat juga: [Multi-tenancy](#multi-tenancy), [Row-Level Security](#row-level-security)
+
+<a id="database"></a>**Database** — Sistem untuk menyimpan, mengambil, dan menjaga konsistensi data secara permanen. Materi ini memakai database relasional (SQL Server, PostgreSQL) dan NoSQL (MongoDB, Redis).
+
+- Lihat juga: [SQL](#sql), [NoSQL](#nosql), [Transaksi](#transaksi)
+
+<a id="dataloader"></a>**DataLoader** — Pola di GraphQL yang mengumpulkan banyak permintaan data kecil dalam satu siklus lalu mengambilnya sekaligus, untuk mencegah masalah N+1.
+
+- Di tiga framework: ASP.NET Core: DataLoader di Hot Chocolate; Spring Boot: `@BatchMapping` di Spring for GraphQL; NestJS: package `dataloader` di resolver.
+- Lihat juga: [GraphQL](#graphql), [N+1 query](#n-plus-1)
+
+<a id="ddd"></a>**DDD** (Domain-Driven Design) — Pendekatan desain software yang berpusat pada pemahaman mendalam tentang domain bisnis, dikembangkan bersama pakar domain. Terdiri dari bagian strategic (bounded context, ubiquitous language) dan tactical (entity, value object, aggregate).
+
+- Lihat juga: [Aggregate](#aggregate), [Bounded context](#bounded-context), [Value object](#value-object), [Domain event](#domain-event)
+
+<a id="ddl-dml"></a>**DDL dan DML** — DDL (Data Definition Language) mengatur struktur, seperti `CREATE`, `ALTER`, `DROP`. DML (Data Manipulation Language) mengolah isi data, seperti `SELECT`, `INSERT`, `UPDATE`, `DELETE`.
+
+- Lihat juga: [SQL](#sql), [Schema](#schema), [Migration](#migration), [F06: DDL dan DML](../00-fondasi/F06-database-relasional-dan-sql/README.md#ddl-dan-dml)
+
+<a id="deadlock"></a>**Deadlock** — Kondisi ketika dua proses atau transaksi saling menunggu resource yang dikunci pihak lain sehingga tidak ada yang bisa lanjut. Database biasanya mendeteksinya dan membatalkan salah satu transaksi, yang lalu perlu di-retry.
+
+- Lihat juga: [Lock](#lock), [Transaksi](#transaksi), [Retry](#retry)
+
+<a id="dlq"></a>**Dead-letter queue** (DLQ) — Queue khusus untuk message yang gagal diproses setelah sejumlah percobaan. Message di sana bisa diperiksa dan diproses ulang secara manual tanpa memblokir message lain.
+
+- Lihat juga: [Queue](#queue), [Retry](#retry), [Message broker](#message-broker)
+
+<a id="debugging"></a>**Debugging** — Proses menemukan dan memperbaiki penyebab bug, biasanya dengan debugger (breakpoint, step, inspeksi variabel) dan log.
+
+- Lihat juga: [Logging](#logging)
+
+<a id="decorator"></a>**Decorator** — Dua arti yang berkaitan. (1) Design pattern yang membungkus object untuk menambah perilaku tanpa mengubah class aslinya. (2) Sintaks TypeScript `@Nama()` untuk menempelkan metadata atau perilaku pada class dan member. NestJS memakai decorator di mana-mana (`@Controller()`, `@Injectable()`).
+
+- Lihat juga: [Annotation](#annotation), [Attribute](#attribute), [Design pattern](#design-pattern)
+
+<a id="defense-in-depth"></a>**Defense in depth** — Pertahanan berlapis, agar kegagalan satu pelindung masih ditahan lapisan lain.
+
+- Lihat juga: [Least privilege](#least-privilege), [F09: Least privilege dan defense in depth](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#least-privilege-dan-defense-in-depth)
+
+<a id="deferred-execution"></a>**Deferred execution** — Perilaku di mana query atau rangkaian operasi baru benar-benar dijalankan saat hasilnya dibutuhkan, bukan saat didefinisikan. Terjadi di LINQ (C#) dan Stream API (Java, disebut lazy evaluation).
+
+- Lihat juga: [LINQ](#linq), [Stream](#stream)
+
+<a id="deny-by-default"></a>**Deny by default** — Prinsip bahwa semua akses ditolak kecuali ada aturan yang jelas mengizinkannya.
+
+- Lihat juga: [Authorization](#authorization), [Fail closed](#fail-closed), [F09: Authentication vs authorization](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#authentication-vs-authorization)
+
+<a id="dependency"></a>**Dependency** — Sesuatu yang dibutuhkan sebuah komponen untuk bekerja. Dua konteks: (1) library eksternal yang dipakai project (paket NuGet, Maven, npm); (2) object lain yang dibutuhkan sebuah class (misalnya repository yang dibutuhkan service).
+
+- Lihat juga: [Dependency injection](#dependency-injection), [Package manager](#package-manager)
+
+<a id="dependency-injection"></a>**Dependency injection** (DI) — Teknik di mana sebuah object menerima dependency-nya dari luar (biasanya lewat constructor), alih-alih membuatnya sendiri. Hasilnya kode lebih mudah dites dan diganti implementasinya.
+
+- Di tiga framework: ASP.NET Core: container bawaan, registrasi di `builder.Services` (`IServiceCollection`); Spring Boot: IoC container (`ApplicationContext`) dengan bean; NestJS: provider `@Injectable()` yang didaftarkan di `@Module()`.
+- Lihat juga: [IoC](#ioc), [Lifetime](#lifetime), [Bean](#bean), [Provider](#provider)
+
+<a id="deployment"></a>**Deployment** — Proses memasang versi aplikasi ke lingkungan target (staging, production). Di Kubernetes, `Deployment` juga nama object yang mengelola replika pod.
+
+- Lihat juga: [CI/CD](#ci-cd), [Zero-downtime deployment](#zero-downtime-deployment), [Kubernetes](#kubernetes)
+
+<a id="design-pattern"></a>**Design pattern** — Solusi umum yang sudah teruji untuk masalah desain yang berulang, seperti Factory, Strategy, Observer, dan Adapter. Pattern adalah kosakata bersama, bukan template yang wajib dipakai.
+
+- Lihat juga: [SOLID](#solid), [Decorator](#decorator), [Singleton](#singleton)
+
+<a id="digest"></a>**Digest** (image digest) — Sidik jari isi image (sha256) yang selalu menunjuk isi yang persis sama.
+
+- Lihat juga: [Image](#image), [Tag](#tag), [Hashing](#hashing), [F08: Image, layer, dan registry](../00-fondasi/F08-docker-dasar/README.md#image-layer-dan-registry)
+
+<a id="discriminated-union"></a>**Discriminated union** — Tipe TypeScript yang merupakan gabungan beberapa bentuk object, masing-masing ditandai field pembeda (misalnya `status: 'paid' | 'refunded'`). Compiler bisa memastikan semua kasus ditangani. Padanan konsepnya di Java adalah sealed interface dengan record.
+
+- Lihat juga: [Pattern matching](#pattern-matching), [Sealed](#sealed)
+
+<a id="distributed-monolith"></a>**Distributed monolith** — Sistem yang dipecah menjadi banyak service tetapi tetap terikat erat, sehingga harus hidup dan dirilis bersama.
+
+- Lihat juga: [Microservices](#microservices), [Modular monolith](#modular-monolith), [F10: 3. Microservices yang tetap terikat (distributed monolith)](../00-fondasi/F10-peta-arsitektur-backend/README.md#3-microservices-yang-tetap-terikat-distributed-monolith)
+
+<a id="distributed-tracing"></a>**Distributed tracing** — Teknik merekam perjalanan satu request melintasi banyak service sebagai satu trace yang terdiri dari beberapa span, sehingga terlihat di mana waktu habis atau error terjadi.
+
+- Lihat juga: [OpenTelemetry](#opentelemetry), [Observability](#observability), [Correlation ID](#correlation-id)
+
+<a id="dns"></a>**DNS** (Domain Name System) — Sistem yang menerjemahkan nama domain (misalnya `api.example.com`) menjadi alamat IP.
+
+- Lihat juga: [HTTP](#http), [Load balancer](#load-balancer)
+
+<a id="docker-compose"></a>**Docker Compose** — Tool untuk mendefinisikan dan menjalankan beberapa container sekaligus dari satu file YAML (`compose.yaml` atau `docker-compose.yml`). Dipakai di folder `infra/` materi ini untuk database, broker, dan tool observability.
+
+- Lihat juga: [Container](#container), [Dockerfile](#dockerfile)
+
+<a id="dockerfile"></a>**Dockerfile** — File berisi instruksi langkah demi langkah untuk membangun container image.
+
+- Lihat juga: [Image](#image), [Multi-stage build](#multi-stage-build)
+
+<a id="document-database"></a>**Document database** — Database yang menyimpan record sebagai document mirip JSON yang bisa bersarang dan di-query berdasarkan field-nya.
+
+- Lihat juga: [NoSQL](#nosql), [MongoDB](#mongodb), [F07: Empat jenis utama](../00-fondasi/F07-nosql-dan-caching/README.md#empat-jenis-utama)
+
+<a id="domain-event"></a>**Domain event** — Object yang menyatakan sesuatu yang penting telah terjadi di domain, ditulis dalam bentuk lampau, misalnya `OrderPlaced` atau `BookingCancelled`. Bagian lain sistem bisa bereaksi tanpa terikat langsung.
+
+- Di tiga framework: ASP.NET Core: tidak ada event bus in-process bawaan, umumnya dispatcher buatan sendiri; Spring Boot: `ApplicationEventPublisher` dan `@EventListener`/`@TransactionalEventListener`; NestJS: `@nestjs/event-emitter` atau `EventBus` di `@nestjs/cqrs`.
+- Lihat juga: [Event](#event), [DDD](#ddd), [Outbox pattern](#outbox-pattern)
+
+<a id="domain-service"></a>**Domain service** — Dalam DDD, tempat logika domain yang tidak cocok menjadi milik satu entity atau value object, misalnya menghitung biaya transfer yang melibatkan dua rekening.
+
+- Lihat juga: [DDD](#ddd), [Aggregate](#aggregate)
+
+<a id="dry"></a>**DRY** (Don't Repeat Yourself) — Prinsip agar setiap pengetahuan atau aturan bisnis punya satu sumber kebenaran di kode. Bukan berarti setiap kode yang mirip harus digabung; duplikasi kebetulan sering lebih murah daripada abstraksi yang salah.
+
+- Lihat juga: [KISS](#kiss), [YAGNI](#yagni), [SOLID](#solid)
+
+<a id="dto"></a>**DTO** (Data Transfer Object) — Object sederhana tanpa logika yang dipakai untuk membawa data melintasi batas, misalnya body request dan response API. DTO memisahkan bentuk data yang terlihat oleh client dari entity di database.
+
+- Di tiga framework: ASP.NET Core: `record` atau class C#; Spring Boot: `record` Java; NestJS: class atau schema Zod.
+- Lihat juga: [Entity](#entity), [Mapping](#mapping), [Serialization](#serialization)
+
+<a id="dual-write"></a>**Dual write** — Menulis ke dua sistem (misalnya database dan broker) sebagai dua langkah terpisah, sehingga salah satunya bisa gagal sendirian.
+
+- Lihat juga: [Outbox pattern](#outbox-pattern), [Message broker](#message-broker), [F10: 2. Menyimpan data lalu publish sebagai dua langkah terpisah](../00-fondasi/F10-peta-arsitektur-backend/README.md#2-menyimpan-data-lalu-publish-sebagai-dua-langkah-terpisah)
+
+<a id="dunning"></a>**Dunning** — Proses terjadwal untuk menagih pembayaran langganan yang gagal: mencoba ulang tagihan, mengirim pengingat, memberi grace period, lalu menangguhkan (suspend) langganan bila tetap tidak dibayar. Dipakai di modul billing capstone SaaS Booking.
+
+- Lihat juga: [Background job](#background-job), [Retry](#retry), [Scheduler](#scheduler)
+
+<a id="dynamic-module"></a>**Dynamic module** — Module NestJS yang bisa dikonfigurasi saat di-import, biasanya lewat method statis `forRoot()` atau `forRootAsync()`, misalnya `ConfigModule.forRoot()`.
+
+- Lihat juga: [Module](#module), [Provider](#provider)
+
+---
+
+## E
+
+<a id="eager-loading"></a>**Eager loading** — Memuat data relasi sekaligus bersama data utama dalam satu atau beberapa query yang direncanakan, untuk menghindari N+1.
+
+- Di tiga framework: ASP.NET Core: `Include()` di EF Core; Spring Boot: fetch join atau `@EntityGraph`; NestJS: opsi `include` di Prisma.
+- Lihat juga: [Lazy loading](#lazy-loading), [N+1 query](#n-plus-1)
+
+<a id="embedding"></a>**Embedding** — Representasi teks (atau data lain) sebagai deretan angka (vektor) sehingga kemiripan makna bisa dihitung secara matematis. Dasar dari pencarian semantik dan RAG.
+
+- Di tiga framework: ASP.NET Core: `IEmbeddingGenerator` di Microsoft.Extensions.AI; Spring Boot: `EmbeddingModel` di Spring AI; NestJS: function `embed()` di Vercel AI SDK.
+- Lihat juga: [RAG](#rag), [Vector search](#vector-search), [LLM](#llm)
+
+<a id="encapsulation"></a>**Encapsulation** — Prinsip OOP untuk menyembunyikan detail internal object dan hanya membuka operasi yang aman. Misalnya saldo hanya bisa berubah lewat `Deposit()` dan `Withdraw()`, bukan diubah langsung.
+
+- Lihat juga: [OOP](#oop), [Access modifier](#access-modifier), [Invariant](#invariant)
+
+<a id="encoding"></a>**Encoding** — Kesepakatan cara menyajikan data, misalnya karakter sebagai byte atau byte sebagai teks Base64. Siapa pun bisa membaliknya tanpa key, jadi encoding bukan pengamanan.
+
+- Lihat juga: [Unicode](#unicode), [UTF-8](#utf-8), [Hashing](#hashing), [Encryption](#encryption), [F01: Encoding teks: ASCII, Unicode, dan UTF-8](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#encoding-teks-ascii-unicode-dan-utf-8)
+
+<a id="encryption"></a>**Encryption** — Mengubah data menjadi bentuk yang tidak terbaca tanpa key, dan bisa dikembalikan dengan key yang benar. Simetris memakai satu key; asimetris memakai pasangan public key dan private key. Berbeda dengan hashing yang satu arah.
+
+- Lihat juga: [Hashing](#hashing), [TLS](#tls), [Secret management](#secret-management)
+
+<a id="endpoint"></a>**Endpoint** — Kombinasi HTTP method dan URL yang bisa dipanggil client, misalnya `GET /api/accounts/{id}`.
+
+- Lihat juga: [Route](#route), [Controller](#controller), [API](#api)
+
+<a id="entity"></a>**Entity** — (1) Dalam DDD, object yang punya identitas tetap sepanjang hidupnya, walaupun atributnya berubah (misalnya `Customer` dengan ID). (2) Dalam ORM, class yang dipetakan ke tabel database.
+
+- Di tiga framework: ASP.NET Core: class entity EF Core; Spring Boot: class `@Entity` (JPA); NestJS: model di `schema.prisma`.
+- Lihat juga: [Value object](#value-object), [ORM](#orm), [Aggregate](#aggregate)
+
+<a id="environment"></a>**Environment** — Lingkungan tempat aplikasi berjalan, seperti Development, Staging, dan Production, masing-masing dengan konfigurasi sendiri.
+
+- Di tiga framework: ASP.NET Core: `ASPNETCORE_ENVIRONMENT` dan `appsettings.{Environment}.json`; Spring Boot: profile; NestJS: `NODE_ENV` dan file `.env` per environment.
+- Lihat juga: [Profile](#profile), [Konfigurasi](#configuration)
+
+<a id="environment-variable"></a>**Environment variable** — Variabel yang disediakan sistem operasi atau platform untuk proses yang berjalan, misalnya `PATH` atau `DATABASE_URL`. Cara standar menyuntikkan konfigurasi ke container.
+
+- Lihat juga: [Konfigurasi](#configuration), [12-factor app](#twelve-factor-app)
+
+<a id="erd"></a>**ERD** (Entity-Relationship Diagram) — Gambar tabel (entity) beserta hubungan di antaranya.
+
+- Lihat juga: [Database relasional](#relational-database), [Foreign key](#foreign-key), [F06: Model relasional dan ERD](../00-fondasi/F06-database-relasional-dan-sql/README.md#model-relasional-dan-erd)
+
+<a id="esm"></a>**ESM dan CommonJS** — Dua sistem module di JavaScript. ESM (ECMAScript Modules) memakai `import`/`export` dan merupakan standar resmi; CommonJS memakai `require()`/`module.exports` dan merupakan sistem lama Node.js. NestJS 12 memakai ESM dengan kompatibilitas CommonJS.
+
+- Lihat juga: [Package manager](#package-manager), [Module](#module)
+
+<a id="etag"></a>**ETag** — Header response berisi "sidik jari" versi resource. Client mengirimnya kembali lewat `If-None-Match` (untuk caching, server menjawab `304 Not Modified`) atau `If-Match` (untuk mencegah update yang saling menimpa).
+
+- Lihat juga: [Cache](#cache), [Optimistic locking](#optimistic-locking), [HTTP status code](#http-status-code)
+
+<a id="event"></a>**Event** — Pemberitahuan bahwa sesuatu telah terjadi. Berbeda dengan command yang meminta sesuatu dilakukan, event hanya menyampaikan fakta, dan pengirimnya tidak peduli siapa yang mendengarkan.
+
+- Lihat juga: [Domain event](#domain-event), [Pub/sub](#pub-sub), [Message broker](#message-broker)
+
+<a id="event-loop"></a>**Event loop** — Mekanisme inti Node.js: satu thread utama terus mengambil callback dari antrean dan menjalankannya. Operasi I/O didelegasikan ke sistem operasi atau thread pool libuv, sehingga satu thread bisa melayani banyak request. Kode yang memblokir thread ini menghentikan seluruh aplikasi.
+
+- Lihat juga: [async/await](#async-await), [Promise](#promise), [Worker threads](#worker-threads)
+
+<a id="event-sourcing"></a>**Event sourcing** — Pola penyimpanan di mana state tidak disimpan langsung, melainkan sebagai urutan event yang tidak pernah diubah. State terkini dihitung ulang dari event tersebut. Cocok untuk ledger dan kebutuhan audit, tetapi menambah kompleksitas.
+
+- Lihat juga: [CQRS](#cqrs), [Snapshot](#snapshot), [Projection](#projection)
+
+<a id="eventual-consistency"></a>**Eventual consistency** — Model konsistensi di mana data di berbagai tempat mungkin berbeda sementara waktu, tetapi akan sama pada akhirnya. Umum di sistem terdistribusi dan arsitektur berbasis event.
+
+- Lihat juga: [CAP theorem](#cap-theorem), [Saga](#saga)
+
+<a id="eviction"></a>**Eviction** — Penghapusan paksa entri cache saat batas memory tercapai, mengikuti kebijakan seperti LRU (yang paling lama tidak dipakai dibuang dulu).
+
+- Lihat juga: [Cache](#cache), [TTL](#ttl), [Redis](#redis), [F07: TTL: data yang kedaluwarsa sendiri](../00-fondasi/F07-nosql-dan-caching/README.md#ttl-data-yang-kedaluwarsa-sendiri)
+
+<a id="exactly-once"></a>**Exactly-once semantics** — Jaminan bahwa sebuah message diproses tepat satu kali. Sulit dicapai secara end-to-end; Kafka menyediakannya dalam batas tertentu lewat idempotent producer dan transaksi. Dalam praktik, yang lebih umum adalah at-least-once ditambah idempotent consumer.
+
+- Lihat juga: [Idempotent consumer](#idempotent-consumer), [Message broker](#message-broker)
+
+<a id="exception"></a>**Exception** — Object yang mewakili kondisi error dan "dilempar" (throw) untuk menghentikan alur normal, lalu "ditangkap" (catch) di tempat yang bisa menanganinya. Di JavaScript/TypeScript disebut `Error`.
+
+- Lihat juga: [Exception handling global](#exception-handling-global), [Result pattern](#result-pattern)
+
+<a id="exception-handling-global"></a>**Exception handling global** — Satu tempat terpusat yang menangkap exception dari semua endpoint dan mengubahnya menjadi response error yang konsisten.
+
+- Di tiga framework: ASP.NET Core: `IExceptionHandler` dengan `UseExceptionHandler()`; Spring Boot: `@RestControllerAdvice` dengan `@ExceptionHandler`; NestJS: exception filter (`@Catch()`) yang didaftarkan global.
+- Lihat juga: [Problem Details](#problem-details), [Exception](#exception)
+
+<a id="exclusion-constraint"></a>**Exclusion constraint** — Constraint PostgreSQL (`EXCLUDE USING gist ...`) yang menolak dua baris bila kombinasi kolom tertentu "bertabrakan" menurut operator yang dipilih, misalnya rentang waktu yang tumpang tindih (`&&`) untuk staf yang sama. Cocok untuk mencegah double booking di level database. Tidak bisa dideklarasikan di `schema.prisma`, jadi ditulis lewat migration SQL kustom.
+
+- Lihat juga: [Race condition](#race-condition), [Migration](#migration), [Index](#index)
+
+<a id="exit-code"></a>**Exit code** — Angka yang dikembalikan program atau container saat selesai; 0 berarti berhasil, selain 0 berarti gagal.
+
+- Lihat juga: [Shell](#shell), [CI/CD](#ci-cd), [F02: Exit code: berhasil atau gagal](../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md#exit-code-berhasil-atau-gagal)
+
+<a id="expand-contract"></a>**Expand/contract migration** — Teknik migrasi skema database tanpa downtime dalam beberapa tahap: tambahkan struktur baru (expand), pindahkan aplikasi dan data secara bertahap, lalu hapus struktur lama (contract).
+
+- Lihat juga: [Migration](#migration), [Zero-downtime deployment](#zero-downtime-deployment)
+
+---
+
+## F
+
+<a id="factory"></a>**Factory** — Design pattern yang memusatkan pembuatan object di satu tempat, sehingga kode pemakai tidak perlu tahu class konkret mana yang dibuat.
+
+- Di tiga framework: ASP.NET Core: registrasi factory di DI (`services.AddScoped(sp => ...)`); Spring Boot: method `@Bean`; NestJS: custom provider `useFactory`.
+- Lihat juga: [Design pattern](#design-pattern), [Dependency injection](#dependency-injection)
+
+<a id="fail-closed"></a>**Fail closed** — Menolak akses saat pemeriksaan keamanan gagal atau error. Kebalikannya, fail open, adalah anti-pattern.
+
+- Lihat juga: [Deny by default](#deny-by-default), [Exception](#exception), [F09: 4. Fail open saat terjadi error](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#4-fail-open-saat-terjadi-error)
+
+<a id="feature-flag"></a>**Feature flag** — Sakelar konfigurasi untuk menyalakan atau mematikan fitur tanpa deploy ulang, misalnya hanya untuk tenant tertentu. Memungkinkan memisahkan deploy dari rilis fitur.
+
+- Di tiga framework: ASP.NET Core: Microsoft.FeatureManagement; Spring Boot dan NestJS: tidak ada fitur bawaan, umumnya memakai SDK OpenFeature atau layanan feature flag.
+- Lihat juga: [Canary release](#canary-release), [Konfigurasi](#configuration)
+
+<a id="foreign-key"></a>**Foreign key** — Kolom yang merujuk ke primary key tabel lain untuk menyatakan relasi, dan dijaga database agar tidak menunjuk ke data yang tidak ada.
+
+- Lihat juga: [Primary key](#primary-key), [Normalisasi](#normalisasi)
+
+<a id="framework"></a>**Framework** — Kerangka siap pakai yang menentukan struktur aplikasi dan memanggil kode Anda pada titik-titik tertentu (inversion of control). Bedanya dengan library: Anda memanggil library, sedangkan framework memanggil kode Anda.
+
+- Lihat juga: [Library](#library), [IoC](#ioc)
+
+<a id="functional-interface"></a>**Functional interface** — Interface Java yang hanya punya satu method abstrak, sehingga bisa diisi dengan lambda, misalnya `Function<T,R>`, `Predicate<T>`, dan `Supplier<T>`. Padanannya di C# adalah delegate (`Func`, `Action`).
+
+- Lihat juga: [Lambda](#lambda), [Higher-order function](#higher-order-function)
+
+---
+
+## G
+
+<a id="garbage-collection"></a>**Garbage collection** (GC) — Mekanisme runtime yang otomatis membebaskan memory dari object yang tidak lagi dipakai. CLR, JVM, dan V8 semuanya memakai GC; pekerjaan GC bisa memengaruhi latency, sehingga perlu dipahami saat tuning performa.
+
+- Lihat juga: [Heap](#heap), [Memory leak](#memory-leak), [Runtime](#runtime)
+
+<a id="generic"></a>**Generic** — Fitur bahasa untuk menulis class atau method yang bekerja dengan berbagai tipe sambil tetap aman tipe, misalnya `List<T>` atau `Repository<T>`.
+
+- Lihat juga: [Collection](#collection), [Type erasure](#type-erasure)
+
+<a id="git-flow"></a>**GitFlow** — Model branching dengan branch jangka panjang `main` dan `develop` serta branch feature, release, dan hotfix.
+
+- Lihat juga: [Branch](#branch), [Trunk-based development](#trunk-based-development), [GitHub flow](#github-flow), [F03: Strategi branching: trunk-based development dan GitFlow](../00-fondasi/F03-git-dan-github/README.md#strategi-branching-trunk-based-development-dan-gitflow)
+
+<a id="github-flow"></a>**GitHub flow** — Alur kerja ringan: branch, commit, pull request, review, merge, lalu hapus branch.
+
+- Lihat juga: [Pull request](#pull-request), [Branch](#branch), [GitFlow](#git-flow), [F03: GitHub, pull request, dan code review](../00-fondasi/F03-git-dan-github/README.md#github-pull-request-dan-code-review)
+
+<a id="gitignore"></a>**.gitignore** — File berisi pola file untracked yang diabaikan Git.
+
+- Lihat juga: [Repository](#repository), [Secret management](#secret-management), [F03: .gitignore: yang tidak boleh masuk repository](../00-fondasi/F03-git-dan-github/README.md#gitignore-yang-tidak-boleh-masuk-repository)
+
+<a id="gitops"></a>**GitOps** — Praktik operasi di mana kondisi infrastruktur dan deployment yang diinginkan disimpan di repository Git, lalu sebuah agen (misalnya Argo CD) terus menyamakan cluster dengan isi repository.
+
+- Lihat juga: [Kubernetes](#kubernetes), [Helm](#helm), [CI/CD](#ci-cd)
+
+<a id="graceful-shutdown"></a>**Graceful shutdown** — Mematikan aplikasi dengan rapi: berhenti menerima request baru, menyelesaikan request dan job yang sedang berjalan, lalu menutup koneksi. Penting saat deployment dan scaling di Kubernetes.
+
+- Di tiga framework: ASP.NET Core: generic host dan `IHostApplicationLifetime`; Spring Boot: property `server.shutdown` dan lifecycle `SmartLifecycle`; NestJS: `app.enableShutdownHooks()` dan hook `onApplicationShutdown`.
+- Lihat juga: [Probe](#probe), [Kubernetes](#kubernetes)
+
+<a id="graphql"></a>**GraphQL** — Bahasa query untuk API di mana client menentukan sendiri field yang dibutuhkan dalam satu request, berdasarkan schema yang bertipe.
+
+- Di tiga framework: ASP.NET Core: Hot Chocolate; Spring Boot: Spring for GraphQL (`@QueryMapping`); NestJS: `@nestjs/graphql` (`@Resolver()`).
+- Lihat juga: [Resolver](#resolver), [DataLoader](#dataloader), [REST](#rest)
+
+<a id="grpc"></a>**gRPC** — Framework RPC (remote procedure call) berbasis HTTP/2 yang memakai Protocol Buffers untuk mendefinisikan kontrak dan men-serialize data secara biner. Cepat dan bertipe kuat, sering dipakai untuk komunikasi antar-service.
+
+- Di tiga framework: ASP.NET Core: Grpc.AspNetCore; Spring Boot: Spring gRPC; NestJS: microservices transport `Transport.GRPC`.
+- Lihat juga: [Protocol Buffers](#protocol-buffers), [Microservices](#microservices)
+
+<a id="guard"></a>**Guard** — Komponen NestJS yang memutuskan apakah sebuah request boleh diteruskan ke handler, biasanya untuk autentikasi dan otorisasi. Mengimplementasikan interface `CanActivate`.
+
+- Di tiga framework: ASP.NET Core: authorization policy dan filter; Spring Boot: aturan Spring Security dan `@PreAuthorize`; NestJS: guard.
+- Lihat juga: [Authorization](#authorization), [Request pipeline](#request-pipeline)
+
+<a id="guard-clause"></a>**Guard clause** — Pengecekan di awal function yang langsung keluar (return atau throw) bila kondisi tidak terpenuhi, sehingga sisa kode tidak perlu bersarang di dalam `if`.
+
+- Lihat juga: [Validation](#validation)
+
+---
+
+## H
+
+<a id="hashing"></a>**Hashing** — Mengubah data menjadi nilai dengan panjang tetap secara satu arah; tidak bisa dikembalikan ke aslinya. Password disimpan dalam bentuk hash dengan algoritma khusus yang sengaja lambat dan memakai salt, seperti Argon2, bcrypt, atau PBKDF2.
+
+- Di tiga framework: ASP.NET Core: `PasswordHasher<TUser>` di ASP.NET Core Identity; Spring Boot: `PasswordEncoder` (mis. `BCryptPasswordEncoder`, `Argon2PasswordEncoder`); NestJS: package argon2 atau bcrypt.
+- Lihat juga: [Encryption](#encryption), [Authentication](#authentication)
+
+<a id="hateoas"></a>**HATEOAS** (hypermedia) — Batasan REST: server memberi tahu aksi berikutnya yang mungkin dilakukan lewat tautan di response.
+
+- Lihat juga: [REST](#rest), [Resource](#resource), [F05: Resource, representasi, dan REST](../00-fondasi/F05-desain-rest-api/README.md#resource-representasi-dan-rest)
+
+<a id="head"></a>**HEAD** — Penunjuk Git ke posisi kerja saat ini, biasanya ke branch yang sedang aktif.
+
+- Lihat juga: [Branch](#branch), [Commit](#commit), [Reflog](#reflog), [F03: Branch dan HEAD](../00-fondasi/F03-git-dan-github/README.md#branch-dan-head)
+
+<a id="header"></a>**Header** — Pasangan nama-nilai di request atau response HTTP yang membawa metadata, seperti `Content-Type`, `Authorization`, atau header kustom seperti `X-Request-Id`.
+
+- Lihat juga: [HTTP](#http), [Payload](#payload)
+
+<a id="head-of-line-blocking"></a>**Head-of-line blocking** — Kondisi saat satu item yang tertahan membuat semua yang antre di belakangnya ikut menunggu.
+
+- Lihat juga: [Multiplexing](#multiplexing), [QUIC](#quic), [F04: HTTP/1.1, HTTP/2, dan HTTP/3](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#http11-http2-dan-http3)
+
+<a id="health-check"></a>**Health check** — Endpoint yang melaporkan apakah aplikasi dan dependency-nya (database, cache, broker) sehat. Dipakai load balancer dan Kubernetes untuk memutuskan apakah instance layak menerima traffic.
+
+- Di tiga framework: ASP.NET Core: `AddHealthChecks()` dan `MapHealthChecks()`; Spring Boot: Actuator `/actuator/health` dengan health group liveness/readiness; NestJS: `@nestjs/terminus`.
+- Lihat juga: [Probe](#probe), [Observability](#observability)
+
+<a id="heap"></a>**Heap** — Area memory tempat object dialokasikan dan dikelola oleh garbage collector. Lawannya stack, yang menyimpan data pemanggilan method.
+
+- Lihat juga: [Stack](#stack), [Garbage collection](#garbage-collection), [Heap dump](#heap-dump)
+
+<a id="heap-dump"></a>**Heap dump** — Snapshot seluruh isi heap pada satu saat, dipakai untuk menyelidiki memory leak atau pemakaian memory yang tinggi.
+
+- Di tiga framework: ASP.NET Core: `dotnet-dump`/`dotnet-gcdump`; Spring Boot (JVM): `jcmd` lalu dianalisis dengan Eclipse MAT; NestJS (Node.js): heap snapshot lewat Chrome DevTools atau modul `v8`.
+- Lihat juga: [Memory leak](#memory-leak), [Heap](#heap)
+
+<a id="heksadesimal"></a>**Heksadesimal** — Sistem bilangan basis 16; satu digit mewakili 4 bit, sehingga satu byte ditulis dua digit.
+
+- Lihat juga: [Bit dan byte](#bit-byte), [F01: Biner dan heksadesimal](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#biner-dan-heksadesimal)
+
+<a id="helm"></a>**Helm** — Package manager untuk Kubernetes. Paket Helm (chart) berisi template manifest yang bisa dikonfigurasi per environment lewat file values.
+
+- Lihat juga: [Kubernetes](#kubernetes), [GitOps](#gitops)
+
+<a id="hexagonal-architecture"></a>**Hexagonal architecture** (ports and adapters) — Gaya arsitektur di mana inti aplikasi berkomunikasi dengan dunia luar hanya lewat port (interface), dan teknologi konkret (database, HTTP, broker) dipasang sebagai adapter.
+
+- Lihat juga: [Clean Architecture](#clean-architecture), [Interface](#interface)
+
+<a id="higher-order-function"></a>**Higher-order function** — Function yang menerima function lain sebagai argumen atau mengembalikan function, misalnya `map`, `filter`, dan `reduce`.
+
+- Lihat juga: [Lambda](#lambda), [Closure](#closure)
+
+<a id="hit-ratio"></a>**Hit ratio** — Persentase pembacaan yang dilayani oleh cache.
+
+- Lihat juga: [Cache hit dan cache miss](#cache-hit-miss), [Cache](#cache), [F07: Konvensi & best practice production](../00-fondasi/F07-nosql-dan-caching/README.md#konvensi--best-practice-production)
+
+<a id="hmac"></a>**HMAC** — Kode autentikasi pesan yang dihitung dari pesan dan secret bersama memakai fungsi hash, untuk membuktikan keutuhan dan asal pesan.
+
+- Lihat juga: [Signature](#signature), [Hashing](#hashing), [Webhook](#webhook), [F09: HMAC: keutuhan dengan secret bersama](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#hmac-keutuhan-dengan-secret-bersama)
+
+<a id="hot-reload"></a>**Hot reload** — Fitur development yang menerapkan perubahan kode tanpa menjalankan ulang aplikasi secara manual.
+
+- Di tiga framework: ASP.NET Core: `dotnet watch`; Spring Boot: Spring Boot DevTools; NestJS: `nest start --watch`.
+- Lihat juga: [Build](#build)
+
+<a id="hpa"></a>**HPA** (Horizontal Pod Autoscaler) — Object Kubernetes yang menambah atau mengurangi jumlah pod secara otomatis berdasarkan metric seperti pemakaian CPU.
+
+- Lihat juga: [Kubernetes](#kubernetes), [Pod](#pod), [Scalability](#scalability)
+
+<a id="hsts"></a>**HSTS** (HTTP Strict Transport Security) — Header response yang memerintahkan browser untuk hanya memakai HTTPS ke domain tersebut selama periode tertentu.
+
+- Di tiga framework: ASP.NET Core: `UseHsts()`; Spring Boot: header bawaan Spring Security; NestJS: helmet.
+- Lihat juga: [Security header](#security-header), [HTTPS](#https)
+
+<a id="http"></a>**HTTP** (Hypertext Transfer Protocol) — Protokol request-response yang menjadi dasar web dan REST API. Versi yang dipakai saat ini adalah HTTP/1.1, HTTP/2 (multiplexing), dan HTTP/3 (di atas QUIC/UDP).
+
+- Lihat juga: [HTTP method](#http-method), [HTTP status code](#http-status-code), [HTTPS](#https)
+
+<a id="http-client"></a>**HTTP client** — Komponen untuk memanggil API lain dari dalam aplikasi Anda.
+
+- Di tiga framework: ASP.NET Core: `HttpClient` lewat `IHttpClientFactory` (typed client); Spring Boot: `RestClient` dan HTTP Interface (`@HttpExchange`); NestJS: `fetch` bawaan Node.js atau `HttpService` dari `@nestjs/axios`.
+- Lihat juga: [Resilience](#resilience), [Timeout](#timeout), [Webhook](#webhook)
+
+<a id="http-method"></a>**HTTP method** — Kata kerja di request HTTP: `GET` (membaca), `POST` (membuat atau memproses), `PUT` (mengganti), `PATCH` (mengubah sebagian), `DELETE` (menghapus). `GET`, `PUT`, dan `DELETE` bersifat idempotent; `POST` tidak.
+
+- Lihat juga: [Idempotency](#idempotency), [REST](#rest)
+
+<a id="http-status-code"></a>**HTTP status code** — Kode tiga digit di response yang menyatakan hasil request: 2xx sukses, 3xx redirect, 4xx kesalahan client (misalnya `400`, `401`, `403`, `404`, `409`), 5xx kesalahan server.
+
+- Lihat juga: [Problem Details](#problem-details), [HTTP](#http)
+
+<a id="https"></a>**HTTPS** — HTTP yang dienkripsi dengan TLS, sehingga data tidak bisa dibaca atau diubah di perjalanan dan identitas server terverifikasi lewat sertifikat.
+
+- Lihat juga: [TLS](#tls), [HSTS](#hsts)
+
+---
+
+## I
+
+<a id="idempotency"></a>**Idempotency** — Sifat operasi yang memberi hasil sama walaupun dijalankan berkali-kali. Penting karena jaringan bisa gagal dan client akan mengulang request; transfer uang yang terkirim dua kali adalah bug serius.
+
+- Lihat juga: [Idempotency key](#idempotency-key), [HTTP method](#http-method), [Idempotent consumer](#idempotent-consumer)
+
+<a id="idempotency-key"></a>**Idempotency key** — ID unik yang dikirim client bersama request (sering lewat header `Idempotency-Key`) agar server bisa mengenali request ulang dan mengembalikan hasil pertama alih-alih memproses lagi.
+
+- Lihat juga: [Idempotency](#idempotency)
+
+<a id="idempotent-consumer"></a>**Idempotent consumer** — Consumer message yang aman menerima message yang sama lebih dari sekali, biasanya dengan mencatat ID message yang sudah diproses.
+
+- Lihat juga: [Exactly-once semantics](#exactly-once), [Outbox pattern](#outbox-pattern)
+
+<a id="idor"></a>**IDOR** (Insecure Direct Object Reference) — Celah ketika pengguna bisa mengakses object milik orang lain dengan mengganti ID, karena authorization per object tidak diperiksa.
+
+- Lihat juga: [Authorization](#authorization), [Data scoping](#data-scoping), [F09: 3. Menganggap "sudah login" sama dengan "berhak"](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#3-menganggap-sudah-login-sama-dengan-berhak)
+
+<a id="image"></a>**Image** (container image) — Paket read-only berisi aplikasi, runtime, dan file sistem yang dibutuhkan untuk menjalankan container. Image tersusun dari layer dan disimpan di registry.
+
+- Di tiga framework: ASP.NET Core: Dockerfile atau `dotnet publish` dengan dukungan container bawaan SDK; Spring Boot: Dockerfile, Buildpacks (`spring-boot:build-image`), atau Jib; NestJS: Dockerfile.
+- Lihat juga: [Container](#container), [Registry](#registry), [Dockerfile](#dockerfile)
+
+<a id="immutability"></a>**Immutability** — Sifat data yang tidak bisa diubah setelah dibuat; perubahan menghasilkan object baru. Mengurangi bug akibat state bersama dan aman untuk concurrency.
+
+- Di tiga bahasa: C#: `record`, `init`, `readonly`; Java: `record`, `final`, `List.of()`; TypeScript: `readonly`, `as const`, `Object.freeze()`.
+- Lihat juga: [Record](#record), [Value object](#value-object)
+
+<a id="index"></a>**Index** — Struktur data tambahan di database yang mempercepat pencarian pada kolom tertentu, dengan biaya ruang penyimpanan dan penulisan yang sedikit lebih lambat.
+
+- Lihat juga: [Query plan](#query-plan), [Primary key](#primary-key)
+
+<a id="ingress"></a>**Ingress** — Object Kubernetes yang mengatur akses HTTP dari luar cluster ke service di dalamnya. Gateway API adalah penerusnya yang lebih ekspresif.
+
+- Lihat juga: [Kubernetes](#kubernetes), [Load balancer](#load-balancer), [Reverse proxy](#reverse-proxy)
+
+<a id="inheritance"></a>**Inheritance** — Mekanisme OOP di mana class turunan mewarisi field dan method dari class induk, lalu bisa menambah atau mengubah perilakunya.
+
+- Lihat juga: [Polymorphism](#polymorphism), [Abstract class](#abstract-class), [Composition over inheritance](#composition-over-inheritance)
+
+<a id="injection-token"></a>**Injection token** — Penanda di NestJS untuk mendaftarkan dan meng-inject provider yang bukan class, misalnya string atau `Symbol`, dengan `@Inject(TOKEN)`. Berguna untuk meng-inject interface, karena interface TypeScript tidak ada di runtime.
+
+- Di tiga framework: ASP.NET Core: keyed services (`[FromKeyedServices]`); Spring Boot: `@Qualifier`; NestJS: injection token.
+- Lihat juga: [Provider](#provider), [Dependency injection](#dependency-injection)
+
+<a id="integration-test"></a>**Integration test** — Test yang memeriksa beberapa komponen bekerja bersama, misalnya endpoint API dengan database sungguhan di container.
+
+- Di tiga framework: ASP.NET Core: `WebApplicationFactory<T>`; Spring Boot: `@SpringBootTest` dan test slices; NestJS: `Test.createTestingModule()` dengan Supertest.
+- Lihat juga: [Unit test](#unit-test), [Testcontainers](#testcontainers)
+
+<a id="interceptor"></a>**Interceptor** — Komponen yang membungkus eksekusi handler untuk menambah logika sebelum dan sesudahnya, misalnya logging, transformasi response, atau caching.
+
+- Di tiga framework: ASP.NET Core: action filter atau endpoint filter (EF Core juga punya interceptor untuk operasi database); Spring Boot: `HandlerInterceptor` atau AOP (`@Aspect`); NestJS: class yang mengimplementasikan `NestInterceptor`.
+- Lihat juga: [Middleware](#middleware), [Request pipeline](#request-pipeline)
+
+<a id="interface"></a>**Interface** — Kontrak yang mendefinisikan method (dan di beberapa bahasa property) yang wajib dimiliki class pengimplementasinya, tanpa menentukan caranya. Dasar polymorphism dan dependency injection. Di TypeScript, interface hanya ada saat compile dan hilang di runtime.
+
+- Lihat juga: [Abstract class](#abstract-class), [Polymorphism](#polymorphism), [Structural typing](#structural-typing)
+
+<a id="cache-invalidation"></a>**Invalidasi cache** — Membuang atau memperbarui entri cache yang tidak lagi sesuai dengan sumbernya.
+
+- Lihat juga: [Cache-aside](#cache-aside), [TTL](#ttl), [F07: Pola caching](../00-fondasi/F07-nosql-dan-caching/README.md#pola-caching)
+
+<a id="invariant"></a>**Invariant** — Aturan bisnis yang harus selalu benar, misalnya "saldo tidak boleh negatif" atau "slot booking tidak boleh tumpang-tindih". Dijaga oleh aggregate atau constraint database.
+
+- Lihat juga: [Aggregate](#aggregate), [Encapsulation](#encapsulation)
+
+<a id="ioc"></a>**IoC** (Inversion of Control) — Prinsip di mana kendali pembuatan object dan alur program diserahkan ke framework. IoC container (DI container) adalah komponen yang membuat object, mengelola lifetime-nya, dan meng-inject dependency.
+
+- Lihat juga: [Dependency injection](#dependency-injection), [Framework](#framework)
+
+<a id="ip-address"></a>**IP address** — Alamat sebuah network interface di jaringan; IPv4 32 bit, IPv6 128 bit.
+
+- Lihat juga: [DNS](#dns), [Port](#port), [Loopback](#loopback), [F04: IP address: alamat perangkat](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#ip-address-alamat-perangkat)
+
+<a id="isolation-level"></a>**Isolation level** — Tingkat isolasi transaksi yang menentukan anomali apa yang masih mungkin terjadi saat transaksi berjalan bersamaan: `READ UNCOMMITTED`, `READ COMMITTED`, `REPEATABLE READ`, `SERIALIZABLE`, dan (di SQL Server) `SNAPSHOT`. Makin tinggi, makin aman tetapi makin lambat.
+
+- Lihat juga: [Transaksi](#transaksi), [ACID](#acid), [Lock](#lock)
+
+---
+
+## J
+
+<a id="jit"></a>**JIT** (Just-In-Time compilation) — Teknik runtime yang meng-compile bytecode atau IL menjadi machine code saat program berjalan, sehingga bisa dioptimalkan berdasarkan pola pemakaian nyata. CLR, JVM (HotSpot), dan V8 semuanya memakai JIT.
+
+- Lihat juga: [Bytecode](#bytecode), [Runtime](#runtime), [Native AOT](#native-aot)
+
+<a id="join"></a>**JOIN** — Operasi SQL yang menggabungkan baris dari dua tabel atau lebih berdasarkan kolom yang berelasi, misalnya `INNER JOIN` dan `LEFT JOIN`.
+
+- Lihat juga: [SQL](#sql), [Foreign key](#foreign-key)
+
+<a id="json"></a>**JSON** (JavaScript Object Notation) — Format teks untuk pertukaran data yang paling umum di web API.
+
+- Di tiga framework: ASP.NET Core: System.Text.Json; Spring Boot: Jackson 3; NestJS: `JSON` bawaan JavaScript.
+- Lihat juga: [Serialization](#serialization), [DTO](#dto)
+
+<a id="jvm"></a>**JVM** (Java Virtual Machine) — Mesin virtual yang menjalankan bytecode Java (file `.class`).
+
+- Lihat juga: [Bytecode](#bytecode), [Runtime](#runtime), [JIT](#jit), [F01: Runtime: CLR, JVM, dan V8](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#runtime-clr-jvm-dan-v8)
+
+<a id="jwt"></a>**JWT** (JSON Web Token) — Format token yang berisi claim dalam JSON, ditandatangani secara digital agar tidak bisa dipalsukan. Terdiri dari tiga bagian (header, payload, signature) yang dipisah titik. Isinya hanya di-encode, bukan dienkripsi, jadi jangan menaruh data rahasia di dalamnya.
+
+- Di tiga framework: ASP.NET Core: `AddJwtBearer()`; Spring Boot: OAuth2 Resource Server (`http.oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))`, Lambda DSL Spring Security 7); NestJS: `@nestjs/jwt` dan Passport JWT strategy.
+- Lihat juga: [Access token](#access-token), [Claim](#claim), [Signature](#signature)
+
+---
+
+## K
+
+<a id="kernel"></a>**Kernel** — Inti sistem operasi yang mengatur process, memory, file, dan jaringan. Container berbagi kernel dengan host-nya.
+
+- Lihat juga: [Sistem operasi](#operating-system), [Container](#container), [Virtual machine](#virtual-machine), [F08: Container vs virtual machine](../00-fondasi/F08-docker-dasar/README.md#container-vs-virtual-machine)
+
+<a id="keycloak"></a>**Keycloak** — Identity and access management open source yang menyediakan login, SSO, dan manajemen user, role, serta client lewat standar OIDC, OAuth 2.0, dan SAML. Di materi ini dijalankan dari `infra/docker-compose.yml` sebagai identity provider lokal.
+
+- Lihat juga: [OIDC](#oidc), [OAuth 2.0](#oauth-2-0), [SSO](#sso), [RBAC](#rbac)
+
+<a id="kiss"></a>**KISS** (Keep It Simple, Stupid) — Prinsip untuk memilih solusi paling sederhana yang menyelesaikan masalah, sebelum menambah lapisan abstraksi.
+
+- Lihat juga: [YAGNI](#yagni), [DRY](#dry)
+
+<a id="kraft"></a>**KRaft** (Kafka Raft) — Mode Kafka yang menyimpan metadata cluster di dalam Kafka sendiri memakai protokol konsensus Raft, menggantikan ZooKeeper. Sejak Kafka 4.0, KRaft menjadi satu-satunya mode yang didukung; container Kafka di `infra/` berjalan dalam mode ini.
+
+- Lihat juga: [Message broker](#message-broker), [Partition](#partition), [Cluster](#cluster)
+
+<a id="kubernetes"></a>**Kubernetes** (K8s) — Platform orkestrasi container yang menjalankan, men-scale, dan memulihkan aplikasi secara otomatis di sebuah cluster berdasarkan manifest deklaratif.
+
+- Lihat juga: [Pod](#pod), [Deployment](#deployment), [Ingress](#ingress), [Helm](#helm), [HPA](#hpa)
+
+---
+
+## L
+
+<a id="lambda"></a>**Lambda** — Function tanpa nama yang ditulis ringkas dan bisa dikirim sebagai nilai.
+
+- Di tiga bahasa: C#: `x => x * 2`; Java: `x -> x * 2`; TypeScript: `(x) => x * 2` (arrow function).
+- Lihat juga: [Closure](#closure), [Functional interface](#functional-interface)
+
+<a id="layer"></a>**Layer** (image layer) — Kumpulan perubahan file yang tidak berubah setelah dibuat dan ditumpuk berurutan membentuk image.
+
+- Lihat juga: [Image](#image), [Build cache](#build-cache), [Writable layer](#writable-layer), [F08: Image, layer, dan registry](../00-fondasi/F08-docker-dasar/README.md#image-layer-dan-registry)
+
+<a id="layered-architecture"></a>**Layered architecture** — Gaya arsitektur klasik yang membagi aplikasi menjadi lapisan seperti presentation, business, dan data access, di mana setiap lapisan hanya memanggil lapisan di bawahnya.
+
+- Lihat juga: [Clean Architecture](#clean-architecture), [Vertical Slice](#vertical-slice)
+
+<a id="lazy-loading"></a>**Lazy loading** — Memuat data relasi hanya saat pertama kali diakses. Terlihat praktis, tetapi mudah memicu N+1 query tanpa disadari.
+
+- Di tiga framework: ASP.NET Core: lazy loading proxy EF Core (tidak aktif secara default); Spring Boot: `FetchType.LAZY` di JPA; NestJS: Prisma tidak punya lazy loading.
+- Lihat juga: [Eager loading](#eager-loading), [N+1 query](#n-plus-1)
+
+<a id="least-privilege"></a>**Least privilege** — Prinsip memberi setiap pengguna, program, dan komponen hanya hak minimum yang dibutuhkan untuk menyelesaikan tugasnya.
+
+- Lihat juga: [Authorization](#authorization), [Defense in depth](#defense-in-depth), [F09: Least privilege dan defense in depth](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#least-privilege-dan-defense-in-depth)
+
+<a id="legacy-system"></a>**Legacy system** — Sistem lama yang masih dipakai dan penting bagi bisnis, tetapi dibangun dengan teknologi atau desain yang sulit diubah, misalnya aplikasi .NET Framework, layanan SOAP, atau channel ISO 8583.
+
+- Lihat juga: [Strangler fig](#strangler-fig), [Anti-corruption layer](#anti-corruption-layer)
+
+<a id="library"></a>**Library** — Kumpulan kode siap pakai yang dipanggil oleh kode Anda untuk tugas tertentu, misalnya library JSON atau HTTP client.
+
+- Lihat juga: [Framework](#framework), [Package manager](#package-manager)
+
+<a id="lifetime"></a>**Lifetime** (scope) — Lama hidup sebuah object yang dikelola DI container: satu untuk seluruh aplikasi, satu per request, atau baru setiap kali diminta. Salah memilih lifetime bisa menyebabkan kebocoran data antar-request.
+
+- Di tiga framework: ASP.NET Core: `Singleton`, `Scoped`, `Transient`; Spring Boot: scope `singleton` (default), `prototype`, `request`; NestJS: `Scope.DEFAULT`, `Scope.REQUEST`, `Scope.TRANSIENT`.
+- Lihat juga: [Dependency injection](#dependency-injection), [Singleton](#singleton)
+
+<a id="line-ending"></a>**Line ending** — Penanda akhir baris pada file teks: CRLF (tradisi Windows) atau LF (Linux dan macOS). Perlakuan Git terhadapnya diatur lewat file `.gitattributes`.
+
+- Lihat juga: [.gitignore](#gitignore), [Encoding](#encoding), [F03: Line ending dan .gitattributes](../00-fondasi/F03-git-dan-github/README.md#line-ending-dan-gitattributes)
+
+<a id="linq"></a>**LINQ** (Language-Integrated Query) — Fitur C# untuk menulis query terhadap collection atau database dengan sintaks bahasa, misalnya `orders.Where(o => o.Total > 0)`. EF Core menerjemahkan LINQ menjadi SQL. Padanannya di Java adalah Stream API.
+
+- Lihat juga: [Deferred execution](#deferred-execution), [Stream](#stream), [ORM](#orm)
+
+<a id="llm"></a>**LLM** (Large Language Model) — Model AI yang dilatih dengan teks dalam jumlah sangat besar untuk memahami dan menghasilkan bahasa. Dipakai lewat API (misalnya Azure OpenAI) atau dijalankan lokal (misalnya Ollama).
+
+- Di tiga framework: ASP.NET Core: `IChatClient` di Microsoft.Extensions.AI; Spring Boot: `ChatClient` di Spring AI; NestJS: Vercel AI SDK atau LangChain.js.
+- Lihat juga: [RAG](#rag), [Tool calling](#tool-calling), [Token](#token), [MCP](#mcp)
+
+<a id="load-balancer"></a>**Load balancer** — Komponen yang membagi traffic masuk ke beberapa instance aplikasi agar beban merata dan instance yang mati tidak menerima request.
+
+- Lihat juga: [Reverse proxy](#reverse-proxy), [Scalability](#scalability), [Health check](#health-check)
+
+<a id="load-test"></a>**Load test** — Pengujian yang memberi beban request dalam jumlah besar untuk mengukur throughput, latency, dan titik jenuh sistem. Materi ini memakai k6.
+
+- Lihat juga: [Scalability](#scalability), [SLI dan SLO](#sli-slo)
+
+<a id="lock"></a>**Lock** — Mekanisme untuk memastikan hanya satu pihak yang bisa mengubah resource pada satu waktu, baik di memory (thread) maupun di database (baris atau tabel).
+
+- Di tiga bahasa: C#: `lock`, `SemaphoreSlim`; Java: `synchronized`, `ReentrantLock`; Node.js: jarang dibutuhkan di memory karena single-threaded, tetapi tetap perlu di database.
+- Lihat juga: [Pessimistic locking](#pessimistic-locking), [Optimistic locking](#optimistic-locking), [Deadlock](#deadlock)
+
+<a id="lockfile"></a>**Lockfile** — File yang mencatat versi persis setiap dependency (termasuk dependency turunan) agar instalasi selalu identik, misalnya `pnpm-lock.yaml`, `package-lock.json`, atau `packages.lock.json` di .NET. Lockfile harus di-commit.
+
+- Lihat juga: [Package manager](#package-manager), [Supply chain security](#supply-chain-security)
+
+<a id="logging"></a>**Logging** — Mencatat kejadian penting saat aplikasi berjalan untuk keperluan debugging, audit, dan pemantauan.
+
+- Di tiga framework: ASP.NET Core: `ILogger<T>` dengan Serilog; Spring Boot: SLF4J dengan Logback; NestJS: `Logger` bawaan atau Pino (nestjs-pino).
+- Lihat juga: [Structured logging](#structured-logging), [Observability](#observability)
+
+<a id="loopback"></a>**Loopback** — Alamat yang menunjuk ke komputer sendiri (`127.0.0.1` atau `::1`).
+
+- Lihat juga: [IP address](#ip-address), [Port](#port), [F04: IP address: alamat perangkat](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#ip-address-alamat-perangkat)
+
+<a id="lost-update"></a>**Lost update** — Perubahan yang hilang tanpa peringatan karena tertimpa penulisan lain yang dihitung dari data lama. Bisa terjadi di API, database relasional, maupun cache.
+
+- Lihat juga: [Optimistic locking](#optimistic-locking), [Pessimistic locking](#pessimistic-locking), [ETag](#etag), [Write skew](#write-skew), [F06: Isolation level dan anomalinya](../00-fondasi/F06-database-relasional-dan-sql/README.md#isolation-level-dan-anomalinya)
+
+<a id="lts"></a>**LTS** (Long-Term Support) — Versi software yang mendapat dukungan perbaikan dan keamanan untuk jangka panjang. Materi ini memakai versi LTS: .NET 10, Java 25, dan Node.js 26.
+
+- Lihat juga: [Runtime](#runtime)
+
+---
+
+## M
+
+<a id="mapping"></a>**Mapping** — Menyalin data dari satu bentuk ke bentuk lain, misalnya dari entity ke DTO. Materi ini mengutamakan mapping manual yang eksplisit; library seperti MapStruct (Java) dibahas sebagai opsi, sedangkan AutoMapper (.NET) kini berlisensi komersial.
+
+- Lihat juga: [DTO](#dto), [Entity](#entity)
+
+<a id="mass-assignment"></a>**Mass assignment** — Celah keamanan ketika aplikasi menyalin semua field dari request langsung ke entity, sehingga penyerang bisa mengubah field yang seharusnya tidak boleh (misalnya `role` atau `balance`). Dicegah dengan DTO yang hanya berisi field yang diizinkan.
+
+- Lihat juga: [DTO](#dto), [OWASP](#owasp)
+
+<a id="mcp"></a>**MCP** (Model Context Protocol) — Protokol terbuka untuk menghubungkan aplikasi LLM dengan tool dan sumber data eksternal secara standar. Aplikasi Anda bisa menjadi MCP server (menyediakan tool) atau MCP client (memakai tool).
+
+- Di tiga framework: ASP.NET Core: MCP C# SDK; Spring Boot: dukungan MCP di Spring AI; NestJS: MCP TypeScript SDK.
+- Lihat juga: [Tool calling](#tool-calling), [LLM](#llm)
+
+<a id="memory-leak"></a>**Memory leak** — Kondisi ketika memory terus terpakai karena object masih direferensikan walaupun tidak dibutuhkan lagi, sehingga garbage collector tidak bisa membebaskannya. Gejalanya pemakaian memory naik terus sampai aplikasi crash.
+
+- Lihat juga: [Heap dump](#heap-dump), [Garbage collection](#garbage-collection)
+
+<a id="merge"></a>**Merge** — Menggabungkan perubahan dari branch lain ke branch aktif. Bila branch aktif tidak punya commit baru, Git cukup memajukan penunjuknya (fast-forward); bila dua garis sudah bercabang, hasilnya merge commit dengan dua parent.
+
+- Lihat juga: [Branch](#branch), [Rebase](#rebase), [Merge conflict](#merge-conflict), [F03: Merge: menggabungkan dua garis riwayat](../00-fondasi/F03-git-dan-github/README.md#merge-menggabungkan-dua-garis-riwayat)
+
+<a id="merge-conflict"></a>**Merge conflict** — Keadaan saat dua sisi mengubah bagian yang sama dengan hasil berbeda sehingga harus diputuskan manusia.
+
+- Lihat juga: [Merge](#merge), [Rebase](#rebase), [F03: Conflict](../00-fondasi/F03-git-dan-github/README.md#conflict)
+
+<a id="message-broker"></a>**Message broker** — Server perantara yang menerima, menyimpan, dan mengirim message antar-aplikasi, sehingga pengirim dan penerima tidak perlu aktif bersamaan. Contoh: RabbitMQ, Apache Kafka, Azure Service Bus, NATS.
+
+- Di tiga framework: ASP.NET Core: client resmi RabbitMQ dan Azure Service Bus; Spring Boot: Spring for Apache Kafka dan Spring AMQP; NestJS: microservices transport (NATS, RabbitMQ, Kafka) dan BullMQ untuk job queue.
+- Lihat juga: [Queue](#queue), [Topic](#topic), [Pub/sub](#pub-sub)
+
+<a id="metric"></a>**Metric** — Ukuran numerik yang dikumpulkan dari waktu ke waktu, seperti jumlah request per detik, latency, atau pemakaian memory. Salah satu dari tiga pilar observability.
+
+- Di tiga framework: ASP.NET Core: `System.Diagnostics.Metrics` dan OpenTelemetry; Spring Boot: Micrometer; NestJS: OpenTelemetry Node SDK atau prom-client.
+- Lihat juga: [Observability](#observability), [SLI dan SLO](#sli-slo)
+
+<a id="mfa"></a>**MFA** (Multi-Factor Authentication) — Autentikasi yang meminta lebih dari satu jenis bukti, misalnya password ditambah kode dari aplikasi authenticator.
+
+- Lihat juga: [Authentication](#authentication), [OIDC](#oidc)
+
+<a id="microservices"></a>**Microservices** — Gaya arsitektur yang memecah sistem menjadi service kecil yang di-deploy terpisah, masing-masing punya data sendiri dan berkomunikasi lewat jaringan. Memberi otonomi tim dan skalabilitas, dengan biaya kompleksitas operasional yang besar.
+
+- Lihat juga: [Modular monolith](#modular-monolith), [Monolith](#monolith), [API gateway](#api-gateway), [Saga](#saga)
+
+<a id="middleware"></a>**Middleware** — Komponen yang memproses request dan response secara berantai di dalam pipeline, misalnya logging, autentikasi, atau penanganan error. Setiap middleware bisa meneruskan ke middleware berikutnya atau menghentikan rantai. Urutan pendaftarannya penting.
+
+- Di tiga framework: ASP.NET Core: middleware (`app.Use...()` atau class dengan `InvokeAsync`); Spring Boot: Servlet `Filter` (mis. `OncePerRequestFilter`); NestJS: class yang mengimplementasikan `NestMiddleware`.
+- Lihat juga: [Request pipeline](#request-pipeline), [Interceptor](#interceptor)
+
+<a id="migration"></a>**Migration** — File berversi yang mengubah skema database secara bertahap dan bisa diulang di setiap environment, sehingga skema ikut tercatat di Git bersama kode.
+
+- Di tiga framework: ASP.NET Core: EF Core migrations (`dotnet ef migrations add`); Spring Boot: Flyway; NestJS: `prisma migrate`.
+- Lihat juga: [Schema](#schema), [Expand/contract migration](#expand-contract)
+
+<a id="minimal-apis"></a>**Minimal APIs** — Gaya ASP.NET Core untuk mendefinisikan endpoint langsung dengan method seperti `app.MapGet()` tanpa class controller. Ringkas dan cepat, cocok untuk service kecil maupun besar bila dikelompokkan dengan route groups.
+
+- Lihat juga: [Controller](#controller), [Route](#route)
+
+<a id="mock"></a>**Mock** — Test double yang mencatat bagaimana ia dipanggil sehingga test bisa memverifikasi interaksi, misalnya "method `Send()` dipanggil sekali".
+
+- Di tiga framework: ASP.NET Core: NSubstitute; Spring Boot: Mockito; NestJS: `vi.fn()` dan `vi.mock()` di Vitest.
+- Lihat juga: [Test double](#test-double), [Stub](#stub), [Unit test](#unit-test)
+
+<a id="model-binding"></a>**Model binding** — Proses framework mengambil data dari request (route, query string, header, body) dan mengubahnya menjadi parameter method yang bertipe.
+
+- Di tiga framework: ASP.NET Core: `[FromRoute]`, `[FromQuery]`, `[FromBody]`; Spring Boot: `@PathVariable`, `@RequestParam`, `@RequestBody`; NestJS: `@Param()`, `@Query()`, `@Body()`.
+- Lihat juga: [DTO](#dto), [Validation](#validation)
+
+<a id="modular-monolith"></a>**Modular monolith** — Aplikasi yang di-deploy sebagai satu unit, tetapi di dalamnya dibagi menjadi modul dengan batas yang tegas (biasanya per bounded context) dan hanya berkomunikasi lewat kontrak publik. Sering menjadi langkah yang lebih sehat sebelum microservices.
+
+- Di tiga framework: ASP.NET Core: satu project per modul dengan aturan referensi; Spring Boot: Spring Modulith; NestJS: Nest module ditambah dependency-cruiser.
+- Lihat juga: [Monolith](#monolith), [Microservices](#microservices), [Bounded context](#bounded-context)
+
+<a id="module"></a>**Module** — Unit pengelompokan kode. Di NestJS, `@Module()` adalah class yang mengelompokkan controller dan provider serta menentukan apa yang di-import dan di-export. Di Java ada JPMS (module system), dan di JavaScript ada ESM.
+
+- Lihat juga: [Dynamic module](#dynamic-module), [Provider](#provider), [ESM dan CommonJS](#esm)
+
+<a id="mojibake"></a>**Mojibake** — Teks kacau akibat byte dibaca dengan encoding yang salah.
+
+- Lihat juga: [Encoding](#encoding), [UTF-8](#utf-8), [F01: Encoding teks: ASCII, Unicode, dan UTF-8](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#encoding-teks-ascii-unicode-dan-utf-8)
+
+<a id="mongodb"></a>**MongoDB** — Document database yang menyimpan document dalam format BSON (format biner mirip JSON dengan tipe tambahan) di dalam collection.
+
+- Lihat juga: [Document database](#document-database), [NoSQL](#nosql), [F07: MongoDB dasar](../00-fondasi/F07-nosql-dan-caching/README.md#mongodb-dasar)
+
+<a id="monolith"></a>**Monolith** — Aplikasi yang dibangun dan di-deploy sebagai satu unit. Bukan hal buruk; monolith yang terstruktur baik sering lebih tepat untuk tim kecil.
+
+- Lihat juga: [Modular monolith](#modular-monolith), [Microservices](#microservices)
+
+<a id="monorepo"></a>**Monorepo** — Satu repository Git yang berisi banyak project atau aplikasi sekaligus, sehingga perubahan lintas project bisa dilakukan dalam satu commit.
+
+- Lihat juga: [Package manager](#package-manager)
+
+<a id="mtls"></a>**mTLS** (mutual TLS) — Varian TLS di mana client juga menunjukkan sertifikat, sehingga kedua pihak saling memverifikasi identitas. Umum di integrasi antarbank dan antar-service internal.
+
+- Lihat juga: [TLS](#tls), [Authentication](#authentication)
+
+<a id="multiplexing"></a>**Multiplexing** — Menjalankan banyak stream request dan response bersamaan di satu koneksi.
+
+- Lihat juga: [HTTP](#http), [Head-of-line blocking](#head-of-line-blocking), [F04: HTTP/1.1, HTTP/2, dan HTTP/3](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#http11-http2-dan-http3)
+
+<a id="multi-stage-build"></a>**Multi-stage build** — Teknik Dockerfile dengan beberapa tahap: tahap build memakai image SDK yang besar, lalu hanya hasil build yang disalin ke image runtime yang kecil.
+
+- Lihat juga: [Dockerfile](#dockerfile), [Image](#image)
+
+<a id="multi-tenancy"></a>**Multi-tenancy** — Arsitektur di mana satu instance aplikasi melayani banyak pelanggan (tenant) dengan data yang terisolasi. Modelnya antara lain database per tenant, schema per tenant, atau database bersama dengan kolom `tenant_id` dan Row-Level Security.
+
+- Lihat juga: [Tenant](#tenant), [Row-Level Security](#row-level-security), [Data scoping](#data-scoping)
+
+<a id="mutation-testing"></a>**Mutation testing** — Teknik menilai kualitas test dengan sengaja mengubah kode (mutasi) dan melihat apakah test gagal. Mutasi yang tidak terdeteksi menunjukkan test yang lemah.
+
+- Di tiga framework: ASP.NET Core: Stryker.NET; Spring Boot: PIT (Pitest); NestJS: StrykerJS.
+- Lihat juga: [Code coverage](#code-coverage), [Unit test](#unit-test)
+
+<a id="mvcc"></a>**MVCC** (Multiversion Concurrency Control) — Teknik menyimpan beberapa versi baris agar pembaca biasa dan penulis tidak saling memblokir.
+
+- Lihat juga: [Isolation level](#isolation-level), [Transaksi](#transaksi), [Lock](#lock), [F06: Isolation level dan anomalinya](../00-fondasi/F06-database-relasional-dan-sql/README.md#isolation-level-dan-anomalinya)
+
+---
+
+## N
+
+<a id="n-plus-1"></a>**N+1 query** — Masalah performa ketika aplikasi menjalankan 1 query untuk mengambil daftar, lalu N query tambahan untuk mengambil relasi setiap baris. Seratus pesanan berarti 101 query.
+
+- Lihat juga: [Eager loading](#eager-loading), [Lazy loading](#lazy-loading), [Projection](#projection), [DataLoader](#dataloader)
+
+<a id="namespace"></a>**Namespace** (package) — Cara mengelompokkan class agar namanya tidak bentrok dan struktur kode lebih teratur. C# memakai `namespace` (`MiniErp.Inventory`), Java memakai `package` (`com.example.corebanking.account`).
+
+- Lihat juga: [Module](#module)
+
+<a id="native-aot"></a>**Native AOT** (Ahead-Of-Time compilation) — Meng-compile aplikasi langsung menjadi machine code sebelum dijalankan, sehingga startup jauh lebih cepat dan memory lebih kecil, dengan batasan pada fitur yang memakai reflection dinamis.
+
+- Di tiga framework: ASP.NET Core: Native AOT .NET; Spring Boot: GraalVM native image (serta AOT cache dari Project Leyden sebagai jalan tengah); NestJS: tidak ada padanan langsung di Node.js.
+- Lihat juga: [JIT](#jit), [Cold start](#cold-start)
+
+<a id="negative-caching"></a>**Negative caching** — Meng-cache hasil "tidak ada" dalam waktu singkat agar sumber data tidak terus dibebani.
+
+- Lihat juga: [Cache](#cache), [TTL](#ttl), [F07: Latihan](../00-fondasi/F07-nosql-dan-caching/README.md#latihan)
+
+<a id="network-partition"></a>**Network partition** — Putusnya komunikasi antar-node dalam sistem terdistribusi. Berbeda dari partition di Kafka.
+
+- Lihat juga: [CAP theorem](#cap-theorem), [Replica](#replica), [F07: CAP theorem](../00-fondasi/F07-nosql-dan-caching/README.md#cap-theorem)
+
+<a id="node"></a>**Node** — Satu mesin (fisik atau virtual) dalam cluster, misalnya worker node di Kubernetes. Jangan tertukar dengan Node.js, runtime JavaScript.
+
+- Lihat juga: [Cluster](#cluster), [Pod](#pod)
+
+<a id="normalisasi"></a>**Normalisasi** — Proses merancang tabel database untuk mengurangi duplikasi dan anomali update, mengikuti bentuk normal (1NF, 2NF, 3NF). Denormalisasi adalah kebalikannya, kadang dilakukan sengaja demi performa baca.
+
+- Lihat juga: [Database](#database), [Foreign key](#foreign-key)
+
+<a id="nosql"></a>**NoSQL** — Kelompok database non-relasional seperti key-value (Redis), document (MongoDB), column-family, dan graph. Skemanya lebih fleksibel dan mudah di-scale horizontal, dengan trade-off pada JOIN dan transaksi.
+
+- Lihat juga: [Database](#database), [CAP theorem](#cap-theorem), [Redis](#redis)
+
+<a id="null"></a>**NULL** — Penanda nilai yang tidak diketahui atau belum ada di SQL, berbeda dari nol dan string kosong.
+
+- Lihat juga: [SQL](#sql), [Null safety](#null-safety), [F06: Model relasional dan ERD](../00-fondasi/F06-database-relasional-dan-sql/README.md#model-relasional-dan-erd)
+
+<a id="null-safety"></a>**Null safety** — Fitur bahasa dan tool untuk mencegah error akibat nilai `null` (`NullReferenceException`, `NullPointerException`, `Cannot read properties of undefined`) sejak saat compile.
+
+- Di tiga bahasa: C#: nullable reference types (`string?`); Java: `Optional` dan annotation JSpecify (`@Nullable`, `@NullMarked`) yang dipakai Spring Framework 7; TypeScript: `strictNullChecks`.
+- Lihat juga: [Generic](#generic), [Type inference](#type-inference)
+
+---
+
+## O
+
+<a id="oauth-2-0"></a>**OAuth 2.0** — Framework otorisasi standar yang memungkinkan aplikasi mendapatkan akses terbatas ke resource atas nama pengguna atau atas nama dirinya sendiri (client credentials), tanpa mengetahui password pengguna.
+
+- Lihat juga: [OIDC](#oidc), [Access token](#access-token), [Refresh token](#refresh-token)
+
+<a id="object"></a>**Object** — Instance konkret dari sebuah class yang punya state dan perilaku sendiri. Di JavaScript, object juga bisa dibuat langsung dengan literal `{ ... }` tanpa class.
+
+- Lihat juga: [Class](#class), [OOP](#oop)
+
+<a id="object-storage"></a>**Object storage** — Penyimpanan file dalam bentuk object (data + metadata) yang diakses lewat API HTTP, seperti Amazon S3, Azure Blob Storage, dan Google Cloud Storage. Untuk lokal, materi ini memakai SeaweedFS (API S3) dan Azurite (Azure Blob Storage); alasan memilih SeaweedFS ada di [infra/README.md](../infra/README.md#object-storage-s3-kenapa-seaweedfs-bukan-minio).
+
+- Lihat juga: [Signed URL](#signed-url)
+
+<a id="observability"></a>**Observability** — Kemampuan memahami apa yang terjadi di dalam sistem dari data yang dihasilkannya, terutama tiga pilar: log, metric, dan trace.
+
+- Di tiga framework: ASP.NET Core: OpenTelemetry .NET dan Aspire Dashboard; Spring Boot: Micrometer (Observation API), Actuator, dan OpenTelemetry; NestJS: OpenTelemetry Node SDK dan Pino.
+- Lihat juga: [OpenTelemetry](#opentelemetry), [Metric](#metric), [Distributed tracing](#distributed-tracing), [Logging](#logging)
+
+<a id="offset"></a>**Offset** — Di Kafka, nomor urut message dalam sebuah partition. Consumer menyimpan offset terakhir yang sudah diproses agar bisa melanjutkan dari sana. (Untuk arti di pagination, lihat [Pagination](#pagination).)
+
+- Lihat juga: [Partition](#partition), [Consumer group](#consumer-group)
+
+<a id="oidc"></a>**OIDC** (OpenID Connect) — Lapisan identitas di atas OAuth 2.0 yang menambahkan ID token, sehingga aplikasi tahu siapa pengguna yang login. Dipakai untuk SSO dengan penyedia identitas seperti Keycloak dan Microsoft Entra ID.
+
+- Lihat juga: [OAuth 2.0](#oauth-2-0), [SSO](#sso), [Authentication](#authentication)
+
+<a id="oop"></a>**OOP** (pemrograman berorientasi objek) — Paradigma pemrograman yang menyusun program dari object yang menggabungkan data dan perilaku. Empat pilarnya: encapsulation, abstraction, inheritance, dan polymorphism.
+
+- Lihat juga: [Class](#class), [Encapsulation](#encapsulation), [Inheritance](#inheritance), [Polymorphism](#polymorphism)
+
+<a id="openapi"></a>**OpenAPI** — Spesifikasi standar (dulu dikenal sebagai Swagger) untuk mendeskripsikan REST API dalam JSON atau YAML. Dokumen OpenAPI bisa dipakai untuk dokumentasi interaktif, generate client, dan contract test.
+
+- Di tiga framework: ASP.NET Core: `Microsoft.AspNetCore.OpenApi` (`AddOpenApi()`) dengan UI Scalar; Spring Boot: springdoc-openapi dengan Swagger UI; NestJS: `@nestjs/swagger`.
+- Lihat juga: [API](#api), [REST](#rest)
+
+<a id="opentelemetry"></a>**OpenTelemetry** (OTel) — Standar terbuka dan kumpulan SDK untuk menghasilkan dan mengirim trace, metric, dan log secara vendor-neutral. Data dikirim ke backend seperti Prometheus, Tempo, atau Loki, sering lewat OpenTelemetry Collector.
+
+- Lihat juga: [Observability](#observability), [Distributed tracing](#distributed-tracing)
+
+<a id="atomic-operation"></a>**Operasi atomik** — Operasi yang tidak bisa disela di tengah jalan: pihak lain hanya melihat keadaan sebelum atau sesudahnya.
+
+- Lihat juga: [Race condition](#race-condition), [Lock](#lock), [F01: Langkah 5 · Berbagi memory dan race condition](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#langkah-5--berbagi-memory-dan-race-condition)
+
+<a id="optimistic-locking"></a>**Optimistic locking** — Strategi concurrency yang tidak mengunci data saat dibaca, tetapi memeriksa nomor versi saat menyimpan. Kalau versi sudah berubah karena pihak lain, penyimpanan ditolak dan perlu diulang. Cocok bila konflik jarang terjadi.
+
+- Di tiga framework: ASP.NET Core: kolom `rowversion` dengan `[Timestamp]` atau `IsRowVersion()`; Spring Boot: `@Version` di JPA; NestJS: kolom `version` yang dicek manual di klausa `where` Prisma.
+- Lihat juga: [Pessimistic locking](#pessimistic-locking), [Concurrency](#concurrency), [ETag](#etag)
+
+<a id="options-pattern"></a>**Options pattern** — Pola yang mengikat bagian konfigurasi ke class bertipe, sehingga konfigurasi bisa divalidasi dan di-inject.
+
+- Di tiga framework: ASP.NET Core: `IOptions<T>`, `IOptionsSnapshot<T>`, `IOptionsMonitor<T>`; Spring Boot: `@ConfigurationProperties`; NestJS: config namespace dengan `registerAs()` di `@nestjs/config`.
+- Lihat juga: [Konfigurasi](#configuration)
+
+<a id="origin-server"></a>**Origin server** — Server asal konten yang berada di belakang CDN atau cache. Berbeda dari "origin" pada CORS.
+
+- Lihat juga: [CDN](#cdn), [Cache](#cache), [CORS](#cors), [F04: Reverse proxy, load balancer, dan CDN](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#reverse-proxy-load-balancer-dan-cdn)
+
+<a id="orm"></a>**ORM** (Object-Relational Mapper) — Library yang memetakan tabel database ke object di kode, sehingga Anda bisa membaca dan menulis data tanpa menulis SQL secara manual. Praktis, tetapi Anda tetap perlu memahami SQL yang dihasilkannya.
+
+- Di tiga framework: ASP.NET Core: Entity Framework Core (`DbContext`); Spring Boot: Spring Data JPA dengan Hibernate; NestJS: Prisma (TypeORM sebagai pembanding).
+- Lihat juga: [Entity](#entity), [Migration](#migration), [N+1 query](#n-plus-1), [Change tracking](#change-tracking)
+
+<a id="outbox-pattern"></a>**Outbox pattern** — Pola untuk menerbitkan event secara andal: event disimpan ke tabel outbox dalam transaksi yang sama dengan perubahan data, lalu proses terpisah mengirimnya ke message broker. Mencegah kondisi "data tersimpan tetapi event hilang" atau sebaliknya.
+
+- Lihat juga: [CDC](#cdc), [Message broker](#message-broker), [Idempotent consumer](#idempotent-consumer)
+
+<a id="overflow"></a>**Overflow** — Keadaan ketika hasil perhitungan melampaui kapasitas tempat penyimpanannya.
+
+- Lihat juga: [Bit dan byte](#bit-byte), [F01: Biner dan heksadesimal](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#biner-dan-heksadesimal)
+
+<a id="owasp"></a>**OWASP** (Open Worldwide Application Security Project) — Komunitas nirlaba yang menerbitkan panduan keamanan aplikasi, termasuk OWASP Top 10 (risiko aplikasi web) dan OWASP API Security Top 10.
+
+- Lihat juga: [SQL injection](#sql-injection), [Mass assignment](#mass-assignment), [CSRF](#csrf)
+
+---
+
+## P
+
+<a id="package-manager"></a>**Package manager** — Tool untuk mengunduh, memasang, dan memperbarui library beserta versinya.
+
+- Di tiga framework: ASP.NET Core: NuGet; Spring Boot: Maven (repository Maven Central); NestJS: pnpm (atau npm) dengan registry npm.
+- Lihat juga: [Dependency](#dependency), [Lockfile](#lockfile), [Semantic versioning](#semantic-versioning)
+
+<a id="pagination"></a>**Pagination** — Membagi hasil yang besar menjadi halaman-halaman. Offset pagination (`?page=3&size=20`) sederhana tetapi lambat dan tidak stabil pada data besar; cursor pagination (`?after=<cursor>`) memakai penanda posisi terakhir dan lebih efisien.
+
+- Di tiga framework: ASP.NET Core: `Skip()`/`Take()` di EF Core; Spring Boot: `Pageable` dan `Page`/`Slice` di Spring Data; NestJS: `skip`/`take` atau `cursor` di Prisma.
+- Lihat juga: [REST](#rest), [Index](#index)
+
+<a id="partition"></a>**Partition** — Pembagian sebuah topic Kafka menjadi beberapa log terurut. Urutan message hanya dijamin di dalam satu partition, dan jumlah partition membatasi paralelisme consumer.
+
+- Lihat juga: [Topic](#topic), [Consumer group](#consumer-group), [Offset](#offset)
+
+<a id="partition-key"></a>**Partition key** — Bagian key yang menentukan ke partisi dan server mana sebuah data ditempatkan.
+
+- Lihat juga: [NoSQL](#nosql), [Scalability](#scalability), [F07: Empat jenis utama](../00-fondasi/F07-nosql-dan-caching/README.md#empat-jenis-utama)
+
+<a id="path-env"></a>**PATH** — Environment variable berisi daftar folder yang diperiksa berurutan saat shell mencari sebuah perintah.
+
+- Lihat juga: [Environment variable](#environment-variable), [Shell](#shell), [F02: PATH: dari mana perintah ditemukan](../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md#path-dari-mana-perintah-ditemukan)
+
+<a id="path-absolute-relative"></a>**Path absolut dan relatif** — Alamat file atau folder. Path absolut ditulis lengkap dari akar; path relatif dihitung dari working directory.
+
+- Lihat juga: [Working directory](#working-directory), [F02: Path absolut dan relatif](../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md#path-absolut-dan-relatif)
+
+<a id="pattern-matching"></a>**Pattern matching** — Fitur bahasa untuk memeriksa bentuk atau tipe data sekaligus mengambil isinya, misalnya `switch` yang mencocokkan tipe dan nilai property.
+
+- Di tiga bahasa: C#: switch expression dengan type, property, dan list pattern; Java: pattern matching for `switch` dan record pattern; TypeScript: narrowing pada discriminated union.
+- Lihat juga: [Discriminated union](#discriminated-union), [Sealed](#sealed), [Record](#record)
+
+<a id="payload"></a>**Payload** — Isi utama sebuah request, response, message, atau token, di luar metadata seperti header.
+
+- Lihat juga: [Header](#header), [JSON](#json)
+
+<a id="pessimistic-locking"></a>**Pessimistic locking** — Strategi concurrency yang langsung mengunci baris saat dibaca agar pihak lain menunggu sampai transaksi selesai. Aman untuk data yang sering diperebutkan (misalnya saldo), tetapi mengurangi throughput dan berisiko deadlock.
+
+- Di tiga framework: ASP.NET Core: SQL mentah dengan hint `UPDLOCK` di SQL Server; Spring Boot: `@Lock(LockModeType.PESSIMISTIC_WRITE)` (menghasilkan `SELECT ... FOR UPDATE`); NestJS: `SELECT ... FOR UPDATE` lewat `$queryRaw` di dalam `$transaction`.
+- Lihat juga: [Optimistic locking](#optimistic-locking), [Lock](#lock), [Deadlock](#deadlock)
+
+<a id="pid-1"></a>**PID 1** — Process utama di dalam container; container hidup selama process ini hidup.
+
+- Lihat juga: [Container](#container), [Signal](#signal), [Graceful shutdown](#graceful-shutdown), [F08: Lifecycle container](../00-fondasi/F08-docker-dasar/README.md#lifecycle-container)
+
+<a id="pipe"></a>**Pipe** — Komponen NestJS yang mengubah atau memvalidasi argumen sebelum sampai ke handler, misalnya `ParseIntPipe` atau pipe validasi berbasis schema.
+
+- Lihat juga: [Validation](#validation), [Request pipeline](#request-pipeline), [Pipe (shell)](#pipe-shell)
+
+<a id="pipeline"></a>**Pipeline** — Rangkaian tahap yang dijalankan berurutan. Dua konteks utama: CI/CD pipeline (build, test, deploy) dan request pipeline di framework web.
+
+- Lihat juga: [CI/CD](#ci-cd), [Request pipeline](#request-pipeline)
+
+<a id="pipe-shell"></a>**Pipe (shell)** — Operator `|` yang mengirim keluaran satu perintah menjadi masukan perintah berikutnya. Berbeda dari Pipe di NestJS.
+
+- Lihat juga: [Shell](#shell), [Pipe](#pipe), [F02: Pipe: merangkai perintah](../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md#pipe-merangkai-perintah)
+
+<a id="pod"></a>**Pod** — Unit terkecil yang di-deploy di Kubernetes, berisi satu atau beberapa container yang berbagi jaringan dan storage.
+
+- Lihat juga: [Kubernetes](#kubernetes), [Deployment](#deployment)
+
+<a id="policy"></a>**Policy** — Aturan otorisasi bernama yang menggabungkan beberapa syarat, misalnya "CanApprovePurchaseOrder" yang mensyaratkan role tertentu dan batas nominal.
+
+- Di tiga framework: ASP.NET Core: `AddAuthorization(o => o.AddPolicy(...))` dan `[Authorize(Policy = "...")]`; Spring Boot: ekspresi `@PreAuthorize` atau bean `AuthorizationManager`; NestJS: guard yang membaca metadata atau aturan CASL.
+- Lihat juga: [Authorization](#authorization), [ABAC](#abac)
+
+<a id="polymorphism"></a>**Polymorphism** — Kemampuan memperlakukan object dari class berbeda lewat tipe yang sama (class induk atau interface), dan masing-masing menjalankan perilakunya sendiri.
+
+- Lihat juga: [Inheritance](#inheritance), [Interface](#interface), [OOP](#oop)
+
+<a id="port"></a>**Port** — Angka 16 bit yang membedakan program atau layanan di satu alamat IP.
+
+- Lihat juga: [IP address](#ip-address), [TCP dan UDP](#tcp-udp), [Port publishing](#port-publishing), [F04: Port: memilih program di sebuah komputer](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#port-memilih-program-di-sebuah-komputer)
+
+<a id="port-publishing"></a>**Port publishing** — Penerusan port di host ke port di dalam container.
+
+- Lihat juga: [Port](#port), [Container](#container), [F08: Network dan port](../00-fondasi/F08-docker-dasar/README.md#network-dan-port)
+
+<a id="primary-key"></a>**Primary key** — Kolom atau gabungan kolom yang secara unik mengidentifikasi setiap baris dalam tabel.
+
+- Lihat juga: [Foreign key](#foreign-key), [Index](#index)
+
+<a id="probe"></a>**Probe** — Pemeriksaan yang dijalankan Kubernetes terhadap container. Liveness probe menentukan apakah container perlu di-restart; readiness probe menentukan apakah container siap menerima traffic; startup probe memberi waktu untuk aplikasi yang lambat start.
+
+- Lihat juga: [Health check](#health-check), [Kubernetes](#kubernetes)
+
+<a id="problem-details"></a>**Problem Details** — Format standar respons error HTTP dalam JSON (RFC 9457) dengan field seperti `type`, `title`, `status`, `detail`, dan `instance`.
+
+- Di tiga framework: ASP.NET Core: `ProblemDetails` dan `AddProblemDetails()`; Spring Boot: `ProblemDetail`; NestJS: tidak ada bawaan, dibuat lewat exception filter global.
+- Lihat juga: [Exception handling global](#exception-handling-global), [HTTP status code](#http-status-code)
+
+<a id="process"></a>**Process** — Program yang sedang berjalan, dengan ruang memory dan environment variable sendiri.
+
+- Lihat juga: [Thread](#thread), [Exit code](#exit-code), [Environment variable](#environment-variable), [F01: Process, thread, dan memory](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#process-thread-dan-memory)
+
+<a id="producer"></a>**Producer** — Komponen yang mengirim message ke queue atau topic.
+
+- Lihat juga: [Consumer](#consumer), [Message broker](#message-broker)
+
+<a id="profile"></a>**Profile** — Mekanisme Spring untuk mengaktifkan konfigurasi dan bean tertentu per environment, misalnya `dev` atau `prod`, lewat `spring.profiles.active` dan annotation `@Profile`.
+
+- Di tiga framework: ASP.NET Core: environment (`ASPNETCORE_ENVIRONMENT`); Spring Boot: profile; NestJS: file `.env` per environment.
+- Lihat juga: [Environment](#environment), [Konfigurasi](#configuration)
+
+<a id="projection"></a>**Projection** — (1) Mengambil hanya kolom yang dibutuhkan langsung ke DTO, bukan seluruh entity. (2) Dalam event sourcing, read model yang dibangun dari urutan event.
+
+- Di tiga framework: ASP.NET Core: `Select()` ke DTO di EF Core; Spring Boot: interface atau record projection di Spring Data; NestJS: opsi `select` di Prisma.
+- Lihat juga: [N+1 query](#n-plus-1), [Read model](#read-model), [Event sourcing](#event-sourcing)
+
+<a id="promise"></a>**Promise** — Object JavaScript yang mewakili hasil operasi asynchronous yang mungkin belum selesai. Promise bisa berhasil (resolved) atau gagal (rejected), dan ditunggu dengan `await` atau `.then()`.
+
+- Di tiga bahasa: C#: `Task<T>`; Java: `CompletableFuture<T>`; TypeScript: `Promise<T>`.
+- Lihat juga: [async/await](#async-await), [Event loop](#event-loop)
+
+<a id="property"></a>**Property** — Member class yang terlihat seperti field tetapi aksesnya bisa dikendalikan dengan getter dan setter. C# punya property sebagai fitur bahasa (`public string Name { get; init; }`); Java memakai konvensi method `getName()`/`setName()` atau record.
+
+- Lihat juga: [Encapsulation](#encapsulation), [Class](#class)
+
+<a id="protocol-buffers"></a>**Protocol Buffers** (protobuf) — Format serialization biner dari Google dengan skema yang didefinisikan di file `.proto`. Dipakai oleh gRPC dan menghasilkan kode client/server untuk banyak bahasa.
+
+- Lihat juga: [gRPC](#grpc), [Serialization](#serialization)
+
+<a id="provider"></a>**Provider** — Di NestJS, apa pun yang bisa di-inject oleh DI container: service, repository, factory, atau nilai. Biasanya class dengan `@Injectable()`, atau custom provider dengan `useClass`, `useValue`, `useFactory`, dan `useExisting`.
+
+- Di tiga framework: ASP.NET Core: service terdaftar di `IServiceCollection`; Spring Boot: bean; NestJS: provider.
+- Lihat juga: [Dependency injection](#dependency-injection), [Module](#module), [Injection token](#injection-token)
+
+<a id="public-private-key"></a>**Public key dan private key** — Pasangan key pada kriptografi asimetris; public key boleh disebar, private key dirahasiakan.
+
+- Lihat juga: [Encryption](#encryption), [Signature](#signature), [Sertifikat TLS](#tls-certificate), [F09: Encryption asimetris dan signature: sepasang key](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#encryption-asimetris-dan-signature-sepasang-key)
+
+<a id="pub-sub"></a>**Pub/sub** (publish-subscribe) — Pola messaging di mana publisher mengirim message ke topic, dan semua subscriber topic itu menerima salinannya. Berbeda dengan queue, di mana setiap message diproses oleh satu consumer saja.
+
+- Lihat juga: [Queue](#queue), [Topic](#topic), [Event](#event)
+
+<a id="pull-request"></a>**Pull request** (PR) — Permintaan untuk menggabungkan perubahan dari satu branch ke branch lain, sekaligus tempat code review dan menjalankan pemeriksaan CI. (Di domain ERP, "PR" juga berarti purchase requisition; lihat [tabel domain](#istilah-domain-dan-regulasi-indonesia).)
+
+- Lihat juga: [Branch](#branch), [CI/CD](#ci-cd)
+
+---
+
+## Q
+
+<a id="query"></a>**Query** — Perintah untuk mengambil (atau dalam arti luas, memanipulasi) data dari database, misalnya `SELECT` di SQL. Dalam CQRS, query berarti operasi baca yang tidak mengubah state.
+
+- Lihat juga: [SQL](#sql), [CQRS](#cqrs), [Query plan](#query-plan)
+
+<a id="query-plan"></a>**Query plan** (execution plan) — Rencana langkah yang dipilih database untuk menjalankan sebuah query, misalnya memakai index atau memindai seluruh tabel. Dilihat dengan `EXPLAIN`/`EXPLAIN ANALYZE` di PostgreSQL atau execution plan di SQL Server.
+
+- Lihat juga: [Index](#index), [Query](#query)
+
+<a id="queue"></a>**Queue** — Antrean message di mana setiap message diambil dan diproses oleh satu consumer, umumnya sesuai urutan masuk. Dipakai untuk membagi beban kerja dan menunda pekerjaan berat.
+
+- Lihat juga: [Message broker](#message-broker), [Pub/sub](#pub-sub), [Dead-letter queue](#dlq), [Background job](#background-job)
+
+<a id="quic"></a>**QUIC** — Protokol transport di atas UDP dengan keandalan per stream dan TLS 1.3 terintegrasi; dasar HTTP/3.
+
+- Lihat juga: [TCP dan UDP](#tcp-udp), [HTTP](#http), [TLS](#tls), [F04: HTTP/1.1, HTTP/2, dan HTTP/3](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#http11-http2-dan-http3)
+
+---
+
+## R
+
+<a id="race-condition"></a>**Race condition** — Bug yang terjadi karena hasil program bergantung pada urutan eksekusi beberapa thread atau request yang bersamaan. Contoh klasik: dua penarikan bersamaan sama-sama melihat saldo cukup, lalu saldo menjadi negatif.
+
+- Lihat juga: [Concurrency](#concurrency), [Lock](#lock), [Optimistic locking](#optimistic-locking)
+
+<a id="rag"></a>**RAG** (Retrieval-Augmented Generation) — Teknik menjawab pertanyaan dengan LLM setelah lebih dulu mengambil dokumen yang relevan (biasanya lewat vector search) dan menyertakannya di prompt. Jawaban jadi berdasar data Anda sendiri dan lebih mudah diverifikasi.
+
+- Lihat juga: [Embedding](#embedding), [Vector search](#vector-search), [LLM](#llm)
+
+<a id="ram"></a>**RAM** (Random Access Memory) — Memory kerja yang cepat, tempat program dan data yang sedang berjalan; isinya hilang saat komputer mati. Berbeda dari storage (SSD atau hard disk) yang menyimpan data secara permanen.
+
+- Lihat juga: [CPU](#cpu), [Heap](#heap), [Stack](#stack), [F01: CPU, RAM, storage, dan sistem operasi](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#cpu-ram-storage-dan-sistem-operasi)
+
+<a id="rate-limiting"></a>**Rate limiting** — Membatasi jumlah request dari satu client dalam periode tertentu untuk melindungi sistem dari penyalahgunaan dan lonjakan beban. Request yang melebihi batas biasanya dijawab `429 Too Many Requests`.
+
+- Di tiga framework: ASP.NET Core: middleware bawaan `AddRateLimiter()`; Spring Boot: Bucket4j (tidak ada bawaan); NestJS: `@nestjs/throttler`.
+- Lihat juga: [API gateway](#api-gateway), [OWASP](#owasp)
+
+<a id="rbac"></a>**RBAC** (Role-Based Access Control) — Model otorisasi yang memberi izin berdasarkan role, misalnya `Admin`, `Teller`, atau `Supervisor`. Sederhana dan umum, tetapi kurang fleksibel untuk aturan yang bergantung pada data.
+
+- Di tiga framework: ASP.NET Core: `[Authorize(Roles = "...")]`; Spring Boot: `hasRole()` di `authorizeHttpRequests` atau `@PreAuthorize`; NestJS: guard dengan decorator `@Roles()` buatan sendiri.
+- Lihat juga: [ABAC](#abac), [Authorization](#authorization)
+
+<a id="reactive-programming"></a>**Reactive programming** — Gaya pemrograman berbasis aliran data asynchronous dengan dukungan backpressure. Di Spring diwujudkan oleh Project Reactor (`Mono`, `Flux`) dan Spring WebFlux.
+
+- Lihat juga: [Backpressure](#backpressure), [Virtual threads](#virtual-threads)
+
+<a id="read-model"></a>**Read model** — Representasi data yang dioptimalkan khusus untuk dibaca (misalnya tabel ringkasan atau dokumen yang sudah didenormalisasi), terpisah dari model untuk menulis.
+
+- Lihat juga: [CQRS](#cqrs), [Projection](#projection)
+
+<a id="rebase"></a>**Rebase** — Memutar ulang commit sebuah branch di atas commit lain, menghasilkan commit baru dan riwayat lurus.
+
+- Lihat juga: [Merge](#merge), [Commit](#commit), [Branch](#branch), [F03: Rebase: memindahkan pijakan commit](../00-fondasi/F03-git-dan-github/README.md#rebase-memindahkan-pijakan-commit)
+
+<a id="record"></a>**Record** — Tipe ringkas untuk data immutable yang otomatis punya constructor, equality berdasarkan nilai, dan representasi teks. Cocok untuk DTO dan value object.
+
+- Di tiga bahasa: C#: `record`/`record struct`; Java: `record`; TypeScript: tidak ada keyword padanannya, biasanya `interface`/`type` dengan `readonly`. (Utility type `Record<K, V>` di TypeScript adalah hal yang berbeda: tipe object berbentuk dictionary.)
+- Lihat juga: [Immutability](#immutability), [DTO](#dto), [Value object](#value-object)
+
+<a id="redis"></a>**Redis** — Database in-memory berbasis key-value yang sangat cepat, dipakai untuk cache, session, rate limiting, distributed lock, dan sebagai backend queue (misalnya BullMQ).
+
+- Lihat juga: [Cache](#cache), [NoSQL](#nosql), [TTL](#ttl)
+
+<a id="refactoring"></a>**Refactoring** — Mengubah struktur kode tanpa mengubah perilakunya, agar lebih mudah dibaca dan diubah. Aman dilakukan bila ada test yang memastikan perilaku tidak berubah.
+
+- Lihat juga: [TDD](#tdd), [Unit test](#unit-test)
+
+<a id="reflog"></a>**Reflog** — Catatan lokal setiap perpindahan HEAD dan branch, berguna untuk menemukan kembali commit.
+
+- Lihat juga: [HEAD](#head), [Commit](#commit), [F03: Langkah 3 · Merge dibandingkan rebase](../00-fondasi/F03-git-dan-github/README.md#langkah-3--merge-dibandingkan-rebase)
+
+<a id="refresh-token"></a>**Refresh token** — Token berumur panjang yang hanya dipakai untuk meminta access token baru. Praktik yang dianjurkan adalah rotasi: setiap refresh token hanya bisa dipakai sekali, dan pemakaian ulang dianggap tanda pencurian.
+
+- Lihat juga: [Access token](#access-token), [OAuth 2.0](#oauth-2-0)
+
+<a id="registry"></a>**Registry** — Tempat menyimpan dan mendistribusikan artefak, terutama container image (Docker Hub, GitHub Container Registry/GHCR), tetapi juga paket (registry npm, NuGet.org).
+
+- Lihat juga: [Image](#image), [Package manager](#package-manager)
+
+<a id="remote"></a>**Remote** — Repository Git lain yang terhubung dengan repository lokal, biasanya di server; nama default-nya `origin`.
+
+- Lihat juga: [Repository](#repository), [Branch](#branch), [F03: Remote: fetch, pull, dan push](../00-fondasi/F03-git-dan-github/README.md#remote-fetch-pull-dan-push)
+
+<a id="replica"></a>**Replica** — Salinan data di server lain untuk ketahanan dan kapasitas. Pada asynchronous replication, penulisan dijawab tanpa menunggu replica, sehingga replica bisa tertinggal.
+
+- Lihat juga: [Eventual consistency](#eventual-consistency), [Network partition](#network-partition), [F07: Sistem terdistribusi dan replikasi](../00-fondasi/F07-nosql-dan-caching/README.md#sistem-terdistribusi-dan-replikasi)
+
+<a id="repository"></a>**Repository** — (1) Pola yang menyediakan akses data seolah-olah collection object domain, menyembunyikan detail query. (2) Repository Git, tempat kode dan riwayatnya disimpan.
+
+- Di tiga framework: ASP.NET Core: `DbSet<T>` di EF Core sudah berperilaku mirip repository, atau class repository buatan sendiri; Spring Boot: interface `JpaRepository`; NestJS: class repository yang membungkus Prisma Client.
+- Lihat juga: [ORM](#orm), [Unit of work](#unit-of-work), [Aggregate](#aggregate)
+
+<a id="representation"></a>**Representasi** — Bentuk data sebuah resource yang dikirim lewat jaringan, biasanya dokumen JSON.
+
+- Lihat juga: [Resource](#resource), [Serialization](#serialization), [Content negotiation](#content-negotiation), [F05: Resource, representasi, dan REST](../00-fondasi/F05-desain-rest-api/README.md#resource-representasi-dan-rest)
+
+<a id="request-pipeline"></a>**Request pipeline** — Urutan komponen yang dilewati sebuah request sejak masuk hingga response keluar. Memahami urutannya penting agar autentikasi, logging, dan penanganan error berjalan di tempat yang benar.
+
+- Di tiga framework: ASP.NET Core: middleware lalu endpoint/action filter; Spring Boot: Servlet filter (termasuk Spring Security), lalu `HandlerInterceptor`, lalu controller; NestJS: middleware → guard → interceptor → pipe → handler → interceptor → exception filter.
+- Lihat juga: [Middleware](#middleware), [Guard](#guard), [Interceptor](#interceptor), [Pipe](#pipe)
+
+<a id="resilience"></a>**Resilience** — Kemampuan sistem tetap berfungsi (mungkin dengan kemampuan terbatas) saat dependency gagal atau lambat, lewat pola seperti retry, timeout, circuit breaker, dan fallback.
+
+- Di tiga framework: ASP.NET Core: `Microsoft.Extensions.Http.Resilience` (Polly); Spring Boot: Resilience4j serta `@Retryable` dan `@ConcurrencyLimit` di Spring Framework 7; NestJS: cockatiel.
+- Lihat juga: [Retry](#retry), [Circuit breaker](#circuit-breaker), [Timeout](#timeout)
+
+<a id="resolver"></a>**Resolver** — Function atau method di server GraphQL yang mengambil data untuk sebuah field.
+
+- Di tiga framework: ASP.NET Core: class query/resolver di Hot Chocolate; Spring Boot: method `@QueryMapping`/`@SchemaMapping`; NestJS: class `@Resolver()` dengan `@Query()`/`@ResolveField()`.
+- Lihat juga: [GraphQL](#graphql), [DataLoader](#dataloader)
+
+<a id="resource"></a>**Resource** — Sesuatu yang bisa diberi alamat di API, misalnya satu produk atau daftar pesanan.
+
+- Lihat juga: [URI](#uri), [REST](#rest), [Representasi](#representation), [F05: Resource, representasi, dan REST](../00-fondasi/F05-desain-rest-api/README.md#resource-representasi-dan-rest)
+
+<a id="rest"></a>**REST** (Representational State Transfer) — Gaya arsitektur API yang memodelkan data sebagai resource dengan URI, dimanipulasi lewat HTTP method standar, dan bersifat stateless.
+
+- Lihat juga: [API](#api), [HTTP method](#http-method), [Endpoint](#endpoint), [OpenAPI](#openapi)
+
+<a id="result-pattern"></a>**Result pattern** — Pola mengembalikan object yang berisi hasil sukses atau error (bukan melempar exception) untuk kegagalan yang memang diharapkan, seperti validasi bisnis gagal. Exception tetap dipakai untuk kondisi yang benar-benar tidak terduga.
+
+- Lihat juga: [Exception](#exception), [Discriminated union](#discriminated-union)
+
+<a id="retry"></a>**Retry** — Mengulang operasi yang gagal karena gangguan sementara (transient fault), misalnya timeout jaringan atau deadlock. Retry hanya aman untuk operasi yang idempotent.
+
+- Lihat juga: [Backoff](#backoff), [Idempotency](#idempotency), [Resilience](#resilience)
+
+<a id="reverse-proxy"></a>**Reverse proxy** — Server di depan aplikasi yang menerima request dari client dan meneruskannya ke aplikasi, sering sekaligus menangani TLS, kompresi, dan load balancing. Contoh: Nginx, YARP, Traefik.
+
+- Lihat juga: [Load balancer](#load-balancer), [API gateway](#api-gateway), [Ingress](#ingress)
+
+<a id="rollback"></a>**Rollback** — (1) Membatalkan semua perubahan dalam transaksi database. (2) Mengembalikan deployment ke versi sebelumnya saat versi baru bermasalah.
+
+- Lihat juga: [Transaksi](#transaksi), [Deployment](#deployment)
+
+<a id="rolling-update"></a>**Rolling update** — Strategi deployment yang mengganti instance lama dengan instance baru sedikit demi sedikit, sehingga layanan tetap tersedia. Ini strategi default `Deployment` di Kubernetes.
+
+- Lihat juga: [Blue-green deployment](#blue-green-deployment), [Zero-downtime deployment](#zero-downtime-deployment)
+
+<a id="route"></a>**Route** (routing) — Aturan yang memetakan URL dan HTTP method ke handler tertentu.
+
+- Di tiga framework: ASP.NET Core: `[Route]`/`[HttpGet]` atau `app.MapGet()`; Spring Boot: `@RequestMapping`/`@GetMapping`; NestJS: `@Controller('path')` dengan `@Get()`.
+- Lihat juga: [Endpoint](#endpoint), [Controller](#controller)
+
+<a id="row-level-security"></a>**Row-Level Security** (RLS) — Fitur PostgreSQL (dan SQL Server) untuk membatasi baris mana yang bisa dibaca atau diubah sebuah sesi database berdasarkan policy. Di SaaS multi-tenant, RLS menjadi lapisan pertahanan agar data tenant tidak bocor walaupun ada query yang lupa difilter.
+
+- Lihat juga: [Multi-tenancy](#multi-tenancy), [Data scoping](#data-scoping)
+
+<a id="runtime"></a>**Runtime** — Lingkungan yang menjalankan program dan menyediakan layanan seperti manajemen memory, JIT, dan library standar: CLR untuk .NET, JVM untuk Java, dan Node.js (dengan engine V8) untuk JavaScript/TypeScript.
+
+- Lihat juga: [JIT](#jit), [Garbage collection](#garbage-collection), [Bytecode](#bytecode)
+
+---
+
+## S
+
+<a id="safe-method"></a>**Safe method** — HTTP method yang semantiknya hanya membaca, sehingga client tidak meminta perubahan state: `GET`, `HEAD`, `OPTIONS`, `TRACE`.
+
+- Lihat juga: [HTTP method](#http-method), [Idempotency](#idempotency), [F05: Method: safe dan idempotent](../00-fondasi/F05-desain-rest-api/README.md#method-safe-dan-idempotent)
+
+<a id="saga"></a>**Saga** — Pola untuk menjalankan proses bisnis yang melintasi beberapa service tanpa transaksi terdistribusi: rangkaian transaksi lokal, masing-masing dengan langkah kompensasi bila langkah berikutnya gagal. Bisa diatur terpusat (orchestration) atau lewat event antar-service (choreography).
+
+- Lihat juga: [Microservices](#microservices), [Eventual consistency](#eventual-consistency)
+
+<a id="salt"></a>**Salt** — Nilai acak unik per password yang disimpan bersama hash; salt bukan rahasia. Secret tambahan yang disimpan terpisah dari database disebut pepper.
+
+- Lihat juga: [Hashing](#hashing), [Argon2id](#argon2id), [F09: Password: hashing yang sengaja lambat](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#password-hashing-yang-sengaja-lambat)
+
+<a id="sbom"></a>**SBOM** (Software Bill of Materials) — Daftar lengkap komponen dan dependency (beserta versinya) yang menyusun sebuah software, dalam format standar seperti SPDX atau CycloneDX. Dipakai untuk melacak kerentanan dan lisensi.
+
+- Lihat juga: [Supply chain security](#supply-chain-security)
+
+<a id="scalability"></a>**Scalability** — Kemampuan sistem menangani beban yang bertambah. Vertical scaling menambah kapasitas satu mesin; horizontal scaling menambah jumlah instance, dan mensyaratkan aplikasi yang stateless.
+
+- Lihat juga: [Stateless](#stateless), [HPA](#hpa), [Load balancer](#load-balancer)
+
+<a id="scheduler"></a>**Scheduler** — Komponen yang menjalankan pekerjaan pada waktu atau interval tertentu. Di cluster dengan banyak instance, perlu dipastikan job tidak berjalan ganda (misalnya dengan ShedLock di Spring).
+
+- Lihat juga: [Cron expression](#cron-expression), [Background job](#background-job)
+
+<a id="schema"></a>**Schema** — Definisi struktur data. Di database: tabel, kolom, tipe, dan constraint (di PostgreSQL dan SQL Server, schema juga berarti namespace pengelompok tabel). Di API dan validasi: bentuk data yang diharapkan, misalnya schema Zod atau JSON Schema.
+
+- Lihat juga: [Migration](#migration), [Validation](#validation), [Standard Schema](#standard-schema)
+
+<a id="sealed"></a>**Sealed** — Penanda bahwa sebuah class tidak boleh diturunkan (C# `sealed`), atau hanya boleh diturunkan oleh class yang disebutkan secara eksplisit (Java `sealed ... permits`). Di Java, sealed hierarchy memungkinkan `switch` yang exhaustive.
+
+- Lihat juga: [Pattern matching](#pattern-matching), [Inheritance](#inheritance)
+
+<a id="secret-management"></a>**Secret management** — Praktik menyimpan dan mendistribusikan secret (password, API key, private key) dengan aman, di luar kode dan repository, lengkap dengan kontrol akses dan rotasi.
+
+- Di tiga framework: ASP.NET Core: User Secrets saat development, Azure Key Vault di production; Spring Boot: environment variable, AWS Secrets Manager, atau HashiCorp Vault; NestJS: file `.env` lokal (tidak di-commit), GCP Secret Manager di production.
+- Lihat juga: [Konfigurasi](#configuration), [Encryption](#encryption)
+
+<a id="security-header"></a>**Security header** — Header response yang memperkuat keamanan di browser, seperti `Strict-Transport-Security`, `Content-Security-Policy`, dan `X-Content-Type-Options`.
+
+- Di tiga framework: ASP.NET Core: middleware buatan sendiri atau library; Spring Boot: konfigurasi `headers()` di Spring Security; NestJS: helmet.
+- Lihat juga: [HSTS](#hsts), [CORS](#cors)
+
+<a id="semantic-versioning"></a>**Semantic versioning** (semver) — Konvensi nomor versi `MAJOR.MINOR.PATCH`: MAJOR naik untuk perubahan yang tidak kompatibel, MINOR untuk fitur baru yang kompatibel, PATCH untuk perbaikan bug.
+
+- Lihat juga: [Package manager](#package-manager), [Backward compatibility](#backward-compatibility)
+
+<a id="sequential-scan"></a>**Sequential scan** — Cara database membaca data dengan menelusuri seluruh baris tabel.
+
+- Lihat juga: [Index](#index), [Query plan](#query-plan), [F06: Index](../00-fondasi/F06-database-relasional-dan-sql/README.md#index)
+
+<a id="serialization"></a>**Serialization** — Mengubah object menjadi format yang bisa disimpan atau dikirim (JSON, XML, biner). Kebalikannya disebut deserialization.
+
+- Di tiga framework: ASP.NET Core: System.Text.Json; Spring Boot: Jackson 3; NestJS: `JSON.stringify`/`JSON.parse`, dengan interceptor atau schema untuk membentuk response.
+- Lihat juga: [JSON](#json), [DTO](#dto), [Protocol Buffers](#protocol-buffers)
+
+<a id="tls-certificate"></a>**Sertifikat TLS** (TLS certificate) — Dokumen digital yang mengikat nama domain ke public key dan ditandatangani penerbitnya.
+
+- Lihat juga: [TLS](#tls), [Certificate authority](#certificate-authority), [Chain of trust](#chain-of-trust), [F04: HTTPS, TLS, dan sertifikat](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#https-tls-dan-sertifikat)
+
+<a id="serverless"></a>**Serverless** — Model cloud di mana Anda hanya men-deploy kode atau container, sementara platform mengurus server, scaling (termasuk ke nol), dan penagihan per pemakaian. Contoh: AWS Lambda, Cloud Run, Azure Container Apps.
+
+- Lihat juga: [Cold start](#cold-start), [Scalability](#scalability)
+
+<a id="sse"></a>**Server-Sent Events** (SSE) — Mekanisme HTTP standar di mana server terus mengirim event satu arah ke client melalui satu koneksi yang tetap terbuka. Lebih sederhana daripada WebSocket bila client hanya perlu menerima.
+
+- Di tiga framework: ASP.NET Core: `TypedResults.ServerSentEvents()` (.NET 10); Spring Boot: `SseEmitter` atau `Flux` di WebFlux; NestJS: decorator `@Sse()`.
+- Lihat juga: [WebSocket](#websocket)
+
+<a id="service-discovery"></a>**Service discovery** — Mekanisme agar service bisa menemukan alamat service lain secara dinamis, tanpa alamat yang di-hardcode. Di Kubernetes, DNS internal untuk object `Service` sudah menyediakan ini.
+
+- Di tiga framework: ASP.NET Core: service discovery Aspire; Spring Boot: DNS Kubernetes atau Spring Cloud (Eureka); NestJS: DNS Kubernetes.
+- Lihat juga: [Microservices](#microservices), [Kubernetes](#kubernetes)
+
+<a id="session"></a>**Session** — State login atau data pengguna yang disimpan di server dan dihubungkan ke client lewat cookie berisi session ID. Alternatifnya adalah token yang dibawa client di setiap request.
+
+- Lihat juga: [JWT](#jwt), [CSRF](#csrf), [Stateless](#stateless)
+
+<a id="session-fixation"></a>**Session fixation** — Serangan yang membuat korban memakai session ID yang sudah diketahui penyerang.
+
+- Lihat juga: [Session](#session), [Cookie](#cookie), [F09: Session vs token](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#session-vs-token)
+
+<a id="shell"></a>**Shell** — Program yang menafsirkan perintah yang diketik lalu menjalankannya, misalnya PowerShell atau bash.
+
+- Lihat juga: [Terminal](#terminal), [CLI](#cli), [F02: Terminal, shell, dan perintah](../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md#terminal-shell-dan-perintah)
+
+<a id="signal"></a>**Signal** (SIGTERM, SIGKILL) — Pesan singkat dari sistem operasi ke process; SIGTERM meminta berhenti dengan rapi, SIGKILL mematikan paksa.
+
+- Lihat juga: [PID 1](#pid-1), [Graceful shutdown](#graceful-shutdown), [F08: Lifecycle container](../00-fondasi/F08-docker-dasar/README.md#lifecycle-container)
+
+<a id="signature"></a>**Signature** (tanda tangan digital) — Nilai hasil kriptografi yang membuktikan sebuah pesan berasal dari pengirim yang sah dan tidak diubah. Bisa asimetris (private key menandatangani, public key memverifikasi, misalnya RSA) atau simetris (shared secret, misalnya HMAC). SNAP BI memakai keduanya.
+
+- Lihat juga: [Webhook](#webhook), [JWT](#jwt), [Encryption](#encryption)
+
+<a id="signed-url"></a>**Signed URL** (presigned URL) — URL sementara yang memberi akses terbatas ke sebuah file di object storage tanpa harus membuat file tersebut publik.
+
+- Lihat juga: [Object storage](#object-storage)
+
+<a id="single-flight"></a>**Single-flight** — Teknik menggabungkan permintaan serentak untuk key yang sama menjadi satu pembacaan ke sumber data.
+
+- Lihat juga: [Cache stampede](#cache-stampede), [Cache](#cache), [F07: Latihan](../00-fondasi/F07-nosql-dan-caching/README.md#latihan)
+
+<a id="single-point-of-failure"></a>**Single point of failure** — Satu komponen yang bila mati menghentikan seluruh layanan.
+
+- Lihat juga: [Availability](#availability), [Load balancer](#load-balancer), [F10: Konvensi & best practice production](../00-fondasi/F10-peta-arsitektur-backend/README.md#konvensi--best-practice-production)
+
+<a id="singleton"></a>**Singleton** — (1) Design pattern yang memastikan sebuah class hanya punya satu instance. (2) Lifetime DI di mana satu instance dipakai bersama sepanjang umur aplikasi. Object singleton harus thread-safe dan tidak boleh menyimpan state milik satu request.
+
+- Lihat juga: [Lifetime](#lifetime), [Design pattern](#design-pattern)
+
+<a id="operating-system"></a>**Sistem operasi** (operating system, OS) — Program yang mengelola hardware dan membaginya ke program lain.
+
+- Lihat juga: [Kernel](#kernel), [Process](#process), [F01: CPU, RAM, storage, dan sistem operasi](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#cpu-ram-storage-dan-sistem-operasi)
+
+<a id="sli-slo"></a>**SLI dan SLO** (Service Level Indicator / Objective) — SLI adalah ukuran kualitas layanan yang dirasakan pengguna, misalnya persentase request yang sukses di bawah 300 ms. SLO adalah target untuk SLI tersebut, misalnya 99,5% per 30 hari. SLA adalah janji kontraktual yang biasanya lebih longgar daripada SLO.
+
+- Lihat juga: [Observability](#observability), [Metric](#metric)
+
+<a id="snapshot"></a>**Snapshot** — Dalam event sourcing, salinan state pada titik tertentu agar tidak perlu memutar ulang semua event dari awal. Istilah ini juga dipakai untuk snapshot testing dan snapshot isolation di database.
+
+- Lihat juga: [Event sourcing](#event-sourcing)
+
+<a id="soft-delete"></a>**Soft delete** — Menandai data sebagai terhapus (misalnya kolom `deleted_at`) alih-alih menghapusnya secara fisik, agar bisa dipulihkan dan tetap tercatat untuk audit.
+
+- Di tiga framework: ASP.NET Core: global query filter EF Core; Spring Boot: `@SoftDelete` di Hibernate atau filter; NestJS: Prisma Client extension.
+- Lihat juga: [Data scoping](#data-scoping), [Audit trail](#audit-trail)
+
+<a id="solid"></a>**SOLID** — Lima prinsip desain berorientasi objek: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, dan Dependency Inversion.
+
+- Lihat juga: [Design pattern](#design-pattern), [Dependency injection](#dependency-injection), [DRY](#dry)
+
+<a id="source-of-truth"></a>**Source of truth** — Tempat penyimpanan yang dianggap benar bila salinan datanya berbeda-beda.
+
+- Lihat juga: [Cache](#cache), [Database](#database), [F10: Database](../00-fondasi/F10-peta-arsitektur-backend/README.md#database)
+
+<a id="sql"></a>**SQL** (Structured Query Language) — Bahasa standar untuk mendefinisikan (DDL) dan memanipulasi (DML) data di database relasional.
+
+- Lihat juga: [Query](#query), [JOIN](#join), [Database](#database)
+
+<a id="sql-injection"></a>**SQL injection** — Serangan dengan menyisipkan potongan SQL lewat input pengguna yang digabung langsung ke query. Dicegah dengan parameterized query; ORM melindungi secara default, tetapi raw SQL tetap harus memakai parameter.
+
+- Di tiga framework: ASP.NET Core: `FromSql()` dengan interpolasi (diubah menjadi parameter), bukan `FromSqlRaw()` dengan penggabungan string; Spring Boot: parameter bernama di `@Query` atau `JdbcClient`; NestJS: tagged template `$queryRaw`, bukan `$queryRawUnsafe`.
+- Lihat juga: [OWASP](#owasp), [ORM](#orm)
+
+<a id="sso"></a>**SSO** (Single Sign-On) — Login sekali untuk mengakses banyak aplikasi, biasanya lewat penyedia identitas terpusat dengan protokol OIDC atau SAML.
+
+- Lihat juga: [OIDC](#oidc), [Authentication](#authentication)
+
+<a id="ssrf"></a>**SSRF** (Server-Side Request Forgery) — Serangan yang memancing server membuat request ke alamat pilihan penyerang.
+
+- Lihat juga: [Allowlist](#allowlist), [OWASP](#owasp), [F09: OWASP Top 10:2025](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#owasp-top-102025)
+
+<a id="stack"></a>**Stack** — Area memory per thread yang menyimpan data pemanggilan method (parameter, variabel lokal). Juga nama struktur data LIFO (last in, first out). Dalam percakapan sehari-hari, "stack" juga berarti kumpulan teknologi yang dipakai.
+
+- Lihat juga: [Heap](#heap), [Thread](#thread)
+
+<a id="staging-area"></a>**Staging area** (index) — Daftar isi untuk commit berikutnya di Git, diisi dengan `git add`.
+
+- Lihat juga: [Working tree](#working-tree), [Commit](#commit), [F03: Tiga area: working tree, staging area, dan riwayat](../00-fondasi/F03-git-dan-github/README.md#tiga-area-working-tree-staging-area-dan-riwayat)
+
+<a id="standard-schema"></a>**Standard Schema** — Spesifikasi interface bersama untuk library validasi TypeScript (seperti Zod, Valibot, dan ArkType), sehingga framework bisa menerima schema dari library mana pun yang mendukungnya. NestJS 12 memakai Standard Schema untuk validasi.
+
+- Lihat juga: [Validation](#validation), [Schema](#schema), [Pipe](#pipe)
+
+<a id="starter"></a>**Starter** — Dependency Spring Boot yang mengemas sekumpulan library dan auto-configuration untuk satu kebutuhan, misalnya `spring-boot-starter-web` atau `spring-boot-starter-data-jpa`.
+
+- Lihat juga: [Auto-configuration](#auto-configuration), [Dependency](#dependency)
+
+<a id="stateless"></a>**Stateless** — Sifat aplikasi yang tidak menyimpan state antar-request di memory instance-nya sendiri; state disimpan di database, cache, atau token. Syarat agar aplikasi bisa di-scale horizontal.
+
+- Lihat juga: [Scalability](#scalability), [12-factor app](#twelve-factor-app), [Session](#session)
+
+<a id="sticky-session"></a>**Sticky session** — Pengaturan load balancer yang selalu mengarahkan pengguna yang sama ke instance yang sama.
+
+- Lihat juga: [Load balancer](#load-balancer), [Stateless](#stateless), [Session](#session), [F10: Skalabilitas dan stateless](../00-fondasi/F10-peta-arsitektur-backend/README.md#skalabilitas-dan-stateless)
+
+<a id="strangler-fig"></a>**Strangler fig** — Strategi modernisasi legacy secara bertahap: fitur demi fitur dipindahkan ke sistem baru, sementara proxy di depan mengarahkan request ke sistem lama atau baru, sampai sistem lama bisa dimatikan.
+
+- Lihat juga: [Legacy system](#legacy-system), [Anti-corruption layer](#anti-corruption-layer), [Reverse proxy](#reverse-proxy)
+
+<a id="stream"></a>**Stream** — (1) Rangkaian elemen yang diproses secara deklaratif (`map`, `filter`, `collect`), seperti Stream API di Java. (2) Aliran data yang dibaca atau ditulis sepotong demi sepotong, seperti Node.js streams atau `Stream` di .NET, sehingga file besar tidak perlu dimuat utuh ke memory.
+
+- Lihat juga: [LINQ](#linq), [Backpressure](#backpressure), [Deferred execution](#deferred-execution)
+
+<a id="strong-consistency"></a>**Strong consistency** — Jaminan bahwa pembacaan setelah penulisan yang berhasil selalu melihat nilai terbaru.
+
+- Lihat juga: [Eventual consistency](#eventual-consistency), [CAP theorem](#cap-theorem), [F07: Eventual consistency](../00-fondasi/F07-nosql-dan-caching/README.md#eventual-consistency)
+
+<a id="structural-typing"></a>**Structural typing** — Sistem tipe TypeScript yang menganggap dua tipe kompatibel bila bentuknya (property dan method) cocok, tanpa perlu deklarasi `implements`. Berbeda dengan C# dan Java yang memakai nominal typing.
+
+- Lihat juga: [Interface](#interface)
+
+<a id="structured-logging"></a>**Structured logging** — Menulis log sebagai data terstruktur (biasanya JSON) dengan field bernama, bukan kalimat bebas, sehingga mudah dicari dan difilter di tool seperti Loki.
+
+- Di tiga framework: ASP.NET Core: message template `ILogger` dengan Serilog; Spring Boot: dukungan structured logging bawaan (format JSON) sejak Spring Boot 3.4; NestJS: Pino.
+- Lihat juga: [Logging](#logging), [Correlation ID](#correlation-id)
+
+<a id="stub"></a>**Stub** — Test double yang hanya mengembalikan jawaban yang sudah ditentukan, tanpa memverifikasi bagaimana ia dipanggil.
+
+- Lihat juga: [Mock](#mock), [Test double](#test-double)
+
+<a id="supply-chain-security"></a>**Supply chain security** — Upaya mengamankan seluruh rantai pembuatan software: dependency, tool build, pipeline CI, dan artefak hasil. Praktiknya antara lain scanning dependency, SBOM, image signing (misalnya cosign), dan lockfile.
+
+- Lihat juga: [SBOM](#sbom), [CI/CD](#ci-cd), [Lockfile](#lockfile)
+
+<a id="synchronous"></a>**Synchronous** — Interaksi di mana pemanggil butuh jawaban sebelum bisa melanjutkan alurnya.
+
+- Lihat juga: [Asynchronous](#asynchronous), [Timeout](#timeout), [F10: Sync: bertanya lalu menunggu](../00-fondasi/F10-peta-arsitektur-backend/README.md#sync-bertanya-lalu-menunggu)
+
+---
+
+## T
+
+<a id="tag"></a>**Tag** — (1) Di Git: penunjuk bernama yang menandai satu commit secara tetap, misalnya nomor rilis. (2) Di container: label versi pada image yang bisa dipindahkan penerbitnya ke isi lain.
+
+- Lihat juga: [Digest](#digest), [Image](#image), [Semantic versioning](#semantic-versioning), [F08: Image, layer, dan registry](../00-fondasi/F08-docker-dasar/README.md#image-layer-dan-registry)
+
+<a id="tcp-udp"></a>**TCP dan UDP** — TCP adalah transport berorientasi koneksi yang menyampaikan byte berurutan dan mengirim ulang yang hilang. UDP mengirim datagram tanpa koneksi dan tanpa jaminan sampai atau urutan.
+
+- Lihat juga: [Port](#port), [QUIC](#quic), [HTTP](#http), [F04: TCP dan UDP: cara mengantar data](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#tcp-dan-udp-cara-mengantar-data)
+
+<a id="tdd"></a>**TDD** (Test-Driven Development) — Praktik menulis test yang gagal terlebih dahulu (red), menulis kode minimum agar lulus (green), lalu merapikan kode (refactor).
+
+- Lihat juga: [Unit test](#unit-test), [Refactoring](#refactoring)
+
+<a id="tenant"></a>**Tenant** — Pelanggan dalam aplikasi SaaS multi-tenant, biasanya satu organisasi atau usaha (misalnya satu salon), dengan pengguna dan data sendiri yang terisolasi dari tenant lain.
+
+- Lihat juga: [Multi-tenancy](#multi-tenancy), [Data scoping](#data-scoping)
+
+<a id="terminal"></a>**Terminal** — Aplikasi tempat mengetik perintah dan membaca keluaran teks, misalnya Windows Terminal atau panel terminal VS Code.
+
+- Lihat juga: [Shell](#shell), [CLI](#cli), [F02: Terminal, shell, dan perintah](../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md#terminal-shell-dan-perintah)
+
+<a id="test-double"></a>**Test double** — Istilah umum untuk object pengganti dependency asli saat test: dummy, stub, fake, spy, dan mock.
+
+- Lihat juga: [Mock](#mock), [Stub](#stub), [Unit test](#unit-test)
+
+<a id="testcontainers"></a>**Testcontainers** — Library yang menjalankan dependency sungguhan (PostgreSQL, Redis, Kafka) di container selama test, lalu membuangnya. Tersedia untuk .NET, Java, dan Node.js.
+
+- Di tiga framework: ASP.NET Core: Testcontainers for .NET; Spring Boot: Testcontainers for Java dengan `@ServiceConnection`; NestJS: Testcontainers for Node.js.
+- Lihat juga: [Integration test](#integration-test), [Container](#container)
+
+<a id="thread"></a>**Thread** — Jalur eksekusi di dalam sebuah proses. Satu proses bisa punya banyak thread yang berbagi memory, sehingga perlu sinkronisasi agar tidak terjadi race condition.
+
+- Lihat juga: [Thread pool](#thread-pool), [Virtual threads](#virtual-threads), [Concurrency](#concurrency), [Event loop](#event-loop)
+
+<a id="thread-pool"></a>**Thread pool** — Sekumpulan thread yang dipakai ulang untuk menjalankan banyak tugas, karena membuat thread baru itu mahal.
+
+- Di tiga bahasa: .NET: `ThreadPool` (dipakai oleh `Task`); Java: `ExecutorService`; Node.js: thread pool libuv untuk operasi tertentu seperti file system dan kriptografi.
+- Lihat juga: [Thread](#thread), [Virtual threads](#virtual-threads)
+
+<a id="timeout"></a>**Timeout** — Batas waktu maksimum menunggu sebuah operasi. Tanpa timeout, satu dependency yang lambat bisa menghabiskan semua thread atau koneksi.
+
+- Lihat juga: [Resilience](#resilience), [Circuit breaker](#circuit-breaker), [HTTP client](#http-client)
+
+<a id="tls"></a>**TLS** (Transport Layer Security) — Protokol kriptografi yang mengenkripsi komunikasi jaringan dan memverifikasi identitas server lewat sertifikat. Penerus SSL dan dasar dari HTTPS.
+
+- Lihat juga: [HTTPS](#https), [mTLS](#mtls), [Encryption](#encryption)
+
+<a id="tls-termination"></a>**TLS termination** — Mengakhiri koneksi TLS di perantara (reverse proxy atau load balancer) sebelum diteruskan ke aplikasi.
+
+- Lihat juga: [TLS](#tls), [Reverse proxy](#reverse-proxy), [Load balancer](#load-balancer), [F04: Reverse proxy, load balancer, dan CDN](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#reverse-proxy-load-balancer-dan-cdn)
+
+<a id="token"></a>**Token** — Dua arti utama. (1) Di security: string yang membuktikan identitas atau hak akses, seperti access token dan JWT. (2) Di LLM: potongan teks (kira-kira sebagian kata) yang menjadi satuan input, output, dan biaya model.
+
+- Lihat juga: [Access token](#access-token), [JWT](#jwt), [LLM](#llm)
+
+<a id="tool-calling"></a>**Tool calling** (function calling) — Kemampuan LLM untuk meminta aplikasi menjalankan function tertentu (misalnya "cek stok item X") beserta argumennya, lalu memakai hasilnya untuk menyusun jawaban. Aplikasi tetap yang mengeksekusi, sehingga otorisasi tetap di tangan Anda.
+
+- Lihat juga: [LLM](#llm), [MCP](#mcp), [RAG](#rag)
+
+<a id="topic"></a>**Topic** — Saluran bernama di message broker tempat publisher mengirim message dan subscriber atau consumer membacanya. Di Kafka, topic adalah log yang dibagi menjadi beberapa partition dan message tetap tersimpan sesuai masa retensi walaupun sudah dibaca; di RabbitMQ, istilah yang mendekati adalah exchange bertipe `topic`.
+
+- Lihat juga: [Message broker](#message-broker), [Partition](#partition), [Consumer group](#consumer-group), [Pub/sub](#pub-sub)
+
+<a id="transaksi"></a>**Transaksi** (database transaction) — Sekelompok operasi database yang diperlakukan sebagai satu kesatuan: semuanya berhasil (commit) atau semuanya dibatalkan (rollback).
+
+- Di tiga framework: ASP.NET Core: `SaveChanges()` (transaksi implisit) atau `Database.BeginTransaction()`; Spring Boot: `@Transactional`; NestJS: `prisma.$transaction()`.
+- Lihat juga: [ACID](#acid), [Isolation level](#isolation-level), [Unit of work](#unit-of-work)
+
+<a id="trunk-based-development"></a>**Trunk-based development** — Strategi branching di mana developer sering menggabungkan perubahan kecil ke satu branch utama (trunk), dengan branch fitur berumur pendek. Alternatif dari GitFlow yang memakai banyak branch jangka panjang.
+
+- Lihat juga: [Branch](#branch), [Feature flag](#feature-flag)
+
+<a id="ttl"></a>**TTL** (Time To Live) — Batas umur sebuah data (misalnya entri cache atau message) sebelum dianggap kedaluwarsa dan dihapus.
+
+- Lihat juga: [Cache](#cache), [Redis](#redis)
+
+<a id="type-erasure"></a>**Type erasure** — Perilaku generics Java di mana informasi tipe generic dihapus saat compile, sehingga `List<String>` dan `List<Integer>` sama di runtime. Berbeda dengan .NET yang mempertahankan tipe generic di runtime.
+
+- Lihat juga: [Generic](#generic)
+
+<a id="type-inference"></a>**Type inference** — Kemampuan compiler menentukan tipe variabel dari nilainya tanpa ditulis eksplisit, misalnya `var` di C# dan Java, atau `const` di TypeScript.
+
+- Lihat juga: [Generic](#generic), [Null safety](#null-safety)
+
+---
+
+## U
+
+<a id="ubiquitous-language"></a>**Ubiquitous language** — Dalam DDD, kosakata bersama antara developer dan pakar bisnis yang dipakai secara konsisten di percakapan, dokumen, dan kode di dalam satu bounded context.
+
+- Lihat juga: [DDD](#ddd), [Bounded context](#bounded-context)
+
+<a id="unicode"></a>**Unicode** — Standar yang memberi nomor unik (code point, ditulis seperti U+00E9) untuk karakter dari berbagai sistem tulisan.
+
+- Lihat juga: [UTF-8](#utf-8), [Encoding](#encoding), [F01: Encoding teks: ASCII, Unicode, dan UTF-8](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#encoding-teks-ascii-unicode-dan-utf-8)
+
+<a id="unit-of-work"></a>**Unit of work** — Pola yang mengumpulkan semua perubahan selama satu operasi bisnis lalu menyimpannya sekaligus dalam satu transaksi.
+
+- Di tiga framework: ASP.NET Core: `DbContext` EF Core (disimpan dengan `SaveChanges()`); Spring Boot: persistence context JPA di dalam `@Transactional`; NestJS: tidak ada di Prisma, didekati dengan `$transaction()`.
+- Lihat juga: [Transaksi](#transaksi), [Repository](#repository), [Change tracking](#change-tracking)
+
+<a id="unit-test"></a>**Unit test** — Test otomatis untuk unit kode kecil (biasanya satu class atau function) secara terisolasi dari database dan jaringan. Cepat dijalankan, sehingga menjadi dasar piramida test.
+
+- Di tiga framework: ASP.NET Core: xUnit; Spring Boot: JUnit Jupiter dengan AssertJ; NestJS: Vitest.
+- Lihat juga: [Integration test](#integration-test), [Mock](#mock), [TDD](#tdd)
+
+<a id="uri"></a>**URI** (Uniform Resource Identifier) — String yang mengidentifikasi resource, misalnya `/api/purchase-orders/42`. Desain URI yang baik memakai kata benda jamak dan hierarki yang jelas.
+
+- Lihat juga: [REST](#rest), [Route](#route)
+
+<a id="utf-8"></a>**UTF-8** — Encoding Unicode dengan 1 sampai 4 byte per code point, kompatibel dengan ASCII (encoding 7-bit berisi 128 karakter).
+
+- Lihat juga: [Unicode](#unicode), [Encoding](#encoding), [Mojibake](#mojibake), [F01: Encoding teks: ASCII, Unicode, dan UTF-8](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#encoding-teks-ascii-unicode-dan-utf-8)
+
+---
+
+## V
+
+<a id="v8"></a>**V8** — Mesin JavaScript yang dipakai Chrome dan Node.js.
+
+- Lihat juga: [Runtime](#runtime), [JIT](#jit), [Event loop](#event-loop), [F01: Runtime: CLR, JVM, dan V8](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#runtime-clr-jvm-dan-v8)
+
+<a id="validation"></a>**Validation** (validasi) — Memeriksa bahwa input memenuhi aturan (wajib diisi, format, rentang nilai) sebelum diproses. Validasi input di API berbeda dengan invariant domain; keduanya dibutuhkan.
+
+- Di tiga framework: ASP.NET Core: DataAnnotations dan validasi bawaan Minimal APIs di .NET 10, atau FluentValidation; Spring Boot: Jakarta Bean Validation (`@Valid`, `@NotBlank`); NestJS: pipe validasi berbasis Standard Schema (misalnya Zod), atau `ValidationPipe` dengan class-validator di codebase lama.
+- Lihat juga: [Pipe](#pipe), [Standard Schema](#standard-schema), [Invariant](#invariant)
+
+<a id="value-object"></a>**Value object** — Dalam DDD, object yang didefinisikan oleh nilainya, bukan identitasnya, dan bersifat immutable, misalnya `Money(100000, "IDR")` atau `Npwp`. Dua value object dengan nilai sama dianggap sama.
+
+- Di tiga framework: ASP.NET Core: `record` dengan owned type atau value converter EF Core; Spring Boot: `record` dengan `@Embeddable` (JPA mendukung record sebagai embeddable); NestJS: class immutable yang dipetakan manual ke kolom Prisma.
+- Lihat juga: [Entity](#entity), [Record](#record), [Immutability](#immutability)
+
+<a id="value-type"></a>**Value type dan reference type** — Value type menyimpan nilainya langsung dan disalin saat di-assign (misalnya `int`, `decimal`, `struct` di C#; tipe primitif di Java). Reference type menyimpan referensi ke object di heap, sehingga dua variabel bisa menunjuk object yang sama.
+
+- Lihat juga: [Heap](#heap), [Stack](#stack), [Autoboxing](#autoboxing)
+
+<a id="vector-search"></a>**Vector search** — Pencarian berdasarkan kemiripan embedding (jarak antarvektor), bukan kecocokan kata kunci. Bisa dilakukan di PostgreSQL dengan pgvector, SQL Server 2025, Azure AI Search, atau database vektor khusus.
+
+- Lihat juga: [Embedding](#embedding), [RAG](#rag)
+
+<a id="version-control"></a>**Version control** — Sistem yang mencatat riwayat perubahan file sehingga Anda bisa melihat, membandingkan, dan mengembalikan versi lama serta bekerja paralel dengan orang lain. Materi ini memakai Git.
+
+- Lihat juga: [Commit](#commit), [Branch](#branch)
+
+<a id="version-manager"></a>**Version manager** — Tool yang menyimpan beberapa versi runtime berdampingan dan memilih mana yang aktif, misalnya nvm atau SDKMAN!.
+
+- Lihat juga: [Package manager](#package-manager), [Runtime](#runtime), [LTS](#lts), [F02: Package manager OS dan version manager](../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md#package-manager-os-dan-version-manager)
+
+<a id="vertical-slice"></a>**Vertical Slice** — Gaya arsitektur yang mengelompokkan kode per fitur (satu slice berisi endpoint, logika, dan akses data untuk satu use case), bukan per lapisan teknis.
+
+- Lihat juga: [Clean Architecture](#clean-architecture), [Layered architecture](#layered-architecture)
+
+<a id="virtual-machine"></a>**Virtual machine** (VM) — Komputer tiruan lengkap yang mem-boot sistem operasi dan kernelnya sendiri di atas hypervisor (software yang membagi hardware untuk beberapa VM).
+
+- Lihat juga: [Container](#container), [Kernel](#kernel), [F08: Container vs virtual machine](../00-fondasi/F08-docker-dasar/README.md#container-vs-virtual-machine)
+
+<a id="virtual-threads"></a>**Virtual threads** — Thread ringan di Java (Project Loom, final sejak Java 21) yang dikelola JVM, bukan sistem operasi. Jutaan virtual thread bisa berjalan bersamaan, sehingga kode blocking yang sederhana bisa melayani concurrency tinggi.
+
+- Di tiga framework: ASP.NET Core: tujuan serupa dicapai dengan `async`/`await`; Spring Boot: `spring.threads.virtual.enabled=true`; NestJS: tujuan serupa dicapai dengan event loop dan `Promise`.
+- Lihat juga: [Thread](#thread), [async/await](#async-await), [Event loop](#event-loop)
+
+<a id="volume"></a>**Volume** — Penyimpanan data persisten untuk container yang tetap ada walaupun container dihapus, misalnya untuk file data PostgreSQL. Bind mount adalah varian yang memetakan folder di host ke container.
+
+- Lihat juga: [Container](#container), [Docker Compose](#docker-compose)
+
+---
+
+## W
+
+<a id="webhook"></a>**Webhook** — Panggilan HTTP yang dikirim sistem lain ke endpoint Anda saat sebuah event terjadi, misalnya payment gateway memberi tahu pembayaran berhasil. Webhook wajib diverifikasi signature-nya, diproses secara idempotent, dan dijawab cepat.
+
+- Lihat juga: [Signature](#signature), [Idempotency](#idempotency), [HTTP client](#http-client)
+
+<a id="websocket"></a>**WebSocket** — Protokol komunikasi dua arah yang persisten di atas satu koneksi TCP, untuk fitur real-time seperti dashboard dan notifikasi.
+
+- Di tiga framework: ASP.NET Core: SignalR; Spring Boot: WebSocket dengan STOMP; NestJS: WebSocket gateway (`@WebSocketGateway()`) dengan Socket.IO.
+- Lihat juga: [Server-Sent Events](#sse)
+
+<a id="window-function"></a>**Window function** — Fungsi SQL yang menghitung atas sekumpulan baris terkait tanpa meleburnya menjadi satu baris.
+
+- Lihat juga: [Query](#query), [SQL](#sql), [F06: Window function](../00-fondasi/F06-database-relasional-dan-sql/README.md#window-function)
+
+<a id="worker"></a>**Worker** — Proses atau komponen yang mengambil pekerjaan dari queue dan menjalankannya di latar belakang. Worker bisa di-scale terpisah dari API.
+
+- Lihat juga: [Background job](#background-job), [Queue](#queue)
+
+<a id="worker-threads"></a>**Worker threads** — Modul Node.js (`node:worker_threads`) untuk menjalankan JavaScript di thread terpisah, agar pekerjaan CPU-bound tidak memblokir event loop.
+
+- Lihat juga: [Event loop](#event-loop), [Thread](#thread)
+
+<a id="working-directory"></a>**Working directory** — Folder tempat shell atau process sedang berada; path relatif dihitung dari sini.
+
+- Lihat juga: [Path absolut dan relatif](#path-absolute-relative), [Shell](#shell), [F02: Path absolut dan relatif](../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md#path-absolut-dan-relatif)
+
+<a id="working-tree"></a>**Working tree** — Isi file di folder project seperti yang terlihat di editor, termasuk perubahan yang belum di-commit.
+
+- Lihat juga: [Staging area](#staging-area), [Commit](#commit), [F03: Tiga area: working tree, staging area, dan riwayat](../00-fondasi/F03-git-dan-github/README.md#tiga-area-working-tree-staging-area-dan-riwayat)
+
+<a id="writable-layer"></a>**Writable layer** — Lapisan tipis yang bisa ditulis di atas image, milik satu container, dan hilang saat container dihapus.
+
+- Lihat juga: [Layer](#layer), [Volume](#volume), [Container](#container), [F08: Image, layer, dan registry](../00-fondasi/F08-docker-dasar/README.md#image-layer-dan-registry)
+
+<a id="write-behind"></a>**Write-behind** (write-back) — Pola caching yang menulis ke cache dulu lalu ke database belakangan, dengan risiko kehilangan data.
+
+- Lihat juga: [Write-through](#write-through), [Cache-aside](#cache-aside), [F07: Pola caching](../00-fondasi/F07-nosql-dan-caching/README.md#pola-caching)
+
+<a id="write-skew"></a>**Write skew** — Anomali saat dua transaksi mengubah baris berbeda berdasarkan bacaan yang sama, sehingga gabungannya melanggar aturan.
+
+- Lihat juga: [Isolation level](#isolation-level), [Lost update](#lost-update), [F06: Isolation level dan anomalinya](../00-fondasi/F06-database-relasional-dan-sql/README.md#isolation-level-dan-anomalinya)
+
+<a id="write-through"></a>**Write-through** — Pola caching di mana setiap penulisan dilakukan ke cache dan ke database sekaligus, sehingga cache selalu terbaru dengan biaya penulisan yang lebih lambat.
+
+- Lihat juga: [Cache-aside](#cache-aside), [Cache](#cache)
+
+<a id="wsl2"></a>**WSL2** (Windows Subsystem for Linux 2) — Fitur Windows yang menjalankan kernel Linux asli di dalam virtual machine ringan yang dikelola Windows.
+
+- Lihat juga: [Virtual machine](#virtual-machine), [Shell](#shell), [F02: WSL2 dan kapan memakainya](../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md#wsl2-dan-kapan-memakainya)
+
+---
+
+## X
+
+<a id="xss"></a>**XSS** (Cross-Site Scripting) — Celah ketika input pengguna dijalankan sebagai script di browser pengguna lain.
+
+- Lihat juga: [CSRF](#csrf), [Validation](#validation), [Security header](#security-header), [F09: OWASP Top 10:2025](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#owasp-top-102025)
+
+---
+
+## Y
+
+<a id="yagni"></a>**YAGNI** (You Aren't Gonna Need It) — Prinsip untuk tidak membangun fitur atau abstraksi sebelum benar-benar dibutuhkan.
+
+- Lihat juga: [KISS](#kiss), [DRY](#dry)
+
+---
+
+## Z
+
+<a id="zero-downtime-deployment"></a>**Zero-downtime deployment** — Deployment versi baru tanpa membuat layanan tidak tersedia bagi pengguna, dengan strategi seperti rolling update, blue-green, atau canary, ditambah migrasi database yang kompatibel ke belakang.
+
+- Lihat juga: [Rolling update](#rolling-update), [Blue-green deployment](#blue-green-deployment), [Canary release](#canary-release), [Expand/contract migration](#expand-contract)
+
+---
+
+## Istilah domain dan regulasi Indonesia
+
+Tabel ini merangkum istilah domain bisnis dan regulasi yang muncul di capstone dan modul integrasi. Kolom terakhir memberi saran penamaan di kode sesuai [panduan penulisan](../PANDUAN-PENULISAN.md) bagian 5.2: **Tetap** berarti istilah resmi Indonesia dipakai apa adanya dengan casing bahasa masing-masing (mis. `Nik` di C#/Java, `nik` di TypeScript); **EN** berarti dipakai padanan bahasa Inggris.
+
+> [!WARNING]
+> **Jebakan:** regulasi berubah, kadang beberapa kali dalam setahun (contohnya ketentuan Coretax dan tarif PPN). Penjelasan di tabel ini sengaja dibuat umum. Sebelum menulis kode atau logika bisnis yang bergantung pada ketentuan tersebut, cek peraturan terbaru di situs resmi regulator: [bi.go.id](https://www.bi.go.id), [ojk.go.id](https://www.ojk.go.id), [pajak.go.id](https://www.pajak.go.id), dan [satusehat.kemkes.go.id](https://satusehat.kemkes.go.id).
+
+### Identitas dan perpajakan
+
+| Istilah | Kepanjangan | Penjelasan singkat | Penamaan di kode |
+|---|---|---|---|
+| NIK | Nomor Induk Kependudukan | Nomor identitas 16 digit yang unik untuk setiap penduduk, diterbitkan oleh Dukcapil (Kementerian Dalam Negeri). Sejak integrasi NIK sebagai NPWP, NIK juga dipakai sebagai NPWP bagi wajib pajak orang pribadi penduduk. Termasuk data pribadi yang dilindungi UU PDP. | Tetap: `Nik` / `nik` |
+| NPWP | Nomor Pokok Wajib Pajak | Nomor identitas wajib pajak dari DJP. Format terbarunya 16 digit (menggantikan format lama 15 digit); untuk orang pribadi penduduk berupa NIK. | Tetap: `Npwp` / `npwp` |
+| NITKU | Nomor Identitas Tempat Kegiatan Usaha | Nomor 22 digit untuk setiap tempat kegiatan usaha wajib pajak, terdiri dari NPWP 16 digit ditambah 6 digit nomor urut. Menggantikan fungsi NPWP cabang dan dipakai di faktur pajak. | Tetap: `Nitku` / `nitku` |
+| DJP | Direktorat Jenderal Pajak | Unit di Kementerian Keuangan yang mengelola administrasi pajak, termasuk NPWP, faktur pajak, dan pelaporan SPT. | Tetap di teks dan nama integrasi: `DjpClient` |
+| Coretax | Coretax Administration System | Sistem inti administrasi perpajakan DJP yang mulai berlaku 1 Januari 2025 dan menyatukan layanan seperti pendaftaran, pembuatan faktur pajak, dan pelaporan SPT. | Tetap: `Coretax` |
+| PJAP | Penyedia Jasa Aplikasi Perpajakan | Pihak swasta yang ditunjuk DJP untuk menyediakan aplikasi perpajakan yang terhubung ke sistem DJP, termasuk layanan e-Faktur host-to-host (API) untuk perusahaan. Di modul 47 track ASP.NET Core, PJAP disimulasikan. | Tetap: `Pjap` (mis. `PjapClient`) |
+| e-Faktur / faktur pajak | Faktur pajak elektronik | Faktur pajak adalah bukti pungutan PPN yang dibuat oleh Pengusaha Kena Pajak (PKP) saat menyerahkan barang atau jasa kena pajak. e-Faktur adalah bentuk elektroniknya; sejak Coretax, faktur pajak dibuat di Coretax atau melalui saluran yang diizinkan seperti PJAP. | EN: `TaxInvoice` |
+| PPN | Pajak Pertambahan Nilai | Pajak atas konsumsi barang dan jasa kena pajak di dalam negeri, dipungut oleh PKP dan dicantumkan di faktur pajak. Tarif dan dasar pengenaan pajak diatur undang-undang dan peraturan turunannya, jadi simpan sebagai konfigurasi, jangan di-hardcode. | EN: `Vat` (atau tetap `Ppn`; pilih satu dan konsisten di seluruh codebase) |
+| PKP | Pengusaha Kena Pajak | Pengusaha yang dikukuhkan untuk memungut PPN dan wajib membuat faktur pajak. | EN: `IsVatRegistered`, atau tetap `Pkp` |
+
+### Perbankan dan sistem pembayaran
+
+| Istilah | Kepanjangan | Penjelasan singkat | Penamaan di kode |
+|---|---|---|---|
+| BI | Bank Indonesia | Bank sentral Republik Indonesia, antara lain mengatur dan mengawasi sistem pembayaran. Ketentuannya terbit sebagai PBI (Peraturan Bank Indonesia) dan PADG (Peraturan Anggota Dewan Gubernur). | Tetap di teks; jarang menjadi identifier |
+| OJK | Otoritas Jasa Keuangan | Lembaga yang mengatur dan mengawasi sektor jasa keuangan (perbankan, pasar modal, asuransi, pembiayaan, dan lainnya), termasuk ketentuan manajemen risiko teknologi informasi bank. Ketentuannya terbit sebagai POJK dan SEOJK. | Tetap di teks; jarang menjadi identifier |
+| SNAP BI | Standar Nasional Open API Pembayaran | Standar Open API pembayaran yang ditetapkan BI pada 2021 dan wajib diikuti penyedia layanan pembayaran. Mencakup standar teknis dan keamanan (misalnya access token B2B dengan signature asimetris dan signature simetris per transaksi), standar data, dan spesifikasi teknis. Pengelolaannya dialihkan ke ASPI sejak September 2023. | Tetap: `Snap` (mis. `SnapSignatureService`) |
+| QRIS | Quick Response Code Indonesian Standard | Standar nasional QR code pembayaran yang ditetapkan BI bersama ASPI, mengacu pada spesifikasi EMVCo. Satu QR bisa dibayar dari aplikasi penyelenggara mana pun. Ada mode merchant-presented (MPM, statis atau dinamis) dan customer-presented (CPM). | Tetap: `Qris` / `qris` |
+| BI-FAST | Bank Indonesia Fast Payment | Infrastruktur sistem pembayaran ritel milik BI untuk transfer antarbank secara real-time dan tersedia 24/7, beroperasi sejak Desember 2021. Batas nominal per transaksi ditetapkan BI (Rp250 juta saat glosarium ini ditulis), dan bank boleh menetapkan batas yang lebih rendah. | Tetap: `BiFast` / `biFast` |
+| ASPI | Asosiasi Sistem Pembayaran Indonesia | Asosiasi industri sistem pembayaran yang ikut mengelola standar seperti QRIS dan SNAP. | Tetap di teks |
+| CIF | Customer Information File | Catatan induk nasabah di bank yang menyatukan data identitas dan seluruh produk milik satu nasabah. Satu nasabah satu nomor CIF, walaupun rekeningnya banyak. | Tetap: `Cif` (mis. `CifNumber`) atau EN `Customer` |
+| KYC | Know Your Customer | Proses identifikasi dan verifikasi calon nasabah sebelum membuka hubungan usaha, bagian dari program anti pencucian uang. | Tetap: `Kyc` (mis. `KycStatus`) |
+| EOD | End of Day | Rangkaian proses batch di akhir hari bisnis bank: menghitung bunga harian, membebankan biaya, posting ke general ledger, rekonsiliasi, lalu memajukan business date. | EN: `EndOfDay` atau `Eod` |
+| Business date | Tanggal bisnis | Tanggal pembukuan yang berlaku di sistem bank, yang bisa berbeda dari tanggal kalender (system date). Transaksi setelah cut-off dibukukan ke business date berikutnya, dan business date baru maju setelah EOD selesai. | EN: `BusinessDate` |
+| Maker-checker | Dual control | Prinsip bahwa transaksi atau perubahan data penting dibuat oleh satu orang (maker) dan harus disetujui orang lain (checker) sebelum berlaku. Maker tidak boleh menyetujui buatannya sendiri. | EN: `MakerId`, `CheckerId`, `ApprovalRequest` |
+| Ledger / double-entry | Buku besar, pembukuan berpasangan | Setiap transaksi dicatat minimal dua kali (debit dan kredit) dengan jumlah seimbang, sehingga saldo selalu bisa direkonsiliasi. General ledger (GL) adalah buku besar seluruh akun perusahaan. | EN: `LedgerEntry`, `JournalEntry`, `GeneralLedger` |
+| Mutasi rekening | Riwayat transaksi rekening | Daftar transaksi debit dan kredit pada sebuah rekening dalam periode tertentu, dasar dari rekening koran atau e-statement. | EN: `AccountStatement`, `Transaction` |
+| ISO 8583 | Standar pesan transaksi kartu | Standar internasional format pesan transaksi keuangan berbasis kartu (ATM, EDC/POS, switching). Pesan terdiri dari MTI (message type indicator), bitmap, dan data element berposisi tetap. Masih banyak dipakai di channel ATM dan switching bank; di track Spring Boot dipelajari sebagai integrasi legacy (jPOS). | EN: `IsoMessage`, `AtmChannel`; nama field mengikuti nomor data element (mis. `de39ResponseCode`) |
+| Value date | Tanggal valuta | Tanggal mulai berlakunya transaksi untuk perhitungan bunga dan saldo, yang bisa berbeda dari tanggal input transaksi. Di capstone Core Banking, transaksi setelah cut-off mendapat business date dan value date hari kerja berikutnya. | EN: `ValueDate` |
+| Kapitalisasi bunga | Penambahan bunga ke saldo | Pemindahan akumulasi bunga harian (accrual) ke saldo rekening pada periode tertentu, misalnya akhir bulan, sehingga bunga tersebut ikut berbunga pada periode berikutnya. | EN: `InterestCapitalization` |
+| Angsuran | Cicilan | Pembayaran berkala atas pinjaman atau pembiayaan, biasanya terdiri dari pokok dan bunga atau margin, dengan jadwal jatuh tempo. | EN: `Installment` |
+
+### Manufaktur, ERP, dan usaha
+
+| Istilah | Kepanjangan | Penjelasan singkat | Penamaan di kode |
+|---|---|---|---|
+| BOM | Bill of Materials | Daftar bahan baku, komponen, dan jumlahnya yang dibutuhkan untuk membuat satu unit produk jadi, bisa bertingkat. | EN: `BillOfMaterials` (atau `Bom`) |
+| MRP | Material Requirements Planning | Perhitungan kebutuhan material berdasarkan rencana produksi, BOM, dan stok yang ada, untuk menentukan apa yang harus dibeli atau diproduksi dan kapan. Di capstone ERP dijalankan sebagai job malam. | EN: `MaterialRequirementsPlanning` (atau `Mrp`) |
+| PR | Purchase Requisition | Permintaan pembelian internal dari bagian yang membutuhkan barang, yang perlu disetujui sebelum menjadi PO. (Jangan tertukar dengan pull request.) | EN: `PurchaseRequisition` |
+| PO | Purchase Order | Dokumen pesanan pembelian resmi dari perusahaan ke supplier, berisi barang, jumlah, harga, dan syarat pengiriman. | EN: `PurchaseOrder` |
+| DO | Delivery Order | Dokumen pengiriman barang dari penjual ke pembeli, dipakai sebagai dasar pengeluaran barang dari gudang dan penagihan. | EN: `DeliveryOrder` |
+| SO | Sales Order | Pesanan penjualan dari customer yang sudah dikonfirmasi, dasar pembuatan DO dan invoice. | EN: `SalesOrder` |
+| Goods receipt | Penerimaan barang | Pencatatan barang yang diterima dari supplier terhadap PO, yang menambah stok gudang. | EN: `GoodsReceipt` |
+| Work order | Perintah kerja produksi | Perintah untuk memproduksi sejumlah produk, yang memicu konsumsi material sesuai BOM. | EN: `WorkOrder` |
+| UoM | Unit of Measure | Satuan barang, misalnya pcs, kg, atau lembar, termasuk konversi antarsatuan. | EN: `UnitOfMeasure` |
+| Stok opname | Penghitungan fisik persediaan | Kegiatan menghitung stok fisik di gudang lalu mencocokkannya dengan catatan sistem; selisihnya dibukukan sebagai penyesuaian. | EN: `StockCount` (atau `PhysicalInventory`) |
+| Three-way match | Pencocokan tiga dokumen | Pemeriksaan sebelum invoice supplier dibayar: jumlah dan harga di invoice dicocokkan dengan PO dan goods receipt per baris, dengan toleransi tertentu. Selisih di luar toleransi menahan pembayaran. | EN: `ThreeWayMatch` |
+| Reorder point | Titik pemesanan ulang | Batas stok yang memicu pembelian ulang, umumnya dihitung dari rata-rata pemakaian harian × lead time ditambah safety stock. | EN: `ReorderPoint` |
+| Valuasi moving average | Metode rata-rata bergerak | Metode penilaian persediaan di mana harga pokok per unit dihitung ulang setiap ada penerimaan barang. | EN: `MovingAverageCost` |
+| Tutup buku | Penutupan periode akuntansi | Proses mengunci transaksi pada suatu periode (bulanan atau tahunan) setelah semua jurnal dan penyesuaian selesai, sehingga laporan keuangan periode itu tidak berubah lagi. | EN: `PeriodClose` (mis. `FiscalPeriod.Close()`) |
+| UMKM | Usaha Mikro, Kecil, dan Menengah | Kategori usaha berdasarkan kriteria modal usaha atau hasil penjualan tahunan yang diatur peraturan perundang-undangan. Pengguna sasaran capstone SaaS Booking (salon, barbershop, studio). | Tetap di teks; di kode biasanya cukup sebagai nilai enum, mis. `BusinessSize.Micro` |
+
+### Data pribadi dan kesehatan
+
+| Istilah | Kepanjangan | Penjelasan singkat | Penamaan di kode |
+|---|---|---|---|
+| UU PDP | Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi | Undang-undang yang mengatur pemrosesan data pribadi, hak subjek data, kewajiban pengendali dan prosesor data, serta sanksinya. Masa penyesuaiannya berakhir Oktober 2024. Berdampak langsung pada desain sistem: dasar pemrosesan, retensi, enkripsi, dan masking. | EN: `PersonalData`, `Consent`, `DataSubjectRequest` |
+| SATUSEHAT | (nama platform) | Platform ekosistem data kesehatan Kementerian Kesehatan yang menghubungkan fasilitas pelayanan kesehatan dan sistem rekam medis elektronik. Integrasinya memakai standar HL7 FHIR R4 dan autentikasi OAuth2 client credentials. | Tetap: `SatuSehat` (mis. `SatuSehatClient`) |
+| FHIR | Fast Healthcare Interoperability Resources | Standar internasional dari HL7 untuk pertukaran data kesehatan, berbasis resource (mis. `Patient`, `Encounter`, `Observation`) yang diakses lewat REST API dengan JSON. | Tetap: `Fhir`; nama resource mengikuti standar FHIR (`Patient`, `Encounter`) |
+| BPJS Kesehatan | Badan Penyelenggara Jaminan Sosial Kesehatan | Badan hukum publik penyelenggara program Jaminan Kesehatan Nasional (JKN). Sistem fasilitas kesehatan berintegrasi dengannya untuk keperluan seperti verifikasi kepesertaan dan klaim. | Tetap: `Bpjs` (mis. `BpjsMemberNumber`) |
+
+---
+
+← [Lampiran](README.md) · [Silabus](../SILABUS.md)

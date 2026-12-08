@@ -1,0 +1,26 @@
+# File: solusi/latihan-4/compose.yaml
+name: belajar-f08-latihan-4
+
+services:
+  web:
+    build:
+      context: ../../kode
+      args:
+        BASE_IMAGE: ${BASE_IMAGE:-alpine:3.24.4}
+    ports:
+      - "127.0.0.1:${WEB_PORT:-18084}:8080"
+    volumes:
+      - web-data:/data
+
+  cadangan:
+    image: ${BASE_IMAGE:-alpine:3.24.4}
+    # Tidak ikut menyala saat `up` biasa.
+    profiles: [cadangan]
+    volumes:
+      # Sumber dipasang read-only agar job cadangan tidak bisa merusaknya.
+      - web-data:/data:ro
+      - ./hasil:/hasil
+    command: ["cp", "/data/kunjungan.txt", "/hasil/kunjungan.txt"]
+
+volumes:
+  web-data:

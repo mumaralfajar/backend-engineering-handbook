@@ -1,0 +1,235 @@
+# File: openapi.yaml
+openapi: 3.1.2
+info:
+  title: API Toko Contoh
+  version: 1.0.0
+  description: Mock API belajar untuk modul F05. Semua data fiktif.
+servers:
+  - url: http://localhost:3000/v1
+paths:
+  /products:
+    get:
+      summary: Daftar produk (offset pagination)
+      operationId: listProducts
+      parameters:
+        - { name: category, in: query, schema: { type: string } }
+        - { name: maxPrice, in: query, schema: { type: integer, minimum: 0 } }
+        - name: sort
+          in: query
+          description: Field dipisah koma, awalan "-" berarti menurun. Pilihan name, priceIdr, stock.
+          schema: { type: string, default: name }
+        - $ref: '#/components/parameters/Limit'
+        - { name: offset, in: query, schema: { type: integer, minimum: 0, default: 0 } }
+      responses:
+        '200':
+          description: Satu halaman produk
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, page]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Product' }
+                  page:
+                    type: object
+                    properties:
+                      limit: { type: integer }
+                      offset: { type: integer }
+                      total: { type: integer }
+        '400': { $ref: '#/components/responses/Problem' }
+  /products/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      summary: Ambil satu produk
+      operationId: getProduct
+      parameters:
+        - { name: If-None-Match, in: header, schema: { type: string } }
+      responses:
+        '200':
+          description: Produk
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '304': { description: Versi client masih yang terbaru }
+        '404': { $ref: '#/components/responses/Problem' }
+    patch:
+      summary: Ubah sebagian field produk
+      operationId: patchProduct
+      parameters:
+        - { name: If-Match, in: header, required: true, schema: { type: string } }
+      requestBody:
+        required: true
+        content:
+          application/merge-patch+json:
+            schema: { $ref: '#/components/schemas/ProductPatch' }
+      responses:
+        '200':
+          description: Produk setelah diubah
+          headers:
+            ETag: { $ref: '#/components/headers/ETag' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Product' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '412': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '415': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+        '428': { $ref: '#/components/responses/Problem' }
+    delete:
+      summary: Hapus produk
+      operationId: deleteProduct
+      responses:
+        '204': { description: Terhapus }
+        '404': { $ref: '#/components/responses/Problem' }
+  /orders:
+    get:
+      summary: Daftar pesanan, terbaru dulu (cursor pagination)
+      operationId: listOrders
+      parameters:
+        - $ref: '#/components/parameters/Limit'
+        - name: after
+          in: query
+          description: Nilai nextCursor dari halaman sebelumnya
+          schema: { type: string }
+      responses:
+        '200':
+          description: Satu halaman pesanan
+          headers:
+            Link:
+              description: Tautan halaman berikutnya (rel="next")
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, page]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Order' }
+                  page:
+                    type: object
+                    properties:
+                      limit: { type: integer }
+                      hasMore: { type: boolean }
+                      nextCursor: { type: [string, 'null'] }
+        '400': { $ref: '#/components/responses/Problem' }
+    post:
+      summary: Buat pesanan
+      operationId: createOrder
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: true
+          description: ID unik per operasi. Pakai ulang hanya saat mengulang request yang sama.
+          schema: { type: string, maxLength: 200 }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/NewOrder' }
+      responses:
+        '201':
+          description: Pesanan dibuat (atau diputar ulang untuk key yang sama)
+          headers:
+            Location: { schema: { type: string } }
+            Idempotency-Replayed: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '400': { $ref: '#/components/responses/Problem' }
+        '409': { $ref: '#/components/responses/Problem' }
+        '413': { $ref: '#/components/responses/Problem' }
+        '415': { $ref: '#/components/responses/Problem' }
+        '422': { $ref: '#/components/responses/Problem' }
+  /orders/{id}:
+    parameters:
+      - $ref: '#/components/parameters/Id'
+    get:
+      summary: Ambil satu pesanan
+      operationId: getOrder
+      responses:
+        '200':
+          description: Pesanan
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Order' }
+        '404': { $ref: '#/components/responses/Problem' }
+components:
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string } }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+  headers:
+    ETag: { description: Penanda versi representasi, schema: { type: string } }
+  responses:
+    Problem:
+      description: Error dalam format Problem Details (RFC 9457)
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    Product:
+      type: object
+      required: [id, name, category, priceIdr, stock]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        category: { type: string }
+        priceIdr: { type: integer, description: Harga dalam rupiah utuh }
+        stock: { type: integer }
+    ProductPatch:
+      type: object
+      additionalProperties: false
+      properties:
+        name: { type: string, minLength: 1 }
+        category: { type: string, minLength: 1 }
+        priceIdr: { type: integer, minimum: 1, maximum: 1000000000 }
+        stock: { type: integer, minimum: 0 }
+    NewOrder:
+      type: object
+      required: [customerName, items]
+      properties:
+        customerName: { type: string, minLength: 1 }
+        items:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [productId, quantity]
+            properties:
+              productId: { type: string }
+              quantity: { type: integer, minimum: 1, maximum: 1000 }
+    Order:
+      allOf:
+        - $ref: '#/components/schemas/NewOrder'
+        - type: object
+          required: [id, totalIdr, createdAt]
+          properties:
+            id: { type: string }
+            totalIdr: { type: integer }
+            createdAt: { type: string, format: date-time }
+    Problem:
+      type: object
+      properties:
+        type: { type: string, format: uri-reference }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string, format: uri-reference }
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field: { type: string }
+              message: { type: string }
