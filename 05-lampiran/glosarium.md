@@ -128,6 +128,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Observability](#observability), [Service discovery](#service-discovery), [Docker Compose](#docker-compose)
 
+<a id="assertion-function"></a>**Assertion function** — Fungsi TypeScript beranotasi tipe balik `asserts kondisi` atau `asserts x is Tipe` yang menjamin kepada compiler bahwa setelah pemanggilan selesai tanpa melempar error, sisa blok berikutnya pasti memenuhi kondisi maupun tipe spesifik tersebut.
+
+- Lihat juga: [Type guard](#type-guard), [Type narrowing](#type-narrowing), [Never](#never)
+
 <a id="async-await"></a>**async/await** — Sintaks untuk menulis kode asynchronous seolah-olah berurutan. `await` "menunggu" hasil operasi tanpa memblokir thread, sehingga thread bisa melayani pekerjaan lain sementara I/O berjalan.
 
 - Di tiga framework: ASP.NET Core: `Task`/`Task<T>` dengan `async`/`await`; Spring Boot: Java tidak punya `async`/`await`, pendekatannya `CompletableFuture` atau virtual threads; NestJS: `Promise` dengan `async`/`await`.
@@ -421,6 +425,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga bahasa: C#: `List<T>`, `Dictionary<TKey,TValue>`, `HashSet<T>`; Java: Collections Framework (`List`, `Set`, `Map`); TypeScript: `Array`, `Map`, `Set`.
 - Lihat juga: [Generic](#generic), [Big-O notation](#big-o)
 
+<a id="collection-expression"></a>**Collection expression** — Sintaks kurung siku terpadu di C# 12+ (`[a, b, ..lain]`) untuk menginisialisasi maupun menggabungkan array, `List<T>`, `ImmutableArray<T>`, hingga `ReadOnlySpan<T>` dengan target-typing otomatis dari compiler.
+
+- Lihat juga: [Collection](#collection), [Spread element](#collection-expression), [Immutable collection](#immutable-collection)
+
 <a id="commit"></a>**Commit** — Snapshot perubahan file yang disimpan di riwayat Git, lengkap dengan pesan dan penulisnya. Di konteks database, "commit" berarti menyelesaikan transaksi secara permanen.
 
 - Lihat juga: [Branch](#branch), [Transaksi](#transaksi), [Rollback](#rollback)
@@ -575,6 +583,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 ---
 
 ## D
+
+<a id="data-oriented-programming"></a>**Data-oriented programming** (DOP) — Paradigma pemodelan domain di Java modern yang memisahkan data immutable (`record`) serta himpunan varian tertutup (`sealed interface`) dari fungsi pemroses pola (`switch` + `record pattern`) sehingga compiler menjamin exhaustiveness tanpa pewarisan perilaku yang gemuk.
+
+- Lihat juga: [Record](#record), [Pattern matching](#pattern-matching), [Switch expression](#switch-expression)
 
 <a id="relational-database"></a>**Database relasional** — Database yang menyimpan data dalam tabel yang saling berhubungan lewat key, dengan aturan yang ditegakkan database.
 
@@ -854,6 +866,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga bahasa: C#: `using` (`IDisposable`) / `await using` (`IAsyncDisposable`); Java: `try-with-resources` (`AutoCloseable`); TypeScript: `using` / `await using`.
 - Lihat juga: [AutoCloseable](#autocloseable), [IDisposable](#idisposable)
+
+<a id="extension-members"></a>**Extension members** — Sintaks baru C# 14 berbasis blok `extension(T receiver)` yang memungkinkan penambahan extension property, operator, maupun static extension member di samping method biasa pada tipe yang sudah ada tanpa memodifikasi kode sumbernya.
+
+- Lihat juga: [Extension method](#extension-method), [Property](#property)
 
 <a id="extension-method"></a>**Extension method** — Method statis di C# yang memiliki parameter pertama bermodifier `this` sehingga dapat dipanggil seolah merupakan method instan milik tipe target tanpa memodifikasi source code tipe aslinya, menjadi mekanisme dasar di balik operator query LINQ (`Where`, `Select`).
 
@@ -1905,6 +1921,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: middleware bawaan `AddRateLimiter()`; Spring Boot: Bucket4j (tidak ada bawaan); NestJS: `@nestjs/throttler`.
 - Lihat juga: [API gateway](#api-gateway), [OWASP](#owasp)
 
+<a id="raw-string-literal"></a>**Raw string literal** — String literal di C# 11+ berpembatas minimal tiga tanda kutip (`"""..."""` atau `$$"""..."""`) yang mendukung konten multi-baris berisi tanda kutip, JSON, atau SQL tanpa escaping backslash berulang serta otomatis memangkas indentasi bersama penutup.
+
+- Lihat juga: [Text block](#text-block)
+
 <a id="rbac"></a>**RBAC** (Role-Based Access Control) — Model otorisasi yang memberi izin berdasarkan role, misalnya `Admin`, `Teller`, atau `Supervisor`. Sederhana dan umum, tetapi kurang fleksibel untuk aturan yang bergantung pada data.
 
 - Di tiga framework: ASP.NET Core: `[Authorize(Roles = "...")]`; Spring Boot: `hasRole()` di `authorizeHttpRequests` atau `@PreAuthorize`; NestJS: guard dengan decorator `@Roles()` buatan sendiri.
@@ -1930,6 +1950,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga bahasa: C#: `record`/`record struct`; Java: `record`; TypeScript: tidak ada keyword padanannya, biasanya `interface`/`type` dengan `readonly`. (Utility type `Record<K, V>` di TypeScript adalah hal yang berbeda: tipe object berbentuk dictionary.)
 - Lihat juga: [Immutability](#immutability), [DTO](#dto), [Value object](#value-object)
+
+<a id="record-pattern"></a>**Record pattern** — Bentuk pattern matching di Java 21+ (`case Transfer(var kode, Uang(var nilai, _))`) yang membongkar komponen `record` sekaligus mengikat nilainya langsung di dalam kondisi `instanceof` maupun `switch`.
+
+- Lihat juga: [Record](#record), [Pattern matching](#pattern-matching), [Unnamed variable](#unnamed-variable)
 
 <a id="redis"></a>**Redis** — Database in-memory berbasis key-value yang sangat cepat, dipakai untuk cache, session, rate limiting, distributed lock, dan sebagai backend queue (misalnya BullMQ).
 
@@ -2068,6 +2092,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="salt"></a>**Salt** — Nilai acak unik per password yang disimpan bersama hash; salt bukan rahasia. Secret tambahan yang disimpan terpisah dari database disebut pepper.
 
 - Lihat juga: [Hashing](#hashing), [Argon2id](#argon2id), [F09: Password: hashing yang sengaja lambat](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#password-hashing-yang-sengaja-lambat)
+
+<a id="satisfies"></a>**Satisfies** — Operator TypeScript (`ekspresi satisfies Tipe`) yang memverifikasi bahwa nilai cocok dengan tipe target tanpa memperlebar tipe literal spesifik yang sudah disimpulkan compiler (berbeda dari anotasi `: Tipe`).
+
+- Lihat juga: [Type inference](#type-inference), [Type narrowing](#type-narrowing)
 
 <a id="sbom"></a>**SBOM** (Software Bill of Materials) — Daftar lengkap komponen dan dependency (beserta versinya) yang menyusun sebuah software, dalam format standar seperti SPDX atau CycloneDX. Dipakai untuk melacak kerentanan dan lisensi.
 
@@ -2331,6 +2359,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Unit test](#unit-test), [Refactoring](#refactoring)
 
+<a id="template-literal-type"></a>**Template literal type** — Tipe string berbasis interpolasi backtick di TypeScript (misalnya `` `${Tenant}:${Event}` ``) yang membentuk kombinasi union string literal valid di level compile time, sangat berguna untuk mengetatkan nama event, route, atau permission key.
+
+- Lihat juga: [Type narrowing](#type-narrowing), [Satisfies](#satisfies)
+
 <a id="temporal-api"></a>**Temporal API** — Standar API tanggal dan waktu modern di ECMAScript (tersedia bawaan di Node.js 26) yang menggantikan jebakan mutable dan bulan 0-indexed milik `Date`. Memisahkan konsep `Temporal.Instant` (UTC eksak), `Temporal.ZonedDateTime` (dengan zona IANA), serta `Temporal.PlainDate`/`PlainTime` yang seluruhnya immutable.
 
 - Lihat juga: [Instant](#instant), [ZonedDateTime](#zoneddatetime), [IANA timezone](#iana-timezone)
@@ -2509,6 +2541,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="unknown"></a>**Unknown** — Top type yang type-safe di TypeScript (`unknown`): menerima nilai bertipe apa saja seperti `any`, tetapi melarang pemanggilan method atau akses properti sebelum tipe tersebut disempitkan lewat [type narrowing](#type-narrowing) atau [type guard](#type-guard). Standar wajib untuk payload JSON luar dan variabel `catch (err: unknown)`.
 
 - Lihat juga: [Type narrowing](#type-narrowing), [Type guard](#type-guard), [Never](#never)
+
+<a id="unnamed-variable"></a>**Unnamed variable** — Penanda garis bawah tunggal `_` (final sejak Java 22+ lewat JEP 456, juga umum sebagai discard di C#) untuk variabel lokal, field record pattern, lambda parameter, atau blok `catch` yang nilainya sengaja tidak dipakai.
+
+- Lihat juga: [Record pattern](#record-pattern), [Pattern matching](#pattern-matching)
 
 <a id="uri"></a>**URI** (Uniform Resource Identifier) — String yang mengidentifikasi resource, misalnya `/api/purchase-orders/42`. Desain URI yang baik memakai kata benda jamak dan hierarki yang jelas.
 

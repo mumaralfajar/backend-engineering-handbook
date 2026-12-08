@@ -1,0 +1,18 @@
+{
+  "name": "belajar-modul-12-pattern-matching-modern",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "build:decorators": "tsc -p tsconfig.decorators.json",
+    "start": "node ./src/cli-pola.ts",
+    "start:decorators": "node ./dist/decorators/decorator-tc39.js",
+    "test": "node --test \"./test/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

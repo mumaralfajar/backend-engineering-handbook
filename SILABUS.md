@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 12 | 42 |
-| 02 · Track Spring Boot | 54 | 0 | 12 | 42 |
-| 03 · Track NestJS | 54 | 0 | 12 | 42 |
+| 01 · Track ASP.NET Core | 54 | 0 | 13 | 41 |
+| 02 · Track Spring Boot | 54 | 0 | 13 | 41 |
+| 03 · Track NestJS | 54 | 0 | 13 | 41 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 37 | 141 |
+| **Total** | 188 | 10 | 40 | 138 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -87,7 +87,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Generic class, method, interface · Constraint (where) · Covariance dan contravariance (in/out) · Nullable value type (int?) · Nullable reference types dan warning-nya · Null-forgiving operator dan pola null-safe
 - **[11 · Functional programming & immutability](01-aspnet-core/bagian-1-bahasa-csharp/11-functional-programming-dan-immutability/README.md)** · 5 jam · Draft
   - Delegate, Func, Action · Lambda · LINQ (method syntax dan query syntax), deferred execution · Extension method · record dan with expression · Immutability
-- **[12 · Pattern matching & fitur modern](01-aspnet-core/bagian-1-bahasa-csharp/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Belum ditulis
+- **[12 · Pattern matching & fitur modern](01-aspnet-core/bagian-1-bahasa-csharp/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Draft
   - Type, property, relational, dan list pattern · Switch expression · Collection expression dan required member · Extension members (C# 14) · Raw string literal · Sorotan fitur C# terbaru
 - **[13 · Asynchronous & concurrency](01-aspnet-core/bagian-1-bahasa-csharp/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Belum ditulis
   - Thread dan thread pool · Task/Task<T>, async/await · CancellationToken, Task.WhenAll/WhenAny · Deadlock dan ConfigureAwait · Thread safety: lock, Interlocked, concurrent collections · Channel<T> dan IAsyncEnumerable<T>
@@ -230,7 +230,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Generic class dan method · Bounded type dan wildcard (PECS) · Type erasure · null dan NullPointerException · Optional (dan kapan tidak memakainya) · JSpecify (@Nullable, @NullMarked) di Spring Framework 7
 - **[11 · Functional programming & immutability](02-spring-boot/bagian-1-bahasa-java/11-functional-programming-dan-immutability/README.md)** · 5 jam · Draft
   - Lambda dan functional interface (Function, Predicate, Supplier, Consumer) · Method reference · Stream API: map, filter, reduce, collect, Collectors · Lazy evaluation dan Stream Gatherers · record dan immutability
-- **[12 · Pattern matching & fitur modern](02-spring-boot/bagian-1-bahasa-java/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Belum ditulis
+- **[12 · Pattern matching & fitur modern](02-spring-boot/bagian-1-bahasa-java/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Draft
   - Pattern matching instanceof · Record pattern · Pattern matching for switch dengan sealed hierarchy (data-oriented programming) · Unnamed variable _ · Primitive pattern (preview) · Sorotan fitur Java 21–25
 - **[13 · Asynchronous & concurrency](02-spring-boot/bagian-1-bahasa-java/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Belum ditulis
   - Thread dan Runnable · ExecutorService, Future, CompletableFuture · Virtual threads (Project Loom) dan pinning · Sinkronisasi: synchronized, ReentrantLock, atomic, concurrent collections · Structured concurrency (preview) dan scoped values
@@ -373,7 +373,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Generic function, class, interface · Constraint (extends) · strictNullChecks · Union, intersection, type narrowing · Utility types (Partial, Pick, Omit, Record), keyof, typeof · Pengantar mapped type dan conditional type
 - **[11 · Functional programming & immutability](03-nestjs/bagian-1-bahasa-typescript/11-functional-programming-dan-immutability/README.md)** · 5 jam · Draft
   - Function sebagai first-class citizen · Higher-order function · map, filter, reduce · Immutability: spread, Object.freeze, readonly · Pure function · Pengantar currying dan composition
-- **[12 · Pattern matching & fitur modern](03-nestjs/bagian-1-bahasa-typescript/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Belum ditulis
+- **[12 · Pattern matching & fitur modern](03-nestjs/bagian-1-bahasa-typescript/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Draft
   - Discriminated union dan exhaustive check dengan never · Type guard dan assertion function · satisfies · Template literal type · Decorator: experimental vs standar TC39 (fondasi NestJS)
 - **[13 · Asynchronous & concurrency](03-nestjs/bagian-1-bahasa-typescript/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Belum ditulis
   - Single-threaded dan event loop: call stack, task queue, microtask · Callback dan callback hell · Promise: then, all, allSettled, race · async/await dan error handling · AbortController · Worker threads untuk beban CPU-bound
