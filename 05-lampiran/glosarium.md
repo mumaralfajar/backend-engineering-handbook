@@ -597,6 +597,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Annotation](#annotation), [Attribute](#attribute), [Design pattern](#design-pattern)
 
+<a id="default-method"></a>**Default interface method** — Implementasi bawaan yang boleh ditulis langsung di dalam deklarasi `interface` (keyword `default` di Java, atau langsung ber-body di C# 8+). Dirancang terutama untuk menambah method baru ke interface tanpa mematahkan class lama yang sudah mengimplementasikannya.
+
+- Lihat juga: [Interface](#interface), [Polymorphism](#polymorphism), [Backward compatibility](#backward-compatibility)
+
 <a id="defense-in-depth"></a>**Defense in depth** — Pertahanan berlapis, agar kegagalan satu pelindung masih ditahan lapisan lain.
 
 - Lihat juga: [Least privilege](#least-privilege), [F09: Least privilege dan defense in depth](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#least-privilege-dan-defense-in-depth)
@@ -1362,6 +1366,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Varargs](#varargs), [Type erasure](#type-erasure)
 
+<a id="method-overriding"></a>**Method overriding** — Menulis ulang implementasi method milik parent class atau abstract class di dalam subclass dengan signature yang kompatibel (`override` di C# dan TypeScript, `@Override` di Java). Memungkinkan runtime polymorphism memilih perilaku spesifik sesuai tipe objek sesungguhnya.
+
+- Lihat juga: [Virtual](#virtual), [Polymorphism](#polymorphism), [Inheritance](#inheritance)
+
 <a id="metric"></a>**Metric** — Ukuran numerik yang dikumpulkan dari waktu ke waktu, seperti jumlah request per detik, latency, atau pemakaian memory. Salah satu dari tiga pilar observability.
 
 - Di tiga framework: ASP.NET Core: `System.Diagnostics.Metrics` dan OpenTelemetry; Spring Boot: Micrometer; NestJS: OpenTelemetry Node SDK atau prom-client.
@@ -1396,6 +1404,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="minor-unit"></a>**Minor unit** — Praktik menyimpan nominal uang sebagai bilangan bulat dalam satuan pecahan terkecilnya (misalnya `sen` untuk Rupiah dengan pengali 100, atau `150000` untuk `Rp 1.500,00`) agar perhitungan penjumlahan dan pengurangan di runtime tanpa tipe desimal bawaan seperti JavaScript tetap bebas error pembulatan biner.
 
 - Lihat juga: [Floating-point](#floating-point), [bigint](#bigint), [BigDecimal](#bigdecimal)
+
+<a id="mixin"></a>**Mixin** — Pola di JavaScript/TypeScript untuk membungkus sebuah class dasar lewat fungsi pabrik (`class extends Base`) guna menambahkan method dan field baru secara modular tanpa harus mewarisi pohon inheritance bercabang panjang.
+
+- Lihat juga: [Inheritance](#inheritance), [Composition over inheritance](#composition-over-inheritance), [Polymorphism](#polymorphism)
 
 <a id="mock"></a>**Mock** — Test double yang mencatat bagaimana ia dipanggil sehingga test bisa memverifikasi interaksi, misalnya "method `Send()` dipanggil sekali".
 
@@ -2427,6 +2439,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="vertical-slice"></a>**Vertical Slice** — Gaya arsitektur yang mengelompokkan kode per fitur (satu slice berisi endpoint, logika, dan akses data untuk satu use case), bukan per lapisan teknis.
 
 - Lihat juga: [Clean Architecture](#clean-architecture), [Layered architecture](#layered-architecture)
+
+<a id="virtual"></a>**Virtual** — Modifier eksplisit pada method atau property di C# untuk mengizinkan subclass men-override implementasinya saat runtime (di Java seluruh method non-private dan non-final bersifat virtual secara bawaan, sedangkan di C# harus diberi `virtual`, `abstract`, atau `override`).
+
+- Lihat juga: [Method overriding](#method-overriding), [Sealed](#sealed), [Polymorphism](#polymorphism)
 
 <a id="virtual-machine"></a>**Virtual machine** (VM) — Komputer tiruan lengkap yang mem-boot sistem operasi dan kernelnya sendiri di atas hypervisor (software yang membagi hardware untuk beberapa VM).
 

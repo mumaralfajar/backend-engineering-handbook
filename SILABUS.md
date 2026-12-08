@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 8 | 46 |
-| 02 · Track Spring Boot | 54 | 0 | 8 | 46 |
-| 03 · Track NestJS | 54 | 0 | 8 | 46 |
+| 01 · Track ASP.NET Core | 54 | 0 | 9 | 45 |
+| 02 · Track Spring Boot | 54 | 0 | 9 | 45 |
+| 03 · Track NestJS | 54 | 0 | 9 | 45 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 25 | 153 |
+| **Total** | 188 | 10 | 28 | 150 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -79,7 +79,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - String immutability, StringBuilder, formatting dan culture id-ID · decimal untuk uang (kenapa bukan double) dan MidpointRounding · DateTime vs DateTimeOffset, DateOnly/TimeOnly · TimeZoneInfo untuk WIB/WITA/WIT · TimeProvider untuk testability · Regex dasar
 - **[07 · OOP 1: class, object & encapsulation](01-aspnet-core/bagian-1-bahasa-csharp/07-oop-class-object-dan-encapsulation/README.md)** · 4 jam · Draft
   - Class vs object · Field dan property (auto-property, init, required) · Constructor dan primary constructor · Access modifier dan static member · struct vs class, pengantar record · Object initializer
-- **[08 · OOP 2: inheritance, polymorphism & interface](01-aspnet-core/bagian-1-bahasa-csharp/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Belum ditulis
+- **[08 · OOP 2: inheritance, polymorphism & interface](01-aspnet-core/bagian-1-bahasa-csharp/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Draft
   - Inheritance dan base · virtual, override, sealed · Abstract class · Interface dan default interface method · Polymorphism dan composition over inheritance · Method dari object: Equals, GetHashCode, ToString
 - **[09 · Error handling](01-aspnet-core/bagian-1-bahasa-csharp/09-error-handling/README.md)** · 4 jam · Belum ditulis
   - Hierarki exception · try/catch/finally dan exception filter (when) · throw vs throw ex · Custom exception · using, IDisposable, IAsyncDisposable · Kapan exception vs Result pattern
@@ -222,7 +222,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - String immutability, StringBuilder, String.format dan Locale · BigDecimal untuk uang: scale dan RoundingMode · java.time: LocalDate, LocalDateTime, Instant, ZonedDateTime · ZoneId.of("Asia/Jakarta") dan Clock untuk testability · Regex dasar
 - **[07 · OOP 1: class, object & encapsulation](02-spring-boot/bagian-1-bahasa-java/07-oop-class-object-dan-encapsulation/README.md)** · 4 jam · Draft
   - Class dan object · Field, constructor, this · Access modifier dan package · Getter/setter dan encapsulation · static dan record · Object lifecycle dan pengantar garbage collection
-- **[08 · OOP 2: inheritance, polymorphism & interface](02-spring-boot/bagian-1-bahasa-java/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Belum ditulis
+- **[08 · OOP 2: inheritance, polymorphism & interface](02-spring-boot/bagian-1-bahasa-java/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Draft
   - extends dan super · Method overriding dan @Override · Abstract class · Interface (default dan static method) · Sealed class/interface · Polymorphism, composition over inheritance, method dari Object
 - **[09 · Error handling](02-spring-boot/bagian-1-bahasa-java/09-error-handling/README.md)** · 4 jam · Belum ditulis
   - Hierarki Throwable · Checked vs unchecked exception · try/catch/finally dan multi-catch · try-with-resources dan AutoCloseable · Custom exception dan cause chaining · Kapan exception vs Result pattern
@@ -365,7 +365,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - String dan method-nya · Intl.NumberFormat dan Intl.DateTimeFormat dengan locale id-ID · Jebakan floating-point (0.1 + 0.2) · Uang dalam minor unit, bigint, atau library desimal · Date dan masalahnya, Temporal API, date-fns, zona waktu · Regex dasar
 - **[07 · OOP 1: class, object & encapsulation](03-nestjs/bagian-1-bahasa-typescript/07-oop-class-object-dan-encapsulation/README.md)** · 4 jam · Draft
   - Class, constructor, field · Access modifier (public/private/protected) dan #private · Parameter properties · Getter/setter dan static · interface vs type alias · Object literal vs class
-- **[08 · OOP 2: inheritance, polymorphism & interface](03-nestjs/bagian-1-bahasa-typescript/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Belum ditulis
+- **[08 · OOP 2: inheritance, polymorphism & interface](03-nestjs/bagian-1-bahasa-typescript/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Draft
   - extends dan super · Method overriding · Abstract class dan implements · Structural typing (duck typing) · Polymorphism dan mixin · Composition over inheritance
 - **[09 · Error handling](03-nestjs/bagian-1-bahasa-typescript/09-error-handling/README.md)** · 4 jam · Belum ditulis
   - Error dan subclass-nya · try/catch/finally · Custom error class dan cause · Error di Promise dan async (unhandled rejection) · Result/Either pattern · using declaration (explicit resource management)
