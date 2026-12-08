@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 6 | 48 |
-| 02 · Track Spring Boot | 54 | 0 | 6 | 48 |
-| 03 · Track NestJS | 54 | 0 | 6 | 48 |
+| 01 · Track ASP.NET Core | 54 | 0 | 7 | 47 |
+| 02 · Track Spring Boot | 54 | 0 | 7 | 47 |
+| 03 · Track NestJS | 54 | 0 | 7 | 47 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 19 | 159 |
+| **Total** | 188 | 10 | 22 | 156 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -75,7 +75,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Deklarasi method, parameter, return value · Optional dan named parameter, params · ref, out, in · Overloading dan expression-bodied member · Local function, rekursi, scope
 - **[05 · Collections & struktur data](01-aspnet-core/bagian-1-bahasa-csharp/05-collections-dan-struktur-data/README.md)** · 5 jam · Draft
   - Array dan multidimensional array · List<T>, Dictionary<TKey,TValue>, HashSet<T>, Queue<T>, Stack<T>, LinkedList<T> · IEnumerable<T> vs ICollection<T> vs IList<T> · Immutable dan frozen collections · Pengantar Big-O dan memilih collection yang tepat
-- **[06 · String, tanggal-waktu, angka & uang](01-aspnet-core/bagian-1-bahasa-csharp/06-string-tanggal-waktu-angka-dan-uang/README.md)** · 5 jam · Belum ditulis
+- **[06 · String, tanggal-waktu, angka & uang](01-aspnet-core/bagian-1-bahasa-csharp/06-string-tanggal-waktu-angka-dan-uang/README.md)** · 5 jam · Draft
   - String immutability, StringBuilder, formatting dan culture id-ID · decimal untuk uang (kenapa bukan double) dan MidpointRounding · DateTime vs DateTimeOffset, DateOnly/TimeOnly · TimeZoneInfo untuk WIB/WITA/WIT · TimeProvider untuk testability · Regex dasar
 - **[07 · OOP 1: class, object & encapsulation](01-aspnet-core/bagian-1-bahasa-csharp/07-oop-class-object-dan-encapsulation/README.md)** · 4 jam · Belum ditulis
   - Class vs object · Field dan property (auto-property, init, required) · Constructor dan primary constructor · Access modifier dan static member · struct vs class, pengantar record · Object initializer
@@ -218,7 +218,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Method dan return type · Pass-by-value (termasuk untuk reference) · Overloading dan varargs · static vs instance · Rekursi dan scope
 - **[05 · Collections & struktur data](02-spring-boot/bagian-1-bahasa-java/05-collections-dan-struktur-data/README.md)** · 5 jam · Draft
   - Array · Collections Framework: List (ArrayList, LinkedList), Set (HashSet, TreeSet), Map (HashMap, TreeMap, LinkedHashMap), Deque · Sequenced Collections · Immutable collection (List.of) · equals dan hashCode · Pengantar Big-O
-- **[06 · String, tanggal-waktu, angka & uang](02-spring-boot/bagian-1-bahasa-java/06-string-tanggal-waktu-angka-dan-uang/README.md)** · 5 jam · Belum ditulis
+- **[06 · String, tanggal-waktu, angka & uang](02-spring-boot/bagian-1-bahasa-java/06-string-tanggal-waktu-angka-dan-uang/README.md)** · 5 jam · Draft
   - String immutability, StringBuilder, String.format dan Locale · BigDecimal untuk uang: scale dan RoundingMode · java.time: LocalDate, LocalDateTime, Instant, ZonedDateTime · ZoneId.of("Asia/Jakarta") dan Clock untuk testability · Regex dasar
 - **[07 · OOP 1: class, object & encapsulation](02-spring-boot/bagian-1-bahasa-java/07-oop-class-object-dan-encapsulation/README.md)** · 4 jam · Belum ditulis
   - Class dan object · Field, constructor, this · Access modifier dan package · Getter/setter dan encapsulation · static dan record · Object lifecycle dan pengantar garbage collection
@@ -361,7 +361,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Function declaration vs expression vs arrow function · Parameter default, optional, rest · Tipe parameter dan return, overload signature · Closure, lexical scope, hoisting · this di function biasa vs arrow function · Rekursi
 - **[05 · Collections & struktur data](03-nestjs/bagian-1-bahasa-typescript/05-collections-dan-struktur-data/README.md)** · 5 jam · Draft
   - Array dan method dasarnya · Tuple · Object sebagai dictionary vs Map, Set, WeakMap · Record<K, V> · Immutability: readonly array, as const · Pengantar Big-O
-- **[06 · String, tanggal-waktu, angka & uang](03-nestjs/bagian-1-bahasa-typescript/06-string-tanggal-waktu-angka-dan-uang/README.md)** · 5 jam · Belum ditulis
+- **[06 · String, tanggal-waktu, angka & uang](03-nestjs/bagian-1-bahasa-typescript/06-string-tanggal-waktu-angka-dan-uang/README.md)** · 5 jam · Draft
   - String dan method-nya · Intl.NumberFormat dan Intl.DateTimeFormat dengan locale id-ID · Jebakan floating-point (0.1 + 0.2) · Uang dalam minor unit, bigint, atau library desimal · Date dan masalahnya, Temporal API, date-fns, zona waktu · Regex dasar
 - **[07 · OOP 1: class, object & encapsulation](03-nestjs/bagian-1-bahasa-typescript/07-oop-class-object-dan-encapsulation/README.md)** · 4 jam · Belum ditulis
   - Class, constructor, field · Access modifier (public/private/protected) dan #private · Parameter properties · Getter/setter dan static · interface vs type alias · Object literal vs class

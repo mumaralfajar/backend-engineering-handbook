@@ -214,6 +214,16 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Collection](#collection), [Index](#index)
 
+<a id="bigdecimal"></a>**BigDecimal** — Tipe angka desimal presisi sembarang (arbitrary-precision) berbasis representasi desimal basis 10 di Java (`java.math.BigDecimal`), wajib dipakai untuk menyimpan serta menghitung uang karena kebal terhadap galat biner IEEE 754 `double`. Selalu konstruksi dari `String` (misalnya `new BigDecimal("0.1")`) dan bandingkan kesetaraan nilai numeriknya dengan `compareTo(...) == 0`.
+
+- Di tiga bahasa: C#: `decimal` (128-bit basis 10 bawaan); Java: `BigDecimal`; TypeScript: integer minor unit (`number`/`bigint`) atau library desimal seperti `decimal.js`.
+- Lihat juga: [Floating-point](#floating-point), [Minor unit](#minor-unit), [RoundingMode](#rounding-mode)
+
+<a id="bigint"></a>**bigint** — Tipe bilangan bulat berukuran dinamis di JavaScript/TypeScript (akhiran `100n`) yang mampu merepresentasikan angka jauh melampaui batas aman `Number.MAX_SAFE_INTEGER` (`9.007.199.254.740.991`). Berguna untuk akumulasi uang minor unit sen bernilai besar atau ID 64-bit tanpa kehilangan presisi.
+
+- Di tiga bahasa: C#: `BigInteger` (untuk bilangan sangat besar di luar `long`/`decimal`); Java: `BigInteger`; TypeScript: `bigint`.
+- Lihat juga: [Minor unit](#minor-unit), [Floating-point](#floating-point)
+
 <a id="bind-mount"></a>**Bind mount** — Pemetaan folder atau file di host ke sebuah path di dalam container.
 
 - Lihat juga: [Volume](#volume), [Container](#container), [F08: Menyimpan data: volume dan bind mount](../00-fondasi/F08-docker-dasar/README.md#menyimpan-data-volume-dan-bind-mount)
@@ -362,6 +372,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="cli"></a>**CLI** (Command-Line Interface) — Program yang dipakai lewat perintah teks di terminal, misalnya `dotnet`, `mvn`, `nest`, `docker`, dan `git`.
 
 - Lihat juga: [Build tool](#build-tool)
+
+<a id="clock"></a>**Clock** — Abstraksi sumber waktu di `java.time.Clock` yang disuntikkan ke service sebagai dependency agar unit test dapat memakai `Clock.fixed(...)` secara deterministik alih-alih bergantung pada jam OS `Instant.now()`. Padanannya di .NET adalah `TimeProvider`.
+
+- Di tiga bahasa: C#: `TimeProvider`; Java: `java.time.Clock`; TypeScript: fungsi provider waktu `() => Temporal.Instant` yang di-inject.
+- Lihat juga: [TimeProvider](#timeprovider), [Instant](#instant)
 
 <a id="closure"></a>**Closure** — Function yang "mengingat" variabel dari scope tempat ia dibuat, walaupun dipanggil di tempat lain. Sangat umum di JavaScript/TypeScript dan juga ada di lambda C# dan Java.
 
@@ -547,6 +562,16 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: DataLoader di Hot Chocolate; Spring Boot: `@BatchMapping` di Spring for GraphQL; NestJS: package `dataloader` di resolver.
 - Lihat juga: [GraphQL](#graphql), [N+1 query](#n-plus-1)
+
+<a id="dateonly"></a>**DateOnly dan TimeOnly** — Dua struct khusus di .NET 6+ untuk merepresentasikan tanggal murni tanpa jam maupun offset zona waktu (`DateOnly`, misalnya tanggal faktur atau tanggal lahir) serta jam dinding tanpa tanggal (`TimeOnly`, misalnya jam buka operasional).
+
+- Di tiga bahasa: C#: `DateOnly` & `TimeOnly`; Java: `LocalDate` & `LocalTime`; TypeScript: `Temporal.PlainDate` & `Temporal.PlainTime`.
+- Lihat juga: [DateTimeOffset](#datetimeoffset), [Temporal API](#temporal-api)
+
+<a id="datetimeoffset"></a>**DateTimeOffset** — Tipe waktu di .NET yang menyimpan tanggal-waktu sekaligus offset persisnya terhadap UTC (seperti `+07:00`), sehingga tidak memiliki ambiguitas seperti `DateTime` dengan `DateTimeKind.Unspecified`. Ideal untuk mencatat timestamp kejadian bisnis di backend dan database.
+
+- Di tiga bahasa: C#: `DateTimeOffset`; Java: `Instant` / `OffsetDateTime` / `ZonedDateTime`; TypeScript: `Temporal.Instant` / `Temporal.ZonedDateTime`.
+- Lihat juga: [UTC](#utc), [IANA timezone](#iana-timezone), [DateOnly dan TimeOnly](#dateonly)
 
 <a id="ddd"></a>**DDD** (Domain-Driven Design) — Pendekatan desain software yang berpusat pada pemahaman mendalam tentang domain bisnis, dikembangkan bersama pakar domain. Terdiri dari bagian strategic (bounded context, ubiquitous language) dan tactical (entity, value object, aggregate).
 
@@ -804,6 +829,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Top-level statements](#top-level-statements), [CLR](#clr)
 
+<a id="floating-point"></a>**Floating-point** — Representasi bilangan pecahan biner menurut standar IEEE 754 (`float`, `double` di C#/Java dan `number` di JavaScript). Karena penyebut pecahan seperti `0.1` dan `0.2` berulang tak hingga dalam basis 2, penjumlahan `0.1 + 0.2` tidak menghasilkan tepat `0.3`, sehingga tipe ini dilarang keras untuk menyimpan uang.
+
+- Lihat juga: [BigDecimal](#bigdecimal), [Minor unit](#minor-unit)
+
 <a id="foreign-key"></a>**Foreign key** — Kolom yang merujuk ke primary key tabel lain untuk menyatakan relasi, dan dijaga database agar tidak menunjuk ke data yang tidak ada.
 
 - Lihat juga: [Primary key](#primary-key), [Normalisasi](#normalisasi)
@@ -995,6 +1024,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 ## I
 
+<a id="iana-timezone"></a>**IANA timezone** — Database standar internasional pengidentifikasi zona waktu berbasis lokasi historis seperti `Asia/Jakarta` (WIB), `Asia/Makassar` (WITA), dan `Asia/Jayapura` (WIT). Lebih aman dipakai lintas sistem operasi dibanding singkatan singkat seperti `"IST"` atau `"WIB"` yang bisa ambigu secara global.
+
+- Lihat juga: [Timezone](#timezone), [UTC](#utc), [ZonedDateTime](#zoneddatetime)
+
 <a id="icollection"></a>**ICollection** — Interface generic di .NET (`ICollection<T>`) yang memperluas `IEnumerable<T>` dengan properti `Count` serta operasi mutasi (`Add`, `Remove`, `Clear`, `Contains`). Varian baca-saja tanpa mutasi adalah `IReadOnlyCollection<T>`.
 
 - Lihat juga: [IEnumerable](#ienumerable), [IList](#ilist), [Collection](#collection)
@@ -1059,6 +1092,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: keyed services (`[FromKeyedServices]`); Spring Boot: `@Qualifier`; NestJS: injection token.
 - Lihat juga: [Provider](#provider), [Dependency injection](#dependency-injection)
 
+<a id="instant"></a>**Instant** — Titik waktu tunggal yang eksak pada garis waktu UTC (`java.time.Instant` di Java atau `Temporal.Instant` di JavaScript modern), bebas dari zona waktu geografis tertentu. Bentuk yang paling tepat untuk menyimpan timestamp kejadian di database maupun log terdistribusi.
+
+- Di tiga bahasa: C#: `DateTimeOffset.UtcNow`; Java: `Instant`; TypeScript: `Temporal.Instant`.
+- Lihat juga: [UTC](#utc), [ZonedDateTime](#zoneddatetime), [ISO 8601](#iso-8601)
+
 <a id="integration-test"></a>**Integration test** — Test yang memeriksa beberapa komponen bekerja bersama, misalnya endpoint API dengan database sungguhan di container.
 
 - Di tiga framework: ASP.NET Core: `WebApplicationFactory<T>`; Spring Boot: `@SpringBootTest` dan test slices; NestJS: `Test.createTestingModule()` dengan Supertest.
@@ -1072,6 +1110,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="interface"></a>**Interface** — Kontrak yang mendefinisikan method (dan di beberapa bahasa property) yang wajib dimiliki class pengimplementasinya, tanpa menentukan caranya. Dasar polymorphism dan dependency injection. Di TypeScript, interface hanya ada saat compile dan hilang di runtime.
 
 - Lihat juga: [Abstract class](#abstract-class), [Polymorphism](#polymorphism), [Structural typing](#structural-typing)
+
+<a id="intl"></a>**Intl** — Namespace bawaan ECMAScript di JavaScript/TypeScript (`Intl.NumberFormat`, `Intl.DateTimeFormat`, `Intl.Segmenter`) untuk memformat angka, mata uang, zona waktu tanggal, serta pemecahan grafem teks menurut aturan locale IETF BCP 47 seperti `'id-ID'`.
+
+- Di tiga bahasa: C#: `CultureInfo` dan format string `.ToString("N2", culture)`; Java: `NumberFormat` dan `DateTimeFormatter.ofLocalized...` dengan `Locale`; TypeScript: `Intl`.
+- Lihat juga: [Locale](#locale), [IANA timezone](#iana-timezone)
 
 <a id="cache-invalidation"></a>**Invalidasi cache** — Membuang atau memperbarui entri cache yang tidak lagi sesuai dengan sumbernya.
 
@@ -1088,6 +1131,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="ip-address"></a>**IP address** — Alamat sebuah network interface di jaringan; IPv4 32 bit, IPv6 128 bit.
 
 - Lihat juga: [DNS](#dns), [Port](#port), [Loopback](#loopback), [F04: IP address: alamat perangkat](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#ip-address-alamat-perangkat)
+
+<a id="iso-8601"></a>**ISO 8601** — Standar internasional penulisan tanggal dan waktu dalam bentuk teks terurut besar-ke-kecil, misalnya `2026-08-17T03:30:00Z` atau `2026-08-17T10:30:00+07:00`. Dipakai di JSON API, database log, dan protokol web karena tidak ambigu antara bulan dan tanggal.
+
+- Lihat juga: [UTC](#utc), [Instant](#instant), [Serialization](#serialization)
 
 <a id="isolation-level"></a>**Isolation level** — Tingkat isolasi transaksi yang menentukan anomali apa yang masih mungkin terjadi saat transaksi berjalan bersamaan: `READ UNCOMMITTED`, `READ COMMITTED`, `REPEATABLE READ`, `SERIALIZABLE`, dan (di SQL Server) `SNAPSHOT`. Makin tinggi, makin aman tetapi makin lambat.
 
@@ -1233,6 +1280,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Scalability](#scalability), [SLI dan SLO](#sli-slo)
 
+<a id="locale"></a>**Locale** — Kumpulan aturan budaya bahasa dan wilayah (misalnya `id-ID` vs `en-US`) yang menentukan pemisah desimal (`,` vs `.`), pemisah ribuan, simbol mata uang, serta nama bulan. Server produksi wajib mengunci locale secara eksplisit dan tidak bergantung pada setting default sistem operasi.
+
+- Di tiga bahasa: C#: `CultureInfo.GetCultureInfo("id-ID")` dan `CultureInfo.InvariantCulture`; Java: `Locale.of("id", "ID")` dan `Locale.ROOT`; TypeScript: BCP 47 `'id-ID'` pada API `Intl`.
+- Lihat juga: [Intl](#intl), [Timezone](#timezone)
+
 <a id="lock"></a>**Lock** — Mekanisme untuk memastikan hanya satu pihak yang bisa mengubah resource pada satu waktu, baik di memory (thread) maupun di database (baris atau tabel).
 
 - Di tiga bahasa: C#: `lock`, `SemaphoreSlim`; Java: `synchronized`, `ReentrantLock`; Node.js: jarang dibutuhkan di memory karena single-threaded, tetapi tetap perlu di database.
@@ -1320,6 +1372,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: middleware (`app.Use...()` atau class dengan `InvokeAsync`); Spring Boot: Servlet `Filter` (mis. `OncePerRequestFilter`); NestJS: class yang mengimplementasikan `NestMiddleware`.
 - Lihat juga: [Request pipeline](#request-pipeline), [Interceptor](#interceptor)
 
+<a id="midpoint-rounding"></a>**MidpointRounding** — Enum di .NET yang mengontrol arah pembulatan angka tepat di titik tengah seperti `12.5` saat memanggil `Math.Round`. Default C# adalah `MidpointRounding.ToEven` (banker's rounding: `12.5 -> 12`), sedangkan pembulatan faktur komersial atau pajak Indonesia lazim memakai `MidpointRounding.AwayFromZero` (`12.5 -> 13`).
+
+- Lihat juga: [RoundingMode](#rounding-mode), [BigDecimal](#bigdecimal)
+
 <a id="migration"></a>**Migration** — File berversi yang mengubah skema database secara bertahap dan bisa diulang di setiap environment, sehingga skema ikut tercatat di Git bersama kode.
 
 - Di tiga framework: ASP.NET Core: EF Core migrations (`dotnet ef migrations add`); Spring Boot: Flyway; NestJS: `prisma migrate`.
@@ -1328,6 +1384,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="minimal-apis"></a>**Minimal APIs** — Gaya ASP.NET Core untuk mendefinisikan endpoint langsung dengan method seperti `app.MapGet()` tanpa class controller. Ringkas dan cepat, cocok untuk service kecil maupun besar bila dikelompokkan dengan route groups.
 
 - Lihat juga: [Controller](#controller), [Route](#route)
+
+<a id="minor-unit"></a>**Minor unit** — Praktik menyimpan nominal uang sebagai bilangan bulat dalam satuan pecahan terkecilnya (misalnya `sen` untuk Rupiah dengan pengali 100, atau `150000` untuk `Rp 1.500,00`) agar perhitungan penjumlahan dan pengurangan di runtime tanpa tipe desimal bawaan seperti JavaScript tetap bebas error pembulatan biner.
+
+- Lihat juga: [Floating-point](#floating-point), [bigint](#bigint), [BigDecimal](#bigdecimal)
 
 <a id="mock"></a>**Mock** — Test double yang mencatat bagaimana ia dipanggil sehingga test bisa memverifikasi interaksi, misalnya "method `Send()` dipanggil sekali".
 
@@ -1751,6 +1811,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Cache](#cache), [NoSQL](#nosql), [TTL](#ttl)
 
+<a id="redos"></a>**ReDoS** (Regular Expression Denial of Service) — Kerentanan ketika pola regex dengan nested quantifier menyebabkan mesin pencocok backtracking mencoba kombinasi eksponensial pada input nakal sehingga CPU thread penuh dan aplikasi lumpuh. Dicegah dengan pola sederhana tanpa nested quantifier serta pembatasan `matchTimeout` di .NET.
+
+- Lihat juga: [Regex](#regex), [Timeout](#timeout)
+
 <a id="refactoring"></a>**Refactoring** — Mengubah struktur kode tanpa mengubah perilakunya, agar lebih mudah dibaca dan diubah. Aman dilakukan bila ada test yang memastikan perilaku tidak berubah.
 
 - Lihat juga: [TDD](#tdd), [Unit test](#unit-test)
@@ -1762,6 +1826,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="refresh-token"></a>**Refresh token** — Token berumur panjang yang hanya dipakai untuk meminta access token baru. Praktik yang dianjurkan adalah rotasi: setiap refresh token hanya bisa dipakai sekali, dan pemakaian ulang dianggap tanda pencurian.
 
 - Lihat juga: [Access token](#access-token), [OAuth 2.0](#oauth-2-0)
+
+<a id="regex"></a>**Regex** (Regular Expression) — Bahasa pola teks untuk memvalidasi format (seperti kode faktur `^INV-\d{6}-\d{4}$`), mengekstrak grup bagian tertentu, atau mengganti pola string. Di kode produksi wajib di-compile sekali atau memakai `[GeneratedRegex]` dan mewaspadai risiko ReDoS.
+
+- Di tiga bahasa: C#: `Regex` / `[GeneratedRegex]`; Java: `Pattern` dan `Matcher`; TypeScript: literal `/pola/` dan `RegExp`.
+- Lihat juga: [ReDoS](#redos), [StringBuilder](#stringbuilder)
 
 <a id="registry"></a>**Registry** — Tempat menyimpan dan mendistribusikan artefak, terutama container image (Docker Hub, GitHub Container Registry/GHCR), tetapi juga paket (registry npm, NuGet.org).
 
@@ -1838,6 +1907,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="roslyn"></a>**Roslyn** — Platform compiler resmi .NET yang membaca source code C#, memeriksa sintaks dan tipe statis, lalu mengompilasinya menjadi IL di dalam assembly `.dll`.
 
 - Lihat juga: [IL](#il), [CLR](#clr), [Compiler](#compiler)
+
+<a id="rounding-mode"></a>**RoundingMode** — Enum strategi pembulatan eksplisit pada `BigDecimal` di Java (`RoundingMode.HALF_UP`, `RoundingMode.HALF_EVEN`, `RoundingMode.CEILING`, dan seterusnya). Wajib diberikan secara sadar pada `setScale` dan `divide` agar tidak muncul `ArithmeticException: Non-terminating decimal expansion`.
+
+- Lihat juga: [BigDecimal](#bigdecimal), [MidpointRounding](#midpoint-rounding)
 
 <a id="route"></a>**Route** (routing) — Aturan yang memetakan URL dan HTTP method ke handler tertentu.
 
@@ -2064,6 +2137,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [LINQ](#linq), [Backpressure](#backpressure), [Deferred execution](#deferred-execution)
 
+<a id="stringbuilder"></a>**StringBuilder** — Buffer karakter mutable untuk menyusun string panjang di dalam loop secara efisien (`O(n)`) alih-alih menggabungkan string immutable berulang kali dengan `+` yang memicu alokasi sampah objek bertumpuk (`O(n^2)`).
+
+- Di tiga bahasa: C#: `System.Text.StringBuilder`; Java: `java.lang.StringBuilder`; TypeScript: mengumpulkan potongan ke array lalu `parts.join('')` atau template literal.
+- Lihat juga: [Immutability](#immutability), [Unicode](#unicode)
+
 <a id="strong-consistency"></a>**Strong consistency** — Jaminan bahwa pembacaan setelah penulisan yang berhasil selalu melihat nilai terbaru.
 
 - Lihat juga: [Eventual consistency](#eventual-consistency), [CAP theorem](#cap-theorem), [F07: Eventual consistency](../00-fondasi/F07-nosql-dan-caching/README.md#eventual-consistency)
@@ -2109,6 +2187,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Unit test](#unit-test), [Refactoring](#refactoring)
 
+<a id="temporal-api"></a>**Temporal API** — Standar API tanggal dan waktu modern di ECMAScript (tersedia bawaan di Node.js 26) yang menggantikan jebakan mutable dan bulan 0-indexed milik `Date`. Memisahkan konsep `Temporal.Instant` (UTC eksak), `Temporal.ZonedDateTime` (dengan zona IANA), serta `Temporal.PlainDate`/`PlainTime` yang seluruhnya immutable.
+
+- Lihat juga: [Instant](#instant), [ZonedDateTime](#zoneddatetime), [IANA timezone](#iana-timezone)
+
 <a id="tenant"></a>**Tenant** — Pelanggan dalam aplikasi SaaS multi-tenant, biasanya satu organisasi atau usaha (misalnya satu salon), dengan pengguna dan data sendiri yang terisolasi dari tenant lain.
 
 - Lihat juga: [Multi-tenancy](#multi-tenancy), [Data scoping](#data-scoping)
@@ -2142,6 +2224,15 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="timeout"></a>**Timeout** — Batas waktu maksimum menunggu sebuah operasi. Tanpa timeout, satu dependency yang lambat bisa menghabiskan semua thread atau koneksi.
 
 - Lihat juga: [Resilience](#resilience), [Circuit breaker](#circuit-breaker), [HTTP client](#http-client)
+
+<a id="timeprovider"></a>**TimeProvider** — Kelas abstrak bawaan .NET 8+ (`System.TimeProvider`) yang menggantikan panggilan statis `DateTimeOffset.UtcNow` supaya service mudah disuntikkan waktu deterministik saat unit test maupun mengontrol timer.
+
+- Di tiga bahasa: C#: `TimeProvider`; Java: `java.time.Clock`; TypeScript: fungsi jam terinjeksi `() => Temporal.Instant`.
+- Lihat juga: [Clock](#clock), [DateTimeOffset](#datetimeoffset)
+
+<a id="timezone"></a>**Timezone** — Wilayah geografis atau aturan offset terhadap UTC lengkap dengan sejarah transisi waktunya. Sistem backend selalu menyimpan timestamp dalam UTC lalu mengonversi ke timezone pengguna hanya pada lapisan presentasi atau aturan cut-off bisnis lokal.
+
+- Lihat juga: [IANA timezone](#iana-timezone), [UTC](#utc), [ZonedDateTime](#zoneddatetime)
 
 <a id="tls"></a>**TLS** (Transport Layer Security) — Protokol kriptografi yang mengenkripsi komunikasi jaringan dan memverifikasi identitas server lewat sertifikat. Penerus SSL dan dasar dari HTTPS.
 
@@ -2242,6 +2333,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="uri"></a>**URI** (Uniform Resource Identifier) — String yang mengidentifikasi resource, misalnya `/api/purchase-orders/42`. Desain URI yang baik memakai kata benda jamak dan hierarki yang jelas.
 
 - Lihat juga: [REST](#rest), [Route](#route)
+
+<a id="utc"></a>**UTC** (Coordinated Universal Time) — Standar waktu acuan global ber-offset nol tanpa daylight saving time yang menjadi sumber kebenaran wajib untuk penyimpanan timestamp database, log aplikasi, serta penjadwalan backend lintas region.
+
+- Lihat juga: [Instant](#instant), [ISO 8601](#iso-8601), [IANA timezone](#iana-timezone)
 
 <a id="utf-8"></a>**UTF-8** — Encoding Unicode dengan 1 sampai 4 byte per code point, kompatibel dengan ASCII (encoding 7-bit berisi 128 karakter).
 
@@ -2387,6 +2482,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="zero-downtime-deployment"></a>**Zero-downtime deployment** — Deployment versi baru tanpa membuat layanan tidak tersedia bagi pengguna, dengan strategi seperti rolling update, blue-green, atau canary, ditambah migrasi database yang kompatibel ke belakang.
 
 - Lihat juga: [Rolling update](#rolling-update), [Blue-green deployment](#blue-green-deployment), [Canary release](#canary-release), [Expand/contract migration](#expand-contract)
+
+<a id="zoneddatetime"></a>**ZonedDateTime** — Tipe tanggal-waktu lengkap dengan pengidentifikasi zona waktu IANA (seperti `Asia/Jakarta` dan `+07:00`) di `java.time.ZonedDateTime` dan `Temporal.ZonedDateTime`, dipakai ketika perhitungan aturan lokal seperti jam cut-off kliring atau penambahan hari harus menghormati aturan kalender zona tersebut.
+
+- Lihat juga: [Instant](#instant), [IANA timezone](#iana-timezone), [Temporal API](#temporal-api)
 
 ---
 
