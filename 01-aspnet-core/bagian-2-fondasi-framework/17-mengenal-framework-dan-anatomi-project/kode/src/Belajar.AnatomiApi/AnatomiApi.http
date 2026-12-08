@@ -1,0 +1,17 @@
+@HostAddress = http://localhost:5170
+
+### Metadata layanan dan environment
+GET {{HostAddress}}/
+Accept: application/json
+
+### Health check dengan timestamp UTC dari TimeProvider
+GET {{HostAddress}}/health
+Accept: application/json
+
+### Daftar item katalog awal PT Jati Rekaan Furnitama
+GET {{HostAddress}}/api/v1/items
+Accept: application/json
+
+### Informasi request setelah melewati ForwardedHeadersMiddleware
+GET {{HostAddress}}/api/v1/diagnostics/request-info
+Accept: application/json

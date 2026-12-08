@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: bank-kenari-anatomi
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  port: 8080
+  shutdown: graceful

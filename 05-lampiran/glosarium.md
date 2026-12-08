@@ -270,6 +270,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Canary release](#canary-release), [Rolling update](#rolling-update), [Zero-downtime deployment](#zero-downtime-deployment)
 
+<a id="bootstrap"></a>**Bootstrap** — Tahap awal saat aplikasi dinyalakan: membangun container DI, membaca konfigurasi, menyusun request pipeline, dan mulai membuka port HTTP. Di ASP.NET Core terjadi lewat `WebApplication.CreateBuilder(args)`; di Spring Boot lewat `SpringApplication.run()`; di NestJS lewat `NestFactory.create(AppModule)`.
+
+- Lihat juga: [IoC container](#ioc-container), [Generic Host](#generic-host), [Embedded server](#embedded-server)
+
 <a id="bounded-context"></a>**Bounded context** — Dalam DDD, batas di mana sebuah model dan istilahnya punya arti yang konsisten. "Produk" di konteks Penjualan dan di konteks Gudang bisa punya atribut berbeda, dan itu wajar selama batasnya jelas.
 
 - Lihat juga: [DDD](#ddd), [Context map](#context-map), [Ubiquitous language](#ubiquitous-language), [Modular monolith](#modular-monolith)
@@ -743,6 +747,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [SOLID](#solid), [Decorator](#decorator), [Singleton](#singleton)
 
+<a id="devtools"></a>**DevTools** (`spring-boot-devtools`) — Dependency khusus development di Spring Boot yang mempercepat iterasi lokal dengan memicu restart cepat class aplikasi memakai classloader terpisah setiap kali hasil compile berubah, sambil otomatis dinonaktifkan ketika aplikasi dikemas menjadi JAR production.
+
+- Lihat juga: [Hot reload](#hot-reload), [Classpath](#classpath), [JAR](#jar)
+
 <a id="dictionary"></a>**Dictionary** — Struktur data pasangan key-value dengan pencarian, penyisipan, dan penghapusan key rata-rata `O(1)` menggunakan hash table. Setiap key harus unik.
 
 - Di tiga bahasa: C#: `Dictionary<TKey, TValue>` (diperiksa aman dengan `TryGetValue`); Java: `Map<K, V>` seperti `HashMap<K, V>`; TypeScript: `Map<K, V>` atau `Record<K, V>` untuk key literal terbatas.
@@ -818,6 +826,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: `Include()` di EF Core; Spring Boot: fetch join atau `@EntityGraph`; NestJS: opsi `include` di Prisma.
 - Lihat juga: [Lazy loading](#lazy-loading), [N+1 query](#n-plus-1)
+
+<a id="embedded-server"></a>**Embedded server** — Web server HTTP yang dikemas langsung di dalam aplikasi sehingga aplikasi berjalan sebagai satu proses mandiri tanpa harus men-deploy file WAR atau aplikasi ke server terpisah. ASP.NET Core memakai Kestrel, sedangkan Spring Boot memakai Apache Tomcat 11 secara default.
+
+- Lihat juga: [Kestrel](#kestrel), [Reverse proxy](#reverse-proxy), [Bootstrap](#bootstrap)
 
 <a id="embedding"></a>**Embedding** — Representasi teks (atau data lain) sebagai deretan angka (vektor) sehingga kemiripan makna bisa dihitung secara matematis. Dasar dari pencarian semantik dan RAG.
 
@@ -932,6 +944,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga bahasa: C#: `using` (`IDisposable`) / `await using` (`IAsyncDisposable`); Java: `try-with-resources` (`AutoCloseable`); TypeScript: `using` / `await using`.
 - Lihat juga: [AutoCloseable](#autocloseable), [IDisposable](#idisposable)
 
+<a id="express"></a>**Express** — Framework HTTP minimalis untuk Node.js yang menjadi platform adapter default NestJS (`@nestjs/platform-express`, kini memakai Express 5), dikenal luas karena ekosistem middleware yang sangat matang.
+
+- Lihat juga: [Fastify](#fastify), [Middleware](#middleware), [Request pipeline](#request-pipeline)
+
 <a id="extension-members"></a>**Extension members** — Sintaks baru C# 14 berbasis blok `extension(T receiver)` yang memungkinkan penambahan extension property, operator, maupun static extension member di samping method biasa pada tipe yang sudah ada tanpa memodifikasi kode sumbernya.
 
 - Lihat juga: [Extension method](#extension-method), [Property](#property)
@@ -960,6 +976,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="fake"></a>**Fake** — Test double berupa implementasi fungsional sederhana tetapi ringkas untuk pengujian (misalnya repository berbasis `Map` atau `Dictionary` di memori, atau `Clock` / `TimeProvider` tiruan) agar unit test berjalan deterministik dalam hitungan milidetik tanpa database sungguhan.
 
 - Lihat juga: [Test double](#test-double), [Stub](#stub), [Mock](#mock), [Spy](#spy)
+
+<a id="fastify"></a>**Fastify** — Framework HTTP berkinerja tinggi di Node.js (didukung NestJS lewat `@nestjs/platform-fastify`) yang mengandalkan radix tree routing cepat dan serialization JSON berbasis schema untuk throughput tinggi.
+
+- Lihat juga: [Express](#express), [Request pipeline](#request-pipeline), [Bootstrap](#bootstrap)
 
 <a id="feature-flag"></a>**Feature flag** — Sakelar konfigurasi untuk menyalakan atau mematikan fitur tanpa deploy ulang, misalnya hanya untuk tenant tertentu. Memungkinkan memisahkan deploy dari rilis fitur.
 
@@ -1005,6 +1025,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="generic"></a>**Generic** — Fitur bahasa untuk menulis class atau method yang bekerja dengan berbagai tipe sambil tetap aman tipe, misalnya `List<T>` atau `Repository<T>`.
 
 - Lihat juga: [Collection](#collection), [Type erasure](#type-erasure)
+
+<a id="generic-host"></a>**Generic Host** — Infrastruktur host terpadu di .NET (`IHost` / `HostApplicationBuilder`, dibungkus oleh `WebApplication.CreateBuilder`) yang menyatukan container DI, penyedia konfigurasi, logging terstruktur, graceful shutdown, dan lifecycle background service baik untuk aplikasi web maupun worker non-HTTP.
+
+- Lihat juga: [Bootstrap](#bootstrap), [Graceful shutdown](#graceful-shutdown), [Dependency injection](#dependency-injection)
 
 <a id="getter-setter"></a>**Getter dan setter** — Method atau accessor khusus (`get`/`set` di C# dan TypeScript, `getX()`/`setX()` di Java) untuk membaca serta memvalidasi perubahan state milik object tanpa mengekspos field mentah keluar dari batas class.
 
@@ -1293,6 +1317,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Dependency injection](#dependency-injection), [Framework](#framework)
 
+<a id="ioc-container"></a>**IoC container** — Komponen inti framework yang mengelola instansiasi object, resolver graph ketergantungan lewat constructor injection, serta lifetime/scope setiap dependency (`IServiceProvider` di ASP.NET Core, `ApplicationContext` di Spring Boot, dan sistem module injector di NestJS).
+
+- Lihat juga: [IoC](#ioc), [Dependency injection](#dependency-injection), [Lifetime](#lifetime)
+
 <a id="ip-address"></a>**IP address** — Alamat sebuah network interface di jaringan; IPv4 32 bit, IPv6 128 bit.
 
 - Lihat juga: [DNS](#dns), [Port](#port), [Loopback](#loopback), [F04: IP address: alamat perangkat](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#ip-address-alamat-perangkat)
@@ -1370,6 +1398,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="kernel"></a>**Kernel** — Inti sistem operasi yang mengatur process, memory, file, dan jaringan. Container berbagi kernel dengan host-nya.
 
 - Lihat juga: [Sistem operasi](#operating-system), [Container](#container), [Virtual machine](#virtual-machine), [F08: Container vs virtual machine](../00-fondasi/F08-docker-dasar/README.md#container-vs-virtual-machine)
+
+<a id="kestrel"></a>**Kestrel** — Web server lintas platform bawaan ASP.NET Core yang cepat dan mendukung HTTP/1.1, HTTP/2, dan HTTP/3. Dapat langsung melayani trafik atau diletakkan di belakang reverse proxy seperti Nginx, Envoy, atau YARP di production.
+
+- Lihat juga: [Embedded server](#embedded-server), [Reverse proxy](#reverse-proxy), [HTTP](#http)
 
 <a id="keycloak"></a>**Keycloak** — Identity and access management open source yang menyediakan login, SSO, dan manajemen user, role, serta client lewat standar OIDC, OAuth 2.0, dan SAML. Di materi ini dijalankan dari `infra/docker-compose.yml` sebagai identity provider lokal.
 
@@ -1695,6 +1727,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Cache](#cache), [TTL](#ttl), [F07: Latihan](../00-fondasi/F07-nosql-dan-caching/README.md#latihan)
 
+<a id="nest-cli"></a>**Nest CLI** (`@nestjs/cli`) — Tool baris perintah resmi ekosistem NestJS untuk membuat kerangka project baru (`nest new`), men-generate module/controller/service (`nest generate`), serta mengorkestrasi kompilasi project melalui `nest build` dan `nest start --watch`.
+
+- Lihat juga: [CLI](#cli), [Module](#module), [Controller](#controller)
+
 <a id="network-partition"></a>**Network partition** — Putusnya komunikasi antar-node dalam sistem terdistribusi. Berbeda dari partition di Kafka.
 
 - Lihat juga: [CAP theorem](#cap-theorem), [Replica](#replica), [F07: CAP theorem](../00-fondasi/F07-nosql-dan-caching/README.md#cap-theorem)
@@ -1842,6 +1878,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="package"></a>**Package** — Pengelompokan namespace dan direktori sumber di Java untuk mengorganisasi class sekaligus mengendalikan batas visibilitas default (package-private) antar class dalam satu modul tanpa kata kunci `public`.
 
 - Lihat juga: [Access modifier](#access-modifier), [Module](#module), [Namespace](#namespace)
+
+<a id="package-by-feature"></a>**Package-by-feature** — Gaya penataan folder/package aplikasi berdasarkan fitur atau kapabilitas bisnis (misalnya `product/`, `account/`, `booking/`) dibandingkan memisahkan semua controller, service, dan repository di folder teknis terpisah (`package-by-layer`). Memudahkan enkapsulasi batas modul dengan visibilitas package-private maupun migrasi menuju modular monolith.
+
+- Lihat juga: [Package](#package), [Layered architecture](#layered-architecture), [Modular monolith](#modular-monolith)
 
 <a id="package-json"></a>**package.json** — Berkas manifest JSON utama pada setiap proyek Node.js dan TypeScript yang mendefinisikan nama paket, versi semver, `"type": "module"`, titik masuk `"exports"`, daftar `scripts`, serta `dependencies` dan `devDependencies`.
 
@@ -2396,6 +2436,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="source-of-truth"></a>**Source of truth** — Tempat penyimpanan yang dianggap benar bila salinan datanya berbeda-beda.
 
 - Lihat juga: [Cache](#cache), [Database](#database), [F10: Database](../00-fondasi/F10-peta-arsitektur-backend/README.md#database)
+
+<a id="spring-initializr"></a>**Spring Initializr** — Generator resmi kerangka project Spring Boot (tersedia di `start.spring.io` maupun terintegrasi di IDE) untuk memilih versi Java, build tool Maven/Gradle, versi Spring Boot, serta starter dependency yang kompatibel sejak awal.
+
+- Lihat juga: [Starter](#starter), [Auto-configuration](#auto-configuration), [Maven](#maven)
 
 <a id="spy"></a>**Spy** — Test double yang membungkus object atau fungsi asli agar tetap mengeksekusi implementasi nyatanya sambil merekam jumlah pemanggilan dan argumen yang masuk (misalnya `vi.spyOn(...)` di Vitest atau `@Spy` di Mockito).
 

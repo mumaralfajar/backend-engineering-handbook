@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: bank-kenari-tomcat
+  threads:
+    virtual:
+      enabled: true
+
+server:
+  servlet:
+    context-path: /core

@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 17 | 37 |
-| 02 · Track Spring Boot | 54 | 0 | 17 | 37 |
-| 03 · Track NestJS | 54 | 0 | 17 | 37 |
+| 01 · Track ASP.NET Core | 54 | 0 | 18 | 36 |
+| 02 · Track Spring Boot | 54 | 0 | 18 | 36 |
+| 03 · Track NestJS | 54 | 0 | 18 | 36 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 52 | 126 |
+| **Total** | 188 | 10 | 55 | 123 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -100,7 +100,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian II · [Fondasi framework](01-aspnet-core/bagian-2-fondasi-framework/README.md) · Fase 3 · ±45 jam
 
-- **[17 · Mengenal framework & anatomi project](01-aspnet-core/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Belum ditulis
+- **[17 · Mengenal framework & anatomi project](01-aspnet-core/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Draft
   - Sejarah singkat: .NET Framework → .NET Core → .NET · dotnet new webapi dan struktur project · Program.cs, WebApplication builder, generic host · Kestrel dan reverse proxy · Request pipeline dan environment (Development/Production) · Hot reload
 - **[18 · Dependency Injection & IoC](01-aspnet-core/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Belum ditulis
   - Konsep IoC dan DI · IServiceCollection dan lifetime Singleton/Scoped/Transient · Captive dependency dan scope validation · Keyed services dan factory registration · Anti-pattern service locator · Konvensi extension method AddXxx()
@@ -243,7 +243,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian II · [Fondasi framework](02-spring-boot/bagian-2-fondasi-framework/README.md) · Fase 3 · ±45 jam
 
-- **[17 · Mengenal framework & anatomi project](02-spring-boot/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Belum ditulis
+- **[17 · Mengenal framework & anatomi project](02-spring-boot/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Draft
   - Spring Framework vs Spring Boot · Spring Initializr dan struktur project · Auto-configuration dan starter · @SpringBootApplication dan embedded Tomcat · DevTools · Package-by-feature vs package-by-layer
 - **[18 · Dependency Injection & IoC](02-spring-boot/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Belum ditulis
   - IoC container dan ApplicationContext · Component scanning: @Component, @Service, @Repository · @Configuration dan @Bean · Constructor injection (kenapa bukan field injection) · Bean scope, @Qualifier, @Primary · @Profile, conditional bean, bean lifecycle
@@ -386,7 +386,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian II · [Fondasi framework](03-nestjs/bagian-2-fondasi-framework/README.md) · Fase 3 · ±45 jam
 
-- **[17 · Mengenal framework & anatomi project](03-nestjs/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Belum ditulis
+- **[17 · Mengenal framework & anatomi project](03-nestjs/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Draft
   - Filosofi NestJS (opinionated, terinspirasi Angular) · Nest CLI: nest new, nest generate · main.ts dan bootstrap · Module, controller, provider · Platform Express vs Fastify · ESM vs CommonJS di NestJS 12
 - **[18 · Dependency Injection & IoC](03-nestjs/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Belum ditulis
   - Provider dan @Injectable · Module: imports, exports, providers · Custom provider: useClass, useValue, useFactory, useExisting · Injection token · Scope DEFAULT/REQUEST/TRANSIENT dan dampaknya · Dynamic module (forRoot/forRootAsync), circular dependency dan forwardRef
