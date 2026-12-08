@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Latihan4.Domain/Latihan4.Domain.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Latihan4.Tests/Latihan4.Tests.csproj" />
+  </Folder>
+</Solution>

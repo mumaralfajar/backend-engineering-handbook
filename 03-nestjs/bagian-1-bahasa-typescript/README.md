@@ -21,7 +21,7 @@ Mengajarkan bahasa pemrograman dari nol: dari variabel sampai concurrency, testi
 | 12 | [Pattern matching & fitur modern](12-pattern-matching-dan-fitur-modern/README.md) | 4 jam | Draft |
 | 13 | [Asynchronous & concurrency](13-asynchronous-dan-concurrency/README.md) | 6 jam | Draft |
 | 14 | [Package, build tool & struktur project](14-package-build-tool-dan-struktur-project/README.md) | 4 jam | Draft |
-| 15 | [Unit testing & TDD dasar](15-unit-testing-dan-tdd-dasar/README.md) | 4 jam | Belum ditulis |
+| 15 | [Unit testing & TDD dasar](15-unit-testing-dan-tdd-dasar/README.md) | 4 jam | Draft |
 | 16 | [Clean code, SOLID & design patterns](16-clean-code-solid-dan-design-patterns/README.md) | 5 jam | Belum ditulis |
 
 ← [Track NestJS](../README.md) · [Silabus](../../SILABUS.md)

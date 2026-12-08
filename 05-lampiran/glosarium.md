@@ -119,6 +119,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Hashing](#hashing), [Salt](#salt), [F09: Password: hashing yang sengaja lambat](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#password-hashing-yang-sengaja-lambat)
 
+<a id="arrange-act-assert"></a>**Arrange-Act-Assert** (AAA) — Pola tiga langkah terstruktur dalam menulis setiap unit test: menyiapkan data serta test double (Arrange), menjalankan satu unit perilaku yang diuji (Act), lalu memeriksa keluaran maupun interaksi (Assert).
+
+- Lihat juga: [Unit test](#unit-test), [TDD](#tdd), [xUnit](#xunit)
+
 <a id="array"></a>**Array** — Struktur data berisi deretan elemen bertipe sama (atau terkelola dalam satu blok indeks berurutan `0..n-1`) dengan akses acak `O(1)` berdasarkan indeks. Di C# dan Java ukuran array bersifat tetap setelah dialokasikan; di JavaScript/TypeScript array berukuran dinamis dan mendukung method fungsional maupun non-mutating.
 
 - Di tiga bahasa: C#: `T[]` serta array multidimensi `T[,]`; Java: `T[]` serta `T[][]`; TypeScript: `T[]` dan `readonly T[]`.
@@ -136,6 +140,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="assertion-function"></a>**Assertion function** — Fungsi TypeScript beranotasi tipe balik `asserts kondisi` atau `asserts x is Tipe` yang menjamin kepada compiler bahwa setelah pemanggilan selesai tanpa melempar error, sisa blok berikutnya pasti memenuhi kondisi maupun tipe spesifik tersebut.
 
 - Lihat juga: [Type guard](#type-guard), [Type narrowing](#type-narrowing), [Never](#never)
+
+<a id="assertj"></a>**AssertJ** — Library assertion fluent untuk Java (`assertThat(...).isEqualByComparingTo(...)`, `assertThatThrownBy(...)`) yang menghasilkan pesan kegagalan deskriptif serta memudahkan perbandingan `BigDecimal`, koleksi, dan exception dibanding `Assertions` JUnit polos.
+
+- Lihat juga: [JUnit Jupiter](#junit-jupiter), [Unit test](#unit-test), [Arrange-Act-Assert](#arrange-act-assert)
 
 <a id="async-await"></a>**async/await** — Sintaks untuk menulis kode asynchronous seolah-olah berurutan. `await` "menunggu" hasil operasi tanpa memblokir thread, sehingga thread bisa melayani pekerjaan lain sementara I/O berjalan.
 
@@ -929,6 +937,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Deny by default](#deny-by-default), [Exception](#exception), [F09: 4. Fail open saat terjadi error](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#4-fail-open-saat-terjadi-error)
 
+<a id="fake"></a>**Fake** — Test double berupa implementasi fungsional sederhana tetapi ringkas untuk pengujian (misalnya repository berbasis `Map` atau `Dictionary` di memori, atau `Clock` / `TimeProvider` tiruan) agar unit test berjalan deterministik dalam hitungan milidetik tanpa database sungguhan.
+
+- Lihat juga: [Test double](#test-double), [Stub](#stub), [Mock](#mock), [Spy](#spy)
+
 <a id="feature-flag"></a>**Feature flag** — Sakelar konfigurasi untuk menyalakan atau mematikan fitur tanpa deploy ulang, misalnya hanya untuk tenant tertentu. Memungkinkan memisahkan deploy dari rilis fitur.
 
 - Di tiga framework: ASP.NET Core: Microsoft.FeatureManagement; Spring Boot dan NestJS: tidak ada fitur bawaan, umumnya memakai SDK OpenFeature atau layanan feature flag.
@@ -1277,6 +1289,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 ## J
 
+<a id="jacoco"></a>**JaCoCo** (Java Code Coverage) — Tool standar pengukuran cakupan bytecode di ekosistem Java dan Maven (`jacoco-maven-plugin`) untuk menghasilkan laporan coverage line/branch serta menetapkan ambang batas kualitas pada fase `mvn verify`.
+
+- Lihat juga: [Code coverage](#code-coverage), [JUnit Jupiter](#junit-jupiter), [Maven](#maven)
+
 <a id="jar"></a>**JAR** (Java Archive) — Format arsip berbasis ZIP yang membungkus file hasil kompilasi `.class`, resource konfigurasi, dan metadata `META-INF/MANIFEST.MF`. Aplikasi Spring Boot produksi biasa dikemas sebagai executable uber-JAR (fat JAR) agar memuat seluruh dependency di satu berkas.
 
 - Lihat juga: [Classpath](#classpath), [Bytecode](#bytecode), [Maven](#maven)
@@ -1313,6 +1329,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="jspecify"></a>**JSpecify** — Standar spesifikasi anotasi nullability resmi untuk ekosistem Java (`@NullMarked`, `@Nullable`, `@NonNull`, `@NullUnmarked`) di package `org.jspecify.annotations` yang diadopsi Spring Framework 7 dan Spring Boot 4 agar kontrak non-null dapat diverifikasi seragam oleh IDE dan static analyzer seperti NullAway.
 
 - Lihat juga: [Null safety](#null-safety), [Nullable reference types](#nullable-reference-types), [Optional](#optional)
+
+<a id="junit-jupiter"></a>**JUnit Jupiter** — Generasi modern engine dan model pemrograman testing JUnit 5/6 (`@Test`, `@ParameterizedTest`, `@BeforeEach`, `@ExtendWith`) yang menjadi standar de facto pengujian unit dan integrasi pada aplikasi Java dan Spring Boot.
+
+- Lihat juga: [Unit test](#unit-test), [AssertJ](#assertj), [Mockito](#mockito), [JaCoCo](#jacoco)
 
 <a id="jvm"></a>**JVM** (Java Virtual Machine) — Mesin virtual yang menjalankan bytecode Java (file `.class`).
 
@@ -1575,6 +1595,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: NSubstitute; Spring Boot: Mockito; NestJS: `vi.fn()` dan `vi.mock()` di Vitest.
 - Lihat juga: [Test double](#test-double), [Stub](#stub), [Unit test](#unit-test)
 
+<a id="mockito"></a>**Mockito** — Framework mocking terpopuler di Java (`@Mock`, `when(...).thenReturn(...)`, `verify(...)`, `verifyNoInteractions(...)`) yang terintegrasi rapi ke JUnit Jupiter lewat `@ExtendWith(MockitoExtension.class)` untuk mengisolasi unit yang diuji dari dependensi eksternal.
+
+- Lihat juga: [Mock](#mock), [Spy](#spy), [Test double](#test-double), [JUnit Jupiter](#junit-jupiter)
+
 <a id="model-binding"></a>**Model binding** — Proses framework mengambil data dari request (route, query string, header, body) dan mengubahnya menjadi parameter method yang bertipe.
 
 - Di tiga framework: ASP.NET Core: `[FromRoute]`, `[FromQuery]`, `[FromBody]`; Spring Boot: `@PathVariable`, `@RequestParam`, `@RequestBody`; NestJS: `@Param()`, `@Query()`, `@Body()`.
@@ -1670,6 +1694,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="nosql"></a>**NoSQL** — Kelompok database non-relasional seperti key-value (Redis), document (MongoDB), column-family, dan graph. Skemanya lebih fleksibel dan mudah di-scale horizontal, dengan trade-off pada JOIN dan transaksi.
 
 - Lihat juga: [Database](#database), [CAP theorem](#cap-theorem), [Redis](#redis)
+
+<a id="nsubstitute"></a>**NSubstitute** — Library test double yang ringkas dan fluent untuk .NET (`Substitute.For<T>()`, `.Returns(...)`, `.Received(1)`) guna membuat stub maupun memverifikasi interaksi mock pada interface tanpa konfigurasi setup yang bertele-tele.
+
+- Lihat juga: [Mock](#mock), [Stub](#stub), [Test double](#test-double), [xUnit](#xunit)
 
 <a id="nuget"></a>**NuGet** — Package manager resmi ekosistem .NET yang mendistribusikan library terkompilasi berformat `.nupkg`, mengelola pemulihan paket lewat `dotnet restore`, serta mendukung penguncian versi terpusat via Central Package Management.
 
@@ -1862,6 +1890,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="pipe-shell"></a>**Pipe (shell)** — Operator `|` yang mengirim keluaran satu perintah menjadi masukan perintah berikutnya. Berbeda dari Pipe di NestJS.
 
 - Lihat juga: [Shell](#shell), [Pipe](#pipe), [F02: Pipe: merangkai perintah](../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md#pipe-merangkai-perintah)
+
+<a id="piramida-test"></a>**Piramida test** — Model strategi pengujian yang menyeimbangkan proporsi test otomatis: pondasi terbesar berupa unit test yang cepat dan murah, lapisan tengah integration test memakai database atau HTTP client nyata secukupnya, dan puncak kecil berupa end-to-end test untuk alur bisnis paling kritis.
+
+- Lihat juga: [Unit test](#unit-test), [Integration test](#integration-test), [Contract test](#contract-test)
 
 <a id="pnpm"></a>**pnpm** — Package manager Node.js yang menyimpan setiap versi paket satu kali di content-addressable store global dan menyusun `node_modules` via hardlink serta symlink non-datar agar instalasi hemat disk, cepat, bebas dari phantom dependency, serta siap mengelola monorepo via `pnpm-workspace.yaml`.
 
@@ -2337,6 +2369,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Cache](#cache), [Database](#database), [F10: Database](../00-fondasi/F10-peta-arsitektur-backend/README.md#database)
 
+<a id="spy"></a>**Spy** — Test double yang membungkus object atau fungsi asli agar tetap mengeksekusi implementasi nyatanya sambil merekam jumlah pemanggilan dan argumen yang masuk (misalnya `vi.spyOn(...)` di Vitest atau `@Spy` di Mockito).
+
+- Lihat juga: [Test double](#test-double), [Mock](#mock), [Fake](#fake), [Stub](#stub)
+
 <a id="sql"></a>**SQL** (Structured Query Language) — Bahasa standar untuk mendefinisikan (DDL) dan memanipulasi (DML) data di database relasional.
 
 - Lihat juga: [Query](#query), [JOIN](#join), [Database](#database)
@@ -2727,6 +2763,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: tujuan serupa dicapai dengan `async`/`await`; Spring Boot: `spring.threads.virtual.enabled=true`; NestJS: tujuan serupa dicapai dengan event loop dan `Promise`.
 - Lihat juga: [Thread](#thread), [async/await](#async-await), [Event loop](#event-loop)
 
+<a id="vitest"></a>**Vitest** — Test runner modern berkecepatan tinggi berbasis Vite untuk ekosistem TypeScript dan JavaScript (`describe`, `it`, `expect`, `vi.fn()`, `vi.mock()`, coverage `@vitest/coverage-v8`) yang mendukung ESM native secara langsung.
+
+- Lihat juga: [Unit test](#unit-test), [Mock](#mock), [Code coverage](#code-coverage)
+
 <a id="volume"></a>**Volume** — Penyimpanan data persisten untuk container yang tetap ada walaupun container dihapus, misalnya untuk file data PostgreSQL. Bind mount adalah varian yang memetakan folder di host ke container.
 
 - Lihat juga: [Container](#container), [Docker Compose](#docker-compose)
@@ -2804,6 +2844,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="xss"></a>**XSS** (Cross-Site Scripting) — Celah ketika input pengguna dijalankan sebagai script di browser pengguna lain.
 
 - Lihat juga: [CSRF](#csrf), [Validation](#validation), [Security header](#security-header), [F09: OWASP Top 10:2025](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#owasp-top-102025)
+
+<a id="xunit"></a>**xUnit** — Framework pengujian otomatis paling populer di ekosistem .NET modern (`[Fact]` untuk test tunggal, `[Theory]` + `[InlineData]` untuk parameterized test) yang mengeksekusi setiap kasus uji pada instance class baru agar bebas state bersama.
+
+- Lihat juga: [Unit test](#unit-test), [NSubstitute](#nsubstitute), [Arrange-Act-Assert](#arrange-act-assert), [Code coverage](#code-coverage)
 
 ---
 

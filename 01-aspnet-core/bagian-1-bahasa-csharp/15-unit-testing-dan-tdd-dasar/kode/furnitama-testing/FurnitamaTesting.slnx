@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Furnitama.Kasir/Furnitama.Kasir.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Furnitama.Kasir.Tests/Furnitama.Kasir.Tests.csproj" />
+  </Folder>
+</Solution>
