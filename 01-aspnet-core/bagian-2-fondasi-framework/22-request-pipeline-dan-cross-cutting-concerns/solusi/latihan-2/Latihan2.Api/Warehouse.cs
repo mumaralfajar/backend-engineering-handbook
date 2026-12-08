@@ -2,6 +2,7 @@
 using System.Collections.Concurrent;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
+using Microsoft.AspNetCore.Mvc.Infrastructure;
 
 namespace Latihan2.Api;
 
@@ -46,7 +47,7 @@ public sealed class WarehouseEndpointFilter : IEndpointFilter
     }
 }
 
-public sealed class WarehouseActionFilter : IAsyncActionFilter
+public sealed class WarehouseActionFilter(ProblemDetailsFactory problemDetailsFactory) : IAsyncActionFilter
 {
     public async Task OnActionExecutionAsync(
         ActionExecutingContext context, ActionExecutionDelegate next)
@@ -54,7 +55,11 @@ public sealed class WarehouseActionFilter : IAsyncActionFilter
         var code = WarehouseHeader.Read(context.HttpContext);
         if (!WarehouseHeader.IsKnown(code))
         {
-            context.Result = new BadRequestObjectResult(WarehouseHeader.Problem());
+            var problem = problemDetailsFactory.CreateProblemDetails(
+                context.HttpContext,
+                statusCode: StatusCodes.Status400BadRequest,
+                title: "X-Warehouse-Code harus JPR atau SBY.");
+            context.Result = new BadRequestObjectResult(problem);
             return;
         }
 

@@ -115,10 +115,12 @@ describe('CORS', () => {
     }
   });
 
-  it('menolak konfigurasi origin dengan wildcard atau garis miring di akhir', () => {
+  it('menolak konfigurasi origin dengan wildcard, skema non-http, atau garis miring di akhir', () => {
     expect(() => parseAllowedOrigins('*')).toThrow('tidak valid');
     expect(() => parseAllowedOrigins('https://*.antrerapi.test')).toThrow('tidak valid');
     expect(() => parseAllowedOrigins(`${ALLOWED}/`)).toThrow('tidak valid');
+    expect(() => parseAllowedOrigins('ftp://example.com')).toThrow('tidak valid');
+    expect(() => parseAllowedOrigins('ws://localhost:3000')).toThrow('tidak valid');
     expect(parseAllowedOrigins(` ${ALLOWED} , http://localhost:5173`)).toHaveLength(2);
   });
 });

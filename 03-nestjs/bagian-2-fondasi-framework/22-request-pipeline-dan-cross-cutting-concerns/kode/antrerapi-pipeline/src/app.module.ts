@@ -35,8 +35,8 @@ import { TenantResolutionMiddleware } from './tenancy/tenant-resolution.middlewa
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer): void {
-    // Urutan apply menentukan urutan eksekusi.
-    consumer.apply(RequestContextMiddleware).forRoutes('{*splat}');
+    // Urutan apply menentukan urutan eksekusi. Awali '/' agar NestJS 12 mengenalinya sebagai wildcard.
+    consumer.apply(RequestContextMiddleware).forRoutes('/{*splat}');
     consumer
       .apply(requireJsonContentType, TenantResolutionMiddleware)
       .forRoutes(BookingsController);

@@ -13,7 +13,7 @@ import {
 } from '../src/maintenance.guard.js';
 
 @Controller('status')
-@AllowDuringMaintenance(true)
+@AllowDuringMaintenance()
 class StatusController {
   @Get()
   read() {

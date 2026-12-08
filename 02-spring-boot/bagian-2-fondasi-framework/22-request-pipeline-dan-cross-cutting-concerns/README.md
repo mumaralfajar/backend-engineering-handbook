@@ -34,7 +34,7 @@ Kalau ditulis langsung di controller, setiap endpoint baru harus mengingatnya. C
 | Membungkus | Seluruh request HTTP | Eksekusi handler | Pemanggilan method bean |
 | Yang diketahui | Request dan response mentah | Ditambah handler yang terpilih | Method, argumen, hasil, exception |
 | Berlaku di luar HTTP | Tidak | Tidak | Ya (scheduler, consumer) |
-| Cocok untuk | Correlation ID, access log, CORS, penolakan dini | Metadata per endpoint | Audit operasi bisnis, timing, retry |
+| Cocok untuk | Correlation ID, [access log](../../../05-lampiran/glosarium.md#access-log), CORS, penolakan dini | Metadata per endpoint | Audit operasi bisnis, timing, retry |
 
 Cara memilihnya: tanyakan informasi apa yang dibutuhkan. Kalau cukup header dan URL, pakai filter. Kalau perlu membaca annotation pada method controller, pakai interceptor. Kalau perilakunya melekat pada operasi bisnis, dari mana pun operasi itu dipanggil, pakai aspect.
 
@@ -83,7 +83,7 @@ Filter tetap berjalan di kelima skenario. Tiga akibat praktisnya:
 
 ### Servlet filter
 
-[Servlet filter](../../../05-lampiran/glosarium.md#servlet-filter) menerima request sebelum `DispatcherServlet`. Ia boleh mengubah request atau response, meneruskan lewat `filterChain.doFilter`, atau berhenti di situ (short-circuit). Ini padanan [middleware](../../../05-lampiran/glosarium.md#middleware) di framework lain.
+[Servlet filter](../../../05-lampiran/glosarium.md#servlet-filter) menerima request sebelum `DispatcherServlet`. Ia boleh mengubah request atau response, meneruskan lewat `filterChain.doFilter`, atau berhenti di situ ([short-circuit](../../../05-lampiran/glosarium.md#pipeline-short-circuit)). Ini padanan [middleware](../../../05-lampiran/glosarium.md#middleware) di framework lain.
 
 Spring Boot mendaftarkan setiap bean `Filter` ke embedded server dengan pola `/*`. Urutannya diatur dengan `@Order` pada class filter, interface `Ordered`, atau `FilterRegistrationBean.setOrder`. Angka lebih kecil berjalan lebih dulu. Perhatikan bahwa `@Order` pada method `@Bean` tidak berpengaruh pada urutan filter.
 
@@ -145,11 +145,12 @@ Bentuk minimalnya dari aspect audit project ini:
         // ...
             Object result = joinPoint.proceed();
         // ...
+    }
 ```
 
 Isi `@Around` adalah pointcut, method di bawahnya adalah advice, dan `proceed()` menjalankan method asli. Class lengkapnya dibahas di Langkah 7.
 
-Spring AOP tidak mengubah class Anda. Ia membuat [proxy](../../../05-lampiran/glosarium.md#proxy), yaitu object pengganti yang menjalankan advice lalu meneruskan panggilan ke object asli. Bean lain menerima proxy itu lewat dependency injection. Di Spring Boot, proxy secara default berupa subclass buatan CGLIB, dan project contoh memastikannya lewat `AopUtils.isCglibProxy`.
+Spring AOP tidak mengubah class Anda. Ia membuat [proxy](../../../05-lampiran/glosarium.md#proxy), yaitu object pengganti yang menjalankan advice lalu meneruskan panggilan ke object asli. Bean lain menerima proxy itu lewat dependency injection. Di Spring Boot, proxy secara default berupa subclass buatan [CGLIB](../../../05-lampiran/glosarium.md#cglib), dan project contoh memastikannya lewat `AopUtils.isCglibProxy`.
 
 Dari mekanisme ini muncul batasannya:
 
@@ -197,7 +198,7 @@ Level log dipakai konsisten: `ERROR` untuk kegagalan yang perlu ditindaklanjuti,
 
 ### MDC dan correlation ID
 
-[Correlation ID](../../../05-lampiran/glosarium.md#correlation-id) adalah ID yang menempel pada satu request dan muncul di setiap lognya. Bank Kenari menerimanya lewat header `X-Correlation-Id` dan membuatnya sendiri bila tidak ada. ID itu juga dikembalikan di response, sehingga teller bisa menyebutkannya saat melapor.
+[Correlation ID](../../../05-lampiran/glosarium.md#correlation-id) adalah ID yang menempel pada satu request dan muncul di setiap log-nya. Bank Kenari menerimanya lewat header `X-Correlation-Id` dan membuatnya sendiri bila tidak ada. ID itu juga dikembalikan di response, sehingga teller bisa menyebutkannya saat melapor.
 
 Menyelipkan ID sebagai parameter ke setiap method jelas tidak praktis. [MDC](../../../05-lampiran/glosarium.md#mdc) (Mapped Diagnostic Context) adalah map milik SLF4J yang melekat pada thread yang sedang berjalan. Apa pun yang Anda `put` di filter ikut tertulis pada semua log di thread itu, termasuk log dari Spring sendiri.
 
@@ -223,15 +224,15 @@ Karena melekat pada thread, ada dua risiko yang berlawanan:
 
 Pakai `remove` untuk key yang Anda pasang sendiri. `MDC.clear()` menghapus semuanya, termasuk milik komponen lain di lapisan luar, jadi ia hanya pantas di batas thread yang Anda kuasai penuh.
 
-Project contoh mengaktifkan `spring.threads.virtual.enabled=true`, sehingga Tomcat menjalankan request di virtual thread. Risiko sisa antarrequest mengecil, tetapi pembersihan tetap wajib: konfigurasi bisa berubah, dan kode Anda bisa dipanggil dari pool biasa.
+Project contoh mengaktifkan `spring.threads.virtual.enabled=true`, sehingga Tomcat menjalankan request di virtual thread. Risiko sisa antar-request mengecil, tetapi pembersihan tetap wajib: konfigurasi bisa berubah, dan kode Anda bisa dipanggil dari pool biasa.
 
 Correlation ID bukan pengganti [distributed tracing](../../../05-lampiran/glosarium.md#distributed-tracing). Trace punya struktur induk dan anak serta durasi per langkah, dan dibahas di Bagian V. Correlation ID adalah versi murah yang sudah berguna sejak hari pertama.
 
 ### CORS dasar
 
-Aplikasi teller berjalan di `https://teller.bankkenari.test`, sedangkan API di host lain. Browser secara default tidak membiarkan JavaScript membaca response dari origin berbeda. Origin adalah gabungan skema, host, dan port. [CORS](../../../05-lampiran/glosarium.md#cors) adalah cara server menyatakan origin mana yang diizinkan.
+Aplikasi teller berjalan di `https://teller.bankkenari.test`, sedangkan API di host lain. Browser secara default tidak membiarkan JavaScript membaca response dari origin berbeda. [Origin](../../../05-lampiran/glosarium.md#origin) adalah gabungan skema, host, dan port. [CORS](../../../05-lampiran/glosarium.md#cors) adalah cara server menyatakan origin mana yang diizinkan.
 
-Untuk request yang bukan "simple", misalnya `Content-Type: application/json` atau header buatan seperti `X-Channel`, browser lebih dulu mengirim [preflight](../../../05-lampiran/glosarium.md#preflight): request `OPTIONS` berisi `Access-Control-Request-Method` dan `Access-Control-Request-Headers`. Request asli baru dikirim bila jawabannya mengizinkan. Preflight tidak membawa header buatan Anda maupun kredensial.
+Untuk request yang bukan "simple", misalnya `Content-Type: application/json` atau header buatan seperti `X-Channel`, browser lebih dulu mengirim [preflight](../../../05-lampiran/glosarium.md#preflight-request): request `OPTIONS` berisi `Access-Control-Request-Method` dan `Access-Control-Request-Headers`. Request asli baru dikirim bila jawabannya mengizinkan. Preflight tidak membawa header buatan Anda maupun kredensial.
 
 Untuk aplikasi teller, pertukarannya terlihat seperti ini:
 
@@ -269,7 +270,7 @@ Langkah-langkah di bawah menelusuri project yang sudah jadi, bukan mengetik ulan
 - `web/`: `TransferController` dan annotation `OperationName`.
 - `audit/Audited` dan `config/ClockConfig`.
 
-Kalau ingin menyusun sendiri, buat project Maven lewat [Spring Initializr](https://start.spring.io/) dengan group `com.example.belajar` dan artifact `bank-pipeline`, lalu pindahkan file-file itu bertahap mengikuti urutan langkah.
+Kalau ingin menyusun sendiri, buat project Maven lewat [Spring Initializr](https://start.spring.io/) dengan group `com.example.belajar` dan artifact `bank-pipeline`, lalu pindahkan semua file itu bertahap mengikuti urutan langkah.
 
 ### Langkah 1 · Menyiapkan project dan dependency
 
@@ -311,7 +312,7 @@ bank:
       - https://teller.bankkenari.test
 ```
 
-Satu baris `logging.structured.format.console` cukup untuk mengubah seluruh output, termasuk log framework. Nama service diambil dari `spring.application.name`. Kalau Anda punya `logback-spring.xml` sendiri, properti ini hanya berlaku bila encoder di file itu diganti dengan `StructuredLogEncoder`, jadi mulailah tanpa file tersebut.
+Satu baris `logging.structured.format.console` cukup untuk mengubah seluruh output, termasuk log framework. Nama service diambil dari `spring.application.name`. Kalau Anda punya `logback-spring.xml` sendiri, property ini hanya berlaku bila encoder di file itu diganti dengan `StructuredLogEncoder`, jadi mulailah tanpa file tersebut.
 
 Contoh satu baris dari aplikasi yang berjalan (dipecah agar terbaca, aslinya satu baris):
 
@@ -347,7 +348,7 @@ Aturan ID dipisah ke class kecil. Nilai dari client dipakai hanya bila karaktern
     }
 ```
 
-Tanpa batas ini, client bisa mengisi log Anda dengan teks sepanjang apa pun atau karakter yang membingungkan tool pencarian. Filternya sendiri:
+Tanpa batas ini, client bisa mengisi log Anda dengan teks sepanjang apa pun atau karakter yang membingungkan tool pencarian. Filter-nya sendiri:
 
 ```java
 // File: kode/bank-pipeline/src/main/java/com/example/belajar/pipeline/logging/CorrelationIdFilter.java
@@ -362,9 +363,9 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
             FilterChain filterChain) throws ServletException, IOException {
 
         String correlationId = CorrelationId.resolve(request.getHeader(CorrelationId.HEADER));
-        MDC.put(CorrelationId.MDC_KEY, correlationId);
         // Header dipasang sebelum chain berjalan: setelah response committed sudah terlambat.
         response.setHeader(CorrelationId.HEADER, correlationId);
+        MDC.put(CorrelationId.MDC_KEY, correlationId);
         try {
             filterChain.doFilter(request, response);
         } catch (Exception ex) {
@@ -380,6 +381,7 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
         }
     }
     // ...
+}
 ```
 
 Blok `catch` menutup celah yang mudah terlewat. Exception dari filter lain tidak sampai ke `@RestControllerAdvice`. Tanpa blok ini, ia naik sampai Tomcat, yang mencatat stack trace setelah `finally` membuang MDC, dan client menerima JSON error bawaan Spring Boot. Log yang paling Anda butuhkan saat insiden justru tidak bisa dicari lewat ID. Dengan blok ini, `writeProblem` membalas `500` berbentuk Problem Details yang memuat `correlationId`, tanpa membocorkan pesan exception. `FilterExceptionTest` memastikannya dengan filter yang sengaja melempar.
@@ -407,8 +409,8 @@ Correlation ID paling luar agar semua log sesudahnya, termasuk penolakan, membaw
             completed = true;
         } finally {
             log.debug("pipeline: filter keluar");
-            // Bila exception lolos sampai sini, status response belum diisi container.
-            int status = completed ? response.getStatus() : 500;
+            // Bila exception lolos sebelum response committed, status response belum diisi container.
+            int status = (completed || response.isCommitted()) ? response.getStatus() : 500;
             // Query string sengaja tidak dicatat karena bisa memuat data nasabah.
             log.atInfo()
                     .addKeyValue("httpMethod", request.getMethod())
@@ -433,11 +435,15 @@ Setiap pemanggil API wajib menyebut kanalnya, `TELLER` atau `MOBILE`. Ini kontra
     private void reject(HttpServletResponse response) throws IOException {
         response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
         response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
-        jsonMapper.writeValue(response.getOutputStream(), Map.of(
-                "title", "Kanal tidak dikenal",
-                "status", 400,
-                "detail", "Header X-Channel wajib berisi TELLER atau MOBILE.",
-                "correlationId", MDC.get(CorrelationId.MDC_KEY)));
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("title", "Kanal tidak dikenal");
+        body.put("status", 400);
+        body.put("detail", "Header X-Channel wajib berisi TELLER atau MOBILE.");
+        String correlationId = MDC.get(CorrelationId.MDC_KEY);
+        if (correlationId != null) {
+            body.put(CorrelationId.MDC_KEY, correlationId);
+        }
+        jsonMapper.writeValue(response.getOutputStream(), body);
     }
 ```
 
@@ -661,7 +667,7 @@ Urutan eksekusi mudah berubah diam-diam, misalnya saat seseorang menambah filter
                 "filter keluar");
 ```
 
-Kita memakai server sungguhan, bukan hanya MockMvc, karena yang diuji termasuk perilaku container: registrasi filter, urutannya, dan penulisan response. `containsExactly` sengaja ketat. Langkah yang hilang, ganda, atau tertukar sama-sama menggagalkan test.
+Kita memakai server sungguhan, bukan hanya `MockMvc`, karena yang diuji termasuk perilaku container: registrasi filter, urutannya, dan penulisan response. `containsExactly` sengaja ketat. Langkah yang hilang, ganda, atau tertukar sama-sama menggagalkan test.
 
 Field JSON juga diuji dengan cara berbeda. `CorrelationAndJsonLogTest` menangkap stdout dengan `OutputCaptureExtension`, mem-parsing tiap baris sebagai JSON, lalu memeriksa field-nya. Test ini akan gagal bila seseorang mematikan format `ecs` atau menghapus decorator MDC, dua perubahan yang tidak memengaruhi hasil bisnis sama sekali.
 
@@ -685,7 +691,7 @@ Invoke-WebRequest http://localhost:8080/api/v1/transfers -Method Post -ContentTy
 Hasil yang diharapkan: test berakhir dengan ringkasan berikut, request mendapat `201` beserta header `X-Correlation-Id`, dan semua log request itu memuat `"correlationId":"demo-0001"`, termasuk dari thread `task-1`.
 
 ```text
-Tests run: 38, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 39, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
 
@@ -783,6 +789,7 @@ public class TransferBatchService {
     public List<TransferReceipt> transferAll(List<TransferRequest> requests) {
         return requests.stream().map(transferService::transfer).toList();
     }
+}
 ```
 
 > [!WARNING]
@@ -881,6 +888,7 @@ Pada banyak arsitektur, CORS, rate limiting, dan sebagian access log ditangani [
 
 ## Referensi resmi
 
+- [Spring Boot 4.0 Migration Guide](https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide)
 - [Spring Boot Reference: Logging (termasuk structured logging)](https://docs.spring.io/spring-boot/reference/features/logging.html)
 - [Spring Boot Reference: Servlet web applications (registrasi dan urutan filter)](https://docs.spring.io/spring-boot/reference/web/servlet.html)
 - [Spring Boot Reference: Task execution and scheduling](https://docs.spring.io/spring-boot/reference/features/task-execution-and-scheduling.html)

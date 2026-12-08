@@ -50,7 +50,7 @@ export class LifecycleController {
 @Module({ controllers: [LifecycleController] })
 export class LifecycleFeatureModule implements NestModule {
   configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(traceMiddleware('feature-module')).forRoutes('{*splat}');
+    consumer.apply(traceMiddleware('feature-module')).forRoutes('/{*splat}');
   }
 }
 
@@ -58,7 +58,7 @@ export class LifecycleFeatureModule implements NestModule {
 @Module({})
 export class LifecycleGlobalModule implements NestModule {
   configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(traceMiddleware('global-module')).forRoutes('{*splat}');
+    consumer.apply(traceMiddleware('global-module')).forRoutes('/{*splat}');
   }
 }
 
@@ -74,6 +74,6 @@ export class LifecycleGlobalModule implements NestModule {
 })
 export class LifecycleAppModule implements NestModule {
   configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(traceMiddleware('root-module')).forRoutes('{*splat}');
+    consumer.apply(traceMiddleware('root-module')).forRoutes('/{*splat}');
   }
 }

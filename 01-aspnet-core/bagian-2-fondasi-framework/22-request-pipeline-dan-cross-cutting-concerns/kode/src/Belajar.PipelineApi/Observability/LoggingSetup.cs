@@ -25,6 +25,7 @@ public static class LoggingSetup
     {
         app.UseSerilogRequestLogging(options =>
         {
+            // Wajib karena preserveStaticLogger: true membiarkan Log.Logger tetap SilentLogger.
             options.Logger = app.Services.GetRequiredService<Serilog.ILogger>();
             options.MessageTemplate =
                 "HTTP {RequestMethod} {RoutePattern} menjawab {StatusCode} dalam {Elapsed:0.0} ms";
@@ -37,7 +38,7 @@ public static class LoggingSetup
             options.GetLevel = (httpContext, _, exception) =>
                 exception is not null || httpContext.Response.StatusCode >= 500
                     ? LogEventLevel.Error
-                    : httpContext.Request.Path.StartsWithSegments("/health")
+                    : httpContext.Request.Path.StartsWithSegments("/health") && httpContext.Response.StatusCode < 400
                         ? LogEventLevel.Debug
                         : LogEventLevel.Information;
         });

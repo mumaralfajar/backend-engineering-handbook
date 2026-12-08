@@ -34,8 +34,8 @@ public class AccessLogFilter extends OncePerRequestFilter {
             completed = true;
         } finally {
             log.debug("pipeline: filter keluar");
-            // Bila exception lolos sampai sini, status response belum diisi container.
-            int status = completed ? response.getStatus() : 500;
+            // Bila exception lolos sebelum response committed, status response belum diisi container.
+            int status = (completed || response.isCommitted()) ? response.getStatus() : 500;
             // Query string sengaja tidak dicatat karena bisa memuat data nasabah.
             log.atInfo()
                     .addKeyValue("httpMethod", request.getMethod())

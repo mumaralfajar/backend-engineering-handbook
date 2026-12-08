@@ -24,7 +24,7 @@ Setelah menyelesaikan modul ini, Anda dapat:
 
 Suatu sore pemilik `studio-senja` melapor: "Booking saya gagal sekitar jam tiga." Server mencatat ribuan baris dari banyak tenant yang saling berselang-seling. Satu baris berbunyi "booking dibuat", baris lain "koneksi gagal", dan tidak ada yang menunjukkan bahwa keduanya berasal dari request yang sama. Anda juga tidak tahu apakah request itu milik `studio-senja` atau `salon-melati`.
 
-Kebutuhan seperti ini disebut cross-cutting concern: urusan yang memotong banyak fitur sekaligus, bukan milik satu fitur. Bila ditulis di dalam setiap handler, hasilnya salinan yang pelan-pelan berbeda satu sama lain, dan endpoint baru lupa memasangnya. NestJS menyediakan [request pipeline](../../../05-lampiran/glosarium.md#request-pipeline), yaitu rangkaian titik sisip sebelum dan sesudah handler, sehingga urusan itu ditulis sekali.
+Kebutuhan seperti ini disebut [cross-cutting concern](../../../05-lampiran/glosarium.md#cross-cutting-concern): urusan yang memotong banyak fitur sekaligus, bukan milik satu fitur. Bila ditulis di dalam setiap handler, hasilnya salinan yang pelan-pelan berbeda satu sama lain, dan endpoint baru lupa memasangnya. NestJS menyediakan [request pipeline](../../../05-lampiran/glosarium.md#request-pipeline), yaitu rangkaian titik sisip sebelum dan sesudah handler, sehingga urusan itu ditulis sekali.
 
 ### Peta lifecycle
 
@@ -85,7 +85,7 @@ export function traceInterceptor(label: string): NestInterceptor {
 }
 ```
 
-`next.handle()` mengembalikan `Observable` dari RxJS, yaitu aliran nilai yang baru dijalankan saat ada yang berlangganan. Kode sebelum `return` berjalan saat request menuju handler; operator di dalam `pipe()` berjalan saat hasil atau error kembali. Karena interceptor global membungkus interceptor controller, yang membungkus interceptor route, sisi baliknya otomatis terbalik seperti lapisan bawang.
+`next.handle()` mengembalikan [`Observable`](../../../05-lampiran/glosarium.md#observable) dari [RxJS](../../../05-lampiran/glosarium.md#rxjs), yaitu aliran nilai yang baru dijalankan saat ada yang berlangganan. Kode sebelum `return` berjalan saat request menuju handler; operator di dalam `pipe()` berjalan saat hasil atau error kembali. Karena interceptor global membungkus interceptor controller, yang membungkus interceptor route, sisi baliknya otomatis terbalik seperti lapisan bawang.
 
 Test utamanya menyatakan urutan lengkap:
 
@@ -108,7 +108,7 @@ Test utamanya menyatakan urutan lengkap:
   });
 ```
 
-Daftar `middleware` di test itu berisi empat entri, dan urutannya tidak bergantung pada urutan `imports`: `app.use()` lebih dulu, lalu middleware milik module `@Global()`, lalu module root, lalu module lain. Feature module di contoh sengaja diimpor sebelum global module untuk membuktikannya. Ini penting karena `LoggerModule` dari `nestjs-pino` bersifat global, sehingga middleware Pino sudah terpasang sebelum middleware milik `AppModule`.
+Daftar `middleware` di test itu berisi empat entri, dan urutannya ditentukan oleh tingkat module (bukan urutan `imports` antar-tingkat): `app.use()` lebih dulu, lalu module `@Global()`, lalu module root, lalu module lain sesuai kedalaman impor (di kedalaman yang sama, urutan `imports` tetap berlaku). Feature module di contoh sengaja diimpor sebelum global module untuk membuktikannya. Ini penting karena `LoggerModule` dari `nestjs-pino` bersifat global, sehingga middleware Pino sudah terpasang sebelum middleware milik `AppModule`.
 
 Satu kasus yang jarang dibahas: bila Anda memakai `APP_GUARD` dan `useGlobalGuards()` sekaligus, test menunjukkan guard dari `APP_GUARD` berjalan lebih dulu, walau keduanya "global". Jangan membangun logika yang bergantung pada campuran ini. Pilih provider `APP_*` sebagai cara utama, karena komponennya mendapat [dependency injection](../../../05-lampiran/glosarium.md#dependency-injection), sedangkan instance yang Anda buat sendiri di `main.ts` tidak.
 
@@ -120,9 +120,13 @@ Dengan pipe yang semuanya sinkron, rekaman demo `kode/` tampak rapi "tingkat dem
 
 ```typescript
 // File: antrerapi-pipeline/test/pipe-order.e2e.spec.ts
+  it('menjaga urutan per argumen, bukan per tingkat', async () => {
+    // ...
       await request(app.getHttpServer()).get('/items/a?q=b').expect(200);
 
       expect(order).toEqual(['global:id', 'route:id', 'global:q', 'route:q']);
+    // ...
+  });
 ```
 
 Pipe route untuk `id` berjalan sebelum pipe global selesai untuk `q`. Ini bukan kasus buatan: `StandardSchemaValidationPipe` yang dipakai AntreRapi bersifat `async`. Jangan menulis pipe yang berasumsi argumen lain sudah divalidasi. Aturan lintas field tempatnya di satu skema untuk satu object, seperti `refine` di modul 21.
@@ -229,7 +233,7 @@ Batasnya perlu dipahami: konteks mengikuti rantai async yang **dibuat** di dalam
 
 ### CORS dan preflight
 
-Browser menerapkan [same-origin policy](../../../05-lampiran/glosarium.md#same-origin-policy): JavaScript dari satu origin (skema, host, dan port) tidak boleh membaca response dari origin lain. Dashboard di `http://localhost:5173` yang memanggil API di `http://localhost:3000` sudah termasuk lintas origin. [CORS](../../../05-lampiran/glosarium.md#cors) adalah cara server melonggarkan aturan itu lewat header response.
+Browser menerapkan [same-origin policy](../../../05-lampiran/glosarium.md#same-origin-policy): JavaScript dari satu [origin](../../../05-lampiran/glosarium.md#origin) (skema, host, dan port) tidak boleh membaca response dari origin lain. Dashboard di `http://localhost:5173` yang memanggil API di `http://localhost:3000` sudah termasuk lintas origin. [CORS](../../../05-lampiran/glosarium.md#cors) adalah cara server melonggarkan aturan itu lewat header response.
 
 Sebelum mengirim request lintas origin tertentu, browser lebih dulu mengirim [preflight](../../../05-lampiran/glosarium.md#preflight-request): request `OPTIONS` yang bertanya apakah method dan header tersebut diizinkan. Bila jawabannya tidak cocok, request asli tidak dikirim. Preflight terjadi bila salah satu syarat ini terpenuhi:
 
@@ -288,7 +292,7 @@ export function assignRequestId(
 }
 ```
 
-Fungsi `assignRequestId` sengaja berbentuk middleware Express biasa. Ia akan dipasang lewat `app.use()` sebelum `app.init()`, sehingga berjalan lebih dulu daripada body parser bawaan Nest. Alasannya terlihat saat client mengirim JSON rusak: body parser gagal sebelum middleware module mana pun, termasuk middleware Pino, sempat berjalan. Dengan ID dipasang di depan, response `400` tersebut tetap punya `X-Request-Id`.
+Fungsi `assignRequestId` sengaja berbentuk middleware Express biasa. Ia akan dipasang lewat `app.use()` sebelum `app.init()`, sehingga berjalan lebih dulu daripada body parser bawaan NestJS. Alasannya terlihat saat client mengirim JSON rusak: body parser gagal sebelum middleware module mana pun, termasuk middleware Pino, sempat berjalan. Dengan ID dipasang di depan, response `400` tersebut tetap punya `X-Request-Id`.
 
 `pino-http` memakai `req.id` yang sudah ada. Bila tidak ada, ia memberi nomor urut per proses, yang akan bertabrakan antar-instance.
 
@@ -359,7 +363,7 @@ export function buildPinoOptions(level: string): Options {
 }
 ```
 
-Ada tiga keputusan di sana. Pertama, serializer `req`, yaitu function yang mengubah object menjadi bentuk yang dicatat. Tanpa itu seluruh header masuk ke setiap baris, termasuk `Referer` yang memuat query string, `Proxy-Authorization`, dan `X-Request-Id` mentah yang sudah ditolak. Daftar yang diizinkan membuang semua header yang tidak Anda sebut, memotong nilai di 200 karakter, dan membuang query string dari URL. Kedua, [redaksi](../../../05-lampiran/glosarium.md#log-redaction) menyensor `authorization`, `cookie`, `x-api-key`, dan `set-cookie`, sehingga Anda tahu header itu dikirim tanpa melihat isinya. Ketiga, `customLogLevel` menjadikan 5xx `error` dan 4xx `warn`, sehingga alert tidak perlu membaca status code.
+Ada tiga keputusan di sana. Pertama, serializer `req`, yaitu function yang mengubah object menjadi bentuk yang dicatat. Tanpa itu seluruh header masuk ke setiap baris, termasuk `Referer` yang memuat query string, `Proxy-Authorization`, dan `X-Request-Id` mentah yang sudah ditolak. Daftar yang diizinkan membuang semua header yang tidak Anda sebut, memotong nilai di 200 karakter, dan membuang query string dari URL. Kedua, [log redaction](../../../05-lampiran/glosarium.md#log-redaction) menyensor `authorization`, `cookie`, `x-api-key`, dan `set-cookie`, sehingga Anda tahu header itu dikirim tanpa melihat isinya. Ketiga, `customLogLevel` menjadikan 5xx `error` dan 4xx `warn`, sehingga alert tidak perlu membaca status code.
 
 Hasil yang diharapkan: test di kelompok `isi log` dan `test/logger-options.spec.ts` lulus.
 
@@ -431,6 +435,8 @@ Middleware pertama membungkus sisa request dengan `run`, dan menempelkan `reques
 
 ```typescript
 // File: antrerapi-pipeline/src/context/request-context.middleware.ts
+export class RequestContextMiddleware implements NestMiddleware {
+  // ...
   use(req: IncomingMessage, _res: ServerResponse, next: () => void): void {
     const requestId = String(req.id);
     // Semua log selama request ini membawa field requestId.
@@ -446,6 +452,8 @@ Mengapa `nestjs-pino` tidak cukup? Ia memang punya store sendiri untuk logger. S
 
 ```typescript
 // File: antrerapi-pipeline/src/bookings/booking-notifier.ts
+export class BookingNotifier {
+  // ...
   async bookingCreated(bookingId: string): Promise<void> {
     // Tidak ada parameter requestId atau tenant: keduanya dibaca dari konteks request.
     // Booking sudah tersimpan, jadi kegagalan di sini tidak boleh menjadi 500: client akan
@@ -455,6 +463,8 @@ Mengapa `nestjs-pino` tidak cukup? Ia memang punya store sendiri untuk logger. S
     } catch (error) {
       this.logger.warn({ bookingId, err: error }, 'notifikasi gagal dikirim');
     }
+  }
+}
 ```
 
 Tidak ada parameter `requestId` di controller, service, maupun notifier, tetapi panggilan keluarnya membawa `X-Request-Id` dan `X-Tenant` yang benar. Test di akhir Praktik membuktikannya.
@@ -490,6 +500,8 @@ export function resolveTenantSlug(headers: IncomingHttpHeaders): string {
 
 ```typescript
 // File: antrerapi-pipeline/src/tenancy/tenant-resolution.middleware.ts
+export class TenantResolutionMiddleware implements NestMiddleware {
+  // ...
   use(req: TenantRequest, _res: ServerResponse, next: () => void): void {
     const tenant = this.directory.find(resolveTenantSlug(req.headers));
     if (!tenant) {
@@ -532,8 +544,8 @@ Pendaftaran middleware dilakukan di `AppModule`:
 })
 export class AppModule implements NestModule {
   configure(consumer: MiddlewareConsumer): void {
-    // Urutan apply menentukan urutan eksekusi.
-    consumer.apply(RequestContextMiddleware).forRoutes('{*splat}');
+    // Urutan apply menentukan urutan eksekusi. Awali '/' agar NestJS 12 mengenalinya sebagai wildcard.
+    consumer.apply(RequestContextMiddleware).forRoutes('/{*splat}');
     consumer
       .apply(requireJsonContentType, TenantResolutionMiddleware)
       .forRoutes(BookingsController);
@@ -541,7 +553,7 @@ export class AppModule implements NestModule {
 }
 ```
 
-Urutan `apply` menentukan urutan eksekusi. Konteks request dibuat untuk semua path (`{*splat}` adalah sintaks wildcard di Express 5), sedangkan tenant hanya diwajibkan untuk `BookingsController`, sehingga `/health` tetap bisa dipanggil load balancer tanpa tenant. `requireJsonContentType` dijelaskan di Langkah 10, dan `FeatureGuard` serta `ProblemDetailsFilter` di Langkah 7 dan 9.
+Urutan `apply` menentukan urutan eksekusi. Konteks request dibuat untuk semua path (`/{*splat}` memakai sintaks wildcard Express 5; awalan `/` diperlukan agar `RouteInfoPathExtractor` NestJS 12 mengenalinya sebagai wildcard saat digabung dengan global prefix atau URI versioning), sedangkan tenant hanya diwajibkan untuk `BookingsController`, sehingga `/health` tetap bisa dipanggil load balancer tanpa tenant. `requireJsonContentType` dijelaskan di Langkah 10, dan `FeatureGuard` serta `ProblemDetailsFilter` di Langkah 7 dan 9.
 
 Hasil yang diharapkan: test kelompok `tenant resolution` lulus.
 
@@ -646,6 +658,8 @@ Baris penutup dari `pino-http` tahu URL dan status, tetapi tidak tahu method con
 
 ```typescript
 // File: antrerapi-pipeline/src/http/handler-log.interceptor.ts
+export class HandlerLogInterceptor implements NestInterceptor {
+  // ...
   intercept(context: ExecutionContext, next: CallHandler): Observable<unknown> {
     const handler = `${context.getClass().name}.${context.getHandler().name}`;
     const startedAt = this.clock.monotonicMs();
@@ -664,7 +678,7 @@ Baris penutup dari `pino-http` tahu URL dan status, tetapi tidak tahu method con
 }
 ```
 
-`tap` hanya mengamati; hasil dan error tetap diteruskan apa adanya. Durasi dibaca dari [jam monotonik](../../../05-lampiran/glosarium.md#monotonic-clock) yang di-inject, bukan `Date`, karena jam kalender bisa melompat saat disinkronkan. Karena pipe berjalan di dalam `next.handle()`, body yang gagal validasi tercatat sebagai `outcome: "error"`, dan durasinya mencakup waktu pipe.
+`tap` hanya mengamati; hasil dan error tetap diteruskan apa adanya. Durasi dibaca dari [monotonic clock](../../../05-lampiran/glosarium.md#monotonic-clock) yang di-inject, bukan `Date`, karena jam kalender bisa melompat saat disinkronkan. Karena pipe berjalan di dalam `next.handle()`, body yang gagal validasi tercatat sebagai `outcome: "error"`, dan durasinya mencakup waktu pipe.
 
 ### Langkah 9 · Problem Details dengan request ID
 
@@ -672,24 +686,38 @@ Filter dari modul 21 dipadatkan dan ditambah `requestId`, agar pengguna bisa men
 
 ```typescript
 // File: antrerapi-pipeline/src/errors/problem-details.filter.ts
-    if (status >= 500) {
+@Catch()
+export class ProblemDetailsFilter implements ExceptionFilter {
+  // ...
+  catch(exception: unknown, host: ArgumentsHost): void {
+    // ...
+    if (!Object.hasOwn(request, 'log')) {
+      // Penolakan atau kegagalan sebelum middleware Pino tidak punya log penutup,
+      // jadi tetap dicatat agar error 5xx prapipeline tidak kehilangan stack trace.
+      const path = request.url.split('?')[0]?.slice(0, 200);
+      if (status >= 500) {
+        this.logger.error(
+          { requestId: request.id, method: request.method, path, status, err: exception },
+          'kegagalan sebelum pipeline',
+        );
+      } else {
+        this.logger.warn(
+          { requestId: request.id, method: request.method, path, status },
+          'request ditolak sebelum pipeline',
+        );
+      }
+    } else if (status >= 500) {
       // pino-http menaruh res.err di log penutup request, lengkap dengan stack.
       response.err = exception;
     }
-    // Penolakan sebelum middleware Pino (body parser, path dengan encoding rusak)
-    // tidak punya log penutup, jadi dicatat di sini.
-    if (!Object.hasOwn(request, 'log')) {
-      const path = request.url.split('?')[0]?.slice(0, 200);
-      this.logger.warn(
-        { requestId: request.id, method: request.method, path, status },
-        'request ditolak sebelum pipeline',
-      );
-    }
+    // ...
+  }
+}
 ```
 
-Filter tidak menulis log 5xx sendiri. Ia menaruh exception di `res.err`, dan `pino-http` memasukkannya ke baris penutup beserta stack. Hasilnya satu baris per kegagalan, bukan dua. Library ini juga menyediakan `LoggerErrorInterceptor` untuk tujuan serupa, tetapi seperti tabel di atas, interceptor tidak melihat exception dari guard dan middleware, sedangkan filter global melihatnya.
+Untuk request yang sudah melewati middleware Pino, filter tidak menulis log 5xx sendiri: ia menaruh exception di `res.err`, dan `pino-http` memasukkannya ke baris penutup beserta stack. Hasilnya satu baris per kegagalan, bukan dua. Library ini juga menyediakan `LoggerErrorInterceptor` untuk tujuan serupa, tetapi seperti tabel di atas, interceptor tidak melihat exception dari guard dan middleware, sedangkan filter global melihatnya.
 
-Cabang kedua menangani request yang ditolak body parser sebelum sampai ke middleware Pino: JSON rusak (`400`), body kebesaran (`413`), atau encoding yang tidak didukung (`415`). Path dengan percent-encoding rusak seperti `/%ZZ` juga ditolak (`400`) sebelum middleware Pino. Tanpa baris itu, penolakan tersebut tidak berjejak di log. Karena tidak ada baris `request completed` untuknya, method dan path ikut dicatat di sini.
+Cabang pertama menangani request yang gagal atau ditolak sebelum sampai ke middleware Pino: JSON rusak (`400`), body kebesaran (`413`), encoding yang tidak didukung (`415`), path dengan percent-encoding rusak seperti `/%ZZ` (`400`), atau error 5xx pada middleware `app.use()` di depan Pino. Karena tidak ada baris `request completed` untuknya, method dan path ikut dicatat di sini—5xx dicatat sebagai `error` lengkap dengan `err` agar stack trace tidak hilang, sedangkan penolakan 4xx dicatat sebagai `warn`.
 
 Hasil yang diharapkan: test JSON rusak dan body kebesaran lulus, dan `test/server-error.e2e.spec.ts` menunjukkan satu baris `request errored` beserta penyebabnya.
 
@@ -782,6 +810,10 @@ Test yang paling penting membuktikan konteks tidak tertukar. Ada dua, karena ada
 
 ```typescript
 // File: antrerapi-pipeline/test/pipeline.e2e.spec.ts
+    it('tidak mencampur konteks antar-request yang berjalan bersamaan', async () => {
+      const ids = Array.from({ length: 20 }, (_, i) => `parallel-${String(i).padStart(4, '0')}`);
+      const tenantOf = (i: number) => (i % 2 === 0 ? 'salon-melati' : 'studio-senja');
+
       await Promise.all(
         ids.map((id, i) =>
           http()
@@ -807,6 +839,8 @@ Yang kedua memeriksa `requestStorage` milik kita. Pengirim notifikasi diganti de
 
 ```typescript
 // File: antrerapi-pipeline/test/request-context.e2e.spec.ts
+  it('memberi setiap panggilan keluar ID dan tenant milik request-nya sendiri', async () => {
+    // ...
       expect(sent.size).toBe(20);
       responses.forEach((res, i) => {
         expect(sent.get(`/notifications/bookings/${res.body.id}`)).toEqual({
@@ -814,6 +848,8 @@ Yang kedua memeriksa `requestStorage` milik kita. Pengirim notifikasi diganti de
           'X-Tenant': tenantOf(i),
         });
       });
+    // ...
+  });
 ```
 
 Hapus `requestStorage.run` di middleware, maka test ini gagal sementara test log tetap lulus.
@@ -844,7 +880,7 @@ Test CORS memeriksa preflight sekaligus mengungkap sesuatu yang berguna:
 Karena CORS dipasang lewat `enableCors` sebelum `init`, preflight dijawab sebelum middleware module. Ia tidak butuh tenant, tidak menyentuh guard, dan tidak menghasilkan baris log request. Bila Anda perlu menghitung preflight, lakukan di load balancer atau middleware `app.use()`.
 
 > [!WARNING]
-> **Jebakan:** `nestjs-pino` 5.3.2 membuat satu instance `pino-http` per proses. Aplikasi Nest kedua dalam file test yang sama tetap menulis ke tujuan milik aplikasi pertama, sehingga array penangkap log milik aplikasi kedua kosong. Pisahkan test yang butuh konfigurasi logger berbeda ke file lain. `test/nestjs-pino-behavior.e2e.spec.ts` mengunci perilaku ini agar Anda tahu bila versi baru mengubahnya.
+> **Jebakan:** `nestjs-pino` 5.3.2 membuat satu instance `pino-http` per proses. Aplikasi NestJS kedua dalam file test yang sama tetap menulis ke tujuan milik aplikasi pertama, sehingga array penangkap log milik aplikasi kedua kosong. Pisahkan test yang butuh konfigurasi logger berbeda ke file lain. `test/nestjs-pino-behavior.e2e.spec.ts` mengunci perilaku ini agar Anda tahu bila versi baru mengubahnya.
 
 ## Konvensi & best practice production
 
@@ -861,7 +897,7 @@ Karena CORS dipasang lewat `enableCors` sebelum `init`, preflight dijawab sebelu
 
 **Perhatikan flush saat shutdown.** `destination(1)` di contoh menulis secara sinkron. Bila Anda beralih ke destination asinkron atau transport (pemroses log Pino di worker thread terpisah) demi throughput, baris terakhir bisa hilang saat proses mati. README `nestjs-pino` menyarankan `app.enableShutdownHooks(undefined, { useProcessExit: true })` untuk kasus itu, dengan catatan exit code ikut berubah.
 
-**Anggap log sebagai tempat data bocor.** Jangan mencatat body request, nama pelanggan, atau nomor telepon. Redaksi berbasis daftar path hanya menyensor yang Anda sebutkan; field baru yang sensitif tidak otomatis tertutup. Karena itu serializer `req` memakai daftar header yang diizinkan: header baru dari proxy atau platform tidak masuk log sebelum Anda menambahkannya dengan sengaja. Header response masih dicatat utuh selain `set-cookie`, dan stack error bisa memuat nilai input, jadi tinjau keduanya.
+**Anggap log sebagai tempat data bocor.** Jangan mencatat body request, nama pelanggan, atau nomor telepon. Log redaction berbasis daftar path hanya menyensor yang Anda sebutkan; field baru yang sensitif tidak otomatis tertutup. Karena itu serializer `req` memakai daftar header yang diizinkan: header baru dari proxy atau platform tidak masuk log sebelum Anda menambahkannya dengan sengaja. Header response masih dicatat utuh selain `set-cookie`, dan stack error bisa memuat nilai input, jadi tinjau keduanya.
 
 **Perlakukan request ID sebagai alat penelusuran, bukan identitas.** Client bisa mengirim ID yang sama berulang kali. Jangan memakainya sebagai idempotency key (modul 25) atau bukti apa pun. Untuk menelusuri lintas service dengan span dan durasi, modul 44 menambahkan distributed tracing dengan OpenTelemetry.
 
@@ -901,7 +937,11 @@ Akibatnya: dengan logger `nestjs-pino`, argumen setelah pesan diperlakukan sebag
 
 ```typescript
 // File: antrerapi-pipeline/src/bookings/booking.service.ts
+export class BookingService {
+  // ...
     this.logger.log({ bookingId: booking.id }, 'booking dibuat');
+  // ...
+}
 ```
 
 ### 3. Mencatat penolakan akses di interceptor
@@ -923,12 +963,17 @@ Andalkan baris penutup `pino-http`, yang mencakup semua response yang sudah mele
 
 ```typescript
 // File: antrerapi-pipeline/src/logging/logger-options.ts
+export function buildPinoOptions(level: string): Options {
+  return {
+    // ...
     customLogLevel: (_req, res, error) => {
       if (error || res.statusCode >= 500) {
         return 'error';
       }
       return res.statusCode >= 400 ? 'warn' : 'info';
     },
+  };
+}
 ```
 
 ### 4. Membuka CORS selebar mungkin dan menganggapnya pelindung
@@ -942,7 +987,10 @@ Akibatnya: tanpa opsi `origin`, response menyertakan `Access-Control-Allow-Origi
 
 ```typescript
 // File: antrerapi-pipeline/src/http/configure-app.ts
+export function configureApp(app: INestApplication): void {
+  // ...
   app.enableCors(buildCorsOptions(parseAllowedOrigins(process.env['CORS_ORIGINS'])));
+}
 ```
 
 Batasi origin, tolak body selain JSON pada request tulis, lalu lindungi data dengan autentikasi dan otorisasi.
@@ -951,14 +999,18 @@ Batasi origin, tolak body selain JSON pada request tulis, lalu lindungi data den
 
 ```typescript
 // File: antrerapi-pipeline/src/app.module.ts (salah)
-consumer.apply(assignRequestId, RequestContextMiddleware).forRoutes('{*splat}');
+consumer.apply(assignRequestId, RequestContextMiddleware).forRoutes('/{*splat}');
 ```
 
 Akibatnya: preflight sudah dijawab CORS sebelum middleware ini, dan JSON rusak sudah ditolak body parser. Kedua response keluar tanpa `X-Request-Id`, padahal request gagal adalah yang paling perlu ditelusuri.
 
 ```typescript
 // File: antrerapi-pipeline/src/http/configure-app.ts
+export function configureApp(app: INestApplication): void {
+  // ...
   app.use(assignRequestId);
+  // ...
+}
 ```
 
 ## Di dunia nyata

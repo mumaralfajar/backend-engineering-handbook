@@ -54,10 +54,10 @@ pwsh -NoProfile -File .\uji.ps1
 Hasil yang diharapkan:
 
 ```text
-LULUS  kode/bank-pipeline (38 test)
+LULUS  kode/bank-pipeline (39 test)
 LULUS  kode/bank-pipeline (smoke: jar, header, log JSON)
 LULUS  solusi/latihan-1 (3 test)
-LULUS  solusi/latihan-2 (4 test)
+LULUS  solusi/latihan-2 (5 test)
 LULUS  solusi/latihan-3 (2 test)
 LULUS  solusi/latihan-4 (2 test)
 SEMUA LULUS (6/6 pemeriksaan Modul 22 Spring Boot).

@@ -11,18 +11,34 @@ namespace Latihan4.Tests;
 public sealed class PropagationTests
 {
     // Pengganti server ekspedisi: mencatat header yang diterima, tanpa jaringan.
-    private sealed class FakeCarrier : HttpMessageHandler
+    private sealed class FakeCarrier(int expectedConcurrent = 1) : HttpMessageHandler
     {
+        private int _arrived;
+        private readonly TaskCompletionSource _allArrived =
+            new(TaskCreationOptions.RunContinuationsAsynchronously);
+
         public ConcurrentDictionary<string, string> ReceivedByPath { get; } = new();
 
-        protected override Task<HttpResponseMessage> SendAsync(
+        protected override async Task<HttpResponseMessage> SendAsync(
             HttpRequestMessage request, CancellationToken cancellationToken)
         {
             ReceivedByPath[request.RequestUri!.AbsolutePath] =
                 request.Headers.TryGetValues("X-Correlation-Id", out var values)
                     ? string.Join(',', values)
                     : "";
-            return Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK));
+
+            if (expectedConcurrent > 1)
+            {
+                if (Interlocked.Increment(ref _arrived) >= expectedConcurrent)
+                {
+                    _allArrived.TrySetResult();
+                }
+
+                // Tahan sampai seluruh request paralel berada di dalam pipeline bersamaan.
+                await _allArrived.Task.WaitAsync(TimeSpan.FromSeconds(5), cancellationToken);
+            }
+
+            return new HttpResponseMessage(HttpStatusCode.OK);
         }
     }
 
@@ -35,7 +51,7 @@ public sealed class PropagationTests
     [Fact]
     public async Task IdDiteruskanDanTidakTertukarAntarRequest()
     {
-        var carrier = new FakeCarrier();
+        var carrier = new FakeCarrier(expectedConcurrent: 20);
         using var factory = Factory(carrier);
         var client = factory.CreateClient();
 
@@ -45,10 +61,14 @@ public sealed class PropagationTests
             message.Headers.Add("X-Correlation-Id", $"paralel-{i:D4}");
             return client.SendAsync(message);
         });
-        await Task.WhenAll(sends);
+        var responses = await Task.WhenAll(sends);
 
         for (var i = 1; i <= 20; i++)
         {
+            Assert.Equal(HttpStatusCode.Accepted, responses[i - 1].StatusCode);
+            Assert.Equal(
+                $"paralel-{i:D4}",
+                Assert.Single(responses[i - 1].Headers.GetValues("X-Correlation-Id")));
             Assert.Equal($"paralel-{i:D4}", carrier.ReceivedByPath[$"/bookings/DO-{i:D4}"]);
         }
     }

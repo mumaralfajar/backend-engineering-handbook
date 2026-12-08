@@ -27,7 +27,7 @@ dotnet test .\Latihan1.Tests
 Hasil yang diharapkan:
 
 ```text
-Passed!  - Failed:     0, Passed:     4, Skipped:     0, Total:     4
+Passed!  - Failed:     0, Passed:     5, Skipped:     0, Total:     5
 ```
 
 ## Struktur

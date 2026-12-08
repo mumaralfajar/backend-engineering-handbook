@@ -12,9 +12,13 @@ export function parseAllowedOrigins(raw: string | undefined): string[] {
     .filter((origin) => origin !== '');
 
   for (const origin of origins) {
-    // Origin adalah skema + host + port, tanpa path dan tanpa garis miring di akhir.
+    // Origin browser memakai skema http/https + host + port, tanpa path dan tanpa garis miring di akhir.
     // Wildcard seperti https://*.antrerapi.test lolos URL.canParse, tetapi tidak pernah cocok.
-    if (origin.includes('*') || !URL.canParse(origin) || new URL(origin).origin !== origin) {
+    if (origin.includes('*') || !URL.canParse(origin)) {
+      throw new Error(`CORS_ORIGINS berisi origin tidak valid: ${origin}`);
+    }
+    const parsed = new URL(origin);
+    if ((parsed.protocol !== 'http:' && parsed.protocol !== 'https:') || parsed.origin !== origin) {
       throw new Error(`CORS_ORIGINS berisi origin tidak valid: ${origin}`);
     }
   }

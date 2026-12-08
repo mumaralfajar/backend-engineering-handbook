@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import com.example.belajar.pipeline.logging.AccessLogFilter;
 import com.example.belajar.pipeline.logging.CorrelationId;
 import com.example.belajar.pipeline.logging.CorrelationIdFilter;
+import com.example.belajar.pipeline.web.ChannelHeaderFilter;
 import jakarta.servlet.FilterChain;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
@@ -68,5 +69,23 @@ class LoggingFilterTest {
             var access = logs.withMessage("Request selesai").getFirst();
             assertThat(LogCapture.keyValue(access, "status")).isEqualTo("500");
         }
+    }
+
+    @Test
+    void penolakanChannelFilterTetapSahSaatMdcKosong() throws Exception {
+        var channelFilter = new ChannelHeaderFilter(JsonMapper.builder().build());
+        var apiRequest = new MockHttpServletRequest("POST", "/api/v1/transfers");
+        apiRequest.setServletPath("/api/v1/transfers");
+        MDC.clear();
+
+        channelFilter.doFilter(apiRequest, response, (_, _) -> {
+            throw new AssertionError("Chain tidak boleh berjalan saat header X-Channel hilang.");
+        });
+
+        assertThat(response.getStatus()).isEqualTo(400);
+        assertThat(response.getContentType()).startsWith("application/problem+json");
+        var json = JsonMapper.builder().build().readTree(response.getContentAsString());
+        assertThat(json.get("status").asInt()).isEqualTo(400);
+        assertThat(json.has("correlationId")).isFalse();
     }
 }

@@ -36,6 +36,6 @@ const fakeSend: SendReminder = async () => {};
 })
 export class RemindersModule implements NestModule {
   configure(consumer: MiddlewareConsumer): void {
-    consumer.apply(openCorrelation).forRoutes('{*splat}');
+    consumer.apply(openCorrelation).forRoutes('/{*splat}');
   }
 }

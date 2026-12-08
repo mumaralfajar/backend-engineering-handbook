@@ -45,7 +45,7 @@ latihan-3/
 - **Peringatan:** body logging mencatat apa pun yang dikirim client, bukan record `StockCount` hasil binding. Field tak dikenal diabaikan oleh binding, tetapi tetap tertulis di log, termasuk nomor telepon atau password yang salah kirim. Test `StockCount_FieldTambahanDariClientIkutTercatat` membuktikannya. Batas ukuran hanya membatasi panjang, bukan isi.
 - Untuk production, pilihan yang lebih aman adalah mencatat field hasil binding (`ItemCode`, `Quantity`) lewat `ILogger` dan membiarkan body mati. Body logging di sini dipakai karena latihannya memang tentang konfigurasi `HttpLogging` per endpoint.
 - Interceptor membuang log health check yang volumenya tinggi dan nilainya rendah.
-- Pendekatan sebaliknya (catat semua lalu redaksi field sensitif) gagal diam-diam saat ada field baru yang belum masuk daftar redaksi.
+- Pendekatan sebaliknya (catat semua lalu lakukan redaction pada field sensitif) gagal diam-diam saat ada field baru yang belum masuk daftar redaction.
 - Path tetap dicatat apa adanya. Jangan menaruh data pribadi di segmen URL.
 
 ## Versi dependency

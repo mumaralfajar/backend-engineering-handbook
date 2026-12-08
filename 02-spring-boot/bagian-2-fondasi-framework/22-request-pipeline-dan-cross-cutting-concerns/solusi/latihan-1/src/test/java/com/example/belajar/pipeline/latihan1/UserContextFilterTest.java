@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import jakarta.servlet.FilterChain;
 import java.util.concurrent.atomic.AtomicReference;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.slf4j.MDC;
 import org.springframework.mock.web.MockHttpServletRequest;
@@ -14,6 +15,11 @@ class UserContextFilterTest {
 
     private final UserContextFilter filter = new UserContextFilter();
 
+    @AfterEach
+    void bersihkanMdc() {
+        MDC.clear();
+    }
+
     private static MockHttpServletRequest request(String userId) {
         var request = new MockHttpServletRequest("GET", "/api/v1/accounts");
         request.addHeader("X-User-Id", userId);
@@ -21,7 +27,8 @@ class UserContextFilterTest {
     }
 
     @Test
-    void userIdAdaSelamaRequestLaluDibuang() throws Exception {
+    void userIdAdaSelamaRequestLaluDibuangTanpaMenghapusCorrelationId() throws Exception {
+        MDC.put("correlationId", "req-1");
         var seen = new AtomicReference<String>();
         FilterChain chain = (_, _) -> seen.set(MDC.get("userId"));
 
@@ -29,6 +36,7 @@ class UserContextFilterTest {
 
         assertThat(seen.get()).isEqualTo("teller-001");
         assertThat(MDC.get("userId")).isNull();
+        assertThat(MDC.get("correlationId")).isEqualTo("req-1");
     }
 
     @Test

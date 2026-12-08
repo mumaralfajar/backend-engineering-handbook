@@ -24,7 +24,7 @@ Setelah menyelesaikan modul ini, Anda dapat:
 
 Seorang staf purchasing melapor, "Tadi pagi saya gagal menyimpan purchase request." Di server ada ribuan baris log dari banyak pengguna yang bercampur. Tanpa penanda per request, Anda menebak berdasarkan jam. Tanpa field terstruktur, Anda mencari teks dengan harapan formatnya konsisten. Lalu auditor bertanya request mana yang mengubah status work order `WO-0007`.
 
-Kebutuhan seperti penanda request, logging, penanganan error, pemeriksaan header, dan CORS disebut [cross-cutting concerns](../../../05-lampiran/glosarium.md#cross-cutting-concern): urusan yang memotong hampir semua fitur tetapi bukan bagian dari aturan bisnis fitur mana pun. Kalau ditulis di setiap handler, satu handler pasti terlewat. Tempat yang tepat adalah pipeline yang dilewati semua request.
+Kebutuhan seperti penanda request, logging, penanganan error, pemeriksaan header, dan CORS disebut [cross-cutting concern](../../../05-lampiran/glosarium.md#cross-cutting-concern): urusan yang memotong hampir semua fitur tetapi bukan bagian dari aturan bisnis fitur mana pun. Kalau ditulis di setiap handler, satu handler pasti terlewat. Tempat yang tepat adalah pipeline yang dilewati semua request.
 
 ### Request pipeline dan middleware
 
@@ -67,9 +67,11 @@ Nanti setelah modul security, `UseAuthentication` dan `UseAuthorization` masuk s
 
 ### Custom middleware
 
-Ada dua bentuk yang lazim. Bentuk inline `app.Use(async (context, next) => ...)` cocok untuk beberapa baris. Bentuk class berbasis konvensi cocok untuk hal yang punya dependency dan perlu diuji: constructor menerima `RequestDelegate next`, dan ada method publik `InvokeAsync(HttpContext context, ...)`.
+Ada tiga bentuk. Bentuk inline `app.Use(async (context, next) => ...)` cocok untuk beberapa baris. Bentuk class berbasis konvensi cocok untuk hal yang punya dependency dan perlu diuji: constructor menerima `RequestDelegate next`, dan ada method publik `InvokeAsync(HttpContext context, ...)`.
 
 Hal yang sering menjebak adalah lifetime. Middleware berbasis konvensi dibuat satu kali saat aplikasi dibangun, jadi praktis berperilaku seperti singleton. Service scoped tidak boleh masuk lewat constructor; terima lewat parameter `InvokeAsync`, yang di-resolve dari scope request. Ini kelanjutan dari masalah captive dependency di modul dependency injection.
+
+Bentuk ketiga adalah factory-based middleware yang mengimplementasikan interface `IMiddleware` (`Task InvokeAsync(HttpContext context, RequestDelegate next)`). Karena dibuat ulang per request melalui DI container (`AddTransient` atau `AddScoped`), bentuk ini memeriksa kontraknya saat compile dan aman menerima service scoped lewat constructor, dengan trade-off alokasi object di setiap request dan pendaftaran DI tambahan.
 
 Hal kedua: setelah response mulai terkirim, status dan header tidak bisa diubah. Kalau Anda perlu menambah header di akhir, daftarkan callback `Response.OnStarting` sebelum memanggil `next`. Callback itu berjalan tepat sebelum header dikirim.
 
@@ -102,19 +104,19 @@ Dua yang pertama dibuktikan oleh `OrderingTests`, yang ketiga oleh test `ApiCont
 
 `ILogger<T>` adalah abstraksi logging bawaan .NET. Kode aplikasi bergantung padanya, sedangkan tujuan dan format log ditentukan di startup. [Structured logging](../../../05-lampiran/glosarium.md#structured-logging) berarti setiap nilai disimpan sebagai property bernama, bukan dilebur menjadi teks. Message template `"Purchase request {PurchaseRequestNumber} dibuat"` menghasilkan teks yang terbaca sekaligus field `PurchaseRequestNumber` yang bisa difilter.
 
-[Serilog](../../../05-lampiran/glosarium.md#serilog) adalah library logging yang menggantikan penyedia log bawaan di balik `ILogger`. Yang kita ambil darinya: output JSON, pengayaan property, satu log ringkasan per request, dan [sink](../../../05-lampiran/glosarium.md#log-sink), yaitu tujuan penulisan log seperti konsol atau file.
+[Serilog](../../../05-lampiran/glosarium.md#serilog) adalah library logging yang menggantikan logging provider bawaan di balik `ILogger`. Yang kita ambil darinya: output JSON, penambahan property (enricher), satu log ringkasan per request, dan [sink](../../../05-lampiran/glosarium.md#log-sink), yaitu tujuan penulisan log seperti konsol atau file.
 
 Konteks yang berlaku untuk banyak baris log bisa ditempelkan dengan dua cara. `ILogger.BeginScope` membuat [log scope](../../../05-lampiran/glosarium.md#log-scope) bawaan. `LogContext.PushProperty` adalah milik Serilog. Dengan `Enrich.FromLogContext`, keduanya menempel pada log yang ditulis selama blok `using`-nya masih terbuka. Akibatnya posisi penting: log ringkasan dari `UseSerilogRequestLogging` ditulis setelah komponen di dalamnya selesai, sehingga konteks yang dibuka di sana, termasuk `Actor` dari filter, tidak ikut. Konteks yang harus muncul di ringkasan dibuka di luarnya. Test `BeginScope_SampaiKeLogRingkasanHanyaBilaDibukaDiLuarRequestLogging` memperlihatkan kedua posisi. Karena itu middleware correlation ID kita berada paling depan; ia memakai `LogContext`.
 
 Satu konsekuensi lain: `AddSerilog` mengganti logger factory, sehingga filter level di bagian `Logging` pada konfigurasi tidak lagi berlaku. Atur level lewat bagian `Serilog:MinimumLevel`.
 
-Level dipakai dengan disiplin: `Information` untuk kejadian bisnis, `Warning` untuk hal janggal yang masih ditangani, `Error` untuk kegagalan yang perlu dilihat manusia, `Debug` untuk detail yang normalnya mati.
+[Log level](../../../05-lampiran/glosarium.md#log-level) dipakai dengan disiplin: `Information` untuk kejadian bisnis, `Warning` untuk hal janggal yang masih ditangani, `Error` untuk kegagalan yang perlu dilihat manusia, `Debug` untuk detail yang normalnya mati.
 
 ### Correlation ID
 
 [Correlation ID](../../../05-lampiran/glosarium.md#correlation-id) adalah penanda yang sama untuk semua catatan milik satu operasi. Client boleh mengirimnya lewat header `X-Correlation-Id`; kalau tidak ada, server membuatnya. Server mengembalikannya di response, menuliskannya di setiap log, menyertakannya di [ProblemDetails](../../../05-lampiran/glosarium.md#problem-details), dan menyimpannya di [audit trail](../../../05-lampiran/glosarium.md#audit-trail). Staf cukup menyebut satu kode.
 
-Correlation ID berbeda dengan trace ID. ASP.NET Core sudah membuat trace ID per request dan memahami header standar W3C `traceparent`; log Serilog kita memuatnya sebagai `@tr`. Trace ID adalah bahan [distributed tracing](../../../05-lampiran/glosarium.md#distributed-tracing). Correlation ID adalah penanda yang kontraknya Anda kendalikan: bisa dibuat aplikasi web atau sistem mitra, ditampilkan ke pengguna, dan mencakup beberapa request bila client memang mengirim nilai yang sama.
+Correlation ID berbeda dengan [trace ID](../../../05-lampiran/glosarium.md#trace-id). ASP.NET Core sudah membuat trace ID per request dan memahami header standar W3C `traceparent`; log Serilog kita memuatnya sebagai `@tr`. Trace ID adalah bahan [distributed tracing](../../../05-lampiran/glosarium.md#distributed-tracing). Correlation ID adalah penanda yang kontraknya Anda kendalikan: bisa dibuat aplikasi web atau sistem mitra, ditampilkan ke pengguna, dan mencakup beberapa request bila client memang mengirim nilai yang sama.
 
 **Batas kepercayaan.** Header dari client adalah input yang tidak dipercaya. Tanpa pemeriksaan, siapa pun bisa mengirim nilai sepanjang beberapa kilobyte yang digandakan ke setiap baris log, teks yang menyerupai field log, atau karakter yang merusak tampilan. [Log injection](../../../05-lampiran/glosarium.md#log-injection) terjadi ketika input membentuk baris log palsu. Aturan kita:
 
@@ -148,11 +150,16 @@ Handler didaftarkan sebagai transient lalu dipasang pada named client. Baris ter
 
 ```csharp
 // File: tests/Belajar.PipelineApi.Tests/OutboundAndLifetimeTests.cs
+        await using var app = await MiniApp.StartAsync(
+            builder =>
+            {
                 builder.Services.AddTransient<ClientAppHeaderHandler>();
                 builder.Services
                     .AddHttpClient("gudang", client => client.BaseAddress = new Uri("https://gudang.test/"))
                     .AddHttpMessageHandler<ClientAppHeaderHandler>()
                     .ConfigurePrimaryHttpMessageHandler(() => server);
+            },
+            _ => { });
 ```
 
 Kode pemanggil meminta `IHttpClientFactory` lalu menjalankan `CreateClient("gudang")`.
@@ -168,7 +175,7 @@ Hal yang tidak boleh masuk log: password, token, header `Authorization` dan cook
 Dua jebakan bawaan perlu diketahui:
 
 - Log hosting ASP.NET Core pada level `Information` (kategori `Microsoft.AspNetCore.Hosting.Diagnostics`) memuat URL lengkap termasuk query string. Karena itu kita menaikkan level `Microsoft.AspNetCore` ke `Warning`.
-- `HttpLogging` secara default mencatat properti dan header, tanpa body. Nilai header di luar daftar yang diizinkan ditulis `[Redacted]`. Namun `HttpLoggingFields.All` mencatat body apa adanya, termasuk password di dalamnya. Menariknya, `All` tidak mencakup `RequestQuery`; query string baru tercatat bila flag itu ditambahkan sendiri.
+- `HttpLogging` secara default mencatat property dan header, tanpa body. Nilai header di luar daftar yang diizinkan disensor ([log redaction](../../../05-lampiran/glosarium.md#log-redaction)) menjadi `[Redacted]`. Namun `HttpLoggingFields.All` mencatat body apa adanya, termasuk password di dalamnya. Menariknya, `All` tidak mencakup `RequestQuery`; query string baru tercatat bila flag itu ditambahkan sendiri.
 
 Path juga bukan tempat yang aman. ASP.NET Core menambahkan `RequestPath` ke scope setiap log dalam request, dan log ringkasan Serilog juga mencatat `RequestPath` secara default, tanpa query string. Jadi jangan menaruh nomor identitas atau email di segmen URL.
 
@@ -187,9 +194,9 @@ Pesan exception juga bisa memuat nilai sensitif, misalnya potongan input atau de
 
 ### CORS dasar
 
-Origin adalah gabungan scheme, host, dan port. Browser menerapkan [same-origin policy](../../../05-lampiran/glosarium.md#same-origin-policy): JavaScript dari satu origin tidak boleh membaca response origin lain. [CORS](../../../05-lampiran/glosarium.md#cors) adalah cara server melonggarkan aturan itu untuk origin tertentu. Aplikasi web ERP di `https://erp.jatirekaan.test` yang memanggil API di host lain membutuhkannya.
+[Origin](../../../05-lampiran/glosarium.md#origin) adalah gabungan scheme, host, dan port. Browser menerapkan [same-origin policy](../../../05-lampiran/glosarium.md#same-origin-policy): JavaScript dari satu origin tidak boleh membaca response origin lain. [CORS](../../../05-lampiran/glosarium.md#cors) adalah cara server melonggarkan aturan itu untuk origin tertentu. Aplikasi web ERP di `https://erp.jatirekaan.test` yang memanggil API di host lain membutuhkannya.
 
-Untuk request yang tidak tergolong sederhana, misalnya `POST` berisi JSON atau membawa header khusus, browser lebih dulu mengirim [preflight](../../../05-lampiran/glosarium.md#preflight): request `OPTIONS` yang menanyakan apakah method dan header itu diizinkan. Middleware CORS menjawabnya dengan 204. Bila origin tidak diizinkan, jawabannya tetap 204 tetapi tanpa header izin, sehingga browser membatalkan request asli.
+Untuk request yang tidak tergolong sederhana, misalnya `POST` berisi JSON atau membawa header khusus, browser lebih dulu mengirim [preflight](../../../05-lampiran/glosarium.md#preflight-request): request `OPTIONS` yang menanyakan apakah method dan header itu diizinkan. Middleware CORS menjawabnya dengan 204. Bila origin tidak diizinkan, jawabannya tetap 204 tetapi tanpa header izin, sehingga browser membatalkan request asli.
 
 CORS bukan otorisasi. Penegaknya browser. `curl`, aplikasi lain, atau script server tidak peduli. Bahkan untuk request yang tidak memicu preflight, server tetap mengeksekusinya dan browser hanya menyembunyikan response-nya. Test `CorsBukanOtorisasi_RequestDariOriginAsingTetapDieksekusiServer` membuktikan data tetap tersimpan.
 
@@ -339,6 +346,7 @@ Selanjutnya satu log ringkasan per request:
 // File: src/Belajar.PipelineApi/Observability/LoggingSetup.cs
         app.UseSerilogRequestLogging(options =>
         {
+            // Wajib karena preserveStaticLogger: true membiarkan Log.Logger tetap SilentLogger.
             options.Logger = app.Services.GetRequiredService<Serilog.ILogger>();
             options.MessageTemplate =
                 "HTTP {RequestMethod} {RoutePattern} menjawab {StatusCode} dalam {Elapsed:0.0} ms";
@@ -348,9 +356,10 @@ Selanjutnya satu log ringkasan per request:
             options.EnrichDiagnosticContext = (diagnostics, httpContext) =>
                 diagnostics.Set("RoutePattern", FindRoutePattern(httpContext));
             // ...
+        });
 ```
 
-`EnrichDiagnosticContext` memberi Anda diagnostic context, yaitu penampung property tambahan untuk log ringkasan request yang sedang berjalan. Ia tidak membatasi apa yang dicatat: `RequestPath` mentah tetap ikut, baik dari Serilog maupun dari scope request milik ASP.NET Core. Jadi perlindungan yang bisa diandalkan adalah tidak menaruh data sensitif di path.
+Baris `options.Logger = ...` penting ketika Anda memilih `preserveStaticLogger: true`. Tanpa itu, middleware request logging Serilog otomatis memakai static `Serilog.Log.Logger`, yang masih menunjuk ke `SilentLogger` sehingga seluruh log ringkasan HTTP hilang diam-diam tanpa error. `EnrichDiagnosticContext` memberi Anda diagnostic context, yaitu penampung property tambahan untuk log ringkasan request yang sedang berjalan. Ia tidak membatasi apa yang dicatat: `RequestPath` mentah tetap ikut, baik dari Serilog maupun dari scope request milik ASP.NET Core. Jadi perlindungan yang bisa diandalkan adalah tidak menaruh data sensitif di path.
 
 Pola route (`/api/v1/purchase-requests/{number}`) lebih berguna daripada path mentah untuk pengelompokan. Ada satu detail: setelah exception handler bekerja, endpoint di `HttpContext` sudah dikosongkan, sehingga endpoint asli diambil dari `IExceptionHandlerFeature`.
 
@@ -437,7 +446,7 @@ public sealed class RequireActorEndpointFilter(ActorContext actor) : IEndpointFi
 
 Filter ini nanti dipasang dengan `.AddEndpointFilter<RequireActorEndpointFilter>()` pada `MapPost` di Langkah 7. Endpoint baca tidak memakainya. `ActorContext` yang scoped bisa diterima lewat constructor karena endpoint filter bertipe class dibuat dengan service milik request.
 
-Ingat bahwa header ini bukan autentikasi. Siapa pun bisa mengaku sebagai `budi.santoso`. Ia hanya penampung sementara agar audit punya field pengguna sampai modul security menggantinya dengan klaim dari token.
+Ingat bahwa header ini bukan autentikasi. Siapa pun bisa mengaku sebagai `budi.santoso`. Ia hanya penampung sementara agar audit punya field pengguna sampai modul security menggantinya dengan claim dari token.
 
 Hasil yang diharapkan: build sukses.
 
@@ -781,7 +790,16 @@ Akibatnya: dengan validasi scope aktif (default di Development) aplikasi gagal s
 
 ```csharp
 // File: src/Belajar.PipelineApi/Observability/CorrelationIdMiddleware.cs
+public sealed partial class CorrelationIdMiddleware(
+    RequestDelegate next,
+    ILogger<CorrelationIdMiddleware> logger)
+{
+    // Service scoped diterima lewat parameter InvokeAsync, bukan lewat constructor.
     public async Task InvokeAsync(HttpContext httpContext, CorrelationContext correlation)
+    {
+        // ...
+    }
+}
 ```
 
 ### 6. Menganggap CORS sebagai pengaman API
@@ -796,9 +814,12 @@ Akibatnya: ada dua kekeliruan sekaligus. Komentarnya salah karena client selain 
 
 ```csharp
 // File: src/Belajar.PipelineApi/Security/CorsSetup.cs
+        builder.Services.AddCors(options => options.AddPolicy(PolicyName, policy => policy
             .WithOrigins(origins) // daftar eksplisit, tanpa garis miring di akhir
             .WithMethods("GET", "POST")
             .WithHeaders("Content-Type", CorrelationId.HeaderName, ActorHeader.Name)
+            // Tanpa ini JavaScript di browser tidak bisa membaca header correlation ID.
+            .WithExposedHeaders(CorrelationId.HeaderName)));
 ```
 
 Perlindungan terhadap pemanggil yang tidak berhak datang dari authentication dan authorization di server, yang dibahas di modul security.

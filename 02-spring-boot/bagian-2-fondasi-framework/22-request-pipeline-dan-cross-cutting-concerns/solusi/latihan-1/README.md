@@ -43,7 +43,7 @@ src/test/java/.../latihan1/UserContextFilterTest.java
 
 Header tanpa nilai sah diabaikan, bukan ditolak, karena filter ini bertugas memperkaya log. Menolak request adalah urusan authentication, yang baru dikerjakan di M2. Nilai dari header juga tidak boleh dipercaya sebagai identitas: siapa pun bisa mengisinya.
 
-Test memakai `MockHttpServletRequest` dan `FilterChain` berupa lambda tanpa menyalakan Spring, karena yang diuji hanya perilaku satu filter. Karena MockMvc atau test seperti ini berjalan di satu thread, `MDC.get` setelah pemanggilan menunjukkan apa yang tertinggal.
+Test memakai `MockHttpServletRequest` dan `FilterChain` berupa lambda tanpa menyalakan Spring, karena yang diuji hanya perilaku satu filter. Karena `MockMvc` atau test seperti ini berjalan di satu thread, `MDC.get` setelah pemanggilan menunjukkan apa yang tertinggal.
 
 ## Versi dependency
 

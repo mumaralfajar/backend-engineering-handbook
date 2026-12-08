@@ -50,7 +50,7 @@ Hasil yang diharapkan:
 SEMUA LULUS (8/8 pemeriksaan Modul 22 NestJS).
 ```
 
-`pnpm test` di `antrerapi-pipeline/` menjalankan 10 file dengan 43 test.
+`pnpm test` di `antrerapi-pipeline/` menjalankan 10 file dengan 44 test.
 
 ## Struktur
 

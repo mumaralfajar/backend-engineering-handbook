@@ -30,7 +30,7 @@ public sealed class MaintenanceMiddleware(RequestDelegate next, IConfiguration c
         // Short-circuit: next tidak dipanggil.
         context.Response.StatusCode = StatusCodes.Status503ServiceUnavailable;
         context.Response.Headers.RetryAfter = "600";
-        await problemDetails.WriteAsync(new ProblemDetailsContext
+        var written = await problemDetails.TryWriteAsync(new ProblemDetailsContext
         {
             HttpContext = context,
             ProblemDetails =
@@ -39,5 +39,11 @@ public sealed class MaintenanceMiddleware(RequestDelegate next, IConfiguration c
                 Title = "ERP sedang dalam pemeliharaan."
             }
         });
+
+        if (!written)
+        {
+            context.Response.ContentType = "text/plain; charset=utf-8";
+            await context.Response.WriteAsync("ERP sedang dalam pemeliharaan.");
+        }
     }
 }

@@ -36,9 +36,9 @@ public class CorrelationIdFilter extends OncePerRequestFilter {
             FilterChain filterChain) throws ServletException, IOException {
 
         String correlationId = CorrelationId.resolve(request.getHeader(CorrelationId.HEADER));
-        MDC.put(CorrelationId.MDC_KEY, correlationId);
         // Header dipasang sebelum chain berjalan: setelah response committed sudah terlambat.
         response.setHeader(CorrelationId.HEADER, correlationId);
+        MDC.put(CorrelationId.MDC_KEY, correlationId);
         try {
             filterChain.doFilter(request, response);
         } catch (Exception ex) {

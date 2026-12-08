@@ -11,7 +11,7 @@ Solusi Latihan 2 untuk [materi modul ini](../../README.md).
 
 ## Menjalankan
 
-Solusi ini tidak punya server sendiri; test membangun aplikasi Nest di memori. Dari folder `solusi/`:
+Solusi ini tidak punya server sendiri; test membangun aplikasi NestJS di memori. Dari folder `solusi/`:
 
 ```powershell
 pnpm install
@@ -44,7 +44,7 @@ latihan-2/
 
 ## Kenapa solusinya begini
 
-Jam di-inject agar durasi bisa diuji tanpa menunggu waktu sungguhan, dan yang dibaca adalah jam monotonik, bukan tanggal. `tap` dipakai untuk jalur sukses maupun error karena header harus terpasang sebelum response ditulis. Request yang ditolak guard tidak mendapat header: guard berjalan sebelum interceptor. Bila durasi itu juga wajib tercatat, pindahkan pengukuran ke middleware atau andalkan `responseTime` dari pino-http.
+Jam di-inject agar durasi bisa diuji tanpa menunggu waktu sungguhan, dan yang dibaca adalah monotonic clock, bukan tanggal. `tap` dipakai untuk jalur sukses maupun error karena header harus terpasang sebelum response ditulis. Request yang ditolak guard tidak mendapat header: guard berjalan sebelum interceptor. Bila durasi itu juga wajib tercatat, pindahkan pengukuran ke middleware atau andalkan `responseTime` dari `pino-http`.
 
 ## Versi dependency
 

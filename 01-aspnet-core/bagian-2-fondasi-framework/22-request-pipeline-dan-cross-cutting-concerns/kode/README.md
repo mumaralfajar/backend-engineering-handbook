@@ -36,7 +36,7 @@ dotnet test .\PipelineErp.slnx
 pwsh -NoProfile -File .\uji.ps1
 ```
 
-`uji.ps1` menjalankan 9 pemeriksaan: build, test, daftar package, uji asap pada port acak, empat solusi latihan, dan kecocokan komentar `File:`. Skrip menghapus `bin/` dan `obj/` setelah selesai.
+`uji.ps1` menjalankan 9 pemeriksaan: build, test, daftar package, smoke test pada port acak, empat solusi latihan, dan kecocokan komentar `File:`. Skrip menghapus `bin/` dan `obj/` setelah selesai.
 
 Hasil yang diharapkan:
 

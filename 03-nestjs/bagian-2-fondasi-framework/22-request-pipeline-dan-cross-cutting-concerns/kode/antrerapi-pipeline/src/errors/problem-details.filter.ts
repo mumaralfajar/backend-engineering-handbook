@@ -33,18 +33,24 @@ export class ProblemDetailsFilter implements ExceptionFilter {
         ? exception.message
         : 'Terjadi kegagalan internal pada layanan AntreRapi.';
 
-    if (status >= 500) {
+    if (!Object.hasOwn(request, 'log')) {
+      // Penolakan atau kegagalan sebelum middleware Pino tidak punya log penutup,
+      // jadi tetap dicatat agar error 5xx prapipeline tidak kehilangan stack trace.
+      const path = request.url.split('?')[0]?.slice(0, 200);
+      if (status >= 500) {
+        this.logger.error(
+          { requestId: request.id, method: request.method, path, status, err: exception },
+          'kegagalan sebelum pipeline',
+        );
+      } else {
+        this.logger.warn(
+          { requestId: request.id, method: request.method, path, status },
+          'request ditolak sebelum pipeline',
+        );
+      }
+    } else if (status >= 500) {
       // pino-http menaruh res.err di log penutup request, lengkap dengan stack.
       response.err = exception;
-    }
-    // Penolakan sebelum middleware Pino (body parser, path dengan encoding rusak)
-    // tidak punya log penutup, jadi dicatat di sini.
-    if (!Object.hasOwn(request, 'log')) {
-      const path = request.url.split('?')[0]?.slice(0, 200);
-      this.logger.warn(
-        { requestId: request.id, method: request.method, path, status },
-        'request ditolak sebelum pipeline',
-      );
     }
 
     response.setHeader('Content-Type', 'application/problem+json');

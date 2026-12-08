@@ -3,7 +3,7 @@ export const CLOCK = Symbol('CLOCK');
 
 export interface Clock {
   now(): Date;
-  // Jam monotonik untuk mengukur durasi; tidak ikut lompat saat jam sistem dikoreksi.
+  // Monotonic clock untuk mengukur durasi; tidak ikut lompat saat jam sistem dikoreksi.
   monotonicMs(): number;
 }
 

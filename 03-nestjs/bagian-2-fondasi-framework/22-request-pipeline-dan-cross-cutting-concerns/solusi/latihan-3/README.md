@@ -11,7 +11,7 @@ Solusi Latihan 3 untuk [materi modul ini](../../README.md).
 
 ## Menjalankan
 
-Solusi ini tidak punya server sendiri; test membangun aplikasi Nest di memori. Dari folder `solusi/`:
+Solusi ini tidak punya server sendiri; test membangun aplikasi NestJS di memori. Dari folder `solusi/`:
 
 ```powershell
 pnpm install

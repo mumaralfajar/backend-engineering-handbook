@@ -8,7 +8,9 @@ import {
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 
-export const AllowDuringMaintenance = Reflector.createDecorator<boolean>();
+export const AllowDuringMaintenance = Reflector.createDecorator<boolean, boolean>({
+  transform: (value = true) => value,
+});
 
 export const MAINTENANCE_STATE = Symbol('MAINTENANCE_STATE');
 

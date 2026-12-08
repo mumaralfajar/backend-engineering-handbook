@@ -1,4 +1,4 @@
-# Test Runner · Modul 22 · Request pipeline & cross-cutting concerns (Spring Boot 4.2.0 / Java 25)
+﻿# Test Runner · Modul 22 · Request pipeline & cross-cutting concerns (Spring Boot 4.2.0 / Java 25)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $proj = Join-Path $PSScriptRoot 'bank-pipeline'
@@ -106,10 +106,10 @@ $env:MAVEN_OPTS = '--enable-native-access=ALL-UNNAMED'
 
 Write-Host "=== Menguji kode Modul 22 Spring Boot 4.2.0 ==="
 
-Assert-Run 'kode/bank-pipeline (38 test)' { Invoke-MavenTest $proj 38 }
+Assert-Run 'kode/bank-pipeline (39 test)' { Invoke-MavenTest $proj 39 }
 Assert-Run 'kode/bank-pipeline (smoke: jar, header, log JSON)' { Invoke-SmokeTest }
 
-$jumlah = @{ 1 = 3; 2 = 4; 3 = 2; 4 = 2 }
+$jumlah = @{ 1 = 3; 2 = 5; 3 = 2; 4 = 2 }
 foreach ($n in 1..4) {
     Assert-Run "solusi/latihan-$n ($($jumlah[$n]) test)" {
         Invoke-MavenTest (Join-Path $root "solusi\latihan-$n") $jumlah[$n]

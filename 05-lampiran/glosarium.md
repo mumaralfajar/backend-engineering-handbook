@@ -61,6 +61,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Inheritance](#inheritance), [Interface](#interface), [Polymorphism](#polymorphism)
 
+<a id="access-log"></a>**Access log** — Catatan ringkas satu baris per request HTTP (biasanya berisi method, path tanpa query string sensitif, status code, durasi, dan correlation ID) yang dipakai untuk pemantauan lalu lintas dan investigasi insiden.
+
+- Di tiga framework: ASP.NET Core: `UseSerilogRequestLogging()` (atau HTTP logging); Spring Boot: Servlet filter access log (atau Tomcat access log); NestJS: `nestjs-pino` (`pino-http`).
+- Lihat juga: [Logging](#logging), [Structured logging](#structured-logging), [Correlation ID](#correlation-id)
+
 <a id="access-modifier"></a>**Access modifier** — Kata kunci yang mengatur dari mana sebuah class atau member boleh diakses, misalnya `public`, `private`, dan `protected`. C# juga punya `internal`, Java punya akses package-private (tanpa kata kunci), dan TypeScript punya `#private` untuk private sungguhan di runtime.
 
 - Lihat juga: [Encapsulation](#encapsulation)
@@ -422,6 +427,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Sertifikat TLS](#tls-certificate), [TLS](#tls), [F04: HTTPS, TLS, dan sertifikat](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#https-tls-dan-sertifikat)
 
+<a id="cglib"></a>**CGLIB** (Code Generation Library) — Mekanisme pembuatan class proxy dinamis saat runtime di JVM dengan cara membentuk subclass dari class target, sehingga Spring AOP dapat membungkus bean tanpa memerlukan interface (tetapi tidak bisa mem-proxy class atau method `final`).
+
+- Lihat juga: [Proxy](#proxy), [AOP](#aop), [Self-invocation](#self-invocation)
+
 <a id="chain-of-responsibility"></a>**Chain of Responsibility** — Behavioral design pattern yang meneruskan request melewati rantai beberapa handler berurutan sehingga tiap handler bisa memproses, memblokir lebih awal (short-circuit), atau meneruskan request ke handler berikutnya—menjadi pondasi middleware ASP.NET Core, servlet filter Spring, dan guard/middleware NestJS.
 
 - Lihat juga: [Design pattern](#design-pattern), [Middleware](#middleware), [Strategy](#strategy)
@@ -698,17 +707,17 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="controller-advice"></a>**ControllerAdvice** — Anotasi Spring MVC (`@ControllerAdvice` atau `@RestControllerAdvice`) untuk menyatukan penanganan exception (`@ExceptionHandler`), inisialisasi binder, dan pembentukan respons terpusat lintas seluruh controller, misalnya memetakan error domain menjadi `ProblemDetail` RFC 9457.
 
 - Di tiga framework: ASP.NET Core: `IExceptionHandler`; Spring Boot: `@RestControllerAdvice` + `@ExceptionHandler`; NestJS: global `ExceptionFilter` (`@Catch()`).
-- Lihat juga: [IExceptionHandler](#iexceptionhandler), [Exception filter](#exception-filter), [Problem Details](#problem-details)
+- Lihat juga: [IExceptionHandler](#iexceptionhandler), [Exception filter (NestJS)](#nest-exception-filter), [Problem Details](#problem-details)
 
 <a id="correlation-id"></a>**Correlation ID** — ID yang ditempel pada sebuah request dan diteruskan ke semua log serta panggilan service lanjutan, sehingga seluruh jejak satu operasi bisa ditelusuri. Nilai yang datang dari client harus divalidasi. Ia berbeda dengan trace ID milik distributed tracing, walaupun sebagian tim memakai trace ID untuk tujuan yang sama.
 
-- Di tiga framework: ASP.NET Core: middleware sendiri untuk header `X-Correlation-Id` dengan `LogContext` Serilog atau `ILogger.BeginScope` (trace ID di `Activity` adalah hal terpisah); Spring Boot: filter sendiri dengan MDC (Mapped Diagnostic Context); NestJS: `AsyncLocalStorage` (mis. lewat nestjs-cls).
-- Lihat juga: [Distributed tracing](#distributed-tracing), [Structured logging](#structured-logging), [Log scope](#log-scope), [MDC](#mdc)
+- Di tiga framework: ASP.NET Core: middleware sendiri untuk header `X-Correlation-Id` dengan `LogContext` Serilog atau `ILogger.BeginScope` (trace ID di `Activity` adalah hal terpisah); Spring Boot: filter sendiri dengan MDC (Mapped Diagnostic Context); NestJS: `AsyncLocalStorage` (mis. lewat `nestjs-cls`).
+- Lihat juga: [Distributed tracing](#distributed-tracing), [Trace ID](#trace-id), [Structured logging](#structured-logging), [Log scope](#log-scope), [MDC](#mdc)
 
-<a id="cors"></a>**CORS** (Cross-Origin Resource Sharing) — Mekanisme browser yang mengizinkan atau menolak JavaScript dari satu origin (domain) memanggil API di origin lain. Server menentukan origin mana yang diizinkan lewat header response.
+<a id="cors"></a>**CORS** (Cross-Origin Resource Sharing) — Mekanisme berbasis header HTTP yang memberi tahu browser dari origin (scheme, host, dan port) mana JavaScript diizinkan membaca response lintas origin (melonggarkan same-origin policy). Untuk request non-sederhana, browser mengirim preflight `OPTIONS` terlebih dahulu. CORS bukan mekanisme otorisasi server.
 
-- Di tiga framework: ASP.NET Core: `AddCors()` dan `UseCors()`; Spring Boot: konfigurasi CORS di Spring MVC atau Spring Security (`CorsConfigurationSource`); NestJS: `app.enableCors()`.
-- Lihat juga: [CSRF](#csrf), [Security header](#security-header)
+- Di tiga framework: ASP.NET Core: `AddCors()` dan `UseCors()`; Spring Boot: `CorsFilter`, konfigurasi CORS di Spring MVC, atau Spring Security (`CorsConfigurationSource`); NestJS: `app.enableCors()`.
+- Lihat juga: [Same-origin policy](#same-origin-policy), [Preflight request](#preflight-request), [Origin](#origin), [CSRF](#csrf), [Security header](#security-header)
 
 <a id="cqrs"></a>**CQRS** (Command Query Responsibility Segregation) — Pola yang memisahkan model untuk mengubah data (command) dari model untuk membaca data (query). Bisa sesederhana handler terpisah, atau sejauh database baca dan tulis yang berbeda.
 
@@ -1389,7 +1398,7 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 <a id="iexceptionhandler"></a>**IExceptionHandler** — Interface standar di ASP.NET Core (`Microsoft.AspNetCore.Diagnostics.IExceptionHandler`) yang dipanggil secara berantai oleh middleware `UseExceptionHandler()` untuk menangkap exception secara terstruktur dan menulis respons HTTP seperti `ProblemDetails` RFC 9457.
 
-- Lihat juga: [ControllerAdvice](#controller-advice), [Exception filter](#exception-filter), [Problem Details](#problem-details)
+- Lihat juga: [ControllerAdvice](#controller-advice), [Exception filter (NestJS)](#nest-exception-filter), [Problem Details](#problem-details)
 
 <a id="il"></a>**IL** (Intermediate Language) — Kode perantara portabel hasil kompilasi C# oleh compiler Roslyn yang disimpan di dalam assembly `.dll` lalu dieksekusi oleh CLR melalui RyuJIT.
 
@@ -1498,11 +1507,6 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="jacoco"></a>**JaCoCo** (Java Code Coverage) — Tool standar pengukuran cakupan bytecode di ekosistem Java dan Maven (`jacoco-maven-plugin`) untuk menghasilkan laporan coverage line/branch serta menetapkan ambang batas kualitas pada fase `mvn verify`.
 
 - Lihat juga: [Code coverage](#code-coverage), [JUnit Jupiter](#junit-jupiter), [Maven](#maven)
-
-<a id="monotonic-clock"></a>**Jam monotonik** — Sumber waktu yang hanya bergerak maju dan dipakai untuk mengukur durasi, tidak terpengaruh koreksi jam sistem. Nilainya bukan tanggal.
-
-- Di tiga framework: ASP.NET Core: `TimeProvider.GetTimestamp()` atau `Stopwatch`; Spring Boot: `System.nanoTime()`; NestJS: `performance.now()`.
-- Lihat juga: [Clock](#clock)
 
 <a id="jar"></a>**JAR** (Java Archive) — Format arsip berbasis ZIP yang membungkus file hasil kompilasi `.class`, resource konfigurasi, dan metadata `META-INF/MANIFEST.MF`. Aplikasi Spring Boot produksi biasa dikemas sebagai executable uber-JAR (fat JAR) agar memuat seluruh dependency di satu berkas.
 
@@ -1700,6 +1704,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: `LogLevel`; Spring Boot: `logging.level.*`; NestJS: opsi `level` pada Pino.
 - Lihat juga: [Logging](#logging), [Structured logging](#structured-logging)
 
+<a id="log-redaction"></a>**Log redaction** — Penyensoran nilai sensitif (token, cookie, data pribadi) sebelum baris log ditulis.
+
+- Di tiga framework: ASP.NET Core: HTTP logging dengan daftar header yang diizinkan atau data redaction; Spring Boot: pengaturan encoder atau masking di Logback; NestJS: opsi `redact` Pino.
+- Lihat juga: [Logging](#logging), [Secret management](#secret-management)
+
 <a id="log-scope"></a>**Log scope** — Konteks yang ditempelkan ke semua log yang ditulis selama sebuah blok operasi berlangsung, misalnya correlation ID atau nama pengguna, tanpa mengulangnya di tiap pemanggilan.
 
 - Di tiga framework: ASP.NET Core: `ILogger.BeginScope` atau `LogContext` Serilog; Spring Boot: MDC SLF4J; NestJS: child logger atau `AsyncLocalStorage`.
@@ -1817,7 +1826,7 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 <a id="middleware"></a>**Middleware** — Komponen yang memproses request dan response secara berantai di dalam pipeline, misalnya logging, autentikasi, atau penanganan error. Setiap middleware bisa meneruskan ke middleware berikutnya atau menghentikan rantai. Urutan pendaftarannya penting.
 
-- Di tiga framework: ASP.NET Core: middleware (`app.Use...()` atau class dengan `InvokeAsync`); Spring Boot: Servlet `Filter` (mis. `OncePerRequestFilter`); NestJS: class yang mengimplementasikan `NestMiddleware`.
+- Di tiga framework: ASP.NET Core: middleware (`app.Use...()`, class berbasis konvensi dengan `InvokeAsync`, atau `IMiddleware`); Spring Boot: Servlet `Filter` (mis. `OncePerRequestFilter`); NestJS: class yang mengimplementasikan `NestMiddleware`.
 - Lihat juga: [Request pipeline](#request-pipeline), [Interceptor](#interceptor)
 
 <a id="midpoint-rounding"></a>**MidpointRounding** — Enum di .NET yang mengontrol arah pembulatan angka tepat di titik tengah seperti `12.5` saat memanggil `Math.Round`. Default C# adalah `MidpointRounding.ToEven` (banker's rounding: `12.5 -> 12`), sedangkan pembulatan faktur komersial atau pajak Indonesia lazim memakai `MidpointRounding.AwayFromZero` (`12.5 -> 13`).
@@ -1879,6 +1888,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="monorepo"></a>**Monorepo** — Satu repository Git yang berisi banyak project atau aplikasi sekaligus, sehingga perubahan lintas project bisa dilakukan dalam satu commit.
 
 - Lihat juga: [Package manager](#package-manager)
+
+<a id="monotonic-clock"></a>**Monotonic clock** — Sumber waktu yang hanya bergerak maju dan dipakai untuk mengukur durasi, tidak terpengaruh koreksi jam sistem. Nilainya bukan tanggal kalender.
+
+- Di tiga framework: ASP.NET Core: `TimeProvider.GetTimestamp()` atau `Stopwatch`; Spring Boot: `System.nanoTime()`; NestJS: `performance.now()`.
+- Lihat juga: [Clock](#clock)
 
 <a id="mtls"></a>**mTLS** (mutual TLS) — Varian TLS di mana client juga menunjukkan sertifikat, sehingga kedua pihak saling memverifikasi identitas. Umum di integrasi antarbank dan antar-service internal.
 
@@ -2001,6 +2015,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: OpenTelemetry .NET dan Aspire Dashboard; Spring Boot: Micrometer (Observation API), Actuator, dan OpenTelemetry; NestJS: OpenTelemetry Node SDK dan Pino.
 - Lihat juga: [OpenTelemetry](#opentelemetry), [Metric](#metric), [Distributed tracing](#distributed-tracing), [Logging](#logging)
 
+<a id="observable"></a>**Observable** — Aliran nilai (stream) lazy dari RxJS yang baru mengeksekusi sumber datanya saat ada yang berlangganan (`subscribe`). Di NestJS, `CallHandler.handle()` pada interceptor mengembalikan `Observable` sehingga interceptor dapat mengamati atau mengubah hasil dan error setelah handler selesai.
+
+- Lihat juga: [RxJS](#rxjs), [Interceptor](#interceptor), [Observer](#observer)
+
 <a id="observer"></a>**Observer** — Behavioral design pattern bertipe satu-ke-banyak di mana subjek penerbit menerbitkan notifikasi ke daftar subscriber/listener saat suatu event terjadi tanpa perlu mengenal implementasi konkret masing-masing penerima.
 
 - Lihat juga: [Design pattern](#design-pattern), [Pub/sub](#pub-sub), [Event](#event)
@@ -2052,6 +2070,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: `IOptions<T>`, `IOptionsSnapshot<T>`, `IOptionsMonitor<T>`; Spring Boot: `@ConfigurationProperties`; NestJS: config namespace dengan `registerAs()` di `@nestjs/config`.
 - Lihat juga: [Konfigurasi](#configuration)
+
+<a id="origin"></a>**Origin** — Kombinasi skema (`http`/`https`), host, dan port sebuah URL (misalnya `https://erp.jatirekaan.test:443`). Dua URL dianggap same-origin hanya jika ketiga komponennya sama persis. Berbeda dengan origin server pada CDN.
+
+- Lihat juga: [Same-origin policy](#same-origin-policy), [CORS](#cors), [Origin server](#origin-server)
 
 <a id="origin-server"></a>**Origin server** — Server asal konten yang berada di belakang CDN atau cache. Berbeda dari "origin" pada CORS.
 
@@ -2204,9 +2226,9 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Port](#port), [Container](#container), [F08: Network dan port](../00-fondasi/F08-docker-dasar/README.md#network-dan-port)
 
-<a id="preflight"></a><a id="preflight-request"></a>**Preflight request** — Request `OPTIONS` yang dikirim browser sebelum request lintas origin (cross-origin) tertentu untuk menanyakan apakah method dan header yang akan dipakai diizinkan server.
+<a id="preflight-request"></a>**Preflight request** — Request `OPTIONS` yang dikirim browser sebelum request lintas origin (cross-origin) tertentu untuk menanyakan apakah method dan header yang akan dipakai diizinkan server.
 
-- Di tiga framework: ASP.NET Core: dijawab middleware CORS; Spring Boot: dijawab dukungan CORS Spring MVC atau Spring Security; NestJS: dijawab `app.enableCors()`.
+- Di tiga framework: ASP.NET Core: dijawab middleware CORS; Spring Boot: dijawab `CorsFilter`, dukungan CORS Spring MVC, atau Spring Security; NestJS: dijawab `app.enableCors()`.
 - Lihat juga: [CORS](#cors), [Same-origin policy](#same-origin-policy), [Header](#header)
 
 <a id="primary-constructor"></a>**Primary constructor** — Sintaks C# 12+ untuk menuliskan parameter constructor langsung pada deklarasi nama class atau struct, misalnya `class GudangCabang(string kode, int kapasitas)`. Parameter tersedia di seluruh body class dan sering dipakai untuk dependency injection di ASP.NET Core.
@@ -2270,9 +2292,9 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: service terdaftar di `IServiceCollection`; Spring Boot: bean; NestJS: provider.
 - Lihat juga: [Dependency injection](#dependency-injection), [Module](#module), [Injection token](#injection-token)
 
-<a id="proxy"></a>**Proxy** — Structural design pattern berupa objek perantara yang mengimplementasikan interface sama dengan objek asli untuk mengontrol akses, menambah logging/transaksi secara transparan, caching, atau lazy loading—dipakai luas oleh AOP proxy di Spring Boot dan `Proxy` JavaScript.
+<a id="proxy"></a>**Proxy** — Structural design pattern berupa object perantara yang mengimplementasikan interface sama atau mewarisi (subclass, seperti CGLIB di Spring Boot) object asli untuk mengontrol akses, menambah logging/transaksi secara transparan, caching, atau lazy loading—dipakai luas oleh AOP proxy di Spring Boot dan `Proxy` JavaScript.
 
-- Lihat juga: [Design pattern](#design-pattern), [Decorator](#decorator), [Adapter](#adapter)
+- Lihat juga: [Design pattern](#design-pattern), [Decorator](#decorator), [Adapter](#adapter), [CGLIB](#cglib)
 
 <a id="public-private-key"></a>**Public key dan private key** — Pasangan key pada kriptografi asimetris; public key boleh disebar, private key dirahasiakan.
 
@@ -2369,11 +2391,6 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="record-pattern"></a>**Record pattern** — Bentuk pattern matching di Java 21+ (`case Transfer(var kode, Uang(var nilai, _))`) yang membongkar komponen `record` sekaligus mengikat nilainya langsung di dalam kondisi `instanceof` maupun `switch`.
 
 - Lihat juga: [Record](#record), [Pattern matching](#pattern-matching), [Unnamed variable](#unnamed-variable)
-
-<a id="log-redaction"></a>**Redaksi log** — Penyensoran nilai sensitif (token, cookie, data pribadi) sebelum baris log ditulis.
-
-- Di tiga framework: ASP.NET Core: HTTP logging dengan daftar header yang diizinkan atau data redaction; Spring Boot: pengaturan encoder atau masking di Logback; NestJS: opsi `redact` Pino.
-- Lihat juga: [Logging](#logging), [Secret management](#secret-management)
 
 <a id="redis"></a>**Redis** — Database in-memory berbasis key-value yang sangat cepat, dipakai untuk cache, session, rate limiting, distributed lock, dan sebagai backend queue (misalnya BullMQ).
 
@@ -2514,6 +2531,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [JIT](#jit), [Garbage collection](#garbage-collection), [Bytecode](#bytecode)
 
+<a id="rxjs"></a>**RxJS** (Reactive Extensions for JavaScript) — Library pemrograman reaktif berbasis `Observable` dan operator komposisional (`tap`, `map`, `catchError`) yang dipakai secara internal oleh pipeline interceptor NestJS.
+
+- Lihat juga: [Observable](#observable), [Interceptor](#interceptor)
+
 <a id="ryujit"></a>**RyuJIT** — JIT compiler resmi pada .NET runtime (CLR) yang menerjemahkan Intermediate Language (IL) menjadi instruksi mesin CPU target saat method dijalankan.
 
 - Lihat juga: [JIT](#jit), [CLR](#clr), [IL](#il)
@@ -2536,7 +2557,7 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 <a id="same-origin-policy"></a>**Same-origin policy** — Aturan keamanan browser yang membatasi JavaScript dari satu origin (scheme, host, port) membaca data dari origin lain. CORS melonggarkannya secara terkendali.
 
-- Lihat juga: [CORS](#cors), [Preflight request](#preflight)
+- Lihat juga: [CORS](#cors), [Preflight request](#preflight-request)
 
 <a id="satisfies"></a>**Satisfies** — Operator TypeScript (`ekspresi satisfies Tipe`) yang memverifikasi bahwa nilai cocok dengan tipe target tanpa memperlebar tipe literal spesifik yang sudah disimpulkan compiler (berbeda dari anotasi `: Tipe`).
 
@@ -2664,7 +2685,7 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 <a id="pipeline-short-circuit"></a>**Short-circuit (request pipeline)** — Penghentian request di tengah pipeline: middleware atau filter menghasilkan response sendiri tanpa memanggil komponen berikutnya, sehingga handler tidak berjalan. Berbeda dengan short-circuit evaluation pada operator logika.
 
-- Di tiga framework: ASP.NET Core: tidak memanggil `next`, atau mengisi `context.Result` pada action filter; Spring Boot: tidak memanggil `chain.doFilter`, atau `preHandle` mengembalikan `false`; NestJS: tidak memanggil `next()`, atau guard menolak.
+- Di tiga framework: ASP.NET Core: tidak memanggil `next`, atau mengisi `context.Result` pada action filter; Spring Boot: tidak memanggil `chain.doFilter`, atau `preHandle` mengembalikan `false`; NestJS: tidak memanggil `next()`, guard menolak, atau interceptor tidak memanggil `next.handle()`.
 - Lihat juga: [Request pipeline](#request-pipeline), [Middleware](#middleware), [Short-circuit evaluation](#short-circuit)
 
 <a id="signal"></a>**Signal** (SIGTERM, SIGKILL) — Pesan singkat dari sistem operasi ke process; SIGTERM meminta berhenti dengan rapi, SIGKILL mematikan paksa.
@@ -2972,6 +2993,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="top-level-statements"></a>**Top-level statements** — Gaya penulisan C# (sejak C# 9) yang membolehkan pernyataan program langsung ditulis di `Program.cs` tanpa membungkusnya di dalam `class Program` dan method `Main` secara manual.
 
 - Lihat juga: [File-based app](#file-based-app), [Roslyn](#roslyn)
+
+<a id="trace-id"></a>**Trace ID** — Pengenal unik untuk satu perjalanan end-to-end dalam distributed tracing (misalnya bagian dari header W3C Trace Context `traceparent`) yang menyatukan banyak span lintas service. Secara konsep terpisah dari correlation ID tingkat aplikasi, meski sebagian tim memakainya bersamaan.
+
+- Di tiga framework: ASP.NET Core: `Activity.Current?.TraceId`; Spring Boot: Micrometer Tracing / OpenTelemetry trace ID; NestJS: OpenTelemetry span context `traceId`.
+- Lihat juga: [Distributed tracing](#distributed-tracing), [Correlation ID](#correlation-id), [OpenTelemetry](#opentelemetry)
 
 <a id="transaksi"></a>**Transaksi** (database transaction) — Sekelompok operasi database yang diperlakukan sebagai satu kesatuan: semuanya berhasil (commit) atau semuanya dibatalkan (rollback).
 

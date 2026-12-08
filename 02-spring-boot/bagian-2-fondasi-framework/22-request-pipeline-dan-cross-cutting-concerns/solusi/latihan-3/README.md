@@ -34,6 +34,7 @@ BUILD SUCCESS
 
 ```text
 src/main/java/.../latihan3/
+├── Latihan3Application.java
 ├── Traced.java, Journal.java
 ├── OuterAspect.java, InnerAspect.java
 ├── StatementService.java

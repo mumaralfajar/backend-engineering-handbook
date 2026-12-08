@@ -16,7 +16,8 @@ public class ClientIdFilter extends OncePerRequestFilter {
             HttpServletResponse response,
             FilterChain filterChain) throws ServletException, IOException {
 
-        if (request.getHeader("X-Client-Id") == null) {
+        String clientId = request.getHeader("X-Client-Id");
+        if (clientId == null || clientId.isBlank()) {
             response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
             return;
         }

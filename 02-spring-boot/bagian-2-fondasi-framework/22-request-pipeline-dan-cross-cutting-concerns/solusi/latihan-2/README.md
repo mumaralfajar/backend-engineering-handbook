@@ -26,7 +26,7 @@ Dari folder solusi ini:
 Hasil yang diharapkan:
 
 ```text
-Tests run: 4, Failures: 0, Errors: 0, Skipped: 0
+Tests run: 5, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
 

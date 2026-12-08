@@ -7,6 +7,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
 import org.slf4j.MDC;
@@ -58,10 +59,14 @@ public class ChannelHeaderFilter extends OncePerRequestFilter {
     private void reject(HttpServletResponse response) throws IOException {
         response.setStatus(HttpServletResponse.SC_BAD_REQUEST);
         response.setContentType(MediaType.APPLICATION_PROBLEM_JSON_VALUE);
-        jsonMapper.writeValue(response.getOutputStream(), Map.of(
-                "title", "Kanal tidak dikenal",
-                "status", 400,
-                "detail", "Header X-Channel wajib berisi TELLER atau MOBILE.",
-                "correlationId", MDC.get(CorrelationId.MDC_KEY)));
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("title", "Kanal tidak dikenal");
+        body.put("status", 400);
+        body.put("detail", "Header X-Channel wajib berisi TELLER atau MOBILE.");
+        String correlationId = MDC.get(CorrelationId.MDC_KEY);
+        if (correlationId != null) {
+            body.put(CorrelationId.MDC_KEY, correlationId);
+        }
+        jsonMapper.writeValue(response.getOutputStream(), body);
     }
 }

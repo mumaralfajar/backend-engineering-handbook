@@ -38,6 +38,13 @@ class CorsOrderTest {
     }
 
     @Test
+    void headerClientKosongAtauSpasiDitolak() throws Exception {
+        mockMvc.perform(get("/api/v1/rates").header("Origin", ORIGIN).header("X-Client-Id", "   "))
+                .andExpect(status().isBadRequest())
+                .andExpect(header().string("Access-Control-Allow-Origin", ORIGIN));
+    }
+
+    @Test
     void requestLengkapBerhasil() throws Exception {
         mockMvc.perform(get("/api/v1/rates").header("Origin", ORIGIN).header("X-Client-Id", "mitra-1"))
                 .andExpect(status().isOk())
