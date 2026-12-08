@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: bank-pipeline
+  threads:
+    virtual:
+      enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+
+logging:
+  structured:
+    format:
+      console: ecs
+
+bank:
+  cors:
+    allowed-origins:
+      - https://teller.bankkenari.test

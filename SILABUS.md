@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 22 | 32 |
-| 02 · Track Spring Boot | 54 | 0 | 22 | 32 |
-| 03 · Track NestJS | 54 | 0 | 22 | 32 |
+| 01 · Track ASP.NET Core | 54 | 0 | 23 | 31 |
+| 02 · Track Spring Boot | 54 | 0 | 23 | 31 |
+| 03 · Track NestJS | 54 | 0 | 23 | 31 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 67 | 111 |
+| **Total** | 188 | 10 | 70 | 108 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -110,7 +110,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Controllers vs Minimal APIs (kapan memilih) · Routing, route constraint, route groups · Model binding ([FromBody], [FromQuery], ...) · DTO dan mapping manual, System.Text.Json, TypedResults · Pagination (offset vs cursor), filtering, sorting · API versioning (Asp.Versioning)
 - **[21 · Validation, error handling & dokumentasi API](01-aspnet-core/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/README.md)** · 5 jam · Draft
   - Validasi bawaan Minimal APIs (.NET 10) dan DataAnnotations · FluentValidation · ProblemDetails (RFC 9457) dan IExceptionHandler · Status code yang konsisten · OpenAPI bawaan (Microsoft.AspNetCore.OpenApi) dan Scalar UI
-- **[22 · Request pipeline & cross-cutting concerns](01-aspnet-core/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/README.md)** · 5 jam · Belum ditulis
+- **[22 · Request pipeline & cross-cutting concerns](01-aspnet-core/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/README.md)** · 5 jam · Draft
   - Middleware (urutan itu penting) dan custom middleware · Endpoint filter dan action filter · Structured logging dengan ILogger + Serilog · Correlation ID · Request/response logging yang aman · CORS dasar
 - **[23 · Data access 1: ORM & migrations](01-aspnet-core/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/README.md)** · 6 jam · Belum ditulis
   - Konsep ORM dan trade-off-nya · EF Core: DbContext dan entity · Konfigurasi: convention, data annotation, Fluent API · CRUD dan change tracking · Migrations (dotnet ef) dan seeding · Koneksi ke SQL Server di container
@@ -253,7 +253,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - @RestController, @GetMapping dkk, @PathVariable, @RequestParam, @RequestBody · ResponseEntity · DTO dengan record dan mapping (manual/MapStruct) · Jackson 3 dan konvensi JSON · Pagination (Pageable, offset vs cursor) · API versioning bawaan Spring Framework 7
 - **[21 · Validation, error handling & dokumentasi API](02-spring-boot/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/README.md)** · 5 jam · Draft
   - Jakarta Bean Validation (@Valid, constraint custom) · @RestControllerAdvice dan @ExceptionHandler · ProblemDetail (RFC 9457) · springdoc-openapi dan Swagger UI
-- **[22 · Request pipeline & cross-cutting concerns](02-spring-boot/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/README.md)** · 5 jam · Belum ditulis
+- **[22 · Request pipeline & cross-cutting concerns](02-spring-boot/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/README.md)** · 5 jam · Draft
   - Servlet filter vs HandlerInterceptor vs AOP (@Aspect) · Urutan eksekusi · SLF4J + Logback dan structured logging (JSON) bawaan Spring Boot · MDC dan correlation ID · CORS dasar
 - **[23 · Data access 1: ORM & migrations](02-spring-boot/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/README.md)** · 6 jam · Belum ditulis
   - JPA vs Hibernate vs Spring Data JPA · @Entity, @Id, generation strategy · JpaRepository, derived query, @Query · Persistence context dan entity state · Flyway migrations · Koneksi ke PostgreSQL di container
@@ -396,7 +396,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - @Controller, @Get dkk, @Param, @Query, @Body · DTO, serialization, response shaping · Status code dan header · Pagination (offset vs cursor), filtering, sorting · Versioning (URI, header, media type)
 - **[21 · Validation, error handling & dokumentasi API](03-nestjs/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/README.md)** · 5 jam · Draft
   - Validasi dengan Standard Schema (Zod) di NestJS 12 · ValidationPipe dan class-validator (codebase lama) · Exception filter global dan format error konsisten (RFC 9457) · @nestjs/swagger
-- **[22 · Request pipeline & cross-cutting concerns](03-nestjs/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/README.md)** · 5 jam · Belum ditulis
+- **[22 · Request pipeline & cross-cutting concerns](03-nestjs/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/README.md)** · 5 jam · Draft
   - Lifecycle request: middleware → guard → interceptor → pipe → handler → interceptor → exception filter · Custom decorator · Logging dengan Pino (nestjs-pino) · Correlation ID dengan AsyncLocalStorage · CORS dasar
 - **[23 · Data access 1: ORM & migrations](03-nestjs/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/README.md)** · 6 jam · Belum ditulis
   - Prisma: schema.prisma, Prisma Client, CRUD · prisma migrate dan seeding · Integrasi Prisma di NestJS (PrismaService) · TypeORM sebagai pembanding: entity, repository, migration · Koneksi ke PostgreSQL di container
