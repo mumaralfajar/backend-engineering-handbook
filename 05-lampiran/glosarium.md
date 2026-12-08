@@ -445,6 +445,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [ETag](#etag), [Lost update](#lost-update), [F05: ETag dan request bersyarat](../00-fondasi/F05-desain-rest-api/README.md#etag-dan-request-bersyarat)
 
+<a id="conditional-type"></a>**Conditional type** — Tipe generik di TypeScript berbentuk `T extends U ? X : Y` yang memilih hasil tipe secara kondisional saat kompilasi (sering dipadukan dengan kata kunci `infer` untuk mengekstrak tipe di dalam `Promise<infer R>` atau array).
+
+- Lihat juga: [Generic](#generic), [Mapped type](#mapped-type), [Type narrowing](#type-narrowing)
+
 <a id="constraint"></a>**Constraint** — Aturan data yang ditegakkan database, misalnya `NOT NULL`, `UNIQUE`, `CHECK`, primary key, dan foreign key.
 
 - Lihat juga: [Primary key](#primary-key), [Foreign key](#foreign-key), [Invariant](#invariant), [F06: Model relasional dan ERD](../00-fondasi/F06-database-relasional-dan-sql/README.md#model-relasional-dan-erd)
@@ -453,6 +457,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Header](#header), [Representasi](#representation), [F05: Versioning](../00-fondasi/F05-desain-rest-api/README.md#versioning)
 
+<a id="contravariance"></a>**Contravariance** — Sifat parameter tipe generik yang hanya dikonsumsi sebagai input method (ditandai modifier `in` di C# atau wildcard `? super T` di Java) sehingga supertype dapat menggantikan subtype secara type-safe, misalnya auditor umum `IAuditor<Produk>` dipakai di tempat `IAuditor<Kursi>`.
+
+- Di dua bahasa: C#: modifier `in` (`Action<in T>`); Java: consumer wildcard `? super T` (aturan PECS); TypeScript: posisi parameter fungsi secara otomatis bersifat contravariant di bawah `strictFunctionTypes`.
+- Lihat juga: [Covariance](#covariance), [Wildcard](#wildcard), [Generic](#generic)
+
 <a id="conventional-commits"></a>**Conventional Commits** — Spesifikasi format pesan commit `<type>(<scope>): <deskripsi>`.
 
 - Lihat juga: [Commit](#commit), [Semantic versioning](#semantic-versioning), [F03: Conventional Commits](../00-fondasi/F03-git-dan-github/README.md#conventional-commits)
@@ -460,6 +469,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="cookie"></a>**Cookie** — Data kecil yang diminta server untuk disimpan client lewat header `Set-Cookie` dan dikirim balik pada request berikutnya.
 
 - Lihat juga: [Session](#session), [CSRF](#csrf), [Header](#header), [F04: Cookie](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#cookie)
+
+<a id="covariance"></a>**Covariance** — Sifat parameter tipe generik yang hanya diproduksi sebagai nilai kembalian (ditandai modifier `out` di C# atau wildcard `? extends T` di Java) sehingga tipe generik anak boleh menggantikan tipe induk secara aman, misalnya `IEnumerable<KursiJati>` dibaca sebagai `IEnumerable<Produk>`.
+
+- Di dua bahasa: C#: modifier `out` (`IEnumerable<out T>`); Java: producer wildcard `? extends T` (aturan PECS).
+- Lihat juga: [Contravariance](#contravariance), [Wildcard](#wildcard), [Generic](#generic)
 
 <a id="cpu"></a>**CPU** (Central Processing Unit) — Bagian komputer yang menjalankan instruksi. CPU modern punya beberapa core, yaitu unit yang masing-masing menjalankan aliran instruksi sendiri.
 
@@ -1211,6 +1225,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: System.Text.Json; Spring Boot: Jackson 3; NestJS: `JSON` bawaan JavaScript.
 - Lihat juga: [Serialization](#serialization), [DTO](#dto)
 
+<a id="jspecify"></a>**JSpecify** — Standar spesifikasi anotasi nullability resmi untuk ekosistem Java (`@NullMarked`, `@Nullable`, `@NonNull`, `@NullUnmarked`) di package `org.jspecify.annotations` yang diadopsi Spring Framework 7 dan Spring Boot 4 agar kontrak non-null dapat diverifikasi seragam oleh IDE dan static analyzer seperti NullAway.
+
+- Lihat juga: [Null safety](#null-safety), [Nullable reference types](#nullable-reference-types), [Optional](#optional)
+
 <a id="jvm"></a>**JVM** (Java Virtual Machine) — Mesin virtual yang menjalankan bytecode Java (file `.class`).
 
 - Lihat juga: [Bytecode](#bytecode), [Runtime](#runtime), [JIT](#jit), [F01: Runtime: CLR, JVM, dan V8](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#runtime-clr-jvm-dan-v8)
@@ -1361,6 +1379,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga bahasa: C#: `Dictionary<TKey, TValue>`; Java: `Map<K, V>` (`HashMap`, `LinkedHashMap`, `TreeMap`); TypeScript: `Map<K, V>` dan `Record<K, V>`.
 - Lihat juga: [Dictionary](#dictionary), [HashMap](#hashmap), [WeakMap](#weakmap)
+
+<a id="mapped-type"></a>**Mapped type** — Fitur sistem tipe TypeScript yang membentuk tipe objek baru dengan mengiterasi properti dari tipe lain (`{ readonly [K in keyof T]: T[K] }`), menjadi fondasi bagi utility types bawaan seperti `Partial`, `Readonly`, `Pick`, dan `Record`.
+
+- Lihat juga: [Conditional type](#conditional-type), [Generic](#generic)
 
 <a id="mapping"></a>**Mapping** — Menyalin data dari satu bentuk ke bentuk lain, misalnya dari entity ke DTO. Materi ini mengutamakan mapping manual yang eksplisit; library seperti MapStruct (Java) dibahas sebagai opsi, sedangkan AutoMapper (.NET) kini berlisensi komersial.
 
@@ -1524,6 +1546,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [CAP theorem](#cap-theorem), [Replica](#replica), [F07: CAP theorem](../00-fondasi/F07-nosql-dan-caching/README.md#cap-theorem)
 
+<a id="never"></a>**Never** — Bottom type di TypeScript yang merepresentasikan nilai yang tidak pernah mungkin ada (misalnya fungsi yang selalu melempar `Error` atau cabang `default` setelah seluruh kasus [discriminated union](#discriminated-union) sudah ditangani); sangat efektif untuk menjamin exhaustiveness checking di `switch`.
+
+- Lihat juga: [Unknown](#unknown), [Type narrowing](#type-narrowing), [Discriminated union](#discriminated-union)
+
 <a id="node"></a>**Node** — Satu mesin (fisik atau virtual) dalam cluster, misalnya worker node di Kubernetes. Jangan tertukar dengan Node.js, runtime JavaScript.
 
 - Lihat juga: [Cluster](#cluster), [Pod](#pod)
@@ -1544,6 +1570,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga bahasa: C#: nullable reference types (`string?`); Java: `Optional` dan annotation JSpecify (`@Nullable`, `@NullMarked`) yang dipakai Spring Framework 7; TypeScript: `strictNullChecks`.
 - Lihat juga: [Generic](#generic), [Type inference](#type-inference)
+
+<a id="nullable-reference-types"></a>**Nullable reference types** — Fitur compiler C# (`<Nullable>enable</Nullable>`) yang membedakan reference non-nullable (`string`) dari yang boleh null (`string?`), menghasilkan warning atau error compile time via analisis aliran kontrol dan atribut seperti `[NotNullWhen(true)]` sebelum terjadi `NullReferenceException` di runtime.
+
+- Lihat juga: [Null safety](#null-safety), [Nullish coalescing](#nullish-coalescing), [JSpecify](#jspecify)
 
 <a id="nullish-coalescing"></a>**Nullish coalescing** — Operator untuk memberi nilai fallback hanya ketika sisi kiri bernilai null (atau `undefined` di JavaScript/TypeScript), tanpa menganggap angka `0`, `false`, atau string kosong sebagai kosong.
 
@@ -1604,6 +1634,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: kolom `rowversion` dengan `[Timestamp]` atau `IsRowVersion()`; Spring Boot: `@Version` di JPA; NestJS: kolom `version` yang dicek manual di klausa `where` Prisma.
 - Lihat juga: [Pessimistic locking](#pessimistic-locking), [Concurrency](#concurrency), [ETag](#etag)
+
+<a id="optional"></a>**Optional** — Wrapper container di Java (`java.util.Optional<T>`) yang merepresentasikan nilai kembalian yang boleh kosong atau tidak ada secara eksplisit tanpa mengembalikan `null` langsung. Cocok untuk tipe balik query/pencarian, bukan untuk field class, parameter method, maupun membungkus koleksi kosong.
+
+- Lihat juga: [Null safety](#null-safety), [JSpecify](#jspecify), [Optional chaining](#optional-chaining)
 
 <a id="optional-chaining"></a>**Optional chaining** — Operator untuk mengakses properti atau method pada nilai yang mungkin null (`?.`) dengan aman, langsung mengembalikan null/`undefined` alih-alih melempar exception.
 
@@ -2398,9 +2432,17 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Generic](#generic), [Type stripping](#type-stripping)
 
+<a id="type-guard"></a>**Type guard** — Ekspresi pemeriksaan runtime (`typeof`, `instanceof`, operator `in`) atau fungsi user-defined dengan type predicate (`nilai is BookingVip`) yang membuktikan kepada compiler TypeScript bahwa suatu nilai memiliki bentuk tipe spesifik di dalam cabang kondisional.
+
+- Lihat juga: [Type narrowing](#type-narrowing), [Unknown](#unknown), [Discriminated union](#discriminated-union)
+
 <a id="type-inference"></a>**Type inference** — Kemampuan compiler menentukan tipe variabel dari nilainya tanpa ditulis eksplisit, misalnya `var` di C# dan Java, atau `const` di TypeScript.
 
 - Lihat juga: [Generic](#generic), [Null safety](#null-safety)
+
+<a id="type-narrowing"></a>**Type narrowing** — Proses analisis control flow compiler (terutama TypeScript dan C#) yang otomatis mempersempit union atau nilai nullable menjadi tipe yang lebih spesifik sesudah cabang pemeriksaan seperti `if (x !== null)`, `switch`, `instanceof`, atau [type guard](#type-guard).
+
+- Lihat juga: [Type guard](#type-guard), [Never](#never), [Null safety](#null-safety)
 
 <a id="type-stripping"></a>**Type stripping** — Mekanisme bawaan Node.js 26 untuk menjalankan berkas `.ts` secara langsung dengan mengganti anotasi tipe erasable menjadi spasi kosong sebelum diserahkan ke V8, tanpa menggeser nomor baris dan tanpa menjalankan type checking.
 
@@ -2435,6 +2477,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: xUnit; Spring Boot: JUnit Jupiter dengan AssertJ; NestJS: Vitest.
 - Lihat juga: [Integration test](#integration-test), [Mock](#mock), [TDD](#tdd)
+
+<a id="unknown"></a>**Unknown** — Top type yang type-safe di TypeScript (`unknown`): menerima nilai bertipe apa saja seperti `any`, tetapi melarang pemanggilan method atau akses properti sebelum tipe tersebut disempitkan lewat [type narrowing](#type-narrowing) atau [type guard](#type-guard). Standar wajib untuk payload JSON luar dan variabel `catch (err: unknown)`.
+
+- Lihat juga: [Type narrowing](#type-narrowing), [Type guard](#type-guard), [Never](#never)
 
 <a id="uri"></a>**URI** (Uniform Resource Identifier) — String yang mengidentifikasi resource, misalnya `/api/purchase-orders/42`. Desain URI yang baik memakai kata benda jamak dan hierarki yang jelas.
 
@@ -2524,6 +2570,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: SignalR; Spring Boot: WebSocket dengan STOMP; NestJS: WebSocket gateway (`@WebSocketGateway()`) dengan Socket.IO.
 - Lihat juga: [Server-Sent Events](#sse)
+
+<a id="wildcard"></a>**Wildcard** — Parameter tipe tak bernama di Java generics berupa `?` (`?` unbounded, `? extends T` bounded atas/producer, atau `? super T` bounded bawah/consumer) untuk mencapai fleksibilitas subtyping koleksi yang mengikuti prinsip PECS.
+
+- Lihat juga: [Covariance](#covariance), [Contravariance](#contravariance), [Generic](#generic)
 
 <a id="window-function"></a>**Window function** — Fungsi SQL yang menghitung atas sekumpulan baris terkait tanpa meleburnya menjadi satu baris.
 
