@@ -474,6 +474,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: PactNet; Spring Boot: Spring Cloud Contract; NestJS: Pact (`@pact-foundation/pact`).
 - Lihat juga: [Integration test](#integration-test), [Microservices](#microservices)
 
+<a id="control-flow"></a>**Control flow** — Alur urutan eksekusi pernyataan program yang diatur lewat percabangan (`if`/`else`, `switch`), perulangan (`for`, `while`), dan lompatan kontrol (`return`, `break`, `continue`).
+
+- Lihat juga: [Guard clause](#guard-clause), [Switch expression](#switch-expression)
+
 <a id="controller"></a>**Controller** — Class yang menerima request HTTP pada route tertentu, memanggil logika aplikasi, lalu mengembalikan response.
 
 - Di tiga framework: ASP.NET Core: class turunan `ControllerBase` dengan `[ApiController]` (atau Minimal APIs sebagai alternatif tanpa controller); Spring Boot: `@RestController`; NestJS: class dengan `@Controller()`.
@@ -737,6 +741,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="exclusion-constraint"></a>**Exclusion constraint** — Constraint PostgreSQL (`EXCLUDE USING gist ...`) yang menolak dua baris bila kombinasi kolom tertentu "bertabrakan" menurut operator yang dipilih, misalnya rentang waktu yang tumpang tindih (`&&`) untuk staf yang sama. Cocok untuk mencegah double booking di level database. Tidak bisa dideklarasikan di `schema.prisma`, jadi ditulis lewat migration SQL kustom.
 
 - Lihat juga: [Race condition](#race-condition), [Migration](#migration), [Index](#index)
+
+<a id="exhaustiveness"></a>**Exhaustiveness** — Jaminan compiler bahwa cabang `switch` atau pola pencabangan telah menangani seluruh kemungkinan nilai yang sah (misalnya union type atau sealed hierarchy), sehingga kasus yang terlewat langsung memicu error kompilasi.
+
+- Lihat juga: [Switch expression](#switch-expression), [Pattern matching](#pattern-matching)
 
 <a id="exit-code"></a>**Exit code** — Angka yang dikembalikan program atau container saat selesai; 0 berarti berhasil, selain 0 berarti gagal.
 
@@ -1955,6 +1963,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [SBOM](#sbom), [CI/CD](#ci-cd), [Lockfile](#lockfile)
 
+<a id="switch-expression"></a>**Switch expression** — Bentuk ekspresi percabangan modern (C# 8+ dan Java 14+/21+) yang mengevaluasi langsung menjadi satu nilai, tidak mengalami fall-through antar-cabang, serta diperiksa exhaustiveness oleh compiler.
+
+- Lihat juga: [Pattern matching](#pattern-matching), [Exhaustiveness](#exhaustiveness), [Control flow](#control-flow)
+
 <a id="synchronous"></a>**Synchronous** — Interaksi di mana pemanggil butuh jawaban sebelum bisa melanjutkan alurnya.
 
 - Lihat juga: [Asynchronous](#asynchronous), [Timeout](#timeout), [F10: Sync: bertanya lalu menunggu](../00-fondasi/F10-peta-arsitektur-backend/README.md#sync-bertanya-lalu-menunggu)
@@ -2041,6 +2053,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="trunk-based-development"></a>**Trunk-based development** — Strategi branching di mana developer sering menggabungkan perubahan kecil ke satu branch utama (trunk), dengan branch fitur berumur pendek. Alternatif dari GitFlow yang memakai banyak branch jangka panjang.
 
 - Lihat juga: [Branch](#branch), [Feature flag](#feature-flag)
+
+<a id="truthy-falsy"></a>**Truthy dan falsy** — Aturan evaluasi boolean implisit di JavaScript/TypeScript di mana delapan nilai (`false`, `0`, `-0`, `0n`, `""`, `null`, `undefined`, `NaN`) dianggap salah saat diuji sebagai kondisi, sedangkan selainnya (`"0"`, `[]`, `{}`) dianggap benar.
+
+- Lihat juga: [Nullish coalescing](#nullish-coalescing), [Type coercion](#type-coercion), [Control flow](#control-flow)
 
 <a id="tsconfig"></a>**`tsconfig.json`** — Berkas konfigurasi compiler TypeScript (`tsc`) yang menentukan target ECMAScript, strategi resolusi modul (`nodenext`), aturan ketelitian tipe (`strict`), serta definisi tipe global seperti `"types": ["node"]`.
 

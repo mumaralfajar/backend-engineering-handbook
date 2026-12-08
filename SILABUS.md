@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 3 | 51 |
-| 02 · Track Spring Boot | 54 | 0 | 3 | 51 |
-| 03 · Track NestJS | 54 | 0 | 3 | 51 |
+| 01 · Track ASP.NET Core | 54 | 0 | 4 | 50 |
+| 02 · Track Spring Boot | 54 | 0 | 4 | 50 |
+| 03 · Track NestJS | 54 | 0 | 4 | 50 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 10 | 168 |
+| **Total** | 188 | 10 | 13 | 165 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -69,7 +69,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Install .NET 10 SDK dan IDE (VS Code + C# Dev Kit, Rider, atau Visual Studio) · Cara kerja .NET: source → IL → CLR → JIT · dotnet CLI: new, build, run · Top-level statements vs method Main, struktur .csproj · File-based app (dotnet run app.cs) · Debugging dasar
 - **[02 · Variabel, tipe data & operator](01-aspnet-core/bagian-1-bahasa-csharp/02-variabel-tipe-data-dan-operator/README.md)** · 4 jam · Draft
   - Variabel dan konstanta (const, readonly) · Tipe bawaan: int, long, double, decimal, bool, char, string · Value type vs reference type, stack vs heap · var dan type inference · Konversi implicit/explicit, Parse/TryParse · Operator aritmetika, perbandingan, logika, null-coalescing · Console input/output dan string interpolation
-- **[03 · Control flow](01-aspnet-core/bagian-1-bahasa-csharp/03-control-flow/README.md)** · 3 jam · Belum ditulis
+- **[03 · Control flow](01-aspnet-core/bagian-1-bahasa-csharp/03-control-flow/README.md)** · 3 jam · Draft
   - if/else dan ternary · switch statement dan switch expression · for, foreach, while, do-while · break dan continue · Guard clause
 - **[04 · Method & function](01-aspnet-core/bagian-1-bahasa-csharp/04-method-dan-function/README.md)** · 4 jam · Belum ditulis
   - Deklarasi method, parameter, return value · Optional dan named parameter, params · ref, out, in · Overloading dan expression-bodied member · Local function, rekursi, scope
@@ -212,7 +212,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Install JDK 25 (Temurin) dan IntelliJ IDEA / VS Code · JDK vs JRE vs JVM · Source → bytecode → JVM → JIT (HotSpot) · javac dan java, menjalankan file sumber langsung (java Hello.java), JShell · Compact source files dan instance main method (Java 25) · Debugging dasar
 - **[02 · Variabel, tipe data & operator](02-spring-boot/bagian-1-bahasa-java/02-variabel-tipe-data-dan-operator/README.md)** · 4 jam · Draft
   - Variabel dan final · Delapan tipe primitif dan wrapper class (autoboxing) · Reference type, stack vs heap · var dan type inference · Casting dan parsing (Integer.parseInt) · Operator · Scanner, System.out.printf, text block
-- **[03 · Control flow](02-spring-boot/bagian-1-bahasa-java/03-control-flow/README.md)** · 3 jam · Belum ditulis
+- **[03 · Control flow](02-spring-boot/bagian-1-bahasa-java/03-control-flow/README.md)** · 3 jam · Draft
   - if/else dan ternary · switch klasik vs switch expression (->, yield) · for, enhanced for, while, do-while · break berlabel · Guard clause
 - **[04 · Method & function](02-spring-boot/bagian-1-bahasa-java/04-method-dan-function/README.md)** · 4 jam · Belum ditulis
   - Method dan return type · Pass-by-value (termasuk untuk reference) · Overloading dan varargs · static vs instance · Rekursi dan scope
@@ -355,7 +355,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Install Node.js 26 LTS (via nvm) dan VS Code · JavaScript vs TypeScript · V8, JIT, dan runtime Node.js; REPL · TypeScript compiler (tsc) dan tsconfig dasar · Menjalankan file .ts langsung dengan type stripping Node · Debugging di VS Code
 - **[02 · Variabel, tipe data & operator](03-nestjs/bagian-1-bahasa-typescript/02-variabel-tipe-data-dan-operator/README.md)** · 4 jam · Draft
   - let dan const (dan kenapa menghindari var) · Tipe primitif JavaScript dan anotasi tipe TypeScript · Type inference · any vs unknown vs never · Operator, === vs ==, optional chaining, nullish coalescing · Template literal · Input/output di Node (process.argv, readline)
-- **[03 · Control flow](03-nestjs/bagian-1-bahasa-typescript/03-control-flow/README.md)** · 3 jam · Belum ditulis
+- **[03 · Control flow](03-nestjs/bagian-1-bahasa-typescript/03-control-flow/README.md)** · 3 jam · Draft
   - if/else dan ternary · switch · Truthy dan falsy · for, for...of vs for...in, while · break dan continue · Guard clause
 - **[04 · Method & function](03-nestjs/bagian-1-bahasa-typescript/04-method-dan-function/README.md)** · 4 jam · Belum ditulis
   - Function declaration vs expression vs arrow function · Parameter default, optional, rest · Tipe parameter dan return, overload signature · Closure, lexical scope, hoisting · this di function biasa vs arrow function · Rekursi
