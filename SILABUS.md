@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 16 | 38 |
-| 02 · Track Spring Boot | 54 | 0 | 16 | 38 |
-| 03 · Track NestJS | 54 | 0 | 16 | 38 |
+| 01 · Track ASP.NET Core | 54 | 0 | 17 | 37 |
+| 02 · Track Spring Boot | 54 | 0 | 17 | 37 |
+| 03 · Track NestJS | 54 | 0 | 17 | 37 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 49 | 129 |
+| **Total** | 188 | 10 | 52 | 126 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -95,7 +95,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Solution (.slnx) dan project (.csproj), project reference · NuGet dan versioning · Central Package Management (Directory.Packages.props) dan Directory.Build.props · Konfigurasi build (Debug/Release) dan dotnet publish · Konvensi struktur folder (src/, tests/)
 - **[15 · Unit testing & TDD dasar](01-aspnet-core/bagian-1-bahasa-csharp/15-unit-testing-dan-tdd-dasar/README.md)** · 4 jam · Draft
   - Kenapa testing dan piramida test · xUnit: [Fact] dan [Theory] · Pola Arrange-Act-Assert · Test double (stub, mock, fake) dengan NSubstitute · Siklus TDD red-green-refactor · Code coverage
-- **[16 · Clean code, SOLID & design patterns](01-aspnet-core/bagian-1-bahasa-csharp/16-clean-code-solid-dan-design-patterns/README.md)** · 5 jam · Belum ditulis
+- **[16 · Clean code, SOLID & design patterns](01-aspnet-core/bagian-1-bahasa-csharp/16-clean-code-solid-dan-design-patterns/README.md)** · 5 jam · Draft
   - Penamaan dan function kecil, DRY/KISS/YAGNI · SOLID dengan contoh C# · Pola creational: Factory, Builder, Singleton (dan kenapa harus hati-hati) · Pola structural: Adapter, Decorator, Facade · Pola behavioral: Strategy, Observer, Template Method, Chain of Responsibility · Pola yang muncul di ASP.NET Core (Options, middleware sebagai Chain of Responsibility)
 
 ### Bagian II · [Fondasi framework](01-aspnet-core/bagian-2-fondasi-framework/README.md) · Fase 3 · ±45 jam
@@ -238,7 +238,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Maven: pom.xml, koordinat, dependency scope · Lifecycle dan plugin, multi-module, Maven Wrapper · Gradle (Kotlin DSL) sebagai pembanding · JAR, classpath, pengantar module system (JPMS) · Konvensi src/main/java
 - **[15 · Unit testing & TDD dasar](02-spring-boot/bagian-1-bahasa-java/15-unit-testing-dan-tdd-dasar/README.md)** · 4 jam · Draft
   - Kenapa testing dan piramida test · JUnit Jupiter: @Test dan @ParameterizedTest · Pola Arrange-Act-Assert dan AssertJ · Mockito · Siklus TDD red-green-refactor · Code coverage (JaCoCo)
-- **[16 · Clean code, SOLID & design patterns](02-spring-boot/bagian-1-bahasa-java/16-clean-code-solid-dan-design-patterns/README.md)** · 5 jam · Belum ditulis
+- **[16 · Clean code, SOLID & design patterns](02-spring-boot/bagian-1-bahasa-java/16-clean-code-solid-dan-design-patterns/README.md)** · 5 jam · Draft
   - Penamaan dan method kecil, DRY/KISS/YAGNI · SOLID dengan contoh Java · Pola creational, structural, dan behavioral · Pola yang dipakai Spring sendiri (Template Method di JdbcTemplate, Proxy di AOP) · Refactoring dasar
 
 ### Bagian II · [Fondasi framework](02-spring-boot/bagian-2-fondasi-framework/README.md) · Fase 3 · ±45 jam
@@ -381,7 +381,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - package.json, scripts, semver, lockfile · npm vs pnpm · ESM vs CommonJS · tsconfig.json: target, module, strict · Linting dan formatting · Struktur folder dan pengantar pnpm workspace
 - **[15 · Unit testing & TDD dasar](03-nestjs/bagian-1-bahasa-typescript/15-unit-testing-dan-tdd-dasar/README.md)** · 4 jam · Draft
   - Kenapa testing dan piramida test · Vitest: describe, it, expect · Pola Arrange-Act-Assert · Mocking (vi.fn, vi.mock) · Siklus TDD red-green-refactor · Code coverage
-- **[16 · Clean code, SOLID & design patterns](03-nestjs/bagian-1-bahasa-typescript/16-clean-code-solid-dan-design-patterns/README.md)** · 5 jam · Belum ditulis
+- **[16 · Clean code, SOLID & design patterns](03-nestjs/bagian-1-bahasa-typescript/16-clean-code-solid-dan-design-patterns/README.md)** · 5 jam · Draft
   - Penamaan dan function kecil, DRY/KISS/YAGNI · SOLID dengan contoh TypeScript · Pola creational, structural, dan behavioral · Pola yang dipakai NestJS (Decorator, Module, Strategy di Passport) · Refactoring dasar
 
 ### Bagian II · [Fondasi framework](03-nestjs/bagian-2-fondasi-framework/README.md) · Fase 3 · ±45 jam

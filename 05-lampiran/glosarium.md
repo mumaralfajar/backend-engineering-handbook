@@ -77,6 +77,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Consumer](#consumer), [At-least-once delivery](#at-least-once), [Message broker](#message-broker), [F10: Async: menitipkan message](../00-fondasi/F10-peta-arsitektur-backend/README.md#async-menitipkan-message)
 
+<a id="adapter"></a>**Adapter** — Structural design pattern berupa wrapper penerjemah yang menyesuaikan interface class atau SDK lama agar cocok dengan interface baru yang diharapkan oleh aplikasi pemanggil tanpa mengubah kode sumber sistem lama.
+
+- Lihat juga: [Design pattern](#design-pattern), [Facade](#facade), [Decorator](#decorator)
+
 <a id="adr"></a>**ADR** (Architecture Decision Record) — Dokumen pendek berisi konteks, pilihan yang dipertimbangkan, keputusan arsitektur, dan konsekuensinya.
 
 - Lihat juga: [Monolith](#monolith), [Microservices](#microservices), [F10: Monolith, modular monolith, dan microservices](../00-fondasi/F10-peta-arsitektur-backend/README.md#monolith-modular-monolith-dan-microservices)
@@ -300,6 +304,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: dotnet CLI dan MSBuild (file `.csproj`); Spring Boot: Maven (`pom.xml`) atau Gradle; NestJS: package manager (pnpm/npm) dengan script di `package.json` dan Nest CLI.
 - Lihat juga: [Package manager](#package-manager), [Build](#build)
 
+<a id="builder"></a>**Builder** — Creational design pattern untuk membangun objek kompleks atau immutable secara bertahap lewat method chaining yang terbaca jelas sambil memvalidasi seluruh invariant sebelum objek final dikembalikan oleh method `build()`.
+
+- Lihat juga: [Design pattern](#design-pattern), [Factory](#factory), [Immutability](#immutability)
+
 <a id="bytecode"></a>**Bytecode** — Kode perantara hasil compile yang dijalankan oleh virtual machine, bukan langsung oleh CPU. Java meng-compile ke bytecode untuk JVM; .NET meng-compile ke IL (Intermediate Language) untuk CLR.
 
 - Lihat juga: [Runtime](#runtime), [JIT](#jit), [Compiler](#compiler)
@@ -369,6 +377,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Sertifikat TLS](#tls-certificate), [TLS](#tls), [F04: HTTPS, TLS, dan sertifikat](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#https-tls-dan-sertifikat)
 
+<a id="chain-of-responsibility"></a>**Chain of Responsibility** — Behavioral design pattern yang meneruskan request melewati rantai beberapa handler berurutan sehingga tiap handler bisa memproses, memblokir lebih awal (short-circuit), atau meneruskan request ke handler berikutnya—menjadi pondasi middleware ASP.NET Core, servlet filter Spring, dan guard/middleware NestJS.
+
+- Lihat juga: [Design pattern](#design-pattern), [Middleware](#middleware), [Strategy](#strategy)
+
 <a id="chain-of-trust"></a>**Chain of trust** — Rantai tanda tangan dari sertifikat server sampai root CA yang dipercaya client.
 
 - Lihat juga: [Certificate authority](#certificate-authority), [Sertifikat TLS](#tls-certificate), [F04: HTTPS, TLS, dan sertifikat](../00-fondasi/F04-cara-kerja-internet-dan-web/README.md#https-tls-dan-sertifikat)
@@ -410,6 +422,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="clean-architecture"></a>**Clean Architecture** — Gaya arsitektur yang menempatkan domain dan use case di pusat, sementara framework, database, dan UI berada di lapisan luar. Aturan utamanya (dependency rule): dependency hanya boleh mengarah ke dalam.
 
 - Lihat juga: [Hexagonal architecture](#hexagonal-architecture), [Layered architecture](#layered-architecture), [Vertical Slice](#vertical-slice)
+
+<a id="clean-code"></a>**Clean code** — Praktik menulis kode yang jelas dibaca dan mudah dirawat manusia melalui penamaan bermakna, fungsi kecil berfokus tunggal, penghindaran duplikasi terukur, serta penanganan error eksplisit.
+
+- Lihat juga: [SOLID](#solid), [DRY](#dry), [KISS](#kiss), [YAGNI](#yagni), [Refactoring](#refactoring)
 
 <a id="cli"></a>**CLI** (Command-Line Interface) — Program yang dipakai lewat perintah teks di terminal, misalnya `dotnet`, `mvn`, `nest`, `docker`, dan `git`.
 
@@ -927,6 +943,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 ---
 
 ## F
+
+<a id="facade"></a>**Facade** — Structural design pattern yang menyediakan satu pintu interface sederhana di depan beberapa subsistem atau service kompleks sehingga pemanggil luar tidak terikat ke puluhan detail internal di belakangnya.
+
+- Lihat juga: [Design pattern](#design-pattern), [Adapter](#adapter), [Decorator](#decorator)
 
 <a id="factory"></a>**Factory** — Design pattern yang memusatkan pembuatan object di satu tempat, sehingga kode pemakai tidak perlu tahu class konkret mana yang dibuat.
 
@@ -1746,6 +1766,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: OpenTelemetry .NET dan Aspire Dashboard; Spring Boot: Micrometer (Observation API), Actuator, dan OpenTelemetry; NestJS: OpenTelemetry Node SDK dan Pino.
 - Lihat juga: [OpenTelemetry](#opentelemetry), [Metric](#metric), [Distributed tracing](#distributed-tracing), [Logging](#logging)
 
+<a id="observer"></a>**Observer** — Behavioral design pattern bertipe satu-ke-banyak di mana subjek penerbit menerbitkan notifikasi ke daftar subscriber/listener saat suatu event terjadi tanpa perlu mengenal implementasi konkret masing-masing penerima.
+
+- Lihat juga: [Design pattern](#design-pattern), [Pub/sub](#pub-sub), [Event](#event)
+
 <a id="offset"></a>**Offset** — Di Kafka, nomor urut message dalam sebuah partition. Consumer menyimpan offset terakhir yang sudah diproses agar bisa melanjutkan dari sana. (Untuk arti di pagination, lihat [Pagination](#pagination).)
 
 - Lihat juga: [Partition](#partition), [Consumer group](#consumer-group)
@@ -1984,6 +2008,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: service terdaftar di `IServiceCollection`; Spring Boot: bean; NestJS: provider.
 - Lihat juga: [Dependency injection](#dependency-injection), [Module](#module), [Injection token](#injection-token)
+
+<a id="proxy"></a>**Proxy** — Structural design pattern berupa objek perantara yang mengimplementasikan interface sama dengan objek asli untuk mengontrol akses, menambah logging/transaksi secara transparan, caching, atau lazy loading—dipakai luas oleh AOP proxy di Spring Boot dan `Proxy` JavaScript.
+
+- Lihat juga: [Design pattern](#design-pattern), [Decorator](#decorator), [Adapter](#adapter)
 
 <a id="public-private-key"></a>**Public key dan private key** — Pasangan key pada kriptografi asimetris; public key boleh disebar, private key dirahasiakan.
 
@@ -2426,6 +2454,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Legacy system](#legacy-system), [Anti-corruption layer](#anti-corruption-layer), [Reverse proxy](#reverse-proxy)
 
+<a id="strategy"></a>**Strategy** — Behavioral design pattern yang membungkus keluarga algoritma atau aturan bisnis ke dalam implementasi interface terpisah agar perilakunya mudah dipertukarkan saat runtime tanpa blok `if/else` bertumpuk (memenuhi prinsip Open/Closed SOLID).
+
+- Lihat juga: [Design pattern](#design-pattern), [SOLID](#solid), [Factory](#factory)
+
 <a id="stream"></a>**Stream** — (1) Rangkaian elemen yang diproses secara deklaratif (`map`, `filter`, `collect`), seperti Stream API di Java. (2) Aliran data yang dibaca atau ditulis sepotong demi sepotong, seperti Node.js streams atau `Stream` di .NET, sehingga file besar tidak perlu dimuat utuh ke memory.
 
 - Lihat juga: [LINQ](#linq), [Backpressure](#backpressure), [Deferred execution](#deferred-execution)
@@ -2504,6 +2536,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="template-literal-type"></a>**Template literal type** — Tipe string berbasis interpolasi backtick di TypeScript (misalnya `` `${Tenant}:${Event}` ``) yang membentuk kombinasi union string literal valid di level compile time, sangat berguna untuk mengetatkan nama event, route, atau permission key.
 
 - Lihat juga: [Type narrowing](#type-narrowing), [Satisfies](#satisfies)
+
+<a id="template-method"></a>**Template Method** — Behavioral design pattern yang menetapkan kerangka urutan langkah suatu algoritma di class induk (superclass), lalu membiarkan subclass menimpa langkah tertentu yang bervariasi—seperti mekanisme pengelolaan koneksi oleh `JdbcTemplate` di Spring.
+
+- Lihat juga: [Design pattern](#design-pattern), [Inheritance](#inheritance), [Strategy](#strategy)
 
 <a id="temporal-api"></a>**Temporal API** — Standar API tanggal dan waktu modern di ECMAScript (tersedia bawaan di Node.js 26) yang menggantikan jebakan mutable dan bulan 0-indexed milik `Date`. Memisahkan konsep `Temporal.Instant` (UTC eksak), `Temporal.ZonedDateTime` (dengan zona IANA), serta `Temporal.PlainDate`/`PlainTime` yang seluruhnya immutable.
 
