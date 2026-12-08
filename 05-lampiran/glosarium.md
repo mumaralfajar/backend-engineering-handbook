@@ -279,6 +279,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Cache](#cache), [TTL](#ttl)
 
+<a id="call-stack"></a>**Call stack** — Struktur data LIFO di runtime yang menumpuk frame pemanggilan fungsi atau method aktif beserta variabel lokal dan alamat kembalinya. Jika rekursi melampaui batas kapasitasnya, muncul `StackOverflowException` (.NET), `StackOverflowError` (Java), atau `RangeError` (V8).
+
+- Lihat juga: [Stack](#stack), [Rekursi](#recursion)
+
 <a id="callback"></a>**Callback** — Function yang dikirim sebagai argumen untuk dipanggil nanti, misalnya setelah operasi I/O selesai. Callback yang bersarang terlalu dalam disebut "callback hell", salah satu alasan lahirnya Promise dan `async`/`await`.
 
 - Lihat juga: [Promise](#promise), [Higher-order function](#higher-order-function)
@@ -903,6 +907,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Signature](#signature), [Hashing](#hashing), [Webhook](#webhook), [F09: HMAC: keutuhan dengan secret bersama](../00-fondasi/F09-dasar-keamanan-aplikasi-web/README.md#hmac-keutuhan-dengan-secret-bersama)
 
+<a id="hoisting"></a>**Hoisting** — Perilaku JavaScript/TypeScript memindahkan deklarasi function declaration dan variabel ke puncak scope sebelum eksekusi dimulai. `let` dan `const` tetap terkena Temporal Dead Zone sehingga gagal diakses sebelum baris definisinya.
+
+- Lihat juga: [Scope](#scope), [Closure](#closure)
+
 <a id="hot-reload"></a>**Hot reload** — Fitur development yang menerapkan perubahan kode tanpa menjalankan ulang aplikasi secara manual.
 
 - Di tiga framework: ASP.NET Core: `dotnet watch`; Spring Boot: Spring Boot DevTools; NestJS: `nest start --watch`.
@@ -1213,6 +1221,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: client resmi RabbitMQ dan Azure Service Bus; Spring Boot: Spring for Apache Kafka dan Spring AMQP; NestJS: microservices transport (NATS, RabbitMQ, Kafka) dan BullMQ untuk job queue.
 - Lihat juga: [Queue](#queue), [Topic](#topic), [Pub/sub](#pub-sub)
 
+<a id="method-overloading"></a>**Method overloading** — Mendefinisikan beberapa method atau overload signature dengan nama yang sama dalam satu scope/class selama tipe atau jumlah parameternya berbeda.
+
+- Lihat juga: [Varargs](#varargs), [Type erasure](#type-erasure)
+
 <a id="metric"></a>**Metric** — Ukuran numerik yang dikumpulkan dari waktu ke waktu, seperti jumlah request per detik, latency, atau pemakaian memory. Salah satu dari tiga pilar observability.
 
 - Di tiga framework: ASP.NET Core: `System.Diagnostics.Metrics` dan OpenTelemetry; Spring Boot: Micrometer; NestJS: OpenTelemetry Node SDK atau prom-client.
@@ -1455,6 +1467,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [NoSQL](#nosql), [Scalability](#scalability), [F07: Empat jenis utama](../00-fondasi/F07-nosql-dan-caching/README.md#empat-jenis-utama)
 
+<a id="pass-by-value"></a>**Pass-by-value dan pass-by-reference** — Mekanisme pengiriman argumen ke method: pass-by-value menyalin nilai (termasuk salinan alamat referensi objek di Java), sedangkan pass-by-reference (`ref`/`out`/`in` di C#) meneruskan akses langsung ke variabel asli pemanggil.
+
+- Lihat juga: [Value type dan reference type](#value-type), [Stack](#stack)
+
 <a id="path-env"></a>**PATH** — Environment variable berisi daftar folder yang diperiksa berurutan saat shell mencari sebuah perintah.
 
 - Lihat juga: [Environment variable](#environment-variable), [Shell](#shell), [F02: PATH: dari mana perintah ditemukan](../00-fondasi/F02-terminal-dan-lingkungan-kerja/README.md#path-dari-mana-perintah-ditemukan)
@@ -1579,6 +1595,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Branch](#branch), [CI/CD](#ci-cd)
 
+<a id="pure-function"></a>**Pure function** — Function yang selalu mengembalikan hasil yang sama untuk argumen masukan yang sama serta tidak menimbulkan efek samping ke luar (tidak mengubah state global, file, maupun database).
+
+- Lihat juga: [Immutability](#immutability), [Unit test](#unit-test)
+
 ---
 
 ## Q
@@ -1661,6 +1681,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="registry"></a>**Registry** — Tempat menyimpan dan mendistribusikan artefak, terutama container image (Docker Hub, GitHub Container Registry/GHCR), tetapi juga paket (registry npm, NuGet.org).
 
 - Lihat juga: [Image](#image), [Package manager](#package-manager)
+
+<a id="recursion"></a>**Rekursi** (recursion) — Teknik fungsi atau method memanggil dirinya sendiri secara bertahap menuju kondisi henti (base case) untuk mengolah struktur bertingkat, wajib dilengkapi batas kedalaman agar aman dari luapan call stack.
+
+- Lihat juga: [Call stack](#call-stack), [Overflow](#overflow)
 
 <a id="remote"></a>**Remote** — Repository Git lain yang terhubung dengan repository lokal, biasanya di server; nama default-nya `origin`.
 
@@ -1778,6 +1802,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="schema"></a>**Schema** — Definisi struktur data. Di database: tabel, kolom, tipe, dan constraint (di PostgreSQL dan SQL Server, schema juga berarti namespace pengelompok tabel). Di API dan validasi: bentuk data yang diharapkan, misalnya schema Zod atau JSON Schema.
 
 - Lihat juga: [Migration](#migration), [Validation](#validation), [Standard Schema](#standard-schema)
+
+<a id="scope"></a>**Scope** — Wilayah keterlihatan dan masa hidup sebuah variabel atau fungsi di dalam blok kode, fungsi, class, maupun module.
+
+- Lihat juga: [Closure](#closure), [Hoisting](#hoisting)
 
 <a id="sdk"></a>**SDK** (Software Development Kit) — Paket lengkap berisi compiler, runtime, library standar, dan utilitas CLI untuk membangun serta menjalankan aplikasi di suatu platform, misalnya .NET SDK atau JDK.
 
@@ -2133,6 +2161,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="value-type"></a>**Value type dan reference type** — Value type menyimpan nilainya langsung dan disalin saat di-assign (misalnya `int`, `decimal`, `struct` di C#; tipe primitif di Java). Reference type menyimpan referensi ke object di heap, sehingga dua variabel bisa menunjuk object yang sama.
 
 - Lihat juga: [Heap](#heap), [Stack](#stack), [Autoboxing](#autoboxing)
+
+<a id="varargs"></a>**Varargs** (`params` / rest parameter) — Mekanisme menerima argumen dalam jumlah bervariasi pada posisi parameter terakhir suatu method atau function (C#: `params ReadOnlySpan<T>` / `params T[]`; Java: `T...`; TypeScript: `...args: T[]`).
+
+- Lihat juga: [Method overloading](#method-overloading)
 
 <a id="vector-search"></a>**Vector search** — Pencarian berdasarkan kemiripan embedding (jarak antarvektor), bukan kecocokan kata kunci. Bisa dilakukan di PostgreSQL dengan pgvector, SQL Server 2025, Azure AI Search, atau database vektor khusus.
 
