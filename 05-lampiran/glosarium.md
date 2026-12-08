@@ -825,6 +825,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: Microsoft.FeatureManagement; Spring Boot dan NestJS: tidak ada fitur bawaan, umumnya memakai SDK OpenFeature atau layanan feature flag.
 - Lihat juga: [Canary release](#canary-release), [Konfigurasi](#configuration)
 
+<a id="field"></a>**Field** — Variabel penyimpan state yang dideklarasikan langsung di dalam class atau struct. Pada praktik encapsulation modern di C#, field umumnya bersifat `private` lalu dibungkus oleh property atau diakses lewat contextual keyword `field` pada C# 14.
+
+- Lihat juga: [Property](#property), [Encapsulation](#encapsulation), [Private field (#private)](#private-field)
+
 <a id="file-based-app"></a>**File-based app** — Fitur bawaan .NET 10 yang memungkinkan satu berkas `.cs` dijalankan langsung via `dotnet run app.cs` memakai directive `#:property` atau `#:package` tanpa file `.csproj`, serta bisa dikonversi memakai `dotnet project convert`.
 
 - Lihat juga: [Top-level statements](#top-level-statements), [CLR](#clr)
@@ -860,6 +864,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="generic"></a>**Generic** — Fitur bahasa untuk menulis class atau method yang bekerja dengan berbagai tipe sambil tetap aman tipe, misalnya `List<T>` atau `Repository<T>`.
 
 - Lihat juga: [Collection](#collection), [Type erasure](#type-erasure)
+
+<a id="getter-setter"></a>**Getter dan setter** — Method atau accessor khusus (`get`/`set` di C# dan TypeScript, `getX()`/`setX()` di Java) untuk membaca serta memvalidasi perubahan state milik object tanpa mengekspos field mentah keluar dari batas class.
+
+- Lihat juga: [Encapsulation](#encapsulation), [Property](#property), [Field](#field)
 
 <a id="git-flow"></a>**GitFlow** — Model branching dengan branch jangka panjang `main` dan `develop` serta branch feature, release, dan hotfix.
 
@@ -1512,6 +1520,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Class](#class), [OOP](#oop)
 
+<a id="object-initializer"></a>**Object initializer** — Sintaks C# untuk langsung mengisi property maupun field yang bersifat `public`, `init`, atau `required` sesudah memanggil constructor di dalam kurung kurawal, misalnya `new PesananHeader { Nomor = "PO-1", Pemesan = "Gudang" }`. Memudahkan konstruksi DTO maupun konfigurasi dengan lebih deskriptif.
+
+- Lihat juga: [Object](#object), [Property](#property), [Constructor](#constructor)
+
 <a id="object-storage"></a>**Object storage** — Penyimpanan file dalam bentuk object (data + metadata) yang diakses lewat API HTTP, seperti Amazon S3, Azure Blob Storage, dan Google Cloud Storage. Untuk lokal, materi ini memakai SeaweedFS (API S3) dan Azurite (Azure Blob Storage); alasan memilih SeaweedFS ada di [infra/README.md](../infra/README.md#object-storage-s3-kenapa-seaweedfs-bukan-minio).
 
 - Lihat juga: [Signed URL](#signed-url)
@@ -1586,6 +1598,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 ## P
 
+<a id="package"></a>**Package** — Pengelompokan namespace dan direktori sumber di Java untuk mengorganisasi class sekaligus mengendalikan batas visibilitas default (package-private) antar class dalam satu modul tanpa kata kunci `public`.
+
+- Lihat juga: [Access modifier](#access-modifier), [Module](#module), [Namespace](#namespace)
+
 <a id="package-manager"></a>**Package manager** — Tool untuk mengunduh, memasang, dan memperbarui library beserta versinya.
 
 - Di tiga framework: ASP.NET Core: NuGet; Spring Boot: Maven (repository Maven Central); NestJS: pnpm (atau npm) dengan registry npm.
@@ -1595,6 +1611,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: `Skip()`/`Take()` di EF Core; Spring Boot: `Pageable` dan `Page`/`Slice` di Spring Data; NestJS: `skip`/`take` atau `cursor` di Prisma.
 - Lihat juga: [REST](#rest), [Index](#index)
+
+<a id="parameter-properties"></a>**Parameter properties** — Shorthand TypeScript pada constructor seperti `constructor(private readonly svc: Service)` untuk langsung mendeklarasikan field sekaligus mengisinya. Nyaman dipakai pada build berbasis compiler TypeScript/SWC seperti NestJS CLI, namun tidak lolos pada mode `erasableSyntaxOnly` (type stripping Node.js native) yang mewajibkan deklarasi field eksplisit.
+
+- Lihat juga: [Primary constructor](#primary-constructor), [Type stripping](#type-stripping), [Field](#field)
 
 <a id="partition"></a>**Partition** — Pembagian sebuah topic Kafka menjadi beberapa log terurut. Urutan message hanya dijamin di dalam satu partition, dan jumlah partition membatasi paralelisme consumer.
 
@@ -1671,9 +1691,17 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Port](#port), [Container](#container), [F08: Network dan port](../00-fondasi/F08-docker-dasar/README.md#network-dan-port)
 
+<a id="primary-constructor"></a>**Primary constructor** — Sintaks C# 12+ untuk menuliskan parameter constructor langsung pada deklarasi nama class atau struct, misalnya `class GudangCabang(string kode, int kapasitas)`. Parameter tersedia di seluruh body class dan sering dipakai untuk dependency injection di ASP.NET Core.
+
+- Lihat juga: [Constructor](#constructor), [Parameter properties](#parameter-properties), [Dependency injection](#dependency-injection)
+
 <a id="primary-key"></a>**Primary key** — Kolom atau gabungan kolom yang secara unik mengidentifikasi setiap baris dalam tabel.
 
 - Lihat juga: [Foreign key](#foreign-key), [Index](#index)
+
+<a id="private-field"></a>**Private field (#private)** — Fitur standar ECMAScript di JavaScript/TypeScript menggunakan awalan `#` (seperti `#saldoSen`) yang menjaga field tersembunyi sungguhan di level runtime dari akses luar maupun refleksi `Object.keys()`. Berbeda dengan keyword `private` TypeScript yang hanya dicek saat compile lalu terhapus di JavaScript.
+
+- Lihat juga: [Encapsulation](#encapsulation), [Access modifier](#access-modifier), [Type stripping](#type-stripping)
 
 <a id="probe"></a>**Probe** — Pemeriksaan yang dijalankan Kubernetes terhadap container. Liveness probe menentukan apakah container perlu di-restart; readiness probe menentukan apakah container siap menerima traffic; startup probe memberi waktu untuk aplikasi yang lambat start.
 
@@ -2125,6 +2153,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Scalability](#scalability), [12-factor app](#twelve-factor-app), [Session](#session)
 
+<a id="static"></a>**Static** — Modifier untuk menempelkan field, property, atau method ke level class itu sendiri daripada ke masing-masing object instance. Cocok untuk konstanta, helper murni tanpa state, dan factory method seperti `Gudang.BuatStandar()`, tetapi berbahaya bila menyimpan state mutable bersama lintas request.
+
+- Lihat juga: [Class](#class), [Object](#object), [Factory](#factory)
+
 <a id="sticky-session"></a>**Sticky session** — Pengaturan load balancer yang selalu mengarahkan pengguna yang sama ke instance yang sama.
 
 - Lihat juga: [Load balancer](#load-balancer), [Stateless](#stateless), [Session](#session), [F10: Skalabilitas dan stateless](../00-fondasi/F10-peta-arsitektur-backend/README.md#skalabilitas-dan-stateless)
@@ -2145,6 +2177,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="strong-consistency"></a>**Strong consistency** — Jaminan bahwa pembacaan setelah penulisan yang berhasil selalu melihat nilai terbaru.
 
 - Lihat juga: [Eventual consistency](#eventual-consistency), [CAP theorem](#cap-theorem), [F07: Eventual consistency](../00-fondasi/F07-nosql-dan-caching/README.md#eventual-consistency)
+
+<a id="struct"></a>**Struct** — Value type di C# (`struct` atau `readonly record struct`) yang disimpan langsung inline di stack, parameter method, atau di dalam elemen array tanpa overhead alokasi heap terpisah dan copy per assignment. Ideal untuk tipe data kecil immutable berukuran ~16 byte ke bawah.
+
+- Lihat juga: [Class](#class), [Record](#record), [Pass-by-value dan pass-by-reference](#pass-by-value)
 
 <a id="structural-typing"></a>**Structural typing** — Sistem tipe TypeScript yang menganggap dua tipe kompatibel bila bentuknya (property dan method) cocok, tanpa perlu deklarasi `implements`. Berbeda dengan C# dan Java yang memakai nominal typing.
 
@@ -2211,6 +2247,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="text-block"></a>**Text block** — String literal multi-baris berpembatas tiga tanda kutip (`"""`) yang menjaga indentasi dan baris baru lebih rapi untuk template SQL, JSON, atau format resi (Java text block dan C# raw string literal).
 
 - Lihat juga: [Encoding](#encoding), [SQL](#sql)
+
+<a id="this"></a>**this** — Kata kunci referensi menuju instance object yang sedang aktif memanggil constructor atau method. Di Java dan TypeScript `this(...)` / `this.field` berguna mengatasi shadowing parameter serta chaining constructor, sementara di arrow function JavaScript `this` mengikuti lexical scope luarnya.
+
+- Lihat juga: [Object](#object), [Constructor](#constructor), [Scope](#scope)
 
 <a id="thread"></a>**Thread** — Jalur eksekusi di dalam sebuah proses. Satu proses bisa punya banyak thread yang berbagi memory, sehingga perlu sinkronisasi agar tidak terjadi race condition.
 
@@ -2291,6 +2331,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga bahasa: C#: ValueTuple `(string Kode, decimal Harga)`; Java: tidak punya tuple bawaan, gunakan `record`; TypeScript: tuple posisi atau berlabel `[kode: string, tarifSen: number]`.
 - Lihat juga: [Record](#record), [Array](#array)
+
+<a id="type-alias"></a>**Type alias** — Penamaan tipe di TypeScript menggunakan keyword `type` (misalnya `type TenantId = 'MLT' | 'SNJ'`) yang mendukung union, tuple, serta utility types. Berbeda dengan `interface`, `type` tidak mendukung declaration merging ulang dan ditujukan untuk komposisi tipe fleksibel.
+
+- Lihat juga: [Interface](#interface), [Discriminated union](#discriminated-union), [Structural typing](#structural-typing)
 
 <a id="type-coercion"></a>**Type coercion** — Konversi tipe nilai secara implisit oleh bahasa saat membandingkan atau mengoperasikan dua tipe berbeda, misalnya `"5" == 5` bernilai `true` di JavaScript (sehingga selalu wajib memakai `===` di TypeScript).
 
