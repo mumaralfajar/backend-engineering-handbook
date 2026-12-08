@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 11 | 43 |
-| 02 · Track Spring Boot | 54 | 0 | 11 | 43 |
-| 03 · Track NestJS | 54 | 0 | 11 | 43 |
+| 01 · Track ASP.NET Core | 54 | 0 | 12 | 42 |
+| 02 · Track Spring Boot | 54 | 0 | 12 | 42 |
+| 03 · Track NestJS | 54 | 0 | 12 | 42 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 34 | 144 |
+| **Total** | 188 | 10 | 37 | 141 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -85,7 +85,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Hierarki exception · try/catch/finally dan exception filter (when) · throw vs throw ex · Custom exception · using, IDisposable, IAsyncDisposable · Kapan exception vs Result pattern
 - **[10 · Generics & null safety](01-aspnet-core/bagian-1-bahasa-csharp/10-generics-dan-null-safety/README.md)** · 5 jam · Draft
   - Generic class, method, interface · Constraint (where) · Covariance dan contravariance (in/out) · Nullable value type (int?) · Nullable reference types dan warning-nya · Null-forgiving operator dan pola null-safe
-- **[11 · Functional programming & immutability](01-aspnet-core/bagian-1-bahasa-csharp/11-functional-programming-dan-immutability/README.md)** · 5 jam · Belum ditulis
+- **[11 · Functional programming & immutability](01-aspnet-core/bagian-1-bahasa-csharp/11-functional-programming-dan-immutability/README.md)** · 5 jam · Draft
   - Delegate, Func, Action · Lambda · LINQ (method syntax dan query syntax), deferred execution · Extension method · record dan with expression · Immutability
 - **[12 · Pattern matching & fitur modern](01-aspnet-core/bagian-1-bahasa-csharp/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Belum ditulis
   - Type, property, relational, dan list pattern · Switch expression · Collection expression dan required member · Extension members (C# 14) · Raw string literal · Sorotan fitur C# terbaru
@@ -228,7 +228,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Hierarki Throwable · Checked vs unchecked exception · try/catch/finally dan multi-catch · try-with-resources dan AutoCloseable · Custom exception dan cause chaining · Kapan exception vs Result pattern
 - **[10 · Generics & null safety](02-spring-boot/bagian-1-bahasa-java/10-generics-dan-null-safety/README.md)** · 5 jam · Draft
   - Generic class dan method · Bounded type dan wildcard (PECS) · Type erasure · null dan NullPointerException · Optional (dan kapan tidak memakainya) · JSpecify (@Nullable, @NullMarked) di Spring Framework 7
-- **[11 · Functional programming & immutability](02-spring-boot/bagian-1-bahasa-java/11-functional-programming-dan-immutability/README.md)** · 5 jam · Belum ditulis
+- **[11 · Functional programming & immutability](02-spring-boot/bagian-1-bahasa-java/11-functional-programming-dan-immutability/README.md)** · 5 jam · Draft
   - Lambda dan functional interface (Function, Predicate, Supplier, Consumer) · Method reference · Stream API: map, filter, reduce, collect, Collectors · Lazy evaluation dan Stream Gatherers · record dan immutability
 - **[12 · Pattern matching & fitur modern](02-spring-boot/bagian-1-bahasa-java/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Belum ditulis
   - Pattern matching instanceof · Record pattern · Pattern matching for switch dengan sealed hierarchy (data-oriented programming) · Unnamed variable _ · Primitive pattern (preview) · Sorotan fitur Java 21–25
@@ -371,7 +371,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Error dan subclass-nya · try/catch/finally · Custom error class dan cause · Error di Promise dan async (unhandled rejection) · Result/Either pattern · using declaration (explicit resource management)
 - **[10 · Generics & null safety](03-nestjs/bagian-1-bahasa-typescript/10-generics-dan-null-safety/README.md)** · 5 jam · Draft
   - Generic function, class, interface · Constraint (extends) · strictNullChecks · Union, intersection, type narrowing · Utility types (Partial, Pick, Omit, Record), keyof, typeof · Pengantar mapped type dan conditional type
-- **[11 · Functional programming & immutability](03-nestjs/bagian-1-bahasa-typescript/11-functional-programming-dan-immutability/README.md)** · 5 jam · Belum ditulis
+- **[11 · Functional programming & immutability](03-nestjs/bagian-1-bahasa-typescript/11-functional-programming-dan-immutability/README.md)** · 5 jam · Draft
   - Function sebagai first-class citizen · Higher-order function · map, filter, reduce · Immutability: spread, Object.freeze, readonly · Pure function · Pengantar currying dan composition
 - **[12 · Pattern matching & fitur modern](03-nestjs/bagian-1-bahasa-typescript/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Belum ditulis
   - Discriminated union dan exhaustive check dengan never · Type guard dan assertion function · satisfies · Template literal type · Decorator: experimental vs standar TC39 (fondasi NestJS)

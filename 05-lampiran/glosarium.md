@@ -487,6 +487,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Query](#query), [SQL](#sql), [F06: Subquery dan CTE](../00-fondasi/F06-database-relasional-dan-sql/README.md#subquery-dan-cte)
 
+<a id="currying"></a>**Currying** — Teknik mengubah fungsi berparameter banyak menjadi rangkaian fungsi satu parameter berurutan (`(persen) => (hargaSen) => ...`) sehingga mudah membuat fungsi terspesialisasi sebagian lewat partial application dan dirangkai pada pipeline komposisi.
+
+- Lihat juga: [Higher-order function](#higher-order-function), [Lambda](#lambda), [Pure function](#pure-function)
+
 <a id="cursor-pagination"></a>**Cursor pagination** — Pagination yang mengambil baris sesudah penanda baris terakhir yang sudah dibaca. Di database sering diwujudkan sebagai keyset pagination.
 
 - Lihat juga: [Pagination](#pagination), [Index](#index), [F05: Pagination](../00-fondasi/F05-desain-rest-api/README.md#pagination)
@@ -635,6 +639,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="deferred-execution"></a>**Deferred execution** — Perilaku di mana query atau rangkaian operasi baru benar-benar dijalankan saat hasilnya dibutuhkan, bukan saat didefinisikan. Terjadi di LINQ (C#) dan Stream API (Java, disebut lazy evaluation).
 
 - Lihat juga: [LINQ](#linq), [Stream](#stream)
+
+<a id="delegate"></a>**Delegate** — Tipe referensi bertipe aman di C# yang merepresentasikan kontrak tanda tangan fungsi/method, memungkinkan sebuah method atau ekspresi lambda dikirim sebagai argumen (`Action<T>`, `Func<T, TResult>`, maupun `delegate` bernama kustom).
+
+- Lihat juga: [Lambda](#lambda), [Functional interface](#functional-interface), [LINQ](#linq)
 
 <a id="deny-by-default"></a>**Deny by default** — Prinsip bahwa semua akses ditolak kecuali ada aturan yang jelas mengizinkannya.
 
@@ -846,6 +854,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga bahasa: C#: `using` (`IDisposable`) / `await using` (`IAsyncDisposable`); Java: `try-with-resources` (`AutoCloseable`); TypeScript: `using` / `await using`.
 - Lihat juga: [AutoCloseable](#autocloseable), [IDisposable](#idisposable)
+
+<a id="extension-method"></a>**Extension method** — Method statis di C# yang memiliki parameter pertama bermodifier `this` sehingga dapat dipanggil seolah merupakan method instan milik tipe target tanpa memodifikasi source code tipe aslinya, menjadi mekanisme dasar di balik operator query LINQ (`Where`, `Select`).
+
+- Lihat juga: [LINQ](#linq), [Deferred execution](#deferred-execution)
 
 ---
 
@@ -1279,6 +1291,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Clean Architecture](#clean-architecture), [Vertical Slice](#vertical-slice)
 
+<a id="lazy-evaluation"></a>**Lazy evaluation** — Strategi evaluasi di mana ekspresi atau operasi pipeline koleksi (seperti operasi intermediate Java `Stream`) menunda eksekusi hingga operasi terminal membutuhkan hasilnya, memungkinkan short-circuiting tanpa memproses sisa data yang tidak perlu.
+
+- Lihat juga: [Deferred execution](#deferred-execution), [Stream API](#stream-api), [LINQ](#linq)
+
 <a id="lazy-loading"></a>**Lazy loading** — Memuat data relasi hanya saat pertama kali diakses. Terlihat praktis, tetapi mudah memicu N+1 query tanpa disadari.
 
 - Di tiga framework: ASP.NET Core: lazy loading proxy EF Core (tidak aktif secara default); Spring Boot: `FetchType.LAZY` di JPA; NestJS: Prisma tidak punya lazy loading.
@@ -1421,6 +1437,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="method-overriding"></a>**Method overriding** — Menulis ulang implementasi method milik parent class atau abstract class di dalam subclass dengan signature yang kompatibel (`override` di C# dan TypeScript, `@Override` di Java). Memungkinkan runtime polymorphism memilih perilaku spesifik sesuai tipe objek sesungguhnya.
 
 - Lihat juga: [Virtual](#virtual), [Polymorphism](#polymorphism), [Inheritance](#inheritance)
+
+<a id="method-reference"></a>**Method reference** — Sintaks ringkas di Java dengan operator `::` (misalnya `BigDecimal::add` atau `String::toUpperCase`) untuk menunjuk method atau constructor yang sudah ada langsung sebagai implementasi functional interface tanpa menulis ulang lambda pembungkus.
+
+- Lihat juga: [Lambda](#lambda), [Functional interface](#functional-interface), [Stream API](#stream-api)
 
 <a id="metric"></a>**Metric** — Ukuran numerik yang dikumpulkan dari waktu ke waktu, seperti jumlah request per detik, latency, atau pemakaian memory. Salah satu dari tiga pilar observability.
 
@@ -2248,6 +2268,14 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="stream"></a>**Stream** — (1) Rangkaian elemen yang diproses secara deklaratif (`map`, `filter`, `collect`), seperti Stream API di Java. (2) Aliran data yang dibaca atau ditulis sepotong demi sepotong, seperti Node.js streams atau `Stream` di .NET, sehingga file besar tidak perlu dimuat utuh ke memory.
 
 - Lihat juga: [LINQ](#linq), [Backpressure](#backpressure), [Deferred execution](#deferred-execution)
+
+<a id="stream-api"></a>**Stream API** — Pipeline fungsional bawaan Java (`java.util.stream.Stream`) untuk menyaring, mentransformasi, mengelompokkan, dan mereduksi sekumpulan data secara deklaratif lewat operasi intermediate malas (lazy) dan operasi terminal (`toList`, `collect`, `reduce`).
+
+- Lihat juga: [Stream](#stream), [Lazy evaluation](#lazy-evaluation), [Stream Gatherers](#stream-gatherers)
+
+<a id="stream-gatherers"></a>**Stream Gatherers** — Fitur standar Java 24–25 (JEP 485) lewat interface `Gatherer` dan kelas utilitas `Gatherers` (`windowFixed`, `windowSliding`, `scan`, `fold`) untuk membangun operasi intermediate kustom di dalam Java Stream API tanpa mematerialisasi koleksi lebih awal.
+
+- Lihat juga: [Stream API](#stream-api), [Lazy evaluation](#lazy-evaluation), [Immutability](#immutability)
 
 <a id="stringbuilder"></a>**StringBuilder** — Buffer karakter mutable untuk menyusun string panjang di dalam loop secara efisien (`O(n)`) alih-alih menggabungkan string immutable berulang kali dengan `+` yang memicu alokasi sampah objek bertumpuk (`O(n^2)`).
 
