@@ -1,0 +1,149 @@
+// Client utama aplikasi. Preview typedSql dipakai untuk prisma/sql/*.sql.
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+  previewFeatures     = ["typedSql"]
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum TenantPlan {
+  STARTER
+  PRO
+  ENTERPRISE
+}
+
+enum BookingStatus {
+  PENDING_PAYMENT
+  CONFIRMED
+  CHECKED_IN
+  COMPLETED
+  CANCELLED
+  EXPIRED
+  NO_SHOW
+}
+
+model Tenant {
+  id           String        @id @default(uuid(7)) @db.Uuid
+  slug         String        @unique @db.VarChar(60)
+  businessName String        @map("business_name") @db.VarChar(120)
+  plan         TenantPlan    @default(STARTER)
+  timezone     String        @default("Asia/Jakarta") @db.VarChar(40)
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  outlets      Outlet[]
+  services     ServiceItem[]
+  staff        Staff[]
+  customers    Customer[]
+
+  @@map("tenants")
+}
+
+model Outlet {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  tenantId  String   @map("tenant_id") @db.Uuid
+  code      String   @db.VarChar(24)
+  name      String   @db.VarChar(120)
+  address   String   @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant    Tenant   @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+
+  @@unique([tenantId, code])
+  @@map("outlets")
+}
+
+model ServiceItem {
+  id              String         @id @default(uuid(7)) @db.Uuid
+  tenantId        String         @map("tenant_id") @db.Uuid
+  code            String         @db.VarChar(32)
+  name            String         @db.VarChar(120)
+  durationMinutes Int            @map("duration_minutes")
+  bufferMinutes   Int            @default(0) @map("buffer_minutes")
+  priceIdr        BigInt         @map("price_idr")
+  isActive        Boolean        @default(true) @map("is_active")
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt       DateTime       @updatedAt @map("updated_at") @db.Timestamptz(6)
+  tenant          Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  staffLinks      StaffService[]
+  bookings        Booking[]
+
+  @@unique([tenantId, code])
+  // Target composite foreign key: baris anak wajib berasal dari tenant yang sama.
+  @@unique([tenantId, id])
+  @@index([tenantId, isActive])
+  @@map("service_items")
+}
+
+model Staff {
+  id              String         @id @default(uuid(7)) @db.Uuid
+  tenantId        String         @map("tenant_id") @db.Uuid
+  displayName     String         @map("display_name") @db.VarChar(80)
+  workStartMinute Int            @default(540) @map("work_start_minute")
+  workEndMinute   Int            @default(1020) @map("work_end_minute")
+  isActive        Boolean        @default(true) @map("is_active")
+  createdAt       DateTime       @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant          Tenant         @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  serviceLinks    StaffService[]
+  bookings        Booking[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, displayName])
+  @@map("staff")
+}
+
+// Explicit many-to-many: tabel penghubung adalah model biasa yang punya tenant_id.
+model StaffService {
+  tenantId   String      @map("tenant_id") @db.Uuid
+  staffId    String      @map("staff_id") @db.Uuid
+  serviceId  String      @map("service_id") @db.Uuid
+  assignedAt DateTime    @default(now()) @map("assigned_at") @db.Timestamptz(6)
+  staff      Staff       @relation(fields: [tenantId, staffId], references: [tenantId, id], onDelete: Cascade)
+  service    ServiceItem @relation(fields: [tenantId, serviceId], references: [tenantId, id], onDelete: Cascade)
+
+  @@id([tenantId, staffId, serviceId])
+  @@index([tenantId, serviceId])
+  @@map("staff_services")
+}
+
+model Customer {
+  id        String    @id @default(uuid(7)) @db.Uuid
+  tenantId  String    @map("tenant_id") @db.Uuid
+  name      String    @db.VarChar(80)
+  phoneE164 String    @map("phone_e164") @db.VarChar(16)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  tenant    Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  bookings  Booking[]
+
+  @@unique([tenantId, id])
+  @@unique([tenantId, phoneE164])
+  @@map("customers")
+}
+
+model Booking {
+  id           String        @id @default(uuid(7)) @db.Uuid
+  tenantId     String        @map("tenant_id") @db.Uuid
+  staffId      String        @map("staff_id") @db.Uuid
+  serviceId    String        @map("service_id") @db.Uuid
+  customerId   String        @map("customer_id") @db.Uuid
+  code         String        @db.VarChar(24)
+  status       BookingStatus @default(CONFIRMED)
+  // Presisi milidetik: sama dengan Date JavaScript, sehingga cursor tidak kehilangan digit.
+  startsAt     DateTime      @map("starts_at") @db.Timestamptz(3)
+  endsAt       DateTime      @map("ends_at") @db.Timestamptz(3)
+  blockedUntil DateTime      @map("blocked_until") @db.Timestamptz(3)
+  priceIdr     BigInt        @map("price_idr")
+  createdAt    DateTime      @default(now()) @map("created_at") @db.Timestamptz(6)
+  staff        Staff         @relation(fields: [tenantId, staffId], references: [tenantId, id])
+  service      ServiceItem   @relation(fields: [tenantId, serviceId], references: [tenantId, id])
+  customer     Customer      @relation(fields: [tenantId, customerId], references: [tenantId, id])
+
+  @@unique([tenantId, code])
+  // Daftar booking per tenant: urutan waktu dengan id sebagai tie-breaker.
+  @@index([tenantId, startsAt, id])
+  // Availability: booking milik satu staf dalam satu rentang waktu.
+  @@index([tenantId, staffId, startsAt])
+  @@map("bookings")
+}

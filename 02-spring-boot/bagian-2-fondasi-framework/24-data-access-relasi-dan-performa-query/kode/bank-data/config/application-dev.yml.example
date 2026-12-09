@@ -1,0 +1,18 @@
+# Dari folder kode/bank-data, salin menjadi config/application-dev.yml (diabaikan Git) lalu jalankan:
+#   .\mvnw.cmd spring-boot:run "-Dspring-boot.run.profiles=dev"
+# Folder config/ dibaca Spring Boot dari working directory dan tidak ikut masuk ke JAR.
+spring:
+  datasource:
+    # Database belajar untuk contoh modul, dengan schema khusus agar tidak bercampur.
+    url: jdbc:postgresql://localhost:5432/belajar?currentSchema=m24_bank_data
+    username: postgres
+    password: ${DB_PASSWORD:ganti-dengan-password-dev-anda}
+  flyway:
+    default-schema: m24_bank_data
+    locations: classpath:db/migration,classpath:db/seed
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        default_schema: m24_bank_data
+        format_sql: true

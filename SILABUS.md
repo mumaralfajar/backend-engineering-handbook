@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 24 | 30 |
-| 02 · Track Spring Boot | 54 | 0 | 24 | 30 |
-| 03 · Track NestJS | 54 | 0 | 24 | 30 |
+| 01 · Track ASP.NET Core | 54 | 0 | 25 | 29 |
+| 02 · Track Spring Boot | 54 | 0 | 25 | 29 |
+| 03 · Track NestJS | 54 | 0 | 25 | 29 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 73 | 105 |
+| **Total** | 188 | 10 | 76 | 102 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -114,7 +114,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Middleware (urutan itu penting) dan custom middleware · Endpoint filter dan action filter · Structured logging dengan ILogger + Serilog · Correlation ID · Request/response logging yang aman · CORS dasar
 - **[23 · Data access 1: ORM & migrations](01-aspnet-core/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/README.md)** · 6 jam · Draft
   - Konsep ORM dan trade-off-nya · EF Core: DbContext dan entity · Konfigurasi: convention, data annotation, Fluent API · CRUD dan change tracking · Migrations (dotnet ef) dan seeding · Koneksi ke SQL Server di container
-- **[24 · Data access 2: relasi & performa query](01-aspnet-core/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/README.md)** · 6 jam · Belum ditulis
+- **[24 · Data access 2: relasi & performa query](01-aspnet-core/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/README.md)** · 6 jam · Draft
   - Relasi one-to-many, many-to-many, owned type · Eager (Include), explicit, dan lazy loading beserta bahayanya · N+1 dan projection ke DTO (Select) · AsNoTracking dan split query · Raw SQL dan Dapper untuk reporting · Index dan membaca execution plan
 - **[25 · Data access 3: transaksi, concurrency & idempotency](01-aspnet-core/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/README.md)** · 6 jam · Belum ditulis
   - Transaksi implicit (SaveChanges) dan explicit · Isolation level di SQL Server, termasuk READ COMMITTED SNAPSHOT · Optimistic concurrency dengan rowversion · Pessimistic lock (UPDLOCK) · Deadlock dan retry (execution strategy) · Idempotency key untuk API
@@ -257,7 +257,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Servlet filter vs HandlerInterceptor vs AOP (@Aspect) · Urutan eksekusi · SLF4J + Logback dan structured logging (JSON) bawaan Spring Boot · MDC dan correlation ID · CORS dasar
 - **[23 · Data access 1: ORM & migrations](02-spring-boot/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/README.md)** · 6 jam · Draft
   - JPA vs Hibernate vs Spring Data JPA · @Entity, @Id, generation strategy · JpaRepository, derived query, @Query · Persistence context dan entity state · Flyway migrations · Koneksi ke PostgreSQL di container
-- **[24 · Data access 2: relasi & performa query](02-spring-boot/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/README.md)** · 6 jam · Belum ditulis
+- **[24 · Data access 2: relasi & performa query](02-spring-boot/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/README.md)** · 6 jam · Draft
   - @OneToMany, @ManyToOne, @ManyToMany · Fetch type LAZY/EAGER · N+1 dan solusinya: fetch join, @EntityGraph, batch size · Projection (interface/record DTO) · JdbcClient untuk query kompleks · Index dan EXPLAIN ANALYZE
 - **[25 · Data access 3: transaksi, concurrency & idempotency](02-spring-boot/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/README.md)** · 6 jam · Belum ditulis
   - @Transactional: propagation, isolation, rollback rule, jebakan self-invocation · Optimistic locking dengan @Version · Pessimistic lock (SELECT ... FOR UPDATE, @Lock) · Deadlock dan retry · Idempotency key · Studi kasus: transfer saldo yang aman
@@ -400,7 +400,7 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Lifecycle request: middleware → guard → interceptor → pipe → handler → interceptor → exception filter · Custom decorator · Logging dengan Pino (nestjs-pino) · Correlation ID dengan AsyncLocalStorage · CORS dasar
 - **[23 · Data access 1: ORM & migrations](03-nestjs/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/README.md)** · 6 jam · Draft
   - Prisma: schema.prisma, Prisma Client, CRUD · prisma migrate dan seeding · Integrasi Prisma di NestJS (PrismaService) · TypeORM sebagai pembanding: entity, repository, migration · Koneksi ke PostgreSQL di container
-- **[24 · Data access 2: relasi & performa query](03-nestjs/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/README.md)** · 6 jam · Belum ditulis
+- **[24 · Data access 2: relasi & performa query](03-nestjs/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/README.md)** · 6 jam · Draft
   - Relasi di Prisma · include vs select · N+1 dan solusinya · Pagination yang efisien · TypedSQL dan $queryRaw (dan bahaya SQL injection) · Index dan EXPLAIN ANALYZE
 - **[25 · Data access 3: transaksi, concurrency & idempotency](03-nestjs/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/README.md)** · 6 jam · Belum ditulis
   - Interactive transaction ($transaction) dan isolation level · Optimistic locking dengan kolom version · SELECT ... FOR UPDATE dan advisory lock PostgreSQL · Idempotency key · Studi kasus: mencegah double-booking

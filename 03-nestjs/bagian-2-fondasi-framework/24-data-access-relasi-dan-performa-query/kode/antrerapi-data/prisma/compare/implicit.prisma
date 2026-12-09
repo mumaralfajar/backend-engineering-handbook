@@ -1,0 +1,29 @@
+// Hanya untuk pembanding: relasi many-to-many implicit. Tidak dipakai aplikasi.
+generator client {
+  provider            = "prisma-client"
+  output              = "../../src/generated/implicit"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Staff {
+  id       String        @id @default(uuid(7)) @db.Uuid
+  tenantId String        @map("tenant_id") @db.Uuid
+  name     String        @db.VarChar(80)
+  services ServiceItem[]
+
+  @@map("staff")
+}
+
+model ServiceItem {
+  id       String  @id @default(uuid(7)) @db.Uuid
+  tenantId String  @map("tenant_id") @db.Uuid
+  code     String  @db.VarChar(32)
+  staff    Staff[]
+
+  @@map("service_items")
+}

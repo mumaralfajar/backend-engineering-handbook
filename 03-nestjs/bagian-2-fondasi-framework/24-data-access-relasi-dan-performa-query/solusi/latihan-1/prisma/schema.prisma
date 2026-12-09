@@ -1,0 +1,59 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Tenant {
+  id       String           @id @default(uuid(7)) @db.Uuid
+  slug     String           @unique @db.VarChar(60)
+  services ServiceItem[]
+  packages ServicePackage[]
+
+  @@map("tenants")
+}
+
+model ServiceItem {
+  id       String        @id @default(uuid(7)) @db.Uuid
+  tenantId String        @map("tenant_id") @db.Uuid
+  code     String        @db.VarChar(32)
+  name     String        @db.VarChar(120)
+  priceIdr BigInt        @map("price_idr")
+  tenant   Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  inPacks  PackageItem[]
+
+  @@unique([tenantId, code])
+  @@unique([tenantId, id])
+  @@map("service_items")
+}
+
+model ServicePackage {
+  id       String        @id @default(uuid(7)) @db.Uuid
+  tenantId String        @map("tenant_id") @db.Uuid
+  code     String        @db.VarChar(32)
+  name     String        @db.VarChar(120)
+  tenant   Tenant        @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  items    PackageItem[]
+
+  @@unique([tenantId, code])
+  @@unique([tenantId, id])
+  @@map("service_packages")
+}
+
+// Explicit many-to-many dengan tenant_id di tabel penghubung.
+model PackageItem {
+  tenantId  String         @map("tenant_id") @db.Uuid
+  packageId String         @map("package_id") @db.Uuid
+  serviceId String         @map("service_id") @db.Uuid
+  package   ServicePackage @relation(fields: [tenantId, packageId], references: [tenantId, id], onDelete: Cascade)
+  service   ServiceItem    @relation(fields: [tenantId, serviceId], references: [tenantId, id], onDelete: Restrict)
+
+  @@id([tenantId, packageId, serviceId])
+  @@index([tenantId, serviceId])
+  @@map("package_items")
+}

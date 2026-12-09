@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.DataAccessApi/Belajar.DataAccessApi.csproj" />
+  <Project Path="tests/Belajar.DataAccessApi.Tests/Belajar.DataAccessApi.Tests.csproj" />
+</Solution>

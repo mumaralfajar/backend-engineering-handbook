@@ -579,6 +579,15 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Bean](#bean), [IoC container](#ioc-container), [Package-by-feature](#package-by-feature)
 
+<a id="composite-foreign-key"></a>**Composite foreign key** — [Foreign key](#foreign-key) yang terdiri dari dua kolom atau lebih sekaligus (misalnya `(tenantId, staffId)`) untuk merujuk ke [primary key](#primary-key) atau unique constraint komposit pada tabel target, sehingga integritas batas tenant atau relasi multikolom ikut dijaga oleh database.
+
+- Di tiga framework: ASP.NET Core: `.HasForeignKey(x => new { x.TenantId, x.StaffId })` di EF Core; Spring Boot: `@JoinColumns` / `@IdClass` di JPA; NestJS: `@@unique([tenantId, id])` lalu `@relation(fields: [tenantId, staffId], references: [tenantId, id])` di Prisma.
+- Lihat juga: [Foreign key](#foreign-key), [Primary key](#primary-key), [Many-to-many](#many-to-many)
+
+<a id="composite-index"></a>**Composite index** — [Index](#index) B-tree yang diurutkan pada beberapa kolom sekaligus (urutan kolom menentukan kegunaannya: filter kolom paling kiri harus dipakai atau kondisi tetap [SARGable](#sargable)). Cocok untuk pola query `WHERE a = ? ORDER BY b` atau lookup kombinasi kolom yang sering muncul bersamaan.
+
+- Lihat juga: [Index](#index), [Covering index](#covering-index), [SARGable](#sargable)
+
 <a id="composition-over-inheritance"></a>**Composition over inheritance** — Prinsip desain yang menyarankan menyusun perilaku dengan menggabungkan object lain (composition) alih-alih mewarisi class induk. Hasilnya lebih fleksibel dan tidak terikat hierarki yang kaku.
 
 - Lihat juga: [Inheritance](#inheritance), [SOLID](#solid)
@@ -641,6 +650,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di dua bahasa: C#: modifier `out` (`IEnumerable<out T>`); Java: producer wildcard `? extends T` (aturan PECS).
 - Lihat juga: [Contravariance](#contravariance), [Wildcard](#wildcard), [Generic](#generic)
+
+<a id="covering-index"></a>**Covering index** — [Index](#index) (komposit atau memakai klausa `INCLUDE`) yang sudah memuat seluruh kolom yang dibutuhkan query baik untuk filter maupun `SELECT`, sehingga database cukup membaca halaman index lewat index-only scan tanpa melompat ke tabel utama (heap/clustered table).
+
+- Lihat juga: [Index](#index), [Composite index](#composite-index), [Index scan](#index-scan)
 
 <a id="cpu"></a>**CPU** (Central Processing Unit) — Bagian komputer yang menjalankan instruksi. CPU modern punya beberapa core, yaitu unit yang masing-masing menjalankan aliran instruksi sendiri.
 
@@ -747,6 +760,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: handler buatan sendiri (MediatR kini berlisensi komersial, jadi bukan jalur utama); Spring Boot: implementasi sendiri tanpa library; NestJS: `@nestjs/cqrs` (`CommandBus`, `QueryBus`, `EventBus`).
 - Lihat juga: [Read model](#read-model), [Event sourcing](#event-sourcing)
 
+<a id="concurrent-index"></a>**CREATE INDEX CONCURRENTLY** — Perintah DDL PostgreSQL untuk membangun [index](#index) pada tabel production yang aktif tanpa memegang [lock](#lock) penulisan (`INSERT`/`UPDATE`/`DELETE`) selama index dibangun. Karena memakai dua fase pemindaian di luar blok transaksi tunggal, file [migration](#migration) tidak boleh dibungkus transaksi (di Flyway: deteksi otomatis `PostgreSQLParser` atau file pendamping `<nama>.sql.conf` berisi `executeInTransaction=false`, ditambah `spring.flyway.postgresql.transactional-lock: false` pada PostgreSQL).
+
+- Lihat juga: [Index](#index), [Lock](#lock), [Migration](#migration)
+
 <a id="cron-expression"></a>**Cron expression** — Format teks untuk jadwal berulang, misalnya `0 0 1 * * *` untuk "setiap hari pukul 01.00". Jumlah field dan artinya sedikit berbeda antar-library, jadi selalu cek dokumentasinya.
 
 - Di tiga framework: ASP.NET Core: Hangfire atau Quartz.NET; Spring Boot: `@Scheduled(cron = "...")`; NestJS: `@Cron()` dari `@nestjs/schedule`.
@@ -769,6 +786,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 ---
 
 ## D
+
+<a id="dapper"></a>**Dapper** — Micro-ORM ringan untuk .NET yang memetakan hasil SQL mentah ke class atau record C# dengan overhead minimal di atas ADO.NET (`IDbConnection` / `DbConnection`), sambil tetap mewajibkan [parameterized query](#parameterized-query). Sering dipakai berdampingan dengan EF Core pada query reporting atau analitik yang kompleks.
+
+- Lihat juga: [ORM](#orm), [Parameterized query](#parameterized-query), [DbContext](#dbcontext)
 
 <a id="data-annotation"></a>**Data annotation** — Cara mengonfigurasi mapping ORM dengan menempelkan attribute atau annotation langsung pada class dan property entity (seperti `[Table]`, `[MaxLength]`, `[Precision]` di EF Core atau `@Table`, `@Column` di JPA). Praktis untuk kasus sederhana, tetapi mencampur detail database ke dalam class domain bila dipakai berlebihan. Untuk attribute validasi .NET, lihat [DataAnnotations](#data-annotations).
 
@@ -1032,6 +1053,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: class entity EF Core; Spring Boot: class `@Entity` (JPA); NestJS: model di `schema.prisma`.
 - Lihat juga: [Value object](#value-object), [ORM](#orm), [Aggregate](#aggregate)
 
+<a id="entity-graph"></a>**EntityGraph** — Mekanisme standar [JPA](#jpa) (`@EntityGraph` / `@NamedEntityGraph`) yang menentukan atribut relasi mana yang di-load eager untuk satu query repository tertentu secara deklaratif tanpa mengubah fetch type bawaan entity atau menduplikasi query JPQL.
+
+- Lihat juga: [Fetch join](#fetch-join), [Eager loading](#eager-loading), [N+1 query](#n-plus-1)
+
 <a id="entity-manager"></a>**EntityManager** — Interface utama [JPA](#jpa) (`jakarta.persistence.EntityManager`) yang mengelola siklus hidup entity (`persist`, `find`, `merge`, `remove`, `detach`, `clear`) di dalam satu [persistence context](#persistence-context).
 
 - Lihat juga: [JPA](#jpa), [Persistence context](#persistence-context), [Hibernate](#hibernate)
@@ -1128,6 +1153,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Migration](#migration), [Zero-downtime deployment](#zero-downtime-deployment)
 
+<a id="explain-analyze"></a>**EXPLAIN ANALYZE** — Perintah diagnostik PostgreSQL yang benar-benar mengeksekusi query dan menampilkan [query plan](#query-plan) beserta estimasi biaya, waktu eksekusi aktual tiap node, jumlah baris nyata, serta statistik buffer I/O (lewat opsi `(ANALYZE, BUFFERS)`). Di SQL Server, padanan terdekatnya adalah `SET STATISTICS IO, TIME ON` beserta Actual Execution Plan.
+
+- Lihat juga: [Query plan](#query-plan), [Index scan](#index-scan), [Sequential scan](#sequential-scan)
+
 <a id="explicit-resource-management"></a>**Explicit resource management** — Fitur ECMAScript/TypeScript modern (didukung native di Node.js 26) memakai deklarasi `using` dan `await using` bersama method `[Symbol.dispose]()` / `[Symbol.asyncDispose]()` agar resource dibersihkan secara deterministik tepat ketika variabel keluar dari scope.
 
 - Di tiga bahasa: C#: `using` (`IDisposable`) / `await using` (`IAsyncDisposable`); Java: `try-with-resources` (`AutoCloseable`); TypeScript: `using` / `await using`.
@@ -1182,6 +1211,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: Microsoft.FeatureManagement; Spring Boot dan NestJS: tidak ada fitur bawaan, umumnya memakai SDK OpenFeature atau layanan feature flag.
 - Lihat juga: [Canary release](#canary-release), [Konfigurasi](#configuration)
+
+<a id="fetch-join"></a>**Fetch join** — Klausa JPQL/HQL (`JOIN FETCH`) di [JPA](#jpa)/[Hibernate](#hibernate) yang memerintahkan database mengambil entity utama sekaligus relasi lazy-nya dalam satu statement SQL `JOIN`, sehingga mencegah masalah [N+1 query](#n-plus-1). Hindari menggabungkannya dengan pagination koleksi karena Hibernate bisa melakukan pagination di memori.
+
+- Lihat juga: [EntityGraph](#entity-graph), [Eager loading](#eager-loading), [N+1 query](#n-plus-1)
 
 <a id="field"></a>**Field** — Variabel penyimpan state yang dideklarasikan langsung di dalam class atau struct. Pada praktik encapsulation modern di C#, field umumnya bersifat `private` lalu dibungkus oleh property atau diakses lewat contextual keyword `field` pada C# 14.
 
@@ -1503,6 +1536,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Query plan](#query-plan), [Primary key](#primary-key), [Clustered index](#clustered-index), [Filtered index](#filtered-index)
 
+<a id="index-scan"></a>**Index scan** — Operasi pembacaan [index](#index) pada [query plan](#query-plan) untuk menemukan baris yang cocok tanpa memindai seluruh tabel (berbeda dari full [sequential scan](#sequential-scan)). Jika seluruh kolom yang diperlukan sudah ada di index, database bisa naik tingkat menjadi index-only scan tanpa menyentuh tabel utama.
+
+- Lihat juga: [Index](#index), [Sequential scan](#sequential-scan), [Covering index](#covering-index)
+
 <a id="ingress"></a>**Ingress** — Object Kubernetes yang mengatur akses HTTP dari luar cluster ke service di dalamnya. Gateway API adalah penerusnya yang lebih ekspresif.
 
 - Lihat juga: [Kubernetes](#kubernetes), [Load balancer](#load-balancer), [Reverse proxy](#reverse-proxy)
@@ -1591,6 +1628,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="jdbc"></a>**JDBC** (Java Database Connectivity) — API standar Java untuk membuka koneksi dan mengirim SQL ke database relasional lewat driver khusus tiap database. ORM seperti [Hibernate](#hibernate) bekerja di atasnya.
 
 - Lihat juga: [HikariCP](#hikaricp), [JPA](#jpa), [Connection pooling](#connection-pooling)
+
+<a id="jdbcclient"></a>**JdbcClient** — Client SQL fluent bawaan Spring Framework 6.1+ (memakai [JDBC](#jdbc) dan `NamedParameterJdbcTemplate` di bawah kap) untuk menulis [parameterized query](#parameterized-query) yang ringkas dan memetakan hasilnya langsung ke Java record tanpa boilerplate `JdbcTemplate` lama.
+
+- Lihat juga: [JDBC](#jdbc), [Parameterized query](#parameterized-query), [Spring Data JPA](#spring-data-jpa)
 
 <a id="jdk"></a>**JDK** (Java Development Kit) — Paket lengkap pengembangan Java yang berisi runtime JVM, library kelas standar, compiler `javac`, `javap`, `jshell`, dan `jlink`.
 
@@ -1826,6 +1867,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 ---
 
 ## M
+
+<a id="many-to-many"></a>**Many-to-many** — Relasi antara dua entity di mana satu baris di masing-masing sisi dapat berpasangan dengan banyak baris di sisi lain, diimplementasikan di database relasional memakai tabel perantara (join table). Pada model domain production yang butuh atribut tambahan pada tautan (misalnya tanggal gabung atau peran), modelkan join table sebagai entity eksplisit agar mudah di-query dan divalidasi.
+
+- Di tiga framework: ASP.NET Core: skip navigation (`UsingEntity`) atau entity join eksplisit di EF Core; Spring Boot: `@ManyToMany` atau dua `@ManyToOne` ke entity join di JPA; NestJS: relasi m-n implisit Prisma atau model join eksplisit lewat `@@id` / [composite foreign key](#composite-foreign-key).
+- Lihat juga: [Composite foreign key](#composite-foreign-key), [Foreign key](#foreign-key), [Entity](#entity)
 
 <a id="map"></a>**Map** — Struktur data abstrak untuk menyimpan pasangan key unik dan value dengan lookup cepat berdasarkan key. Di Java `Map` menerima hampir semua tipe reference sebagai key, sedangkan di JavaScript/TypeScript `Map` menerima key bertipe apa pun tanpa tercemar key bawaan prototype object.
 
@@ -2139,15 +2185,15 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Class](#class), [Encapsulation](#encapsulation), [Inheritance](#inheritance), [Polymorphism](#polymorphism)
 
-<a id="openapi"></a>**OpenAPI** — Spesifikasi standar (dulu dikenal sebagai Swagger) untuk mendeskripsikan REST API dalam JSON atau YAML. Dokumen OpenAPI bisa dipakai untuk dokumentasi interaktif, generate client, dan contract test.
-
-- Di tiga framework: ASP.NET Core: `Microsoft.AspNetCore.OpenApi` (`AddOpenApi()`) dengan UI Scalar; Spring Boot: springdoc-openapi dengan Swagger UI; NestJS: `@nestjs/swagger`.
-- Lihat juga: [API](#api), [REST](#rest)
-
 <a id="open-session-in-view"></a>**Open Session in View** (OSIV) — Pola yang mempertahankan [persistence context](#persistence-context) terbuka selama seluruh request, sehingga relasi lazy masih bisa dimuat saat response disusun. Spring Boot mengaktifkannya secara default di aplikasi web; biayanya query tersembunyi di luar transaksi service dan koneksi yang bisa tertahan lebih lama.
 
 - Di tiga framework: ASP.NET Core: tidak ada padanannya; Spring Boot: `spring.jpa.open-in-view`; NestJS: tidak ada di Prisma.
 - Lihat juga: [Persistence context](#persistence-context), [Lazy loading](#lazy-loading), [Connection pooling](#connection-pooling)
+
+<a id="openapi"></a>**OpenAPI** (dulu dikenal sebagai Swagger) — Spesifikasi standar untuk mendeskripsikan REST API dalam JSON atau YAML. Dokumen OpenAPI bisa dipakai untuk dokumentasi interaktif, generate client, dan contract test.
+
+- Di tiga framework: ASP.NET Core: `Microsoft.AspNetCore.OpenApi` (`AddOpenApi()`) dengan UI Scalar; Spring Boot: springdoc-openapi dengan Swagger UI; NestJS: `@nestjs/swagger`.
+- Lihat juga: [API](#api), [REST](#rest)
 
 <a id="opentelemetry"></a>**OpenTelemetry** (OTel) — Standar terbuka dan kumpulan SDK untuk menghasilkan dan mengirim trace, metric, dan log secara vendor-neutral. Data dikirim ke backend seperti Prometheus, Tempo, atau Loki, sering lewat OpenTelemetry Collector.
 
@@ -2201,6 +2247,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [SQL injection](#sql-injection), [Mass assignment](#mass-assignment), [CSRF](#csrf)
 
+<a id="owned-type"></a>**Owned type dan complex type** — Cara memetakan [value object](#value-object) (seperti `Money` atau `Address`) tanpa identitas tabel sendiri agar kolomnya melekat pada tabel pemilik (`OwnsOne`/`OwnsMany` atau `ComplexProperty` di EF Core, `@Embeddable`/`@Embedded` di JPA). Di EF Core 10, `ComplexProperty` sudah mendukung properti nullable di table splitting maupun `ComplexCollection` ke kolom JSON (`.ToJson()`), namun tetap tidak mendukung navigasi ke entity lain atau tabel anak relasional non-JSON seperti `OwnsOne`/`OwnsMany`.
+
+- Di dua framework: ASP.NET Core: `OwnsOne` dan `ComplexProperty` di EF Core; Spring Boot: `@Embeddable` dan `@Embedded` (atau `@AttributeOverride`) di JPA.
+- Lihat juga: [Value object](#value-object), [Entity](#entity), [Fluent API](#fluent-api)
+
 ---
 
 ## P
@@ -2230,6 +2281,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="parameter-properties"></a>**Parameter properties** — Shorthand TypeScript pada constructor seperti `constructor(private readonly svc: Service)` untuk langsung mendeklarasikan field sekaligus mengisinya. Nyaman dipakai pada build berbasis compiler TypeScript/SWC seperti NestJS CLI, namun tidak lolos pada mode `erasableSyntaxOnly` (type stripping Node.js native) yang mewajibkan deklarasi field eksplisit.
 
 - Lihat juga: [Primary constructor](#primary-constructor), [Type stripping](#type-stripping), [Field](#field)
+
+<a id="parameterized-query"></a>**Parameterized query** — Query SQL (termasuk di Dapper, `JdbcClient`, atau `$queryRaw` Prisma) yang mengirim nilai input user sebagai parameter bind terpisah dari struktur perintah SQL, bukan menggabungkan string mentah. Driver database tidak pernah menafsirkan nilai parameter sebagai sintaks SQL, sehingga mencegah [SQL injection](#sql-injection) dan memungkinkan database memakai ulang [query plan](#query-plan).
+
+- Lihat juga: [SQL injection](#sql-injection), [Dapper](#dapper), [JdbcClient](#jdbcclient)
 
 <a id="partition"></a>**Partition** — Pembagian sebuah topic Kafka menjadi beberapa log terurut. Urutan message hanya dijamin di dalam satu partition, dan jumlah partition membatasi paralelisme consumer.
 
@@ -2677,6 +2732,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [CORS](#cors), [Preflight request](#preflight-request)
 
+<a id="sargable"></a>**SARGable** (Search Argument-able) — Sifat predikat `WHERE` SQL yang dapat memanfaatkan [index](#index) lewat [index scan](#index-scan)/seek karena kolom target tidak dibungkus fungsi atau operasi aritmetika (misalnya memakai rentang `created_at >= $1 AND created_at < $2` daripada `DATE_TRUNC('month', created_at) = ...`, atau pola `LIKE 'abc%'` ber-prefix konstan daripada `LIKE '%abc%'`).
+
+- Lihat juga: [Index](#index), [Index scan](#index-scan), [Composite index](#composite-index)
+
 <a id="satisfies"></a>**Satisfies** — Operator TypeScript (`ekspresi satisfies Tipe`) yang memverifikasi bahwa nilai cocok dengan tipe target tanpa memperlebar tipe literal spesifik yang sudah disimpulkan compiler (berbeda dari anotasi `: Tipe`).
 
 - Lihat juga: [Type inference](#type-inference), [Type narrowing](#type-narrowing)
@@ -2891,6 +2950,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Cache](#cache), [Database](#database), [F10: Database](../00-fondasi/F10-peta-arsitektur-backend/README.md#database)
 
+<a id="split-query"></a>**Split query** — Strategi EF Core (`AsSplitQuery()`) yang memecah satu query LINQ dengan banyak relasi koleksi (`Include`) menjadi beberapa perintah `SELECT` berurutan di database alih-alih satu SQL `JOIN` raksasa yang menghasilkan cartesian explosion (perkalian silang baris). Perlu dikombinasikan dengan sorting deterministik dan transaksi bila butuh konsistensi snapshot antartabel.
+
+- Lihat juga: [Eager loading](#eager-loading), [N+1 query](#n-plus-1), [DbContext](#dbcontext)
+
 <a id="spring-data-jpa"></a>**Spring Data JPA** — Lapisan abstraksi Spring di atas [JPA](#jpa) (lazimnya dengan [Hibernate](#hibernate)) yang membuat implementasi repository dari interface `JpaRepository<T, ID>`: operasi CRUD, [derived query](#derived-query), `@Query`, pagination, dan integrasi transaksi.
 
 - Lihat juga: [JPA](#jpa), [Hibernate](#hibernate), [Starter](#starter)
@@ -3097,6 +3160,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Exception](#exception), [Checked exception](#checked-exception), [Unchecked exception](#unchecked-exception)
 
+<a id="tie-breaker"></a>**Tie-breaker** — Kolom penentu urutan sekunder yang unik dan stabil (lazimnya `id` atau primary key) ditambahkan di belakang `ORDER BY` utama (seperti `ORDER BY start_at DESC, id DESC`). Tanpa tie-breaker, baris dengan nilai timestamp atau skor sama bisa bergeser urutan atau terlewat/terduplikasi pada [keyset pagination](#keyset-pagination) maupun [offset pagination](#offset-pagination).
+
+- Lihat juga: [Keyset pagination](#keyset-pagination), [Offset pagination](#offset-pagination), [Composite index](#composite-index)
+
 <a id="timeout"></a>**Timeout** — Batas waktu maksimum menunggu sebuah operasi. Tanpa timeout, satu dependency yang lambat bisa menghabiskan semua thread atau koneksi.
 
 - Lihat juga: [Resilience](#resilience), [Circuit breaker](#circuit-breaker), [HTTP client](#http-client)
@@ -3212,6 +3279,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="typedresults"></a>**TypedResults** — Kelas pabrik static milik ASP.NET Core Minimal APIs (`TypedResults.Ok(...)`, `TypedResults.Created(...)`, `TypedResults.NotFound()`) yang mengembalikan union hasil ber-tipe kuat (`Results<Ok<T>, NotFound>`) sehingga compiler memeriksa kecocokan respons sekaligus OpenAPI dapat mengekstrak skema status code secara otomatis.
 
 - Lihat juga: [Minimal APIs](#minimal-apis), [ResponseEntity](#responseentity), [OpenAPI](#openapi)
+
+<a id="typedsql"></a>**TypedSQL** — Fitur Prisma yang meng-compile file `.sql` standar menjadi fungsi TypeScript bertipe penuh dengan pemeriksaan skema terhadap database nyata saat generate, sehingga menggabungkan fleksibilitas SQL mentah (window function, CTE, agregasi kompleks) dengan type safety di compile time.
+
+- Di tiga framework: ASP.NET Core: [Dapper](#dapper) atau SQL mentah EF Core `SqlQuery<T>`; Spring Boot: [JdbcClient](#jdbcclient) atau native `@Query` ke DTO; NestJS: Prisma TypedSQL (`@prisma/client/sql`) atau `$queryRaw`.
+- Lihat juga: [Prisma](#prisma), [Parameterized query](#parameterized-query), [CTE](#cte)
 
 <a id="typeorm"></a>**TypeORM** — Library [ORM](#orm) TypeScript berbasis decorator (`@Entity`, `@Column`, `@PrimaryGeneratedColumn`) yang mendukung pola [Data Mapper](#data-mapper) maupun [Active Record](#active-record). Perubahan schema dikelola lewat class migration (`MigrationInterface`); opsi `synchronize` tidak untuk production.
 
