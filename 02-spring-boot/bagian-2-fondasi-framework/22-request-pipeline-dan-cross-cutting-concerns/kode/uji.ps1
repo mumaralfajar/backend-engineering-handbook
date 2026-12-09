@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 22 · Request pipeline & cross-cutting concerns (Spring Boot 4.2.0 / Java 25)
+# Test Runner · Modul 22 · Request pipeline & cross-cutting concerns (Spring Boot 4.2.0 / Java 25)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $proj = Join-Path $PSScriptRoot 'bank-pipeline'
