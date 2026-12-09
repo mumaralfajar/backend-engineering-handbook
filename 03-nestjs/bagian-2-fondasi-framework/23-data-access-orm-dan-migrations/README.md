@@ -5,7 +5,7 @@
 >
 > **Prasyarat:** [Modul 22 · Request pipeline & cross-cutting concerns](../22-request-pipeline-dan-cross-cutting-concerns/README.md), Node.js 26 LTS, container PostgreSQL di [`infra/`](../../../infra/README.md)
 
-Aplikasi pemesanan antrean SaaS PT Antre Rapi Nusantara (`AntreRapi`) harus menyimpan daftar [tenant](../../../05-lampiran/glosarium.md#tenant) salon dan klinik, lokasi outlet, serta katalog layanan dalam rupiah utuh (`bigint`) ke PostgreSQL 19, terisolasi per tenant, tanpa membiarkan schema database bergeser antar-developer. Modul ini membedah akses data di NestJS 12 ESM: [Prisma](../../../05-lampiran/glosarium.md#prisma) 7 dan operasi [CRUD](../../../05-lampiran/glosarium.md#crud), [migration](../../../05-lampiran/glosarium.md#migration) dan [seeding](../../../05-lampiran/glosarium.md#seeding) yang memenuhi sifat [idempotency](../../../05-lampiran/glosarium.md#idempotency), integrasi `PrismaService` ke [dependency injection](../../../05-lampiran/glosarium.md#dependency-injection) NestJS, [TypeORM](../../../05-lampiran/glosarium.md#typeorm) 1.1.4 sebagai pembanding, serta koneksi ke container PostgreSQL.
+Aplikasi pemesanan antrean SaaS PT Antre Rapi Nusantara (AntreRapi) harus menyimpan daftar [tenant](../../../05-lampiran/glosarium.md#tenant) salon dan klinik, lokasi outlet, serta katalog layanan dalam rupiah utuh (`bigint`) ke PostgreSQL 19, terisolasi per tenant, tanpa membiarkan schema database bergeser antar-developer. Modul ini membedah akses data di NestJS 12 ESM: [Prisma](../../../05-lampiran/glosarium.md#prisma) 7 dan operasi [CRUD](../../../05-lampiran/glosarium.md#crud), [migration](../../../05-lampiran/glosarium.md#migration) dan [seeding](../../../05-lampiran/glosarium.md#seeding) yang memenuhi sifat [idempotency](../../../05-lampiran/glosarium.md#idempotency), integrasi `PrismaService` ke [dependency injection](../../../05-lampiran/glosarium.md#dependency-injection) NestJS, [TypeORM](../../../05-lampiran/glosarium.md#typeorm) 1.1.4 sebagai pembanding, serta koneksi ke container PostgreSQL.
 
 ## Tujuan pembelajaran
 
@@ -231,7 +231,7 @@ ALTER TABLE "service_items"
 
 Perhatikan `DEFAULT 0` di SQL itu. Tanpa default, PostgreSQL menolak menambah kolom `NOT NULL` ke tabel yang sudah berisi baris. Migration seperti itu lolos di database kosong milik test, lalu gagal di production. Karena itu, uji migration juga terhadap data yang menyerupai data asli. Untuk kolom yang tidak punya default masuk akal, pecah menjadi beberapa rilis: tambah kolom yang boleh `NULL`, isi datanya, baru jadikan `NOT NULL`.
 
-Bila sebuah migration gagal di tengah deploy, `migrate deploy` berikutnya berhenti dengan `P3009` dan tidak menerapkan apa pun sampai kegagalan itu diselesaikan. Baca pesan error aslinya, periksa apakah ada statement yang sudah terlanjur diterapkan, rapikan, lalu tandai dengan `prisma migrate resolve --rolled-back <nama_migration>`. Setelah SQL-nya diperbaiki, jalankan `deploy` lagi. Menyunting file di sini sah karena migration itu belum pernah berhasil diterapkan di mana pun; bila sudah berhasil di environment lain, tulis migration baru.
+Bila sebuah migration gagal di tengah deploy, `migrate deploy` berikutnya berhenti dengan `P3009` dan tidak menerapkan apa pun sampai kegagalan itu diselesaikan. Baca pesan error aslinya, periksa apakah ada statement yang sudah telanjur diterapkan, rapikan, lalu tandai dengan `prisma migrate resolve --rolled-back <nama_migration>`. Setelah SQL-nya diperbaiki, jalankan `deploy` lagi. Menyunting file di sini sah karena migration itu belum pernah berhasil diterapkan di mana pun; bila sudah berhasil di environment lain, tulis migration baru.
 
 Deploy yang berjalan bersamaan dijaga [advisory lock](../../../05-lampiran/glosarium.md#advisory-lock). `migrate deploy` (juga `migrate dev` dan `migrate resolve`) menunggu lock itu paling lama 10 detik, dan batasnya tidak bisa diatur. Bila proses lain masih memegangnya, misalnya karena migration-nya berjalan lama, perintah gagal dengan `P1002` dan exit code 1 tanpa menerapkan atau mencatat apa pun. Ulangi setelah proses pertama selesai. Pesan pembukanya menyebut database timeout; penyebab aslinya ada di baris `Context`: `Timed out trying to acquire a postgres advisory lock`. Lock tetap diminta walaupun tidak ada migration tertunda, dan satu lock berlaku untuk seluruh database, bukan per schema. Karena itu, jalankan `migrate deploy` sebagai satu job deploy, bukan di skrip start setiap replika. Lock bisa dimatikan dengan environment variable `PRISMA_SCHEMA_DISABLE_ADVISORY_LOCK`, tetapi sesudah itu tidak ada lagi yang mencegah dua proses menerapkan migration sekaligus.
 
@@ -558,7 +558,7 @@ Salin `prisma.config.ts`, `tsconfig.json`, `vitest.config.ts`, `.gitignore`, dan
 pnpm exec prisma migrate dev --create-only --name init
 ```
 
-`--create-only` hanya menulis file SQL tanpa menerapkannya. Buka `prisma/migrations/<timestamp>_init/migration.sql` dan tambahkan constraint, misalnya `CHECK ("price_idr" >= 0)` di akhir definisi kolom. Untuk schema selain `public`, Prisma juga menulis `CREATE SCHEMA IF NOT EXISTS` di bagian atas; biarkan saja untuk latihan ini. Setelah isinya benar:
+`--create-only` hanya menulis file SQL tanpa menerapkannya. Buka `prisma/migrations/<timestamp>_init/migration.sql` dan tambahkan constraint, misalnya `CHECK ("price_idr" >= 0)` di akhir definisi kolom. Untuk schema selain `public`, Prisma juga menulis `CREATE SCHEMA IF NOT EXISTS` di bagian atas; biarkan saja untuk latihan lokal, tetapi hapus baris tersebut bila Anda menjalankan `migrate deploy` dengan role least-privilege seperti di Konvensi #6. Setelah isinya benar:
 
 ```powershell
 pnpm exec prisma migrate dev
@@ -629,7 +629,7 @@ ALTER DEFAULT PRIVILEGES FOR ROLE antrerapi_migrator IN SCHEMA antrerapi
     GRANT USAGE ON SEQUENCES TO antrerapi_app;
 ```
 
-`DATABASE_URL` kedua akun memakai `?schema=antrerapi`. Default privileges di atas juga mengenai tabel riwayat, jadi sesudah deploy pertama cabut aksesnya dengan `REVOKE ALL ON antrerapi._prisma_migrations FROM antrerapi_app;`. Pemisahan ini untuk environment bersama; di laptop, `migrate dev` tetap butuh akun yang boleh membuat database.
+`DATABASE_URL` kedua akun memakai `?schema=antrerapi`. Default privileges di atas juga mengenai tabel riwayat, jadi sesudah deploy pertama cabut aksesnya dengan `REVOKE ALL ON antrerapi._prisma_migrations FROM antrerapi_app;`. Perhatikan juga interaksi dengan `prisma migrate dev`: bila file `migration.sql` masih memuat `CREATE SCHEMA IF NOT EXISTS "antrerapi"` dari perintah dev sebelumnya, hapus baris tersebut sebelum menjalankannya dengan `antrerapi_migrator`, sebab PostgreSQL tetap memeriksa hak `CREATE` di level database pada pernyataan `CREATE SCHEMA` walau schema sudah dibuat administrator. Pemisahan ini untuk environment bersama; di laptop, `migrate dev` tetap butuh akun yang boleh membuat database.
 
 ## Kesalahan umum (anti-pattern)
 

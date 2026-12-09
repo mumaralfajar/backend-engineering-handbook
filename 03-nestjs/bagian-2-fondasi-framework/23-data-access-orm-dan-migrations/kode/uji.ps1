@@ -16,11 +16,22 @@ function Assert-Ok {
 }
 
 function Assert-PostgresReady {
+    $pgHost = '127.0.0.1'
+    $pgPort = 5432
+    if (-not [string]::IsNullOrWhiteSpace($env:DATABASE_URL)) {
+        try {
+            $uri = [Uri]$env:DATABASE_URL
+            if ($uri.Host) { $pgHost = $uri.Host }
+            if ($uri.Port -gt 0) { $pgPort = $uri.Port }
+        } catch {
+            # Abaikan dan pakai fallback lokal default.
+        }
+    }
     $tcp = [System.Net.Sockets.TcpClient]::new()
     try {
-        $async = $tcp.BeginConnect('127.0.0.1', 5432, $null, $null)
+        $async = $tcp.BeginConnect($pgHost, $pgPort, $null, $null)
         if (-not $async.AsyncWaitHandle.WaitOne(2000)) {
-            throw 'Timeout menyambung ke PostgreSQL di localhost:5432'
+            throw "Timeout menyambung ke PostgreSQL di ${pgHost}:${pgPort}"
         }
         $tcp.EndConnect($async)
     }

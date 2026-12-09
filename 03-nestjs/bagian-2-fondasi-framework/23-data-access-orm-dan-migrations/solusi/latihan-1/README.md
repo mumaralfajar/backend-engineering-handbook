@@ -52,7 +52,7 @@ latihan-1/
 
 ## Kenapa solusinya begini
 
-Keunikan `(tenantSlug, code)` ditegakkan database, bukan dengan "cari dulu, baru buat". Dua request yang datang bersamaan bisa sama-sama lolos pencarian, sedangkan constraint unik hanya meloloskan satu; service tinggal menerjemahkan `P2002` menjadi `ConflictException`. Slug dan kode dinormalisasi sebelum disimpan agar `paket-hemat` dan `PAKET-HEMAT` tidak menjadi dua data. `priceIdr` bertipe `bigint` di service dan menjadi string di DTO karena JSON tidak bisa memuat `bigint`. `CHECK` ditulis di SQL migration sebagai lapis terakhir bila ada penulis lain di luar service. Test menyisipkan paket nonaktif agar filter `isActive` benar-benar diuji.
+Keunikan `(tenantSlug, code)` ditegakkan database, bukan dengan "cari dulu, baru buat". Dua request yang datang bersamaan bisa sama-sama lolos pencarian, sedangkan constraint unik hanya meloloskan satu; service cukup menerjemahkan `P2002` menjadi `ConflictException`. Slug dan kode dinormalisasi sebelum disimpan agar `paket-hemat` dan `PAKET-HEMAT` tidak menjadi dua data. `priceIdr` bertipe `bigint` di service dan menjadi string di DTO karena JSON tidak bisa memuat `bigint`. `CHECK` ditulis di SQL migration sebagai lapis terakhir bila ada penulis lain di luar service. Test menyisipkan paket nonaktif agar filter `isActive` benar-benar diuji.
 
 ## Versi dependency
 

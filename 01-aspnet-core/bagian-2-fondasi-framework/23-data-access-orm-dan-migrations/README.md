@@ -603,7 +603,8 @@ app.UseExceptionHandler(new ExceptionHandlerOptions
 Dari folder `DataAccessErp`:
 
 ```powershell
-$env:ConnectionStrings__ErpDb = "Server=localhost,1433;Database=BelajarModul23_Demo;User Id=sa;Password=Belajar#Sql2025;TrustServerCertificate=True"
+# Sesuaikan password dengan MSSQL_SA_PASSWORD di infra/.env.example
+$env:ConnectionStrings__ErpDb = "Server=localhost,1433;Database=BelajarModul23_Demo;User Id=sa;Password=ganti-dengan-password-dev-anda;TrustServerCertificate=True"
 dotnet dotnet-ef database update --project .\src\Belajar.DataAccessApi
 dotnet run --project .\src\Belajar.DataAccessApi --urls http://localhost:5233
 ```

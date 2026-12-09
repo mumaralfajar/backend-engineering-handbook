@@ -299,7 +299,7 @@ Memanggil `flyway.migrate()` dua kali tidak membuktikan apa pun, sebab `R__` yan
 ```
 
 > [!IMPORTANT]
-> **Di production:** setel `spring.jpa.hibernate.ddl-auto: validate` (atau `none`) bersama Flyway dengan strategi forward-only. Jangan mengubah file `V*__*.sql` yang sudah di-deploy dan jangan memakai `ddl-auto: update` untuk server nyata. Bila ada bug schema yang terlanjur rilis, tulis versi baru (`V3__...`) agar perubahan tetap bisa diaudit.
+> **Di production:** setel `spring.jpa.hibernate.ddl-auto: validate` (atau `none`) bersama Flyway dengan strategi forward-only. Jangan mengubah file `V*__*.sql` yang sudah di-deploy dan jangan memakai `ddl-auto: update` untuk server nyata. Bila ada bug schema yang telanjur rilis, tulis versi baru (`V3__...`) agar perubahan tetap bisa diaudit.
 
 ### Bila migration gagal di production
 

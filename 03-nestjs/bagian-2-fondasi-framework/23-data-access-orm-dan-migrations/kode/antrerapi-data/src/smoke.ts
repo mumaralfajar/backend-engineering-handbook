@@ -60,9 +60,15 @@ async function runSmoke(): Promise<void> {
     }
     console.log('ESM_DATA_SMOKE_OK');
   } finally {
-    await app?.close();
-    await adminPool.query(`DROP SCHEMA IF EXISTS "${schema}" CASCADE`);
-    await adminPool.end();
+    try {
+      await app?.close();
+    } finally {
+      try {
+        await adminPool.query(`DROP SCHEMA IF EXISTS "${schema}" CASCADE`);
+      } finally {
+        await adminPool.end();
+      }
+    }
   }
 }
 

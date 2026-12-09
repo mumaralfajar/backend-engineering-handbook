@@ -11,12 +11,15 @@ using Xunit;
 namespace Belajar.DataAccessApi.Tests;
 
 public sealed class CatalogApiTests(TestDatabaseFixture fixture)
-    : IClassFixture<TestDatabaseFixture>
+    : IClassFixture<TestDatabaseFixture>, IDisposable
 {
-    private HttpClient CreateClient() =>
+    private readonly WebApplicationFactory<Program> _factory =
         new WebApplicationFactory<Program>()
-            .WithWebHostBuilder(b => b.UseSetting("ConnectionStrings:ErpDb", fixture.ConnectionString))
-            .CreateClient();
+            .WithWebHostBuilder(b => b.UseSetting("ConnectionStrings:ErpDb", fixture.ConnectionString));
+
+    private HttpClient CreateClient() => _factory.CreateClient();
+
+    public void Dispose() => _factory.Dispose();
 
     [Fact]
     public async Task HealthEndpoint_Mengembalikan200SaatSqlServerTerjangkau()

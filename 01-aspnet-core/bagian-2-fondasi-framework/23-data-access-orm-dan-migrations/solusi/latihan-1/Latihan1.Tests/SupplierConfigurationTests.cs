@@ -40,8 +40,8 @@ public sealed class SupplierConfigurationTests(SupplierFixture fixture) : IClass
     {
         await using var db = fixture.CreateDbContext();
         db.Suppliers.AddRange(
-            new Supplier("SUP-A", "Bengkel Bubut Timur", npwp: null),
-            new Supplier("SUP-B", "Pengrajin Rotan Jepara", npwp: null));
+            new Supplier("SUP-A", "Bengkel Bubut Kayu Contoh", npwp: null),
+            new Supplier("SUP-B", "Pengrajin Rotan Rekaan", npwp: null));
 
         await db.SaveChangesAsync();
 
@@ -53,10 +53,10 @@ public sealed class SupplierConfigurationTests(SupplierFixture fixture) : IClass
     public async Task NpwpDuplikat_DitolakSqlServer()
     {
         await using var db = fixture.CreateDbContext();
-        db.Suppliers.Add(new Supplier("SUP-PKP-1", "PT Kayu Sejahtera", "0123456789012345"));
+        db.Suppliers.Add(new Supplier("SUP-PKP-1", "PT Kayu Jati Contoh", "0123456789012345"));
         await db.SaveChangesAsync();
 
-        db.Suppliers.Add(new Supplier("SUP-PKP-2", "PT Kayu Duplikat", "0123456789012345"));
+        db.Suppliers.Add(new Supplier("SUP-PKP-2", "PT Kayu Duplikat Rekaan", "0123456789012345"));
         var ex = await Assert.ThrowsAsync<DbUpdateException>(() => db.SaveChangesAsync());
         var sqlEx = Assert.IsType<SqlException>(ex.InnerException);
         Assert.Contains(sqlEx.Number, new[] { 2601, 2627 });
@@ -78,7 +78,7 @@ public sealed class SupplierConfigurationTests(SupplierFixture fixture) : IClass
     {
         await using (var db = fixture.CreateDbContext())
         {
-            db.Suppliers.Add(new Supplier("SUP-TUNAI", "Toko Paku Tunai", npwp: null, paymentTermDays: 0));
+            db.Suppliers.Add(new Supplier("SUP-TUNAI", "Toko Paku Tunai Contoh", npwp: null, paymentTermDays: 0));
             await db.SaveChangesAsync();
         }
 

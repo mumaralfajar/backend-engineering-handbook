@@ -14,7 +14,8 @@ Solusi untuk [Latihan 4 di materi modul ini](../../README.md#latihan).
 Dari folder `solusi/latihan-4/` (pastikan SQL Server dari `infra/` sudah aktif):
 
 ```powershell
-$env:ConnectionStrings__ErpDb = "Server=localhost,1433;Database=BelajarM23_L4_Dev;User Id=sa;Password=Belajar#Sql2025;TrustServerCertificate=True"
+# Sesuaikan password dengan MSSQL_SA_PASSWORD di ../../../../../infra/.env.example
+$env:ConnectionStrings__ErpDb = "Server=localhost,1433;Database=BelajarM23_L4_Dev;User Id=sa;Password=ganti-dengan-password-dev-anda;TrustServerCertificate=True"
 dotnet run --project .\Latihan4.Api --urls http://localhost:5234
 ```
 
