@@ -1,0 +1,6 @@
+node_modules/
+dist/
+latihan-1/src/generated/
+latihan-2/src/generated/
+latihan-3/src/generated/
+.env

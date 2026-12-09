@@ -1,0 +1,2 @@
+# Konfigurasi dev lokal berisi password; jangan pernah di-commit.
+application-dev.yml

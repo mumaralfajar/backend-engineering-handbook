@@ -1,0 +1,32 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model CustomerProfile {
+  id        String   @id @default(uuid(7)) @db.Uuid
+  phone     String   @unique @db.VarChar(20)
+  fullName  String   @map("full_name") @db.VarChar(120)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("customer_profiles")
+}
+
+model BookingPackage {
+  id         String   @id @default(uuid(7)) @db.Uuid
+  tenantSlug String   @map("tenant_slug") @db.VarChar(60)
+  code       String   @db.VarChar(32)
+  name       String   @db.VarChar(120)
+  priceIdr   BigInt   @map("price_idr")
+  isActive   Boolean  @default(true) @map("is_active")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@unique([tenantSlug, code])
+  @@map("booking_packages")
+}

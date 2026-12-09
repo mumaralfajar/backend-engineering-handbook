@@ -1,0 +1,8 @@
+// File: solusi/latihan-2/src/main/java/com/example/belajar/latihan2/Latihan2Application.java
+package com.example.belajar.latihan2;
+
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class Latihan2Application {
+}

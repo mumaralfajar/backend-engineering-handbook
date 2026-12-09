@@ -1,0 +1,15 @@
+spring:
+  mvc:
+    # Tanpa ini, ResponseStatusException dijawab format error bawaan Boot, bukan ProblemDetail.
+    problemdetails:
+      enabled: true
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true

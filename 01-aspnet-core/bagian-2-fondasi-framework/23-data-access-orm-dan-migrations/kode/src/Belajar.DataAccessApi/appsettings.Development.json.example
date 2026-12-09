@@ -1,0 +1,12 @@
+{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning",
+      "Microsoft.EntityFrameworkCore.Database.Command": "Information"
+    }
+  },
+  "ConnectionStrings": {
+    "ErpDb": "Server=localhost,1433;Database=BelajarModul23_Demo;User Id=sa;Password=Belajar#Sql2025;TrustServerCertificate=True"
+  }
+}

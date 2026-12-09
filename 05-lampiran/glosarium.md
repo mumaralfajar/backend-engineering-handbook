@@ -87,6 +87,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: `IActionFilter` atau `IAsyncActionFilter`; Spring Boot: `HandlerInterceptor` atau AOP; NestJS: interceptor.
 - Lihat juga: [Endpoint filter](#endpoint-filter), [Controller](#controller), [Middleware](#middleware)
 
+<a id="active-record"></a>**Active Record** — Pola [ORM](#orm) di mana object [entity](#entity) membawa sendiri operasi persistensinya, seperti `save()` pada instance dan `find()` pada class-nya. Ringkas untuk model sederhana, tetapi mencampur logika domain dengan akses database.
+
+- Di tiga framework: ASP.NET Core: tidak bawaan, EF Core memakai Data Mapper; Spring Boot: tidak bawaan di Spring Data JPA; NestJS: TypeORM dengan `extends BaseEntity`.
+- Lihat juga: [Data Mapper](#data-mapper), [ORM](#orm), [Entity](#entity)
+
 <a id="adapter"></a>**Adapter** — Structural design pattern berupa wrapper penerjemah yang menyesuaikan interface class atau SDK lama agar cocok dengan interface baru yang diharapkan oleh aplikasi pemanggil tanpa mengubah kode sumber sistem lama.
 
 - Lihat juga: [Design pattern](#design-pattern), [Facade](#facade), [Decorator](#decorator)
@@ -98,6 +103,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="advice"></a>**Advice** — Dalam AOP, kode yang dijalankan aspect pada method terpilih. Di Spring bentuknya `@Before`, `@After`, `@AfterReturning`, `@AfterThrowing`, atau `@Around`.
 
 - Lihat juga: [Aspect](#aspect), [Pointcut](#pointcut)
+
+<a id="advisory-lock"></a>**Advisory lock** — Lock di database yang artinya ditentukan aplikasi, tidak terikat pada baris atau tabel tertentu. Database hanya mengatur siapa yang memegang lock dengan ID atau nama tertentu; kepatuhan untuk memintanya ada di aplikasi. Tool migration memakai mekanisme ini agar dua proses tidak menerapkan migration bersamaan.
+
+- Di tiga framework: ASP.NET Core: migration lock EF Core 9+ (di SQL Server berupa application lock `sp_getapplock`); Spring Boot: Flyway memakai advisory lock di PostgreSQL; NestJS: Prisma Migrate memakai advisory lock dengan batas tunggu 10 detik.
+- Lihat juga: [Lock](#lock), [Migration](#migration)
 
 <a id="aggregate"></a>**Aggregate** — Dalam DDD, sekelompok entity dan value object yang diperlakukan sebagai satu kesatuan untuk perubahan data, dengan satu entity sebagai pintu masuk (aggregate root). Aggregate menjaga invariant bisnis, misalnya `Account` memastikan saldo tidak pernah negatif.
 
@@ -442,7 +452,7 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="change-tracking"></a>**Change tracking** — Mekanisme ORM yang mencatat perubahan pada entity yang sudah dimuat, lalu otomatis membuat perintah `UPDATE` saat disimpan.
 
 - Di tiga framework: ASP.NET Core: `ChangeTracker` di EF Core (dimatikan per query dengan `AsNoTracking()`); Spring Boot: persistence context JPA dengan dirty checking; NestJS: Prisma tidak punya change tracking, setiap perubahan ditulis eksplisit lewat `update()`.
-- Lihat juga: [ORM](#orm), [Unit of work](#unit-of-work)
+- Lihat juga: [ORM](#orm), [Unit of work](#unit-of-work), [Dirty checking](#dirty-checking)
 
 <a id="checked-exception"></a>**Checked exception** — Subclass `java.lang.Exception` selain `RuntimeException` di Java yang dipaksa oleh compiler untuk ditangkap dalam `try/catch` atau dideklarasikan di signature method dengan `throws`. Hanya cocok jika pemanggil memang dapat memulihkan situasi secara bermakna; dalam aplikasi Spring Boot modern exception domain lazimnya memakai unchecked exception (`RuntimeException`).
 
@@ -515,6 +525,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Kubernetes](#kubernetes), [Node](#node), [Scalability](#scalability)
 
+<a id="clustered-index"></a>**Clustered index** — [Index](#index) yang menentukan urutan penyimpanan baris tabel itu sendiri, sehingga satu tabel hanya bisa punya satu. Di SQL Server, primary key menjadi clustered index secara default bila tabel belum punya clustered index; key yang nilainya tidak naik berurutan membuat baris baru tersisip di tengah dan menimbulkan fragmentasi. PostgreSQL tidak memelihara index semacam ini.
+
+- Lihat juga: [Index](#index), [Primary key](#primary-key)
+
 <a id="code-coverage"></a>**Code coverage** — Persentase baris atau cabang kode yang dieksekusi oleh test. Berguna untuk menemukan kode yang belum dites, tetapi coverage tinggi tidak menjamin test-nya bermutu.
 
 - Di tiga framework: ASP.NET Core: coverlet; Spring Boot: JaCoCo; NestJS: Vitest dengan provider `@vitest/coverage-v8` (`vitest run --coverage`).
@@ -527,6 +541,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="cold-start"></a>**Cold start** — Jeda saat platform serverless atau container harus menyalakan instance baru sebelum bisa melayani request pertama. Dipengaruhi ukuran aplikasi dan waktu startup runtime.
 
 - Lihat juga: [Serverless](#serverless), [Native AOT](#native-aot)
+
+<a id="collation"></a>**Collation** — Aturan database untuk membandingkan dan mengurutkan teks, misalnya apakah huruf besar dan kecil atau aksen dianggap berbeda. Collation memengaruhi hasil `WHERE`, `ORDER BY`, dan unique constraint, sehingga menggantinya pada database yang sudah berisi data perlu diuji.
+
+- Lihat juga: [Index](#index)
 
 <a id="collection"></a>**Collection** — Struktur data untuk menampung banyak elemen, seperti list, set, map/dictionary, dan queue.
 
@@ -568,6 +586,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="concurrency"></a>**Concurrency** — Kemampuan menangani banyak pekerjaan dalam rentang waktu yang sama, baik secara bergantian maupun benar-benar paralel. Di backend, concurrency juga berarti banyak request mengubah data yang sama pada saat bersamaan.
 
 - Lihat juga: [Thread](#thread), [Race condition](#race-condition), [Optimistic locking](#optimistic-locking)
+
+<a id="concurrency-token"></a>**Concurrency token** — Property atau kolom versi (seperti `rowversion` di SQL Server atau field `@Version` di JPA) yang ikut diperiksa di klausa `WHERE` saat `UPDATE`/`DELETE`, sehingga penulisan yang didasarkan pada versi lama ditolak, bukan menimpa secara diam-diam.
+
+- Di tiga framework: ASP.NET Core: `IsRowVersion()` atau `IsConcurrencyToken()`; Spring Boot: `@Version` di JPA; NestJS: kolom versi yang dicek manual di `where` Prisma. Di TypeORM, `@VersionColumn` hanya menaikkan angkanya saat menyimpan; `save()` tidak memeriksanya, jadi pemeriksaan versi harus diminta sendiri.
+- Lihat juga: [Optimistic locking](#optimistic-locking), [Lost update](#lost-update), [Concurrency](#concurrency)
 
 <a id="concurrenthashmap"></a>**ConcurrentHashMap** — Implementasi `Map` thread-safe berkinerja tinggi di Java (`java.util.concurrent.ConcurrentHashMap`) yang mempartisi penguncian per segmen/bucket dengan operasi atomik aman seperti `compute` dan `merge`. Padanan di C# adalah `ConcurrentDictionary<TKey, TValue>`.
 
@@ -747,6 +770,16 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 ## D
 
+<a id="data-annotation"></a>**Data annotation** — Cara mengonfigurasi mapping ORM dengan menempelkan attribute atau annotation langsung pada class dan property entity (seperti `[Table]`, `[MaxLength]`, `[Precision]` di EF Core atau `@Table`, `@Column` di JPA). Praktis untuk kasus sederhana, tetapi mencampur detail database ke dalam class domain bila dipakai berlebihan. Untuk attribute validasi .NET, lihat [DataAnnotations](#data-annotations).
+
+- Di tiga framework: ASP.NET Core: attribute .NET/EF Core (`[Table]`, `[MaxLength]`, `[Precision]`), yang kalah prioritas dari Fluent API; Spring Boot: annotation Jakarta Persistence (`jakarta.persistence.*`); NestJS: decorator TypeORM (`@Entity`, `@Column`), sedangkan Prisma memakai file `schema.prisma`.
+- Lihat juga: [Fluent API](#fluent-api), [DataAnnotations](#data-annotations), [Entity](#entity)
+
+<a id="data-mapper"></a>**Data Mapper** — Pola [ORM](#orm) yang memisahkan class domain (tanpa method database di dalamnya) dari komponen terpisah yang membaca dan menulis baris, seperti `DbContext` di EF Core, `EntityManager` di JPA, atau `Repository<T>` di TypeORM.
+
+- Di tiga framework: ASP.NET Core: EF Core (`DbContext`); Spring Boot: JPA (`EntityManager`); NestJS: TypeORM lewat `Repository<T>` (Prisma Client mengembalikan object biasa, bukan instance class entity).
+- Lihat juga: [Active Record](#active-record), [Repository](#repository), [ORM](#orm)
+
 <a id="data-oriented-programming"></a>**Data-oriented programming** (DOP) — Paradigma pemodelan domain di Java modern yang memisahkan data immutable (`record`) serta himpunan varian tertutup (`sealed interface`) dari fungsi pemroses pola (`switch` + `record pattern`) sehingga compiler menjamin exhaustiveness tanpa pewarisan perilaku yang gemuk.
 
 - Lihat juga: [Record](#record), [Pattern matching](#pattern-matching), [Switch expression](#switch-expression)
@@ -782,6 +815,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga bahasa: C#: `DateTimeOffset`; Java: `Instant` / `OffsetDateTime` / `ZonedDateTime`; TypeScript: `Temporal.Instant` / `Temporal.ZonedDateTime`.
 - Lihat juga: [UTC](#utc), [IANA timezone](#iana-timezone), [DateOnly dan TimeOnly](#dateonly)
+
+<a id="dbcontext"></a>**DbContext** — Unit koordinasi utama di Entity Framework Core yang memegang koneksi database, konfigurasi mapping entity, `DbSet<T>` untuk query, change tracker, dan `SaveChanges()`/`SaveChangesAsync()`. `AddDbContext` mendaftarkannya sebagai `Scoped` (satu instance per request), dan satu instance tidak boleh dipakai beberapa thread bersamaan.
+
+- Di tiga framework: ASP.NET Core: turunan `DbContext` di EF Core; Spring Boot: `EntityManager` (persistence context JPA); NestJS: `PrismaClient` / `PrismaService`, atau `DataSource`/`EntityManager` TypeORM.
+- Lihat juga: [ORM](#orm), [Change tracking](#change-tracking), [Unit of work](#unit-of-work)
 
 <a id="ddd"></a>**DDD** (Domain-Driven Design) — Pendekatan desain software yang berpusat pada pemahaman mendalam tentang domain bisnis, dikembangkan bersama pakar domain. Terdiri dari bagian strategic (bounded context, ubiquitous language) dan tactical (entity, value object, aggregate).
 
@@ -854,6 +892,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga bahasa: C#: `Queue<T>` dan `Stack<T>` dipisah (atau `LinkedList<T>` untuk kedua ujung); Java: `ArrayDeque<E>` mengimplementasikan interface `Deque<E>` (menggantikan class lama `Stack`); TypeScript: `Array<T>` atau circular buffer saat antrean berukuran besar.
 - Lihat juga: [Queue](#queue), [Stack](#stack), [LinkedList](#linkedlist)
 
+<a id="derived-query"></a>**Derived query** — Query yang diturunkan Spring Data dari nama method repository, misalnya `findByAccountNumber`, tanpa menulis JPQL atau SQL.
+
+- Lihat juga: [Spring Data JPA](#spring-data-jpa), [JPQL](#jpql), [Repository](#repository)
+
 <a id="design-pattern"></a>**Design pattern** — Solusi umum yang sudah teruji untuk masalah desain yang berulang, seperti Factory, Strategy, Observer, dan Adapter. Pattern adalah kosakata bersama, bukan template yang wajib dipakai.
 
 - Lihat juga: [SOLID](#solid), [Decorator](#decorator), [Singleton](#singleton)
@@ -870,6 +912,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="digest"></a>**Digest** (image digest) — Sidik jari isi image (sha256) yang selalu menunjuk isi yang persis sama.
 
 - Lihat juga: [Image](#image), [Tag](#tag), [Hashing](#hashing), [F08: Image, layer, dan registry](../00-fondasi/F08-docker-dasar/README.md#image-layer-dan-registry)
+
+<a id="dirty-checking"></a>**Dirty checking** — Mekanisme pada [ORM](#orm) yang membandingkan nilai entity saat ini dengan salinan nilai saat dimuat untuk menentukan entity mana yang perlu di-`UPDATE`, lalu mengirimnya saat `SaveChanges` (EF Core) atau saat [persistence context](#persistence-context) di-flush (Hibernate). EF Core secara default hanya menulis kolom yang berubah. Hibernate secara default menulis semua kolom yang updatable, kecuali entity diberi `@DynamicUpdate`.
+
+- Di tiga framework: ASP.NET Core: `ChangeTracker` EF Core; Spring Boot: persistence context Hibernate; NestJS: Prisma tidak punya, sedangkan `save()` TypeORM membaca baris dari database lalu membandingkannya.
+- Lihat juga: [Change tracking](#change-tracking), [Persistence context](#persistence-context), [DbContext](#dbcontext)
 
 <a id="discriminated-union"></a>**Discriminated union** — Tipe TypeScript yang merupakan gabungan beberapa bentuk object, masing-masing ditandai field pembeda (misalnya `status: 'paid' | 'refunded'`). Compiler bisa memastikan semua kasus ditangani. Padanan konsepnya di Java adalah sealed interface dengan record.
 
@@ -911,6 +958,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="dotenv"></a>**Dotenv** (`.env`) — File teks berisi pasangan `KEY=VALUE` untuk menyuntikkan environment variable secara mudah saat pengembangan lokal; tidak boleh menyimpan rahasia production dan wajib masuk `.gitignore`.
 
 - Lihat juga: [Environment variable](#environment-variable), [Twelve-factor app](#twelve-factor-app), [Secret management](#secret-management)
+
+<a id="driver-adapter"></a>**Driver adapter** — Komponen jembatan di JavaScript/TypeScript (seperti `@prisma/adapter-pg` di [Prisma](#prisma) 7) yang menghubungkan client ORM dengan driver database Node.js (`pg`). Pool koneksi dan TLS diatur lewat driver tersebut, sedangkan schema PostgreSQL diteruskan lewat opsi `{ schema }` milik adapter karena driver `pg` tidak membaca parameter `?schema=` di connection string.
+
+- Lihat juga: [Prisma](#prisma), [Connection pooling](#connection-pooling), [Database relasional](#relational-database)
 
 <a id="dry"></a>**DRY** (Don't Repeat Yourself) — Prinsip agar setiap pengetahuan atau aturan bisnis punya satu sumber kebenaran di kode. Bukan berarti setiap kode yang mirip harus digabung; duplikasi kebetulan sering lebih murah daripada abstraksi yang salah.
 
@@ -980,6 +1031,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: class entity EF Core; Spring Boot: class `@Entity` (JPA); NestJS: model di `schema.prisma`.
 - Lihat juga: [Value object](#value-object), [ORM](#orm), [Aggregate](#aggregate)
+
+<a id="entity-manager"></a>**EntityManager** — Interface utama [JPA](#jpa) (`jakarta.persistence.EntityManager`) yang mengelola siklus hidup entity (`persist`, `find`, `merge`, `remove`, `detach`, `clear`) di dalam satu [persistence context](#persistence-context).
+
+- Lihat juga: [JPA](#jpa), [Persistence context](#persistence-context), [Hibernate](#hibernate)
 
 <a id="environment"></a>**Environment** — Lingkungan tempat aplikasi berjalan, seperti Development, Staging, dan Production, masing-masing dengan konfigurasi sendiri.
 
@@ -1136,13 +1191,26 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Top-level statements](#top-level-statements), [CLR](#clr)
 
+<a id="filtered-index"></a>**Filtered index** — [Index](#index) dengan klausa `WHERE` yang hanya mencakup sebagian baris (misalnya `WHERE [Npwp] IS NOT NULL`); PostgreSQL menyebutnya partial index. Di SQL Server, unique index biasa hanya mengizinkan satu `NULL`, sehingga filtered unique index dipakai agar banyak baris boleh `NULL` sementara nilai lainnya tetap unik.
+
+- Di tiga framework: ASP.NET Core: `.HasFilter(...)` di Fluent API EF Core; Spring Boot: DDL SQL di migration Flyway; NestJS: migration SQL kustom (`CREATE UNIQUE INDEX ... WHERE ...`) di Prisma atau opsi `where` pada `@Index` TypeORM.
+- Lihat juga: [Index](#index), [Constraint](#constraint), [Fluent API](#fluent-api)
+
 <a id="floating-point"></a>**Floating-point** — Representasi bilangan pecahan biner menurut standar IEEE 754 (`float`, `double` di C#/Java dan `number` di JavaScript). Karena penyebut pecahan seperti `0.1` dan `0.2` berulang tak hingga dalam basis 2, penjumlahan `0.1 + 0.2` tidak menghasilkan tepat `0.3`, sehingga tipe ini dilarang keras untuk menyimpan uang.
 
 - Lihat juga: [BigDecimal](#bigdecimal), [Minor unit](#minor-unit)
 
+<a id="fluent-api"></a>**Fluent API** — Cara mengonfigurasi mapping entity EF Core lewat method berantai (seperti `.HasPrecision(18, 4)`, `.HasFilter(...)`, `.IsRowVersion()`) di `OnModelCreating` atau class `IEntityTypeConfiguration<T>`, terpisah dari class entity. Konfigurasinya menang bila bertabrakan dengan convention atau [data annotation](#data-annotation).
+
+- Lihat juga: [Data annotation](#data-annotation), [DbContext](#dbcontext), [Entity](#entity)
+
 <a id="fluentvalidation"></a>**FluentValidation** — Library validasi .NET yang memisahkan aturan validasi dari model DTO melalui kelas `AbstractValidator<T>` dengan API fluent yang ekspresif, sangat cocok untuk aturan lintas-field kompleks atau pengujian unit terpisah di luar atribut `DataAnnotations`.
 
 - Lihat juga: [DataAnnotations](#data-annotations), [Validation](#validation), [DTO](#dto)
+
+<a id="flyway"></a>**Flyway** — Tool [schema migration](#migration) yang menjalankan script SQL terversi (`V1__...`, `V2__...`) satu kali secara berurutan, menjalankan ulang script repeatable (`R__...`) saat checksum-nya berubah, dan mencatat riwayat serta checksum di tabel `flyway_schema_history`. Membuat script repeatable aman diulang tetap tanggung jawab penulisnya.
+
+- Lihat juga: [Migration](#migration), [DDL dan DML](#ddl-dml), [Seeding](#seeding)
 
 <a id="foreign-key"></a>**Foreign key** — Kolom yang merujuk ke primary key tabel lain untuk menyatakan relasi, dan dijaga database agar tidak menunjuk ke data yang tidak ada.
 
@@ -1297,9 +1365,17 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Clean Architecture](#clean-architecture), [Interface](#interface)
 
+<a id="hibernate"></a>**Hibernate** — Implementasi [JPA](#jpa) ([ORM](#orm)) default di Spring Boot yang menerjemahkan class `@Entity` dan query JPQL/Criteria menjadi SQL dialek database tertentu, sekaligus menyediakan fitur tambahan seperti `@UuidGenerator`, [dirty checking](#dirty-checking), dan first-level cache.
+
+- Lihat juga: [JPA](#jpa), [Spring Data JPA](#spring-data-jpa), [Persistence context](#persistence-context)
+
 <a id="higher-order-function"></a>**Higher-order function** — Function yang menerima function lain sebagai argumen atau mengembalikan function, misalnya `map`, `filter`, dan `reduce`.
 
 - Lihat juga: [Lambda](#lambda), [Closure](#closure)
+
+<a id="hikaricp"></a>**HikariCP** — Library [connection pooling](#connection-pooling) untuk [JDBC](#jdbc) yang menjadi pool default Spring Boot (ikut lewat `spring-boot-starter-jdbc` dan `spring-boot-starter-data-jpa`).
+
+- Lihat juga: [Connection pooling](#connection-pooling), [JDBC](#jdbc), [Database relasional](#relational-database)
 
 <a id="hit-ratio"></a>**Hit ratio** — Persentase pembacaan yang dilayani oleh cache.
 
@@ -1425,7 +1501,7 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 <a id="index"></a>**Index** — Struktur data tambahan di database yang mempercepat pencarian pada kolom tertentu, dengan biaya ruang penyimpanan dan penulisan yang sedikit lebih lambat.
 
-- Lihat juga: [Query plan](#query-plan), [Primary key](#primary-key)
+- Lihat juga: [Query plan](#query-plan), [Primary key](#primary-key), [Clustered index](#clustered-index), [Filtered index](#filtered-index)
 
 <a id="ingress"></a>**Ingress** — Object Kubernetes yang mengatur akses HTTP dari luar cluster ke service di dalamnya. Gateway API adalah penerusnya yang lebih ekspresif.
 
@@ -1512,6 +1588,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Classpath](#classpath), [Bytecode](#bytecode), [Maven](#maven)
 
+<a id="jdbc"></a>**JDBC** (Java Database Connectivity) — API standar Java untuk membuka koneksi dan mengirim SQL ke database relasional lewat driver khusus tiap database. ORM seperti [Hibernate](#hibernate) bekerja di atasnya.
+
+- Lihat juga: [HikariCP](#hikaricp), [JPA](#jpa), [Connection pooling](#connection-pooling)
+
 <a id="jdk"></a>**JDK** (Java Development Kit) — Paket lengkap pengembangan Java yang berisi runtime JVM, library kelas standar, compiler `javac`, `javap`, `jshell`, dan `jlink`.
 
 - Lihat juga: [JVM](#jvm), [JRE](#jre), [Bytecode](#bytecode)
@@ -1524,9 +1604,17 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [SQL](#sql), [Foreign key](#foreign-key)
 
+<a id="jpa"></a>**JPA** (Jakarta Persistence) — Spesifikasi standar Java (API dan semantik `jakarta.persistence.*`) untuk memetakan object ke database relasional dan mengelola [persistence context](#persistence-context). Implementasinya disediakan oleh provider seperti [Hibernate](#hibernate).
+
+- Lihat juga: [Hibernate](#hibernate), [Spring Data JPA](#spring-data-jpa), [EntityManager](#entity-manager)
+
 <a id="jpms"></a>**JPMS** (Java Platform Module System) — Sistem modularisasi tingkat bahasa dan runtime sejak Java 9 yang dideklarasikan lewat file `module-info.java` (`exports` dan `requires`) untuk menegakkan batas enkapsulasi paket kuat dan dependency eksplisit antar-modul.
 
 - Lihat juga: [Module](#module), [Classpath](#classpath), [Package](#package)
+
+<a id="jpql"></a>**JPQL** (Jakarta Persistence Query Language) — Bahasa query pada spesifikasi [JPA](#jpa) yang merujuk nama entity dan field Java (misalnya `SELECT a FROM Account a WHERE a.status = :status`), bukan nama tabel dan kolom. Provider menerjemahkannya ke SQL sesuai dialek database.
+
+- Lihat juga: [JPA](#jpa), [Projection](#projection), [SQL](#sql)
 
 <a id="jre"></a>**JRE** (Java Runtime Environment) — Lingkungan eksekusi yang berisi JVM dan library kelas standar Java tanpa alat pengembangan (`javac`); sejak Java 11 tidak lagi dirilis sebagai paket terpisah dan dapat dirangkai khusus memakai `jlink`.
 
@@ -1688,7 +1776,7 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="lock"></a>**Lock** — Mekanisme untuk memastikan hanya satu pihak yang bisa mengubah resource pada satu waktu, baik di memory (thread) maupun di database (baris atau tabel).
 
 - Di tiga bahasa: C#: `lock`, `SemaphoreSlim`; Java: `synchronized`, `ReentrantLock`; Node.js: jarang dibutuhkan di memory karena single-threaded, tetapi tetap perlu di database.
-- Lihat juga: [Pessimistic locking](#pessimistic-locking), [Optimistic locking](#optimistic-locking), [Deadlock](#deadlock)
+- Lihat juga: [Pessimistic locking](#pessimistic-locking), [Optimistic locking](#optimistic-locking), [Deadlock](#deadlock), [Advisory lock](#advisory-lock)
 
 <a id="lockfile"></a>**Lockfile** — File yang mencatat versi persis setiap dependency (termasuk dependency turunan) agar instalasi selalu identik, misalnya `pnpm-lock.yaml`, `package-lock.json`, atau `packages.lock.json` di .NET. Lockfile harus di-commit.
 
@@ -1836,7 +1924,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="migration"></a>**Migration** — File berversi yang mengubah skema database secara bertahap dan bisa diulang di setiap environment, sehingga skema ikut tercatat di Git bersama kode.
 
 - Di tiga framework: ASP.NET Core: EF Core migrations (`dotnet ef migrations add`); Spring Boot: Flyway; NestJS: `prisma migrate`.
-- Lihat juga: [Schema](#schema), [Expand/contract migration](#expand-contract)
+- Lihat juga: [Schema](#schema), [Expand/contract migration](#expand-contract), [Seeding](#seeding), [Schema drift](#schema-drift)
+
+<a id="migration-bundle"></a>**Migration bundle** — File executable hasil `dotnet ef migrations bundle` yang menerapkan [migration](#migration) yang belum tercatat ke database tanpa memerlukan .NET SDK atau source code di mesin target.
+
+- Lihat juga: [Migration](#migration)
 
 <a id="minimal-apis"></a>**Minimal APIs** — Gaya ASP.NET Core untuk mendefinisikan endpoint langsung dengan method seperti `app.MapGet()` tanpa class controller. Ringkas dan cepat, cocok untuk service kecil maupun besar bila dikelompokkan dengan route groups.
 
@@ -1863,6 +1955,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: `[FromRoute]`, `[FromQuery]`, `[FromBody]`; Spring Boot: `@PathVariable`, `@RequestParam`, `@RequestBody`; NestJS: `@Param()`, `@Query()`, `@Body()`.
 - Lihat juga: [DTO](#dto), [Validation](#validation)
+
+<a id="model-snapshot"></a>**Model snapshot** — File C# yang dihasilkan EF Core (seperti `ErpDbContextModelSnapshot.cs`) dan di-commit bersama folder `Migrations/`. Isinya bentuk model terakhir, sehingga `dotnet ef migrations add` berikutnya menghitung perubahan tanpa membaca database.
+
+- Lihat juga: [Migration](#migration), [DbContext](#dbcontext), [Schema drift](#schema-drift)
 
 <a id="modular-monolith"></a>**Modular monolith** — Aplikasi yang di-deploy sebagai satu unit, tetapi di dalamnya dibagi menjadi modul dengan batas yang tegas (biasanya per bounded context) dan hanya berkomunikasi lewat kontrak publik. Sering menjadi langkah yang lebih sehat sebelum microservices.
 
@@ -2006,6 +2102,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Object](#object), [Property](#property), [Constructor](#constructor)
 
+<a id="impedance-mismatch"></a>**Object-relational impedance mismatch** — Kesenjangan struktural antara model object di memori (inheritance, relasi referensi object, encapsulation) dan model tabel relasional (baris, kolom datar, foreign key, set-based SQL) yang menjadi alasan utama ORM ada sekaligus sumber trade-off performanya.
+
+- Lihat juga: [ORM](#orm), [Entity](#entity), [N+1 query](#n-plus-1)
+
 <a id="object-storage"></a>**Object storage** — Penyimpanan file dalam bentuk object (data + metadata) yang diakses lewat API HTTP, seperti Amazon S3, Azure Blob Storage, dan Google Cloud Storage. Untuk lokal, materi ini memakai SeaweedFS (API S3) dan Azurite (Azure Blob Storage); alasan memilih SeaweedFS ada di [infra/README.md](../infra/README.md#object-storage-s3-kenapa-seaweedfs-bukan-minio).
 
 - Lihat juga: [Signed URL](#signed-url)
@@ -2043,6 +2143,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga framework: ASP.NET Core: `Microsoft.AspNetCore.OpenApi` (`AddOpenApi()`) dengan UI Scalar; Spring Boot: springdoc-openapi dengan Swagger UI; NestJS: `@nestjs/swagger`.
 - Lihat juga: [API](#api), [REST](#rest)
+
+<a id="open-session-in-view"></a>**Open Session in View** (OSIV) — Pola yang mempertahankan [persistence context](#persistence-context) terbuka selama seluruh request, sehingga relasi lazy masih bisa dimuat saat response disusun. Spring Boot mengaktifkannya secara default di aplikasi web; biayanya query tersembunyi di luar transaksi service dan koneksi yang bisa tertahan lebih lama.
+
+- Di tiga framework: ASP.NET Core: tidak ada padanannya; Spring Boot: `spring.jpa.open-in-view`; NestJS: tidak ada di Prisma.
+- Lihat juga: [Persistence context](#persistence-context), [Lazy loading](#lazy-loading), [Connection pooling](#connection-pooling)
 
 <a id="opentelemetry"></a>**OpenTelemetry** (OTel) — Standar terbuka dan kumpulan SDK untuk menghasilkan dan mengirim trace, metric, dan log secara vendor-neutral. Data dikirim ke backend seperti Prometheus, Tempo, atau Loki, sering lewat OpenTelemetry Collector.
 
@@ -2159,6 +2264,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Dependency](#dependency), [pnpm](#pnpm)
 
+<a id="persistence-context"></a>**Persistence context** — Area kerja sekaligus first-level cache milik satu [EntityManager](#entity-manager) yang melacak instance [entity](#entity) yang dimuat atau disimpan (lazimnya selama satu transaksi), menjamin satu instance per identitas entity, dan menerapkan perubahan lewat [dirty checking](#dirty-checking) saat flush.
+
+- Di tiga framework: ASP.NET Core: `ChangeTracker` milik `DbContext`; Spring Boot: persistence context JPA; NestJS: Prisma tidak punya padanannya.
+- Lihat juga: [EntityManager](#entity-manager), [Dirty checking](#dirty-checking), [Unit of work](#unit-of-work)
+
 <a id="pessimistic-locking"></a>**Pessimistic locking** — Strategi concurrency yang langsung mengunci baris saat dibaca agar pihak lain menunggu sampai transaksi selesai. Aman untuk data yang sering diperebutkan (misalnya saldo), tetapi mengurangi throughput dan berisiko deadlock.
 
 - Di tiga framework: ASP.NET Core: SQL mentah dengan hint `UPDLOCK` di SQL Server; Spring Boot: `@Lock(LockModeType.PESSIMISTIC_WRITE)` (menghasilkan `SELECT ... FOR UPDATE`); NestJS: `SELECT ... FOR UPDATE` lewat `$queryRaw` di dalam `$transaction`.
@@ -2238,6 +2348,14 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="primary-key"></a>**Primary key** — Kolom atau gabungan kolom yang secara unik mengidentifikasi setiap baris dalam tabel.
 
 - Lihat juga: [Foreign key](#foreign-key), [Index](#index)
+
+<a id="prisma"></a>**Prisma** — Tooling akses data TypeScript berbasis file schema deklaratif `schema.prisma` dan generator client bertipe statis. Sejak Prisma 7 konfigurasinya ada di `prisma.config.ts`, generator-nya `prisma-client`, dan koneksinya lewat [driver adapter](#driver-adapter) seperti `@prisma/adapter-pg`. Query dikompilasi modul WebAssembly di client, tanpa binary query engine Rust terpisah.
+
+- Lihat juga: [ORM](#orm), [Prisma Migrate](#prisma-migrate), [Driver adapter](#driver-adapter), [TypeORM](#typeorm)
+
+<a id="prisma-migrate"></a>**Prisma Migrate** — Tool [migration](#migration) bawaan Prisma yang menyusun file SQL terversi di folder `prisma/migrations/`, menerapkannya lewat `prisma migrate dev` (development) atau `prisma migrate deploy` (staging dan production), dan mencatat riwayat di tabel `_prisma_migrations`.
+
+- Lihat juga: [Prisma](#prisma), [Migration](#migration), [Shadow database](#shadow-database)
 
 <a id="private-field"></a>**Private field (#private)** — Fitur standar ECMAScript di JavaScript/TypeScript menggunakan awalan `#` (seperti `#saldoSen`) yang menjaga field tersembunyi sungguhan di level runtime dari akses luar maupun refleksi `Object.keys()`. Berbeda dengan keyword `private` TypeScript yang hanya dicek saat compile lalu terhapus di JavaScript.
 
@@ -2446,10 +2564,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Lihat juga: [Eventual consistency](#eventual-consistency), [Network partition](#network-partition), [F07: Sistem terdistribusi dan replikasi](../00-fondasi/F07-nosql-dan-caching/README.md#sistem-terdistribusi-dan-replikasi)
 
-<a id="repository"></a>**Repository** — (1) Pola yang menyediakan akses data seolah-olah collection object domain, menyembunyikan detail query. (2) Repository Git, tempat kode dan riwayatnya disimpan.
+<a id="repository"></a><a id="repository-pattern"></a>**Repository** (repository pattern) — (1) Pola yang menyediakan akses data seolah-olah collection object domain, menyembunyikan detail query. (2) Repository Git, tempat kode dan riwayatnya disimpan.
 
-- Di tiga framework: ASP.NET Core: `DbSet<T>` di EF Core sudah berperilaku mirip repository, atau class repository buatan sendiri; Spring Boot: interface `JpaRepository`; NestJS: class repository yang membungkus Prisma Client.
-- Lihat juga: [ORM](#orm), [Unit of work](#unit-of-work), [Aggregate](#aggregate)
+- Di tiga framework: ASP.NET Core: `DbSet<T>` di EF Core sudah berperilaku mirip repository, atau class repository buatan sendiri; Spring Boot: interface `JpaRepository`; NestJS: class repository yang membungkus Prisma Client, atau `Repository<T>` TypeORM.
+- Lihat juga: [ORM](#orm), [Unit of work](#unit-of-work), [Aggregate](#aggregate), [Data Mapper](#data-mapper)
 
 <a id="representation"></a>**Representasi** — Bentuk data sebuah resource yang dikirim lewat jaringan, biasanya dokumen JSON.
 
@@ -2581,7 +2699,12 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 <a id="schema"></a>**Schema** — Definisi struktur data. Di database: tabel, kolom, tipe, dan constraint (di PostgreSQL dan SQL Server, schema juga berarti namespace pengelompok tabel). Di API dan validasi: bentuk data yang diharapkan, misalnya schema Zod atau JSON Schema.
 
-- Lihat juga: [Migration](#migration), [Validation](#validation), [Standard Schema](#standard-schema)
+- Lihat juga: [Migration](#migration), [Validation](#validation), [Standard Schema](#standard-schema), [Schema drift](#schema-drift)
+
+<a id="schema-drift"></a>**Schema drift** — Keadaan ketika struktur database yang sebenarnya berbeda dari riwayat migration atau definisi schema, misalnya karena kolom ditambah manual atau dua tool berbagi satu schema.
+
+- Di tiga framework: ASP.NET Core: `dotnet ef migrations add` membandingkan model dengan [model snapshot](#model-snapshot), bukan dengan database, sehingga tidak mendeteksinya; Spring Boot: `ddl-auto: validate` hanya menangkap sebagian ketidakcocokan mapping, dan `flyway validate` memeriksa riwayat serta checksum, bukan isi database; NestJS: `prisma migrate status` tidak mendeteksinya, pakai `prisma migrate diff` (yang tidak membandingkan `CHECK` constraint).
+- Lihat juga: [Schema](#schema), [Migration](#migration), [Shadow database](#shadow-database)
 
 <a id="scope"></a>**Scope** — Wilayah keterlihatan dan masa hidup sebuah variabel atau fungsi di dalam blok kode, fungsi, class, maupun module.
 
@@ -2609,6 +2732,11 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: middleware buatan sendiri atau library; Spring Boot: konfigurasi `headers()` di Spring Security; NestJS: helmet.
 - Lihat juga: [HSTS](#hsts), [CORS](#cors)
 
+<a id="seeding"></a>**Seeding** — Pengisian data awal atau data referensi (seperti daftar gudang, peran default, atau kalender libur) ke database. Idealnya deterministik dan idempoten, sehingga aman diulang dan memberi aplikasi serta test kondisi awal yang konsisten.
+
+- Di tiga framework: ASP.NET Core: `UseSeeding` dan `UseAsyncSeeding` pada EF Core 9+ (atau `HasData` untuk data statis); Spring Boot: repeatable migration Flyway (`R__seed_dev.sql`); NestJS: script seed TypeScript dengan `upsert`, didaftarkan di `prisma.config.ts`.
+- Lihat juga: [Migration](#migration), [Idempotency](#idempotency), [DbContext](#dbcontext)
+
 <a id="self-invocation"></a>**Self-invocation** — Pemanggilan method dari method lain di object yang sama. Pada AOP berbasis proxy, panggilan ini melewati proxy sehingga advice, `@Async`, atau `@Transactional` tidak berlaku.
 
 - Lihat juga: [Proxy](#proxy), [AOP](#aop)
@@ -2616,6 +2744,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="semantic-versioning"></a>**Semantic versioning** (semver) — Konvensi nomor versi `MAJOR.MINOR.PATCH`: MAJOR naik untuk perubahan yang tidak kompatibel, MINOR untuk fitur baru yang kompatibel, PATCH untuk perbaikan bug.
 
 - Lihat juga: [Package manager](#package-manager), [Backward compatibility](#backward-compatibility)
+
+<a id="sentinel-value"></a>**Sentinel value** — Nilai khusus yang dipakai sebagai penanda keadaan, bukan sebagai data. Di EF Core, sentinel menandai property "belum diisi": bila property yang kolomnya punya default di database masih bernilai sentinel, kolom itu tidak ikut dikirim di `INSERT` sehingga database yang mengisinya. Sentinel umumnya sama dengan nilai default CLR (`0` untuk `int`) dan dapat diubah dengan `HasSentinel`.
+
+- Lihat juga: [Fluent API](#fluent-api), [DbContext](#dbcontext)
 
 <a id="sequenced-collections"></a>**Sequenced collection** — Hierarki interface standar sejak Java 21 (`SequencedCollection`, `SequencedSet`, dan `SequencedMap`) untuk collection yang memiliki urutan encounter terdefinisi. Menyediakan method seragam seperti `getFirst()`, `getLast()`, `reversed()`, dan `firstEntry()`.
 
@@ -2674,6 +2806,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 - Di tiga bahasa: C#: `HashSet<T>` dan `SortedSet<T>`; Java: `HashSet<E>`, `LinkedHashSet<E>`, dan `TreeSet<E>`; TypeScript: `Set<T>`.
 - Lihat juga: [HashSet](#hashset), [TreeSet](#treeset), [Collection](#collection)
+
+<a id="shadow-database"></a>**Shadow database** — Database sementara yang dipakai [Prisma Migrate](#prisma-migrate) saat `prisma migrate dev` untuk memutar ulang riwayat migration dari nol, mendeteksi [schema drift](#schema-drift), dan menghasilkan SQL migration baru. Dibuat dan dihapus otomatis, atau diarahkan lewat `shadowDatabaseUrl` bila user database tidak boleh membuat database. `migrate deploy` tidak memakainya.
+
+- Lihat juga: [Prisma Migrate](#prisma-migrate), [Migration](#migration), [Schema](#schema)
 
 <a id="shell"></a>**Shell** — Program yang menafsirkan perintah yang diketik lalu menjalankannya, misalnya PowerShell atau bash.
 
@@ -2754,6 +2890,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="source-of-truth"></a>**Source of truth** — Tempat penyimpanan yang dianggap benar bila salinan datanya berbeda-beda.
 
 - Lihat juga: [Cache](#cache), [Database](#database), [F10: Database](../00-fondasi/F10-peta-arsitektur-backend/README.md#database)
+
+<a id="spring-data-jpa"></a>**Spring Data JPA** — Lapisan abstraksi Spring di atas [JPA](#jpa) (lazimnya dengan [Hibernate](#hibernate)) yang membuat implementasi repository dari interface `JpaRepository<T, ID>`: operasi CRUD, [derived query](#derived-query), `@Query`, pagination, dan integrasi transaksi.
+
+- Lihat juga: [JPA](#jpa), [Hibernate](#hibernate), [Starter](#starter)
 
 <a id="spring-initializr"></a>**Spring Initializr** — Generator resmi kerangka project Spring Boot (tersedia di `start.spring.io` maupun terintegrasi di IDE) untuk memilih versi Java, build tool Maven/Gradle, versi Spring Boot, serta starter dependency yang kompatibel sejak awal.
 
@@ -2999,6 +3139,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 - Di tiga framework: ASP.NET Core: `Activity.Current?.TraceId`; Spring Boot: Micrometer Tracing / OpenTelemetry trace ID; NestJS: OpenTelemetry span context `traceId`.
 - Lihat juga: [Distributed tracing](#distributed-tracing), [Correlation ID](#correlation-id), [OpenTelemetry](#opentelemetry)
 
+<a id="transactional-ddl"></a>**Transactional DDL** — Kemampuan database menjalankan perintah perubahan struktur seperti `CREATE` dan `ALTER` di dalam [transaksi](#transaksi), sehingga ikut di-rollback bila transaksi gagal. PostgreSQL mendukungnya untuk sebagian besar [DDL](#ddl-dml); pengecualiannya antara lain `CREATE INDEX CONCURRENTLY`, yang tidak boleh berada di dalam blok transaksi.
+
+- Lihat juga: [DDL dan DML](#ddl-dml), [Migration](#migration), [Transaksi](#transaksi)
+
 <a id="transaksi"></a>**Transaksi** (database transaction) — Sekelompok operasi database yang diperlakukan sebagai satu kesatuan: semuanya berhasil (commit) atau semuanya dibatalkan (rollback).
 
 - Di tiga framework: ASP.NET Core: `SaveChanges()` (transaksi implisit) atau `Database.BeginTransaction()`; Spring Boot: `@Transactional`; NestJS: `prisma.$transaction()`.
@@ -3068,6 +3212,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 <a id="typedresults"></a>**TypedResults** — Kelas pabrik static milik ASP.NET Core Minimal APIs (`TypedResults.Ok(...)`, `TypedResults.Created(...)`, `TypedResults.NotFound()`) yang mengembalikan union hasil ber-tipe kuat (`Results<Ok<T>, NotFound>`) sehingga compiler memeriksa kecocokan respons sekaligus OpenAPI dapat mengekstrak skema status code secara otomatis.
 
 - Lihat juga: [Minimal APIs](#minimal-apis), [ResponseEntity](#responseentity), [OpenAPI](#openapi)
+
+<a id="typeorm"></a>**TypeORM** — Library [ORM](#orm) TypeScript berbasis decorator (`@Entity`, `@Column`, `@PrimaryGeneratedColumn`) yang mendukung pola [Data Mapper](#data-mapper) maupun [Active Record](#active-record). Perubahan schema dikelola lewat class migration (`MigrationInterface`); opsi `synchronize` tidak untuk production.
+
+- Lihat juga: [ORM](#orm), [Data Mapper](#data-mapper), [Active Record](#active-record), [Prisma](#prisma)
 
 ---
 
@@ -3267,6 +3415,10 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 ---
 
 ## X
+
+<a id="xact-abort"></a>**XACT_ABORT** — Opsi sesi SQL Server. Bila `ON`, error saat menjalankan sebuah statement membatalkan batch dan me-rollback seluruh [transaksi](#transaksi); bila `OFF`, sebagian error hanya membatalkan statement itu dan eksekusi berlanjut.
+
+- Lihat juga: [Transaksi](#transaksi), [Migration](#migration)
 
 <a id="xss"></a>**XSS** (Cross-Site Scripting) — Celah ketika input pengguna dijalankan sebagai script di browser pengguna lain.
 
