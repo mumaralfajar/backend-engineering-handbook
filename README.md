@@ -12,7 +12,7 @@ Setiap track punya profil industri dan capstone sendiri, sehingga contoh-contohn
 
 Pembagian industri di atas adalah kecenderungan pasar, bukan aturan. Penjelasan lengkapnya ada di [RENCANA-KURIKULUM.md](RENCANA-KURIKULUM.md) bagian 2.
 
-> **Handbook pendamping (Frontend):** untuk mempelajari sisi client dan full-stack frontend (React 19 dengan Vite, Next.js 16 App Router, dan Angular 22), termasuk pasangan UI untuk capstone **AntreRapi Console** dan **FinCore Portal**, lihat [frontend-engineering-handbook](https://github.com/mumaralfajar/frontend-engineering-handbook).
+> **Handbook pendamping (Frontend):** untuk mempelajari sisi client dan full-stack frontend (React 19 dengan Vite, Next.js 16 App Router, dan Angular 22), termasuk pasangan UI **AntreRapi Console** (untuk NestJS `SaaS Booking Multi-tenant`) dan **FinCore Portal** (untuk Spring Boot `Mini Core Banking`), lihat [frontend-engineering-handbook](https://github.com/mumaralfajar/frontend-engineering-handbook).
 
 ---
 
