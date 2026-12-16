@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.ResilienceApi/Belajar.ResilienceApi.csproj" />
+  <Project Path="tests/Belajar.ResilienceApi.Tests/Belajar.ResilienceApi.Tests.csproj" />
+</Solution>

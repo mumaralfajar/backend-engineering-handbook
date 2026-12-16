@@ -103,7 +103,7 @@ Pada **PT Jati Rekaan Furnitur (`JRF`)**, kontak PIC supplier papan jati dan cus
 
 ## Checkpoint capstone
 
-- [ ] Rate limiting `429` + `Retry-After`, enkripsi kontak PIC + masking log (`M2-F05`), dan audit trail before/after (`M2-F04`) siap diterapkan pada [Capstone Mini ERP Manufaktur Milestone M2](../../capstone-erp-manufaktur/README.md).
+- [x] Rate limiting `429` + `Retry-After`, enkripsi kontak PIC + masking log (`M2-F05`), dan audit trail before/after (`M2-F04`) telah diterapkan pada [Capstone Mini ERP Manufaktur Milestone M2](../../capstone-erp-manufaktur/README.md).
 
 ---
 

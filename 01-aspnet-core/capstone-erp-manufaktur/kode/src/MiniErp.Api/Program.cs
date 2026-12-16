@@ -5,6 +5,10 @@ var builder = WebApplication.CreateBuilder(args);
 var conn = builder.Configuration["ConnectionStrings:MiniErp"] ?? "Data Source=minierp.db";
 builder.Services.AddDbContext<ErpDbContext>(opt => opt.UseSqlite(conn));
 builder.Services.AddScoped<ErpM1Service>();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<ErpM2AuthSecurityService>();
+builder.Services.AddSingleton<ErpM2AsyncIntegrationService>();
+builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
@@ -36,6 +40,8 @@ app.MapPost("/api/v1/inventory/issue", async (IssueStockRequest req, ErpM1Servic
 
 app.MapPost("/api/v1/invoices", (CreateInvoiceRequest req) =>
     Results.Ok(ErpM1Service.CalculateInvoice(req)));
+
+app.MapErpM2Endpoints();
 
 app.Run();
 

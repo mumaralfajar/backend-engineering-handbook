@@ -104,8 +104,8 @@ Pada **PT Jati Rekaan Furnitur (`JRF`)**, katalog item seperti meja makan `MM-16
 
 ## Checkpoint capstone
 
-- [ ] Cache master item TTL 5 menit, tag invalidation, single-flight coalescing, dan larangan cache pada validasi stok transaksional (`no-store`) siap diterapkan pada [Capstone Mini ERP Manufaktur Milestone M2](../../capstone-erp-manufaktur/README.md).
+- [x] Cache master item TTL 5 menit, tag invalidation, single-flight coalescing, dan larangan cache pada validasi stok transaksional (`no-store`) telah diterapkan pada [Capstone Mini ERP Manufaktur Milestone M2](../../capstone-erp-manufaktur/README.md).
 
 ---
 
-← [29 · Testing lanjutan](../29-testing-lanjutan/README.md) · [Bagian III](../README.md) · [Silabus](../../../SILABUS.md) →
+← [29 · Testing lanjutan](../29-testing-lanjutan/README.md) · [Bagian III](../README.md) · [Silabus](../../../SILABUS.md) · [31 · Background jobs & scheduling](../31-background-jobs-dan-scheduling/README.md) →

@@ -12,9 +12,9 @@ Hal-hal yang membedakan aplikasi demo dari aplikasi production: security, testin
 | 28 | [Security hardening & kepatuhan](28-security-hardening-dan-kepatuhan/README.md) | 6 jam | Selesai |
 | 29 | [Testing lanjutan](29-testing-lanjutan/README.md) | 7 jam | Selesai |
 | 30 | [Caching](30-caching/README.md) | 5 jam | Selesai |
-| 31 | [Background jobs & scheduling](31-background-jobs-dan-scheduling/README.md) | 5 jam | Belum ditulis |
-| 32 | [Messaging & event-driven](32-messaging-dan-event-driven/README.md) | 8 jam | Belum ditulis |
-| 33 | [HTTP client, integrasi pihak ketiga & resilience](33-http-client-integrasi-pihak-ketiga-dan-resilience/README.md) | 6 jam | Belum ditulis |
-| 34 | [File, dokumen & notifikasi](34-file-dokumen-dan-notifikasi/README.md) | 5 jam | Belum ditulis |
+| 31 | [Background jobs & scheduling](31-background-jobs-dan-scheduling/README.md) | 5 jam | Selesai |
+| 32 | [Messaging & event-driven](32-messaging-dan-event-driven/README.md) | 8 jam | Selesai |
+| 33 | [HTTP client, integrasi pihak ketiga & resilience](33-http-client-integrasi-pihak-ketiga-dan-resilience/README.md) | 6 jam | Selesai |
+| 34 | [File, dokumen & notifikasi](34-file-dokumen-dan-notifikasi/README.md) | 5 jam | Selesai |
 
 ← [Track ASP.NET Core](../README.md) · [Silabus](../../SILABUS.md)

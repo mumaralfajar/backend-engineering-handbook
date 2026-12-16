@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.MessagingApi/Belajar.MessagingApi.csproj" />
+  <Project Path="tests/Belajar.MessagingApi.Tests/Belajar.MessagingApi.Tests.csproj" />
+</Solution>

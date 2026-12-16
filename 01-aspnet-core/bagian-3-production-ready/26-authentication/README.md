@@ -102,7 +102,7 @@ Pada **PT Jati Rekaan Furnitur (`JRF`)**, staf Purchasing, Warehouse, dan Financ
 
 ## Checkpoint capstone
 
-- [ ] Autentikasi JWT stateless, ekstraksi klaim `sub`/`role`/`companyCode`, rotasi refresh token, dan kesiapan OIDC Keycloak/Entra ID siap diterapkan pada [Capstone Mini ERP Manufaktur Milestone M2](../../capstone-erp-manufaktur/README.md).
+- [x] Autentikasi JWT stateless, ekstraksi klaim `sub`/`role`/`companyCode`, rotasi refresh token, dan kesiapan OIDC Keycloak/Entra ID telah diterapkan pada [Capstone Mini ERP Manufaktur Milestone M2](../../capstone-erp-manufaktur/README.md).
 
 ---
 

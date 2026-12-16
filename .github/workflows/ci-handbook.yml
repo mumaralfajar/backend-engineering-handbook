@@ -33,7 +33,7 @@ jobs:
         run: docker compose -f infra/docker-compose.yml --profile "*" config --quiet
 
   verify-aspnet-code:
-    name: Verify ASP.NET Core M17-M30 & Capstone
+    name: Verify ASP.NET Core M17-M34 & Capstone
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -66,6 +66,14 @@ jobs:
           - slnx: 01-aspnet-core/bagian-3-production-ready/29-testing-lanjutan/kode/ErpTesting.slnx
             mode: test
           - slnx: 01-aspnet-core/bagian-3-production-ready/30-caching/kode/ErpCaching.slnx
+            mode: test
+          - slnx: 01-aspnet-core/bagian-3-production-ready/31-background-jobs-dan-scheduling/kode/ErpJobs.slnx
+            mode: test
+          - slnx: 01-aspnet-core/bagian-3-production-ready/32-messaging-dan-event-driven/kode/ErpMessaging.slnx
+            mode: test
+          - slnx: 01-aspnet-core/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/kode/ErpResilience.slnx
+            mode: test
+          - slnx: 01-aspnet-core/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/kode/ErpFilesNotif.slnx
             mode: test
           - slnx: 01-aspnet-core/capstone-erp-manufaktur/kode/MiniErp.slnx
             mode: test

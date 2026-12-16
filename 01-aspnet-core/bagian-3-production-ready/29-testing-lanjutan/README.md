@@ -105,7 +105,7 @@ Pada **PT Jati Rekaan Furnitur (`JRF`)**, setiap perubahan rumus PPN (`BR-24`) a
 
 ## Checkpoint capstone
 
-- [ ] Test suite `WebApplicationFactory`, `TimeProvider`, contract test ekspedisi, architecture test batas modul, serta `BR-13`/`BR-24` siap diterapkan pada [Capstone Mini ERP Manufaktur Milestone M2](../../capstone-erp-manufaktur/README.md).
+- [x] Test suite `WebApplicationFactory`, `TimeProvider`, contract test ekspedisi, architecture test batas modul, serta `BR-13`/`BR-24` telah diterapkan pada [Capstone Mini ERP Manufaktur Milestone M2](../../capstone-erp-manufaktur/README.md).
 
 ---
 

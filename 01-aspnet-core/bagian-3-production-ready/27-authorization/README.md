@@ -107,7 +107,7 @@ Pada **PT Jati Rekaan Furnitur (`JRF`)**, PR pembelian papan jati senilai Rp43.0
 
 ## Checkpoint capstone
 
-- [ ] Matriks approval PR `BR-05`, pemisahan tugas `BR-07` (`403 approval/self-approval-not-allowed`), dan isolasi multi-company (`404`) siap diterapkan pada [Capstone Mini ERP Manufaktur Milestone M2](../../capstone-erp-manufaktur/README.md).
+- [x] Matriks approval PR `BR-05`, pemisahan tugas `BR-07` (`403 approval/self-approval-not-allowed`), dan isolasi multi-company (`404`) telah diterapkan pada [Capstone Mini ERP Manufaktur Milestone M2](../../capstone-erp-manufaktur/README.md).
 
 ---
 

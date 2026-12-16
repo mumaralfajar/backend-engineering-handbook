@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 30 | 1 | 23 |
+| 01 · Track ASP.NET Core | 54 | 34 | 1 | 19 |
 | 02 · Track Spring Boot | 54 | 34 | 1 | 19 |
 | 03 · Track NestJS | 54 | 34 | 1 | 19 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 108 | 4 | 76 |
+| **Total** | 188 | 112 | 4 | 72 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -131,13 +131,13 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Integration test dengan WebApplicationFactory · Testcontainers (SQL Server, Redis) · Test data builder · Contract test · Architecture test (NetArchTest/ArchUnitNET) · Mutation testing (Stryker.NET) dan snapshot testing (Verify)
 - **[30 · Caching](01-aspnet-core/bagian-3-production-ready/30-caching/README.md)** · 5 jam · Selesai
   - IMemoryCache · HybridCache (L1 + L2, stampede protection) · Redis sebagai distributed cache · Output caching dan response caching · ETag dan conditional request · Invalidasi
-- **[31 · Background jobs & scheduling](01-aspnet-core/bagian-3-production-ready/31-background-jobs-dan-scheduling/README.md)** · 5 jam · Belum ditulis
+- **[31 · Background jobs & scheduling](01-aspnet-core/bagian-3-production-ready/31-background-jobs-dan-scheduling/README.md)** · 5 jam · Selesai
   - BackgroundService dan IHostedService · Scoped service di background · Hangfire: fire-and-forget, delayed, recurring, dashboard · Quartz.NET · Graceful shutdown
-- **[32 · Messaging & event-driven](01-aspnet-core/bagian-3-production-ready/32-messaging-dan-event-driven/README.md)** · 8 jam · Belum ditulis
+- **[32 · Messaging & event-driven](01-aspnet-core/bagian-3-production-ready/32-messaging-dan-event-driven/README.md)** · 8 jam · Selesai
   - Queue vs pub/sub · RabbitMQ (exchange, queue, binding) dengan client resmi · Azure Service Bus: queue, topic, session · Outbox pattern dan idempotent consumer · Retry dan dead-letter queue · Catatan library: MassTransit, Wolverine
-- **[33 · HTTP client, integrasi pihak ketiga & resilience](01-aspnet-core/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/README.md)** · 6 jam · Belum ditulis
+- **[33 · HTTP client, integrasi pihak ketiga & resilience](01-aspnet-core/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/README.md)** · 6 jam · Selesai
   - IHttpClientFactory dan typed client · Refit · Resilience pipeline (Microsoft.Extensions.Http.Resilience): retry, circuit breaker, timeout, hedging · Menerima webhook dan verifikasi signature · Idempotency
-- **[34 · File, dokumen & notifikasi](01-aspnet-core/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/README.md)** · 5 jam · Belum ditulis
+- **[34 · File, dokumen & notifikasi](01-aspnet-core/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/README.md)** · 5 jam · Selesai
   - Upload/download: streaming, batas ukuran, validasi tipe · Azure Blob Storage (Azurite untuk lokal) · Generate Excel (ClosedXML) dan PDF (perhatikan lisensi library) · Email (MailKit + Mailpit lokal) dan template email
 
 ### Bagian IV · [Arsitektur](01-aspnet-core/bagian-4-arsitektur/README.md) · Fase 5 · ±54 jam

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.FilesNotifApi/Belajar.FilesNotifApi.csproj" />
+  <Project Path="tests/Belajar.FilesNotifApi.Tests/Belajar.FilesNotifApi.Tests.csproj" />
+</Solution>
