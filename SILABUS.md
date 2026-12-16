@@ -10,10 +10,10 @@
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
 | 01 · Track ASP.NET Core | 54 | 34 | 1 | 19 |
 | 02 · Track Spring Boot | 54 | 34 | 1 | 19 |
-| 03 · Track NestJS | 54 | 34 | 1 | 19 |
+| 03 · Track NestJS | 54 | 38 | 1 | 15 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 112 | 4 | 72 |
+| **Total** | 188 | 116 | 4 | 68 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -428,13 +428,13 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian IV · [Arsitektur](03-nestjs/bagian-4-arsitektur/README.md) · Fase 5 · ±54 jam
 
-- **[35 · Arsitektur aplikasi: Layered, Clean, Hexagonal & Vertical Slice](03-nestjs/bagian-4-arsitektur/35-arsitektur-aplikasi/README.md)** · 7 jam · Belum ditulis
+- **[35 · Arsitektur aplikasi: Layered, Clean, Hexagonal & Vertical Slice](03-nestjs/bagian-4-arsitektur/35-arsitektur-aplikasi/README.md)** · 7 jam · Selesai
   - Layered architecture dan masalahnya · Clean Architecture dan dependency rule · Hexagonal (ports & adapters) · Vertical Slice · Module per feature dan batas layer di NestJS · Kapan memakai yang mana
-- **[36 · Domain-Driven Design](03-nestjs/bagian-4-arsitektur/36-domain-driven-design/README.md)** · 8 jam · Belum ditulis
+- **[36 · Domain-Driven Design](03-nestjs/bagian-4-arsitektur/36-domain-driven-design/README.md)** · 8 jam · Selesai
   - Strategic DDD: ubiquitous language, bounded context, context map · Tactical DDD: entity, value object, aggregate dan invariant, domain service, domain event, repository · Anemic vs rich domain model · Aggregate Booking dan Tenant dalam TypeScript
-- **[37 · Modular monolith](03-nestjs/bagian-4-arsitektur/37-modular-monolith/README.md)** · 7 jam · Belum ditulis
+- **[37 · Modular monolith](03-nestjs/bagian-4-arsitektur/37-modular-monolith/README.md)** · 7 jam · Selesai
   - Nest module sebagai batas modul · Public API modul · dependency-cruiser untuk menegakkan aturan · Event antarmodul
-- **[38 · CQRS & event sourcing](03-nestjs/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/README.md)** · 7 jam · Belum ditulis
+- **[38 · CQRS & event sourcing](03-nestjs/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/README.md)** · 7 jam · Selesai
   - Command vs query, read model · @nestjs/cqrs: CommandBus, QueryBus, EventBus, saga · Event sourcing: event store, projection, snapshot · Kapan TIDAK memakainya
 - **[39 · Microservices](03-nestjs/bagian-4-arsitektur/39-microservices/README.md)** · 10 jam · Belum ditulis
   - Nest microservices: transport TCP, NATS, RabbitMQ, Kafka, gRPC · Hybrid application · API gateway · Saga · Kapan microservices tidak diperlukan
