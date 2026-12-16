@@ -102,7 +102,7 @@ Pada **Bank Kenari (PT Bank Kenari Nusantara)**, mesin ATM mengirim pesan ISO 85
 
 ## Checkpoint capstone
 
-- [ ] Pemisahan port/adapter dan Anti-Corruption Layer untuk channel ATM ISO 8583 / Payment Gateway siap diterapkan pada [Capstone Mini Core Banking Milestone M3](../../capstone-core-banking/README.md).
+- [x] Pemisahan port/adapter dan Anti-Corruption Layer untuk channel ATM ISO 8583 / Payment Gateway siap diterapkan pada [Capstone Mini Core Banking Milestone M3](../../capstone-core-banking/README.md).
 
 ---
 

@@ -9,11 +9,11 @@
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
 | 01 · Track ASP.NET Core | 54 | 34 | 1 | 19 |
-| 02 · Track Spring Boot | 54 | 38 | 1 | 15 |
+| 02 · Track Spring Boot | 54 | 41 | 1 | 12 |
 | 03 · Track NestJS | 54 | 41 | 1 | 12 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 123 | 4 | 61 |
+| **Total** | 188 | 126 | 4 | 58 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -293,11 +293,11 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Spring Modulith: struktur modul · ApplicationModules.verify() · Event publication registry · Dokumentasi modul otomatis · Test per modul
 - **[38 · CQRS & event sourcing](02-spring-boot/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/README.md)** · 7 jam · Selesai
   - Command vs query, read model · CQRS tanpa library · Event sourcing untuk ledger (audit by design) · Projection dan snapshot · Kapan TIDAK memakainya
-- **[39 · Microservices](02-spring-boot/bagian-4-arsitektur/39-microservices/README.md)** · 10 jam · Belum ditulis
+- **[39 · Microservices](02-spring-boot/bagian-4-arsitektur/39-microservices/README.md)** · 10 jam · Selesai
   - Dekomposisi dari modular monolith · Spring Cloud Gateway · Spring gRPC · Service discovery (Kubernetes vs Eureka) dan Spring Cloud Config · Saga (orchestration vs choreography) · Distributed tracing
-- **[40 · GraphQL & real-time](02-spring-boot/bagian-4-arsitektur/40-graphql-dan-real-time/README.md)** · 7 jam · Belum ditulis
+- **[40 · GraphQL & real-time](02-spring-boot/bagian-4-arsitektur/40-graphql-dan-real-time/README.md)** · 7 jam · Selesai
   - Spring for GraphQL: schema-first, @QueryMapping, @BatchMapping · WebSocket dan STOMP · Server-Sent Events (SseEmitter) untuk notifikasi
-- **[41 · Performance & scalability](02-spring-boot/bagian-4-arsitektur/41-performance-dan-scalability/README.md)** · 8 jam · Belum ditulis
+- **[41 · Performance & scalability](02-spring-boot/bagian-4-arsitektur/41-performance-dan-scalability/README.md)** · 8 jam · Selesai
   - JFR, JDK Mission Control, async-profiler · GC (G1, ZGC) dan tuning dasar · Virtual threads vs thread pool · Connection pooling (HikariCP) · GraalVM native image dan AOT cache (Project Leyden) · Load test dengan k6
 
 ### Bagian V · [DevOps & operasi](02-spring-boot/bagian-5-devops/README.md) · Fase 6 · ±33 jam

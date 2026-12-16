@@ -95,7 +95,7 @@ jobs:
           fi
 
   verify-spring-code:
-    name: Verify Spring Boot M17-M38 & Capstone
+    name: Verify Spring Boot M17-M41 & Capstone
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -145,6 +145,12 @@ jobs:
           - project: 02-spring-boot/bagian-4-arsitektur/37-modular-monolith/kode/bank-modulith
             goal: test
           - project: 02-spring-boot/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/kode/bank-cqrs
+            goal: test
+          - project: 02-spring-boot/bagian-4-arsitektur/39-microservices/kode/bank-micro
+            goal: test
+          - project: 02-spring-boot/bagian-4-arsitektur/40-graphql-dan-real-time/kode/bank-realtime
+            goal: test
+          - project: 02-spring-boot/bagian-4-arsitektur/41-performance-dan-scalability/kode/bank-perf
             goal: test
           - project: 02-spring-boot/capstone-core-banking/kode
             goal: test
