@@ -9,11 +9,11 @@
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
 | 01 · Track ASP.NET Core | 54 | 25 | 1 | 28 |
-| 02 · Track Spring Boot | 54 | 25 | 1 | 28 |
+| 02 · Track Spring Boot | 54 | 30 | 1 | 23 |
 | 03 · Track NestJS | 54 | 34 | 1 | 19 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 94 | 4 | 90 |
+| **Total** | 188 | 99 | 4 | 85 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -264,15 +264,15 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian III · [Production-ready](02-spring-boot/bagian-3-production-ready/README.md) · Fase 4 · ±54 jam
 
-- **[26 · Authentication](02-spring-boot/bagian-3-production-ready/26-authentication/README.md)** · 7 jam · Belum ditulis
+- **[26 · Authentication](02-spring-boot/bagian-3-production-ready/26-authentication/README.md)** · 7 jam · Selesai
   - Arsitektur Spring Security: SecurityFilterChain, AuthenticationManager · PasswordEncoder · Form login vs stateless JWT · OAuth2 Resource Server dengan Keycloak · OAuth2 Client · Pengantar Spring Authorization Server dan MFA
-- **[27 · Authorization](02-spring-boot/bagian-3-production-ready/27-authorization/README.md)** · 5 jam · Belum ditulis
+- **[27 · Authorization](02-spring-boot/bagian-3-production-ready/27-authorization/README.md)** · 5 jam · Selesai
   - authorizeHttpRequests · Method security (@PreAuthorize, SpEL) · Permission evaluator · Maker-checker (dual control) untuk transaksi bank · Data-level authorization
-- **[28 · Security hardening & kepatuhan](02-spring-boot/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/README.md)** · 6 jam · Belum ditulis
+- **[28 · Security hardening & kepatuhan](02-spring-boot/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/README.md)** · 6 jam · Selesai
   - OWASP API Security Top 10 · CORS dan CSRF di Spring Security · Rate limiting (Bucket4j) · Enkripsi kolom sensitif (NIK, nomor rekening) dan key management · Masking data di log, audit trail (Spring Data Auditing, Envers) · UU PDP dan ketentuan OJK terkait keamanan informasi
-- **[29 · Testing lanjutan](02-spring-boot/bagian-3-production-ready/29-testing-lanjutan/README.md)** · 7 jam · Belum ditulis
+- **[29 · Testing lanjutan](02-spring-boot/bagian-3-production-ready/29-testing-lanjutan/README.md)** · 7 jam · Selesai
   - @SpringBootTest dan test slices (@WebMvcTest, @DataJpaTest) · Testcontainers dan @ServiceConnection · MockMvc dan RestTestClient · Spring Cloud Contract · ArchUnit · Mutation testing (PIT)
-- **[30 · Caching](02-spring-boot/bagian-3-production-ready/30-caching/README.md)** · 5 jam · Belum ditulis
+- **[30 · Caching](02-spring-boot/bagian-3-production-ready/30-caching/README.md)** · 5 jam · Selesai
   - Spring Cache abstraction (@Cacheable, @CacheEvict) · Caffeine (lokal) dan Redis (terdistribusi) · TTL dan serialization · Cache stampede · Apa yang tidak boleh di-cache di sistem keuangan
 - **[31 · Background jobs & scheduling](02-spring-boot/bagian-3-production-ready/31-background-jobs-dan-scheduling/README.md)** · 5 jam · Belum ditulis
   - @Async dan executor (virtual threads) · @Scheduled dan cron · ShedLock untuk cluster · Pengantar Spring Batch: job, step, chunk · Graceful shutdown

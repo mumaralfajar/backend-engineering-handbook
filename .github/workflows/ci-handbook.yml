@@ -77,11 +77,11 @@ jobs:
           fi
 
   verify-spring-code:
-    name: Verify Spring Boot M17-M24
+    name: Verify Spring Boot M17-M30 & Capstone
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      max-parallel: 3
+      max-parallel: 2
       matrix:
         include:
           - project: 02-spring-boot/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/kode/bank-anatomi
@@ -101,6 +101,16 @@ jobs:
           - project: 02-spring-boot/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/kode/bank-data
             goal: test-compile
           - project: 02-spring-boot/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/bank-transaksi
+            goal: test
+          - project: 02-spring-boot/bagian-3-production-ready/26-authentication/kode/bank-auth
+            goal: test
+          - project: 02-spring-boot/bagian-3-production-ready/27-authorization/kode/bank-authz
+            goal: test
+          - project: 02-spring-boot/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/kode/bank-security
+            goal: test
+          - project: 02-spring-boot/bagian-3-production-ready/29-testing-lanjutan/kode/bank-testing
+            goal: test
+          - project: 02-spring-boot/bagian-3-production-ready/30-caching/kode/bank-caching
             goal: test
           - project: 02-spring-boot/capstone-core-banking/kode
             goal: test

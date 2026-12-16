@@ -171,7 +171,7 @@ Materi ini ditulis bertahap. Progres per modul (Belum ditulis, Draft, Selesai) d
 | 1 | 00-fondasi | 10 modul | Selesai |
 | 2 | Bagian I (bahasa) × 3 track | 48 modul | Selesai (48/48) |
 | 3 | Bagian II × 3 + capstone M1 | 27 modul | Selesai (27/27 modul Bagian II + Capstone M1 × 3) |
-| 4 | Bagian III × 3 + capstone M2 | 27 modul | Sedang dikerjakan (NestJS 9/9 + Capstone M2 selesai; 9/27 modul) |
+| 4 | Bagian III × 3 + capstone M2 | 27 modul | Sedang dikerjakan (NestJS 9/9 + Capstone M2; Spring Boot M26–M30 selesai; 14/27 modul) |
 | 5 | Bagian IV × 3 + capstone M3 | 21 modul | Belum dimulai |
 | 6 | Bagian V × 3 + capstone M4 | 15 modul | Belum dimulai |
 | 7 | Bagian VI–VII × 3 + capstone M5 (final) | 21 modul | Belum dimulai |
