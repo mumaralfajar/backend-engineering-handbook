@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 16 · Clean code, SOLID & design patterns (ASP.NET Core / C#)
+# Test Runner · Modul 16 · Clean code, SOLID & design patterns (ASP.NET Core / C#)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

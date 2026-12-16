@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 08 · OOP 2: inheritance, polymorphism & interface
 
 > **Track:** Spring Boot (Java) · **Bagian I:** Bahasa dari nol (Java) · **Level:** Pemula · **Estimasi:** ±4 jam

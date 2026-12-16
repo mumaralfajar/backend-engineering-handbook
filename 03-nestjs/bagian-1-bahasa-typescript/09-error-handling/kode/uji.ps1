@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 09 · Error handling (NestJS / TypeScript)
+# Test Runner · Modul 09 · Error handling (NestJS / TypeScript)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

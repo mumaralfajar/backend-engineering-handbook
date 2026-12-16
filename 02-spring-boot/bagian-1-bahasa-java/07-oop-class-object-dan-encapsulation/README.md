@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 07 · OOP 1: class, object & encapsulation
 
 > **Track:** Spring Boot (Java) · **Bagian I:** Bahasa dari nol (Java) · **Level:** Pemula · **Estimasi:** ±4 jam

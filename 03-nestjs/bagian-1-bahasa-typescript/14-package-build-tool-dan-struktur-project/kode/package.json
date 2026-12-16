@@ -14,8 +14,8 @@
     "start": "pnpm --filter @rekaan/domain build && node ./packages/app/src/cli-workspace.ts"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.4.0",
-    "@types/node": "^26.6.11",
-    "typescript": "^7.0.2"
+    "@biomejs/biome": "2.4.0",
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
   }
 }

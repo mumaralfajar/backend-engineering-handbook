@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 09 · Error handling
 
 > **Track:** Spring Boot (Java) · **Bagian I:** Bahasa dari nol (Java) · **Level:** Pemula · **Estimasi:** ±4 jam

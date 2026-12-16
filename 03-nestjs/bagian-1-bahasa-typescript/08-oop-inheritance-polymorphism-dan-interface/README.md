@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 08 · OOP 2: inheritance, polymorphism & interface
 
 > **Track:** NestJS (TypeScript) · **Bagian I:** Bahasa dari nol (TypeScript) · **Level:** Pemula · **Estimasi:** ±4 jam

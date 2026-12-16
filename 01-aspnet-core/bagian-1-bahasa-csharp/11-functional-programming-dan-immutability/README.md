@@ -1,4 +1,3 @@
-<!-- status:draft -->
 
 # Modul 11 · Functional programming & immutability
 

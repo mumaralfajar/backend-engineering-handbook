@@ -1,4 +1,3 @@
-<!-- status:draft -->
 
 # Modul 09 · Error handling
 

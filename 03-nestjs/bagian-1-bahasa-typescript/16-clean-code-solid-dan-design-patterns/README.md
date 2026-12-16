@@ -1,4 +1,3 @@
-<!-- status:draft -->
 
 # Modul 16 · Clean code, SOLID & design patterns
 

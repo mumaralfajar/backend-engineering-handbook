@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 06 · String, tanggal-waktu, angka & uang (NestJS / TypeScript)
+# Test Runner · Modul 06 · String, tanggal-waktu, angka & uang (NestJS / TypeScript)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 15 · Unit testing & TDD dasar (Spring Boot / Java)
+# Test Runner · Modul 15 · Unit testing & TDD dasar (Spring Boot / Java)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

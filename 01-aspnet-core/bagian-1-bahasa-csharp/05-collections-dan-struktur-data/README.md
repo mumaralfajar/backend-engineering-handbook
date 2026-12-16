@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 05 · Collections & struktur data
 
 > **Track:** ASP.NET Core (C#) · **Bagian I:** Bahasa dari nol (C#) · **Level:** Pemula · **Estimasi:** ±5 jam

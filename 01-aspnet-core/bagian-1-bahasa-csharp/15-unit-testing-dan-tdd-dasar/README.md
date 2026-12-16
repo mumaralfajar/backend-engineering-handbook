@@ -1,4 +1,3 @@
-<!-- status:draft -->
 
 # Modul 15 · Unit testing & TDD dasar
 

@@ -40,7 +40,7 @@ Kolom **Dibutuhkan sejak** memakai nomor fase yang sama dengan [SILABUS.md](SILA
 | JDK (Eclipse Temurin) | 25 (Java 25 LTS) | Fase 0 | Spring Boot |
 | Maven | 3.9 atau lebih baru (rilis terbaru saat ini 3.10.x), plus Maven Wrapper di setiap project | Fase 0 | Spring Boot |
 | Node.js | 26.x LTS | Fase 0 | NestJS |
-| pnpm | 12.x (minimal 10) | Fase 0 | NestJS |
+| pnpm | 10.15.0 (minimal 10) | Fase 0 | NestJS |
 
 ### 1.2 IDE opsional
 
@@ -311,7 +311,7 @@ Get-ChildItem 'C:\Program Files\Eclipse Adoptium' -Directory
 
 Apache Maven tidak tersedia di repository winget resmi, jadi kita pasang dari arsip resminya:
 
-1. Unduh **Binary zip archive** (`apache-maven-<versi>-bin.zip`) dari [maven.apache.org/download.cgi](https://maven.apache.org/download.cgi). Versi stabil terbaru saat panduan ini ditulis adalah 3.10.2; seri 3.9.x masih didukung. Maven 4 masih berstatus preview, jadi belum dipakai di materi.
+1. Unduh **Binary zip archive** (`apache-maven-<versi>-bin.zip`) dari [maven.apache.org/download.cgi](https://maven.apache.org/download.cgi). Versi stabil terbaru saat panduan ini ditulis adalah 3.10.2; seri 3.9.x masih didukung (catatan: Maven Wrapper bawaan proyek Spring Boot di materi ini memakai 3.9.x). Maven 4 masih berstatus preview, jadi belum dipakai di materi.
 2. (Disarankan) cocokkan checksum SHA-512 yang tertera di halaman unduhan:
 
    ```powershell
@@ -553,7 +553,7 @@ Pasang dari panel Extensions (Ctrl+Shift+X) dengan mencari ID-nya, atau lewat te
 | ASP.NET Core | SQL Server (mssql) | `ms-mssql.mssql` | Menjalankan query ke SQL Server |
 | Spring Boot | Extension Pack for Java | `vscjava.vscode-java-pack` | Language support, debugger, Maven, test runner |
 | Spring Boot | Spring Boot Extension Pack | `vmware.vscode-boot-dev-pack` | Spring Boot Tools, Spring Initializr, Spring Boot Dashboard |
-| NestJS | ESLint | `dbaeumer.vscode-eslint` | Linting TypeScript |
+| NestJS | Biome / Oxc (`oxlint`) | `biomejs.biome` / `oxc.oxc-vscode` | Linting & formatting TypeScript |
 | NestJS | Prettier | `esbenp.prettier-vscode` | Format kode |
 | NestJS | Vitest | `vitest.explorer` | Menjalankan dan men-debug test Vitest |
 | NestJS | Prisma | `Prisma.prisma` | Syntax highlighting dan format `schema.prisma` |

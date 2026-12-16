@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 05 · Collections & struktur data (NestJS / TypeScript)
+# Test Runner · Modul 05 · Collections & struktur data (NestJS / TypeScript)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

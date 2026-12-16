@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 07 · OOP 1: class, object & encapsulation (NestJS / TypeScript)
+# Test Runner · Modul 07 · OOP 1: class, object & encapsulation (NestJS / TypeScript)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

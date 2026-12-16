@@ -15,6 +15,8 @@ Dokumen ini adalah spesifikasi capstone track Spring Boot. Bagian **Checkpoint c
 
 > [!NOTE]
 > Semua nama bank, nasabah, merchant, mitra, nomor rekening, NIK, dan angka biaya di dokumen ini fiktif. Angka yang bersumber dari regulasi diberi tanda **(angka edukasi, cek ketentuan terbaru)**. Regulasi berubah, jadi cek ulang ke sumber resmi sebelum Anda memakai angka tersebut di luar konteks belajar.
+>
+> **UI pendamping:** Pasangan frontend untuk capstone ini adalah **FinCore Portal** (Angular 22) di [frontend-engineering-handbook](https://github.com/mumaralfajar/frontend-engineering-handbook/tree/main/03-angular/capstone-fincore-portal). Pemetaan kontrak role, DTO, dan nominal diselaraskan dalam [ADR-001 Sinkronisasi Kontrak FinCore](docs/adr/ADR-001-sinkronisasi-kontrak-fincore.md).
 
 ---
 

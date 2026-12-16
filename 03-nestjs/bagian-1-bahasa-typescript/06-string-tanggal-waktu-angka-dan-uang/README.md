@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 06 · String, tanggal-waktu, angka & uang
 
 > **Track:** NestJS (TypeScript) · **Bagian I:** Bahasa dari nol (TypeScript) · **Level:** Pemula · **Estimasi:** ±5 jam

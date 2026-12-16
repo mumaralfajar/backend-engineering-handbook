@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 13 · Asynchronous & concurrency (NestJS / TypeScript)
+# Test Runner · Modul 13 · Asynchronous & concurrency (NestJS / TypeScript)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

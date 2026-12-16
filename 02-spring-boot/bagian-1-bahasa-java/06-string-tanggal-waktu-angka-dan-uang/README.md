@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 06 · String, tanggal-waktu, angka & uang
 
 > **Track:** Spring Boot (Java) · **Bagian I:** Bahasa dari nol (Java) · **Level:** Pemula · **Estimasi:** ±5 jam

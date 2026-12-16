@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 11 · Functional programming & immutability (NestJS / TypeScript)
+# Test Runner · Modul 11 · Functional programming & immutability (NestJS / TypeScript)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

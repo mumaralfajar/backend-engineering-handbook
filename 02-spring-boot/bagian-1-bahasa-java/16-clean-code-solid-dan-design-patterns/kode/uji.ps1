@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 16 · Clean code, SOLID & design patterns (Spring Boot / Java)
+# Test Runner · Modul 16 · Clean code, SOLID & design patterns (Spring Boot / Java)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

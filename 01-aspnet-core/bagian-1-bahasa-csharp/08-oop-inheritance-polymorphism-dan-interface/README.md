@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 08 · OOP 2: inheritance, polymorphism & interface
 
 > **Track:** ASP.NET Core (C#) · **Bagian I:** Bahasa dari nol (C#) · **Level:** Pemula · **Estimasi:** ±4 jam

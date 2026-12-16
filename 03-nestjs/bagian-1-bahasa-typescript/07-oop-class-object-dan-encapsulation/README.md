@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 07 · OOP 1: class, object & encapsulation
 
 > **Track:** NestJS (TypeScript) · **Bagian I:** Bahasa dari nol (TypeScript) · **Level:** Pemula · **Estimasi:** ±4 jam

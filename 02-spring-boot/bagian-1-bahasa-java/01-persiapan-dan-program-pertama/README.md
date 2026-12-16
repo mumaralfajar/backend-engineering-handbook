@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 01 · Persiapan & program pertama
 
 > **Track:** Spring Boot (Java) · **Bagian I:** Bahasa dari nol (Java) · **Level:** Pemula · **Estimasi:** ±3 jam

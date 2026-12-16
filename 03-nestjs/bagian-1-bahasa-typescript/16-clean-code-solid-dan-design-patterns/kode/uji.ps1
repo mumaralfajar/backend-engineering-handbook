@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 16 · Clean code, SOLID & design patterns (NestJS / TypeScript)
+# Test Runner · Modul 16 · Clean code, SOLID & design patterns (NestJS / TypeScript)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

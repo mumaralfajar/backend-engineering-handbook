@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 06 · String, tanggal-waktu, angka & uang
 
 > **Track:** ASP.NET Core (C#) · **Bagian I:** Bahasa dari nol (C#) · **Level:** Pemula · **Estimasi:** ±5 jam

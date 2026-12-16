@@ -1,4 +1,3 @@
-<!-- status:draft -->
 
 # Modul 02 · Variabel, tipe data & operator
 

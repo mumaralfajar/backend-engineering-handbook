@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 14 · Package, build tool & struktur project (Spring Boot / Java)
+# Test Runner · Modul 14 · Package, build tool & struktur project (Spring Boot / Java)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

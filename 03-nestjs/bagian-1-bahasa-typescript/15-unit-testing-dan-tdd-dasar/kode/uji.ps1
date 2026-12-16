@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 15 · Unit testing & TDD dasar (NestJS / TypeScript)
+# Test Runner · Modul 15 · Unit testing & TDD dasar (NestJS / TypeScript)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

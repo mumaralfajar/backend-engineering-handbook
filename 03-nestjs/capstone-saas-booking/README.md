@@ -15,6 +15,8 @@ Dokumen ini adalah spesifikasi capstone track NestJS. Setiap modul Bagian II–V
 
 > [!NOTE]
 > Spesifikasi ini berstatus draft. Detail teknis (nama package, versi, struktur folder) akan dikunci saat kode M1 ditulis di Fase 3. Aturan bisnis dan acceptance criteria di sini sudah dianggap stabil.
+>
+> **UI pendamping:** Pasangan frontend untuk capstone ini adalah **AntreRapi Console** (React 19) di [frontend-engineering-handbook](https://github.com/mumaralfajar/frontend-engineering-handbook/tree/main/01-react/capstone-saas-booking-console). Kontrak header `X-Tenant-Slug` dan endpoint SSE diselaraskan dalam [ADR-001 Sinkronisasi Kontrak AntreRapi](docs/adr/ADR-001-sinkronisasi-kontrak-antrerapi.md).
 
 ---
 

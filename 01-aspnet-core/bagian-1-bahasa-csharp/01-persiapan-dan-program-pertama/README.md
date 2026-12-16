@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 01 · Persiapan & program pertama
 
 > **Track:** ASP.NET Core (C#) · **Bagian I:** Bahasa dari nol (C#) · **Level:** Pemula · **Estimasi:** ±3 jam

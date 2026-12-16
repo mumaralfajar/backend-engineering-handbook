@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 09 · Error handling
 
 > **Track:** ASP.NET Core (C#) · **Bagian I:** Bahasa dari nol (C#) · **Level:** Pemula · **Estimasi:** ±4 jam

@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 14 · Package, build tool & struktur project (NestJS / TypeScript)
+# Test Runner · Modul 14 · Package, build tool & struktur project (NestJS / TypeScript)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

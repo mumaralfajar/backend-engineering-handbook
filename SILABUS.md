@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 0 | 25 | 29 |
-| 02 · Track Spring Boot | 54 | 0 | 25 | 29 |
-| 03 · Track NestJS | 54 | 0 | 25 | 29 |
+| 01 · Track ASP.NET Core | 54 | 16 | 9 | 29 |
+| 02 · Track Spring Boot | 54 | 16 | 9 | 29 |
+| 03 · Track NestJS | 54 | 16 | 9 | 29 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 10 | 76 | 102 |
+| **Total** | 188 | 58 | 28 | 102 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -65,37 +65,37 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian I · [Bahasa dari nol (C#)](01-aspnet-core/bagian-1-bahasa-csharp/README.md) · Fase 2 · ±69 jam
 
-- **[01 · Persiapan & program pertama](01-aspnet-core/bagian-1-bahasa-csharp/01-persiapan-dan-program-pertama/README.md)** · 3 jam · Draft
+- **[01 · Persiapan & program pertama](01-aspnet-core/bagian-1-bahasa-csharp/01-persiapan-dan-program-pertama/README.md)** · 3 jam · Selesai
   - Install .NET 10 SDK dan IDE (VS Code + C# Dev Kit, Rider, atau Visual Studio) · Cara kerja .NET: source → IL → CLR → JIT · dotnet CLI: new, build, run · Top-level statements vs method Main, struktur .csproj · File-based app (dotnet run app.cs) · Debugging dasar
-- **[02 · Variabel, tipe data & operator](01-aspnet-core/bagian-1-bahasa-csharp/02-variabel-tipe-data-dan-operator/README.md)** · 4 jam · Draft
+- **[02 · Variabel, tipe data & operator](01-aspnet-core/bagian-1-bahasa-csharp/02-variabel-tipe-data-dan-operator/README.md)** · 4 jam · Selesai
   - Variabel dan konstanta (const, readonly) · Tipe bawaan: int, long, double, decimal, bool, char, string · Value type vs reference type, stack vs heap · var dan type inference · Konversi implicit/explicit, Parse/TryParse · Operator aritmetika, perbandingan, logika, null-coalescing · Console input/output dan string interpolation
-- **[03 · Control flow](01-aspnet-core/bagian-1-bahasa-csharp/03-control-flow/README.md)** · 3 jam · Draft
+- **[03 · Control flow](01-aspnet-core/bagian-1-bahasa-csharp/03-control-flow/README.md)** · 3 jam · Selesai
   - if/else dan ternary · switch statement dan switch expression · for, foreach, while, do-while · break dan continue · Guard clause
-- **[04 · Method & function](01-aspnet-core/bagian-1-bahasa-csharp/04-method-dan-function/README.md)** · 4 jam · Draft
+- **[04 · Method & function](01-aspnet-core/bagian-1-bahasa-csharp/04-method-dan-function/README.md)** · 4 jam · Selesai
   - Deklarasi method, parameter, return value · Optional dan named parameter, params · ref, out, in · Overloading dan expression-bodied member · Local function, rekursi, scope
-- **[05 · Collections & struktur data](01-aspnet-core/bagian-1-bahasa-csharp/05-collections-dan-struktur-data/README.md)** · 5 jam · Draft
+- **[05 · Collections & struktur data](01-aspnet-core/bagian-1-bahasa-csharp/05-collections-dan-struktur-data/README.md)** · 5 jam · Selesai
   - Array dan multidimensional array · List<T>, Dictionary<TKey,TValue>, HashSet<T>, Queue<T>, Stack<T>, LinkedList<T> · IEnumerable<T> vs ICollection<T> vs IList<T> · Immutable dan frozen collections · Pengantar Big-O dan memilih collection yang tepat
-- **[06 · String, tanggal-waktu, angka & uang](01-aspnet-core/bagian-1-bahasa-csharp/06-string-tanggal-waktu-angka-dan-uang/README.md)** · 5 jam · Draft
+- **[06 · String, tanggal-waktu, angka & uang](01-aspnet-core/bagian-1-bahasa-csharp/06-string-tanggal-waktu-angka-dan-uang/README.md)** · 5 jam · Selesai
   - String immutability, StringBuilder, formatting dan culture id-ID · decimal untuk uang (kenapa bukan double) dan MidpointRounding · DateTime vs DateTimeOffset, DateOnly/TimeOnly · TimeZoneInfo untuk WIB/WITA/WIT · TimeProvider untuk testability · Regex dasar
-- **[07 · OOP 1: class, object & encapsulation](01-aspnet-core/bagian-1-bahasa-csharp/07-oop-class-object-dan-encapsulation/README.md)** · 4 jam · Draft
+- **[07 · OOP 1: class, object & encapsulation](01-aspnet-core/bagian-1-bahasa-csharp/07-oop-class-object-dan-encapsulation/README.md)** · 4 jam · Selesai
   - Class vs object · Field dan property (auto-property, init, required) · Constructor dan primary constructor · Access modifier dan static member · struct vs class, pengantar record · Object initializer
-- **[08 · OOP 2: inheritance, polymorphism & interface](01-aspnet-core/bagian-1-bahasa-csharp/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Draft
+- **[08 · OOP 2: inheritance, polymorphism & interface](01-aspnet-core/bagian-1-bahasa-csharp/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Selesai
   - Inheritance dan base · virtual, override, sealed · Abstract class · Interface dan default interface method · Polymorphism dan composition over inheritance · Method dari object: Equals, GetHashCode, ToString
-- **[09 · Error handling](01-aspnet-core/bagian-1-bahasa-csharp/09-error-handling/README.md)** · 4 jam · Draft
+- **[09 · Error handling](01-aspnet-core/bagian-1-bahasa-csharp/09-error-handling/README.md)** · 4 jam · Selesai
   - Hierarki exception · try/catch/finally dan exception filter (when) · throw vs throw ex · Custom exception · using, IDisposable, IAsyncDisposable · Kapan exception vs Result pattern
-- **[10 · Generics & null safety](01-aspnet-core/bagian-1-bahasa-csharp/10-generics-dan-null-safety/README.md)** · 5 jam · Draft
+- **[10 · Generics & null safety](01-aspnet-core/bagian-1-bahasa-csharp/10-generics-dan-null-safety/README.md)** · 5 jam · Selesai
   - Generic class, method, interface · Constraint (where) · Covariance dan contravariance (in/out) · Nullable value type (int?) · Nullable reference types dan warning-nya · Null-forgiving operator dan pola null-safe
-- **[11 · Functional programming & immutability](01-aspnet-core/bagian-1-bahasa-csharp/11-functional-programming-dan-immutability/README.md)** · 5 jam · Draft
+- **[11 · Functional programming & immutability](01-aspnet-core/bagian-1-bahasa-csharp/11-functional-programming-dan-immutability/README.md)** · 5 jam · Selesai
   - Delegate, Func, Action · Lambda · LINQ (method syntax dan query syntax), deferred execution · Extension method · record dan with expression · Immutability
-- **[12 · Pattern matching & fitur modern](01-aspnet-core/bagian-1-bahasa-csharp/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Draft
+- **[12 · Pattern matching & fitur modern](01-aspnet-core/bagian-1-bahasa-csharp/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Selesai
   - Type, property, relational, dan list pattern · Switch expression · Collection expression dan required member · Extension members (C# 14) · Raw string literal · Sorotan fitur C# terbaru
-- **[13 · Asynchronous & concurrency](01-aspnet-core/bagian-1-bahasa-csharp/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Draft
+- **[13 · Asynchronous & concurrency](01-aspnet-core/bagian-1-bahasa-csharp/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Selesai
   - Thread dan thread pool · Task/Task<T>, async/await · CancellationToken, Task.WhenAll/WhenAny · Deadlock dan ConfigureAwait · Thread safety: lock, Interlocked, concurrent collections · Channel<T> dan IAsyncEnumerable<T>
-- **[14 · Package, build tool & struktur project](01-aspnet-core/bagian-1-bahasa-csharp/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Draft
+- **[14 · Package, build tool & struktur project](01-aspnet-core/bagian-1-bahasa-csharp/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Selesai
   - Solution (.slnx) dan project (.csproj), project reference · NuGet dan versioning · Central Package Management (Directory.Packages.props) dan Directory.Build.props · Konfigurasi build (Debug/Release) dan dotnet publish · Konvensi struktur folder (src/, tests/)
-- **[15 · Unit testing & TDD dasar](01-aspnet-core/bagian-1-bahasa-csharp/15-unit-testing-dan-tdd-dasar/README.md)** · 4 jam · Draft
+- **[15 · Unit testing & TDD dasar](01-aspnet-core/bagian-1-bahasa-csharp/15-unit-testing-dan-tdd-dasar/README.md)** · 4 jam · Selesai
   - Kenapa testing dan piramida test · xUnit: [Fact] dan [Theory] · Pola Arrange-Act-Assert · Test double (stub, mock, fake) dengan NSubstitute · Siklus TDD red-green-refactor · Code coverage
-- **[16 · Clean code, SOLID & design patterns](01-aspnet-core/bagian-1-bahasa-csharp/16-clean-code-solid-dan-design-patterns/README.md)** · 5 jam · Draft
+- **[16 · Clean code, SOLID & design patterns](01-aspnet-core/bagian-1-bahasa-csharp/16-clean-code-solid-dan-design-patterns/README.md)** · 5 jam · Selesai
   - Penamaan dan function kecil, DRY/KISS/YAGNI · SOLID dengan contoh C# · Pola creational: Factory, Builder, Singleton (dan kenapa harus hati-hati) · Pola structural: Adapter, Decorator, Facade · Pola behavioral: Strategy, Observer, Template Method, Chain of Responsibility · Pola yang muncul di ASP.NET Core (Options, middleware sebagai Chain of Responsibility)
 
 ### Bagian II · [Fondasi framework](01-aspnet-core/bagian-2-fondasi-framework/README.md) · Fase 3 · ±45 jam
@@ -208,37 +208,37 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian I · [Bahasa dari nol (Java)](02-spring-boot/bagian-1-bahasa-java/README.md) · Fase 2 · ±69 jam
 
-- **[01 · Persiapan & program pertama](02-spring-boot/bagian-1-bahasa-java/01-persiapan-dan-program-pertama/README.md)** · 3 jam · Draft
+- **[01 · Persiapan & program pertama](02-spring-boot/bagian-1-bahasa-java/01-persiapan-dan-program-pertama/README.md)** · 3 jam · Selesai
   - Install JDK 25 (Temurin) dan IntelliJ IDEA / VS Code · JDK vs JRE vs JVM · Source → bytecode → JVM → JIT (HotSpot) · javac dan java, menjalankan file sumber langsung (java Hello.java), JShell · Compact source files dan instance main method (Java 25) · Debugging dasar
-- **[02 · Variabel, tipe data & operator](02-spring-boot/bagian-1-bahasa-java/02-variabel-tipe-data-dan-operator/README.md)** · 4 jam · Draft
+- **[02 · Variabel, tipe data & operator](02-spring-boot/bagian-1-bahasa-java/02-variabel-tipe-data-dan-operator/README.md)** · 4 jam · Selesai
   - Variabel dan final · Delapan tipe primitif dan wrapper class (autoboxing) · Reference type, stack vs heap · var dan type inference · Casting dan parsing (Integer.parseInt) · Operator · Scanner, System.out.printf, text block
-- **[03 · Control flow](02-spring-boot/bagian-1-bahasa-java/03-control-flow/README.md)** · 3 jam · Draft
+- **[03 · Control flow](02-spring-boot/bagian-1-bahasa-java/03-control-flow/README.md)** · 3 jam · Selesai
   - if/else dan ternary · switch klasik vs switch expression (->, yield) · for, enhanced for, while, do-while · break berlabel · Guard clause
-- **[04 · Method & function](02-spring-boot/bagian-1-bahasa-java/04-method-dan-function/README.md)** · 4 jam · Draft
+- **[04 · Method & function](02-spring-boot/bagian-1-bahasa-java/04-method-dan-function/README.md)** · 4 jam · Selesai
   - Method dan return type · Pass-by-value (termasuk untuk reference) · Overloading dan varargs · static vs instance · Rekursi dan scope
-- **[05 · Collections & struktur data](02-spring-boot/bagian-1-bahasa-java/05-collections-dan-struktur-data/README.md)** · 5 jam · Draft
+- **[05 · Collections & struktur data](02-spring-boot/bagian-1-bahasa-java/05-collections-dan-struktur-data/README.md)** · 5 jam · Selesai
   - Array · Collections Framework: List (ArrayList, LinkedList), Set (HashSet, TreeSet), Map (HashMap, TreeMap, LinkedHashMap), Deque · Sequenced Collections · Immutable collection (List.of) · equals dan hashCode · Pengantar Big-O
-- **[06 · String, tanggal-waktu, angka & uang](02-spring-boot/bagian-1-bahasa-java/06-string-tanggal-waktu-angka-dan-uang/README.md)** · 5 jam · Draft
+- **[06 · String, tanggal-waktu, angka & uang](02-spring-boot/bagian-1-bahasa-java/06-string-tanggal-waktu-angka-dan-uang/README.md)** · 5 jam · Selesai
   - String immutability, StringBuilder, String.format dan Locale · BigDecimal untuk uang: scale dan RoundingMode · java.time: LocalDate, LocalDateTime, Instant, ZonedDateTime · ZoneId.of("Asia/Jakarta") dan Clock untuk testability · Regex dasar
-- **[07 · OOP 1: class, object & encapsulation](02-spring-boot/bagian-1-bahasa-java/07-oop-class-object-dan-encapsulation/README.md)** · 4 jam · Draft
+- **[07 · OOP 1: class, object & encapsulation](02-spring-boot/bagian-1-bahasa-java/07-oop-class-object-dan-encapsulation/README.md)** · 4 jam · Selesai
   - Class dan object · Field, constructor, this · Access modifier dan package · Getter/setter dan encapsulation · static dan record · Object lifecycle dan pengantar garbage collection
-- **[08 · OOP 2: inheritance, polymorphism & interface](02-spring-boot/bagian-1-bahasa-java/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Draft
+- **[08 · OOP 2: inheritance, polymorphism & interface](02-spring-boot/bagian-1-bahasa-java/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Selesai
   - extends dan super · Method overriding dan @Override · Abstract class · Interface (default dan static method) · Sealed class/interface · Polymorphism, composition over inheritance, method dari Object
-- **[09 · Error handling](02-spring-boot/bagian-1-bahasa-java/09-error-handling/README.md)** · 4 jam · Draft
+- **[09 · Error handling](02-spring-boot/bagian-1-bahasa-java/09-error-handling/README.md)** · 4 jam · Selesai
   - Hierarki Throwable · Checked vs unchecked exception · try/catch/finally dan multi-catch · try-with-resources dan AutoCloseable · Custom exception dan cause chaining · Kapan exception vs Result pattern
-- **[10 · Generics & null safety](02-spring-boot/bagian-1-bahasa-java/10-generics-dan-null-safety/README.md)** · 5 jam · Draft
+- **[10 · Generics & null safety](02-spring-boot/bagian-1-bahasa-java/10-generics-dan-null-safety/README.md)** · 5 jam · Selesai
   - Generic class dan method · Bounded type dan wildcard (PECS) · Type erasure · null dan NullPointerException · Optional (dan kapan tidak memakainya) · JSpecify (@Nullable, @NullMarked) di Spring Framework 7
-- **[11 · Functional programming & immutability](02-spring-boot/bagian-1-bahasa-java/11-functional-programming-dan-immutability/README.md)** · 5 jam · Draft
+- **[11 · Functional programming & immutability](02-spring-boot/bagian-1-bahasa-java/11-functional-programming-dan-immutability/README.md)** · 5 jam · Selesai
   - Lambda dan functional interface (Function, Predicate, Supplier, Consumer) · Method reference · Stream API: map, filter, reduce, collect, Collectors · Lazy evaluation dan Stream Gatherers · record dan immutability
-- **[12 · Pattern matching & fitur modern](02-spring-boot/bagian-1-bahasa-java/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Draft
+- **[12 · Pattern matching & fitur modern](02-spring-boot/bagian-1-bahasa-java/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Selesai
   - Pattern matching instanceof · Record pattern · Pattern matching for switch dengan sealed hierarchy (data-oriented programming) · Unnamed variable _ · Primitive pattern (preview) · Sorotan fitur Java 21–25
-- **[13 · Asynchronous & concurrency](02-spring-boot/bagian-1-bahasa-java/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Draft
+- **[13 · Asynchronous & concurrency](02-spring-boot/bagian-1-bahasa-java/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Selesai
   - Thread dan Runnable · ExecutorService, Future, CompletableFuture · Virtual threads (Project Loom) dan pinning · Sinkronisasi: synchronized, ReentrantLock, atomic, concurrent collections · Structured concurrency (preview) dan scoped values
-- **[14 · Package, build tool & struktur project](02-spring-boot/bagian-1-bahasa-java/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Draft
+- **[14 · Package, build tool & struktur project](02-spring-boot/bagian-1-bahasa-java/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Selesai
   - Maven: pom.xml, koordinat, dependency scope · Lifecycle dan plugin, multi-module, Maven Wrapper · Gradle (Kotlin DSL) sebagai pembanding · JAR, classpath, pengantar module system (JPMS) · Konvensi src/main/java
-- **[15 · Unit testing & TDD dasar](02-spring-boot/bagian-1-bahasa-java/15-unit-testing-dan-tdd-dasar/README.md)** · 4 jam · Draft
+- **[15 · Unit testing & TDD dasar](02-spring-boot/bagian-1-bahasa-java/15-unit-testing-dan-tdd-dasar/README.md)** · 4 jam · Selesai
   - Kenapa testing dan piramida test · JUnit Jupiter: @Test dan @ParameterizedTest · Pola Arrange-Act-Assert dan AssertJ · Mockito · Siklus TDD red-green-refactor · Code coverage (JaCoCo)
-- **[16 · Clean code, SOLID & design patterns](02-spring-boot/bagian-1-bahasa-java/16-clean-code-solid-dan-design-patterns/README.md)** · 5 jam · Draft
+- **[16 · Clean code, SOLID & design patterns](02-spring-boot/bagian-1-bahasa-java/16-clean-code-solid-dan-design-patterns/README.md)** · 5 jam · Selesai
   - Penamaan dan method kecil, DRY/KISS/YAGNI · SOLID dengan contoh Java · Pola creational, structural, dan behavioral · Pola yang dipakai Spring sendiri (Template Method di JdbcTemplate, Proxy di AOP) · Refactoring dasar
 
 ### Bagian II · [Fondasi framework](02-spring-boot/bagian-2-fondasi-framework/README.md) · Fase 3 · ±45 jam
@@ -351,37 +351,37 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian I · [Bahasa dari nol (TypeScript)](03-nestjs/bagian-1-bahasa-typescript/README.md) · Fase 2 · ±69 jam
 
-- **[01 · Persiapan & program pertama](03-nestjs/bagian-1-bahasa-typescript/01-persiapan-dan-program-pertama/README.md)** · 3 jam · Draft
+- **[01 · Persiapan & program pertama](03-nestjs/bagian-1-bahasa-typescript/01-persiapan-dan-program-pertama/README.md)** · 3 jam · Selesai
   - Install Node.js 26 LTS (via nvm) dan VS Code · JavaScript vs TypeScript · V8, JIT, dan runtime Node.js; REPL · TypeScript compiler (tsc) dan tsconfig dasar · Menjalankan file .ts langsung dengan type stripping Node · Debugging di VS Code
-- **[02 · Variabel, tipe data & operator](03-nestjs/bagian-1-bahasa-typescript/02-variabel-tipe-data-dan-operator/README.md)** · 4 jam · Draft
+- **[02 · Variabel, tipe data & operator](03-nestjs/bagian-1-bahasa-typescript/02-variabel-tipe-data-dan-operator/README.md)** · 4 jam · Selesai
   - let dan const (dan kenapa menghindari var) · Tipe primitif JavaScript dan anotasi tipe TypeScript · Type inference · any vs unknown vs never · Operator, === vs ==, optional chaining, nullish coalescing · Template literal · Input/output di Node (process.argv, readline)
-- **[03 · Control flow](03-nestjs/bagian-1-bahasa-typescript/03-control-flow/README.md)** · 3 jam · Draft
+- **[03 · Control flow](03-nestjs/bagian-1-bahasa-typescript/03-control-flow/README.md)** · 3 jam · Selesai
   - if/else dan ternary · switch · Truthy dan falsy · for, for...of vs for...in, while · break dan continue · Guard clause
-- **[04 · Method & function](03-nestjs/bagian-1-bahasa-typescript/04-method-dan-function/README.md)** · 4 jam · Draft
+- **[04 · Method & function](03-nestjs/bagian-1-bahasa-typescript/04-method-dan-function/README.md)** · 4 jam · Selesai
   - Function declaration vs expression vs arrow function · Parameter default, optional, rest · Tipe parameter dan return, overload signature · Closure, lexical scope, hoisting · this di function biasa vs arrow function · Rekursi
-- **[05 · Collections & struktur data](03-nestjs/bagian-1-bahasa-typescript/05-collections-dan-struktur-data/README.md)** · 5 jam · Draft
+- **[05 · Collections & struktur data](03-nestjs/bagian-1-bahasa-typescript/05-collections-dan-struktur-data/README.md)** · 5 jam · Selesai
   - Array dan method dasarnya · Tuple · Object sebagai dictionary vs Map, Set, WeakMap · Record<K, V> · Immutability: readonly array, as const · Pengantar Big-O
-- **[06 · String, tanggal-waktu, angka & uang](03-nestjs/bagian-1-bahasa-typescript/06-string-tanggal-waktu-angka-dan-uang/README.md)** · 5 jam · Draft
+- **[06 · String, tanggal-waktu, angka & uang](03-nestjs/bagian-1-bahasa-typescript/06-string-tanggal-waktu-angka-dan-uang/README.md)** · 5 jam · Selesai
   - String dan method-nya · Intl.NumberFormat dan Intl.DateTimeFormat dengan locale id-ID · Jebakan floating-point (0.1 + 0.2) · Uang dalam minor unit, bigint, atau library desimal · Date dan masalahnya, Temporal API, date-fns, zona waktu · Regex dasar
-- **[07 · OOP 1: class, object & encapsulation](03-nestjs/bagian-1-bahasa-typescript/07-oop-class-object-dan-encapsulation/README.md)** · 4 jam · Draft
+- **[07 · OOP 1: class, object & encapsulation](03-nestjs/bagian-1-bahasa-typescript/07-oop-class-object-dan-encapsulation/README.md)** · 4 jam · Selesai
   - Class, constructor, field · Access modifier (public/private/protected) dan #private · Parameter properties · Getter/setter dan static · interface vs type alias · Object literal vs class
-- **[08 · OOP 2: inheritance, polymorphism & interface](03-nestjs/bagian-1-bahasa-typescript/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Draft
+- **[08 · OOP 2: inheritance, polymorphism & interface](03-nestjs/bagian-1-bahasa-typescript/08-oop-inheritance-polymorphism-dan-interface/README.md)** · 4 jam · Selesai
   - extends dan super · Method overriding · Abstract class dan implements · Structural typing (duck typing) · Polymorphism dan mixin · Composition over inheritance
-- **[09 · Error handling](03-nestjs/bagian-1-bahasa-typescript/09-error-handling/README.md)** · 4 jam · Draft
+- **[09 · Error handling](03-nestjs/bagian-1-bahasa-typescript/09-error-handling/README.md)** · 4 jam · Selesai
   - Error dan subclass-nya · try/catch/finally · Custom error class dan cause · Error di Promise dan async (unhandled rejection) · Result/Either pattern · using declaration (explicit resource management)
-- **[10 · Generics & null safety](03-nestjs/bagian-1-bahasa-typescript/10-generics-dan-null-safety/README.md)** · 5 jam · Draft
+- **[10 · Generics & null safety](03-nestjs/bagian-1-bahasa-typescript/10-generics-dan-null-safety/README.md)** · 5 jam · Selesai
   - Generic function, class, interface · Constraint (extends) · strictNullChecks · Union, intersection, type narrowing · Utility types (Partial, Pick, Omit, Record), keyof, typeof · Pengantar mapped type dan conditional type
-- **[11 · Functional programming & immutability](03-nestjs/bagian-1-bahasa-typescript/11-functional-programming-dan-immutability/README.md)** · 5 jam · Draft
+- **[11 · Functional programming & immutability](03-nestjs/bagian-1-bahasa-typescript/11-functional-programming-dan-immutability/README.md)** · 5 jam · Selesai
   - Function sebagai first-class citizen · Higher-order function · map, filter, reduce · Immutability: spread, Object.freeze, readonly · Pure function · Pengantar currying dan composition
-- **[12 · Pattern matching & fitur modern](03-nestjs/bagian-1-bahasa-typescript/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Draft
+- **[12 · Pattern matching & fitur modern](03-nestjs/bagian-1-bahasa-typescript/12-pattern-matching-dan-fitur-modern/README.md)** · 4 jam · Selesai
   - Discriminated union dan exhaustive check dengan never · Type guard dan assertion function · satisfies · Template literal type · Decorator: experimental vs standar TC39 (fondasi NestJS)
-- **[13 · Asynchronous & concurrency](03-nestjs/bagian-1-bahasa-typescript/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Draft
+- **[13 · Asynchronous & concurrency](03-nestjs/bagian-1-bahasa-typescript/13-asynchronous-dan-concurrency/README.md)** · 6 jam · Selesai
   - Single-threaded dan event loop: call stack, task queue, microtask · Callback dan callback hell · Promise: then, all, allSettled, race · async/await dan error handling · AbortController · Worker threads untuk beban CPU-bound
-- **[14 · Package, build tool & struktur project](03-nestjs/bagian-1-bahasa-typescript/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Draft
+- **[14 · Package, build tool & struktur project](03-nestjs/bagian-1-bahasa-typescript/14-package-build-tool-dan-struktur-project/README.md)** · 4 jam · Selesai
   - package.json, scripts, semver, lockfile · npm vs pnpm · ESM vs CommonJS · tsconfig.json: target, module, strict · Linting dan formatting · Struktur folder dan pengantar pnpm workspace
-- **[15 · Unit testing & TDD dasar](03-nestjs/bagian-1-bahasa-typescript/15-unit-testing-dan-tdd-dasar/README.md)** · 4 jam · Draft
+- **[15 · Unit testing & TDD dasar](03-nestjs/bagian-1-bahasa-typescript/15-unit-testing-dan-tdd-dasar/README.md)** · 4 jam · Selesai
   - Kenapa testing dan piramida test · Vitest: describe, it, expect · Pola Arrange-Act-Assert · Mocking (vi.fn, vi.mock) · Siklus TDD red-green-refactor · Code coverage
-- **[16 · Clean code, SOLID & design patterns](03-nestjs/bagian-1-bahasa-typescript/16-clean-code-solid-dan-design-patterns/README.md)** · 5 jam · Draft
+- **[16 · Clean code, SOLID & design patterns](03-nestjs/bagian-1-bahasa-typescript/16-clean-code-solid-dan-design-patterns/README.md)** · 5 jam · Selesai
   - Penamaan dan function kecil, DRY/KISS/YAGNI · SOLID dengan contoh TypeScript · Pola creational, structural, dan behavioral · Pola yang dipakai NestJS (Decorator, Module, Strategy di Passport) · Refactoring dasar
 
 ### Bagian II · [Fondasi framework](03-nestjs/bagian-2-fondasi-framework/README.md) · Fase 3 · ±45 jam

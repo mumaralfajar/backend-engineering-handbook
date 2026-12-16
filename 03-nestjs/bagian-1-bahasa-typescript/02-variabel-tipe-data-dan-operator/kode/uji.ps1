@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 02 · Variabel, tipe data & operator (NestJS / TypeScript)
+# Test Runner · Modul 02 · Variabel, tipe data & operator (NestJS / TypeScript)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

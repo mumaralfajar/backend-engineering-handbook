@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 07 · OOP 1: class, object & encapsulation
 
 > **Track:** ASP.NET Core (C#) · **Bagian I:** Bahasa dari nol (C#) · **Level:** Pemula · **Estimasi:** ±4 jam

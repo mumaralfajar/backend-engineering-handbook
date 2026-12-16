@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 15 · Unit testing & TDD dasar (ASP.NET Core / C#)
+# Test Runner · Modul 15 · Unit testing & TDD dasar (ASP.NET Core / C#)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0

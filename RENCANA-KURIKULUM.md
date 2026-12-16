@@ -90,7 +90,7 @@ Prinsipnya, runtime memakai versi **LTS** sesuai praktik production. Fitur dari 
 ## 5. Struktur repository
 
 ```
-materi-backend/
+backend-engineering-handbook/
 ├── README.md                     # cara memakai materi, roadmap, prasyarat
 ├── SILABUS.md                    # daftar lengkap modul + estimasi waktu
 ├── infra/                        # docker-compose bersama (DB, broker, Keycloak, observability)
@@ -291,7 +291,7 @@ materi-backend/
 
 ## 11. Rencana pengerjaan
 
-Total sekitar **180 unit materi** (10 fondasi + 3 × 53 modul track + 3 capstone + 9 perbandingan + lampiran). Target panjangnya 3.000–6.000 kata per modul ditambah kode, jadi ini proyek bertahap yang dikerjakan dalam banyak sesi.
+Total **188 unit materi** (10 fondasi + 3 × 53 modul track + 3 capstone + 9 perbandingan + 7 lampiran). Target panjangnya 3.000–6.000 kata per modul ditambah kode, jadi ini proyek bertahap yang dikerjakan dalam banyak sesi.
 
 | Fase | Isi | Jumlah |
 |---|---|---|

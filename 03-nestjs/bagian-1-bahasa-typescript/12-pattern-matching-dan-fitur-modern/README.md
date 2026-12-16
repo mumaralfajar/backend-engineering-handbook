@@ -1,4 +1,3 @@
-<!-- status:draft -->
 
 # Modul 12 · Pattern matching & fitur modern
 

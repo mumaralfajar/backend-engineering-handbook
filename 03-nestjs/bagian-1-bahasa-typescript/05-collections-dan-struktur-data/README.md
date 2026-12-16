@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 05 · Collections & struktur data
 
 > **Track:** NestJS (TypeScript) · **Bagian I:** Bahasa dari nol (TypeScript) · **Level:** Pemula · **Estimasi:** ±5 jam

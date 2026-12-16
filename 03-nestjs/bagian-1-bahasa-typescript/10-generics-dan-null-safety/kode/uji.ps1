@@ -1,4 +1,4 @@
-﻿# Test Runner · Modul 10 · Generics & null safety (NestJS / TypeScript)
+# Test Runner · Modul 10 · Generics & null safety (NestJS / TypeScript)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot -Parent
 $gagal = 0
