@@ -91,11 +91,11 @@ Di lingkungan lokal, browser atau curl Anda berkomunikasi langsung dengan Kestre
 
 ```mermaid
 flowchart LR
-    C["Client Eksternal<br/>(Browser / ERP / Mobile)"] -->|"HTTPS (TLS Port 443)<br/>IP Asli Client"| RP["Reverse Proxy<br/>(Nginx / YARP / Ingress)"]
-    RP -->|"HTTP internal + Header:<br/>X-Forwarded-For & Proto"| K["Kestrel (.NET 10)"]
+    C["Client Eksternal · (Browser / ERP / Mobile)"] -->|"HTTPS (TLS Port 443) · IP Asli Client"| RP["Reverse Proxy · (Nginx / YARP / Ingress)"]
+    RP -->|"HTTP internal + Header: · X-Forwarded-For & Proto"| K["Kestrel (.NET 10)"]
     K --> FH["ForwardedHeadersMiddleware"]
-    FH --> MW["Middleware Pipeline<br/>(Exception Handler -> Custom Header)"]
-    MW --> EP["Endpoint Handler<br/>(/health, /api/v1/items)"]
+    FH --> MW["Middleware Pipeline · (Exception Handler -> Custom Header)"]
+    MW --> EP["Endpoint Handler · (/health, /api/v1/items)"]
 ```
 
 Mengapa penempatan reverse proxy penting? Reverse proxy menangani penghentian koneksi TLS (SSL termination) dengan manajemen sertifikat terpusat, membatasi koneksi kasar sebelum menyentuh runtime aplikasi, melakukan kompresi, serta menyeimbangkan beban ke banyak replika container API.

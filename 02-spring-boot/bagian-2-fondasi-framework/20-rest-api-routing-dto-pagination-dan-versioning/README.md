@@ -46,11 +46,11 @@ Bandingkan fleksibilitas itu dengan mengembalikan record POJO polos secara langs
 
 ```mermaid
 flowchart LR
-    REQ["HTTP Request<br/>Header: API-Version: 2.0 / URI"] --> AV["Spring Framework 7<br/>ApiVersionStrategy"]
-    AV -->|"Match @GetMapping(version='2.0')"| CTL["LedgerController<br/>@PathVariable / @RequestParam / Pageable"]
+    REQ["HTTP Request · Header: API-Version: 2.0 / URI"] --> AV["Spring Framework 7 · ApiVersionStrategy"]
+    AV -->|"Match @GetMapping(version='2.0')"| CTL["LedgerController · @PathVariable / @RequestParam / Pageable"]
     CTL -->|"Allow-list Sort & Filter"| ST["LedgerStore (BigDecimal + Clock)"]
-    ST -->|"Manual Mapper"| DTO["Java Record DTO<br/>(LedgerEntryV1 / V2)"]
-    DTO -->|"Jackson 3 (JsonMapper)<br/>NON_NULL + ISO-8601"| RES["ResponseEntity<T><br/>200 OK / 201 Created + Location / 404"]
+    ST -->|"Manual Mapper"| DTO["Java Record DTO · (LedgerEntryV1 / V2)"]
+    DTO -->|"Jackson 3 (JsonMapper) · NON_NULL + ISO-8601"| RES["ResponseEntity<T> · 200 OK / 201 Created + Location / 404"]
 ```
 
 ### DTO Java `record` dan Mapping Manual vs MapStruct

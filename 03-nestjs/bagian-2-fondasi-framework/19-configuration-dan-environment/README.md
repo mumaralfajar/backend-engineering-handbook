@@ -49,11 +49,11 @@ Modul resmi **`@nestjs/config`** membungkus parser `dotenv` ke dalam ekosistem m
 
 ```mermaid
 flowchart LR
-    ENV["OS process.env<br/>(Prioritas Tertinggi)"] -->|"Override"| DOT["File .env.{NODE_ENV}.local -> .env<br/>(Diabaikan saat production)"]
+    ENV["OS process.env · (Prioritas Tertinggi)"] -->|"Override"| DOT["File .env.{NODE_ENV}.local -> .env · (Diabaikan saat production)"]
     DOT --> CM["ConfigModule.forRoot({ validate })"]
-    CM -->|"~standard.validate()"| ZOD["Zod 4 Standard Schema v1<br/>(Coercion + superRefine Fail-Fast)"]
-    ZOD -->|"Pass"| NS["registerAs('booking' / 'security')<br/>Token ConfigType (bigint + masked)"]
-    ZOD -->|"Issues"| FAIL["Throw Startup Error<br/>(Pod Berhenti Sebelum Listen)"]
+    CM -->|"~standard.validate()"| ZOD["Zod 4 Standard Schema v1 · (Coercion + superRefine Fail-Fast)"]
+    ZOD -->|"Pass"| NS["registerAs('booking' / 'security') · Token ConfigType (bigint + masked)"]
+    ZOD -->|"Issues"| FAIL["Throw Startup Error · (Pod Berhenti Sebelum Listen)"]
     NS --> SVC["PricingService & ConfigController"]
 ```
 

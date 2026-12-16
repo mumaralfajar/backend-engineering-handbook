@@ -46,9 +46,9 @@ Berbeda dengan ASP.NET Core dan Spring Boot yang secara default meletakkan hampi
 
 ```mermaid
 flowchart LR
-    NM["NotifierModule<br/>exports: CLOCK_TOKEN, NOTIFIER_TOKEN,<br/>PRIMARY_NOTIFIER_ALIAS"] -->|"imports"| PM["PolicyModule.forRootAsync<br/>useFactory + inject"]
-    NM -->|"imports"| SM["ScopeModule<br/>DEFAULT / REQUEST / TRANSIENT"]
-    PM -->|"exports PolicyService"| AM["AppModule<br/>controllers: DiController"]
+    NM["NotifierModule · exports: CLOCK_TOKEN, NOTIFIER_TOKEN, · PRIMARY_NOTIFIER_ALIAS"] -->|"imports"| PM["PolicyModule.forRootAsync · useFactory + inject"]
+    NM -->|"imports"| SM["ScopeModule · DEFAULT / REQUEST / TRANSIENT"]
+    PM -->|"exports PolicyService"| AM["AppModule · controllers: DiController"]
     SM -->|"exports Services & Tracker"| AM
     NM -->|"imports"| AM
     AM -->|"NestFactory.create()"| RT["Runtime Graph + OnModuleInit / OnModuleDestroy"]

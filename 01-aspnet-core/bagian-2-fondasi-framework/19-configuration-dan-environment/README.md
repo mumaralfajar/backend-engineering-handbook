@@ -35,11 +35,11 @@ Ketika Anda memanggil `WebApplication.CreateBuilder(args)` di .NET 10, ASP.NET C
 
 ```mermaid
 flowchart LR
-    P1["1. appsettings.json<br/>(Default aman & non-rahasia)"] --> P2["2. appsettings.{Env}.json<br/>(Development / Production)"]
-    P2 --> P3["3. User Secrets<br/>(Hanya saat Development lokal)"]
-    P3 --> P4["4. Environment Variables<br/>(Separator __ untuk nested key)"]
-    P4 --> P5["5. Command Line Args<br/>(--ErpPricing:DefaultMarginPercent=35)"]
-    P5 -->|"BindConfiguration + ValidateOnStart"| OPT["IOptions / Snapshot / Monitor<br/>Siap disuntikkan ke Endpoint & Service"]
+    P1["1. appsettings.json · (Default aman & non-rahasia)"] --> P2["2. appsettings.{Env}.json · (Development / Production)"]
+    P2 --> P3["3. User Secrets · (Hanya saat Development lokal)"]
+    P3 --> P4["4. Environment Variables · (Separator __ untuk nested key)"]
+    P4 --> P5["5. Command Line Args · (--ErpPricing:DefaultMarginPercent=35)"]
+    P5 -->|"BindConfiguration + ValidateOnStart"| OPT["IOptions / Snapshot / Monitor · Siap disuntikkan ke Endpoint & Service"]
 ```
 
 Berikut urutan lengkap bawaan `CreateBuilder(args)` dari prioritas paling rendah hingga paling tinggi:

@@ -46,8 +46,8 @@ Sering kali Anda mengubah beberapa hal sekaligus: memperbaiki harga yang salah d
 
 ```mermaid
 flowchart LR
-    W["Working tree<br/>file yang Anda edit"] -->|git add| S["Staging area<br/>calon isi commit"]
-    S -->|git commit| R["Riwayat<br/>kumpulan commit"]
+    W["Working tree · file yang Anda edit"] -->|git add| S["Staging area · calon isi commit"]
+    S -->|git commit| R["Riwayat · kumpulan commit"]
     R -->|git switch / git restore| W
 ```
 
@@ -135,7 +135,7 @@ Conflict bukan tanda ada yang rusak. Ia terjadi karena dua orang mengambil keput
 
 ```mermaid
 flowchart LR
-    S["Repository di server<br/>(origin)"] -->|git fetch| T["origin/main<br/>catatan posisi server"]
+    S["Repository di server · (origin)"] -->|git fetch| T["origin/main · catatan posisi server"]
     T -->|git merge / git rebase| L["main lokal"]
     L -->|git push| S
 ```

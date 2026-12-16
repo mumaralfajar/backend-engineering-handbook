@@ -65,12 +65,12 @@ Banyak pemula menyamakan "V8" dengan "Node.js", padahal keduanya adalah dua lapi
 
 ```mermaid
 flowchart LR
-    TS["File Sumber TS<br/>halo-booking.ts"] --> CHK["TypeScript Compiler tsc<br/>Cek tipe & lint statis"]
-    TS --> STRIP["Node 26 Native Runner<br/>Type stripping erasable"]
-    CHK --> JS["JavaScript ESM<br/>dist/halo-booking.js"]
-    STRIP --> V8["Mesin V8<br/>Ignition → TurboFan JIT"]
+    TS["File Sumber TS · halo-booking.ts"] --> CHK["TypeScript Compiler tsc · Cek tipe & lint statis"]
+    TS --> STRIP["Node 26 Native Runner · Type stripping erasable"]
+    CHK --> JS["JavaScript ESM · dist/halo-booking.js"]
+    STRIP --> V8["Mesin V8 · Ignition → TurboFan JIT"]
     JS --> V8
-    V8 --> NODE["Runtime Node.js<br/>libuv Event Loop, fs, net, crypto"]
+    V8 --> NODE["Runtime Node.js · libuv Event Loop, fs, net, crypto"]
     NODE --> CPU["Sistem Operasi & CPU"]
 ```
 

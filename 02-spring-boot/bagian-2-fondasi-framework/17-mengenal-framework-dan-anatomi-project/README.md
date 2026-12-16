@@ -91,13 +91,13 @@ Lihat kelas titik masuk `AnatomiBankApplication.java`. Satu anotasi `@SpringBoot
 
 ```mermaid
 flowchart LR
-    M["main() -> SpringApplication.run"] --> CTX["IoC Container<br/>(ApplicationContext)"]
-    CTX --> AC["Auto-Configuration<br/>(@ConditionalOnMissingBean)"]
-    CTX --> CS["Component Scan<br/>(com.example.belajar.anatomi.*)"]
-    AC --> T["Embedded Tomcat 11<br/>(HTTP :8080 + Virtual Threads)"]
+    M["main() -> SpringApplication.run"] --> CTX["IoC Container · (ApplicationContext)"]
+    CTX --> AC["Auto-Configuration · (@ConditionalOnMissingBean)"]
+    CTX --> CS["Component Scan · (com.example.belajar.anatomi.*)"]
+    AC --> T["Embedded Tomcat 11 · (HTTP :8080 + Virtual Threads)"]
     C["Client HTTP"] --> T
     T --> DS["DispatcherServlet"]
-    DS --> CTRL["Feature Controllers<br/>(health / product / branch)"]
+    DS --> CTRL["Feature Controllers · (health / product / branch)"]
 ```
 
 Saat `SpringApplication.run(...)` dipanggil pada aplikasi web MVC, Spring Boot menyalakan **[embedded server](../../../05-lampiran/glosarium.md#embedded-server)** **Apache Tomcat 11** secara internal di dalam proses JVM yang sama. Berbeda dari gaya jadul mengemas berkas `.war` lalu mengunggahnya ke server Tomcat eksternal yang berdiri sendiri, pendekatan embedded server membalik model operasi menjadi **single runnable fat JAR**: container Docker Anda cukup menyalin satu berkas `.jar` hasil `mvnw package` dan mengeksekusi `java -jar app.jar`.

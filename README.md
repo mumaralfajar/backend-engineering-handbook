@@ -74,8 +74,8 @@ Setelah fondasi, pilih salah satu dari dua jalur:
 ```mermaid
 flowchart LR
     F[00 · Fondasi] --> P{Pilih jalur}
-    P -->|satu track| T1[Bagian I–VII + capstone<br/>satu track]
-    P -->|paralel| T3[Bagian N di tiga track<br/>lalu Bagian N+1]
+    P -->|satu track| T1[Bagian I–VII + capstone · satu track]
+    P -->|paralel| T3[Bagian N di tiga track · lalu Bagian N+1]
     T1 --> C[04 · Perbandingan]
     T3 --> C
 ```

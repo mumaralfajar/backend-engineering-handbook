@@ -70,11 +70,11 @@ Pada [F01 · Cara kerja komputer & program](../../../00-fondasi/F01-cara-kerja-k
 
 ```mermaid
 flowchart LR
-    CS["File Sumber C#<br/>Program.cs"] --> ROS["Roslyn Compiler<br/>(dotnet build)"]
-    ROS --> IL["Assembly IL & Metadata<br/>Belajar.Persiapan.dll"]
-    IL --> CLR[".NET Runtime / CLR<br/>Load & Type Verify"]
-    CLR --> JIT["RyuJIT Compiler<br/>Compile saat dipanggil"]
-    JIT --> CPU["Instruksi Mesin Asli<br/>x64 / ARM64 di CPU"]
+    CS["File Sumber C# · Program.cs"] --> ROS["Roslyn Compiler · (dotnet build)"]
+    ROS --> IL["Assembly IL & Metadata · Belajar.Persiapan.dll"]
+    IL --> CLR[".NET Runtime / CLR · Load & Type Verify"]
+    CLR --> JIT["RyuJIT Compiler · Compile saat dipanggil"]
+    JIT --> CPU["Instruksi Mesin Asli · x64 / ARM64 di CPU"]
 ```
 
 Tahap pertama berlangsung di mesin developer atau server CI saat Anda menjalankan `dotnet build`:

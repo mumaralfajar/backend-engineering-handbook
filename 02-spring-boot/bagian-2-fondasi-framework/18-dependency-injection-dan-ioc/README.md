@@ -37,8 +37,8 @@ Pada inti Spring Framework terdapat interface `BeanFactory` (pabrik penyedia bea
 
 ```mermaid
 flowchart LR
-    AC["ApplicationContext Startup"] --> SCAN["@ComponentScan<br/>(@Service / @Component / @Repository)"]
-    AC --> CFG["@Configuration<br/>(Metode @Bean + @ConditionalOnProperty)"]
+    AC["ApplicationContext Startup"] --> SCAN["@ComponentScan · (@Service / @Component / @Repository)"]
+    AC --> CFG["@Configuration · (Metode @Bean + @ConditionalOnProperty)"]
     SCAN --> REG["BeanDefinition Registry"]
     CFG --> REG
     REG -->|"Resolve @Primary / @Qualifier"| WIRE["Constructor Injection (final fields)"]

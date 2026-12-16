@@ -43,11 +43,11 @@ Saat `SpringApplication.run(...)` memulai server, Spring Boot mengumpulkan selur
 
 ```mermaid
 flowchart LR
-    S1["1. application.yml<br/>(Default dalam JAR)"] --> S2["2. application-{profile}.yml<br/>(dev / staging / prod)"]
-    S2 --> S3["3. External Config Import<br/>(configtree: / Vault / file luar JAR)"]
-    S3 --> S4["4. OS Environment Variables<br/>(SystemEnvironmentPropertySource)"]
-    S4 --> S5["5. Java System Properties (-D)<br/>& CLI Args (--key=val)"]
-    S5 -->|"Relaxed Binding + Bean Validation"| CP["@ConfigurationProperties Record<br/>Siap di-inject ke @Service & Controller"]
+    S1["1. application.yml · (Default dalam JAR)"] --> S2["2. application-{profile}.yml · (dev / staging / prod)"]
+    S2 --> S3["3. External Config Import · (configtree: / Vault / file luar JAR)"]
+    S3 --> S4["4. OS Environment Variables · (SystemEnvironmentPropertySource)"]
+    S4 --> S5["5. Java System Properties (-D) · & CLI Args (--key=val)"]
+    S5 -->|"Relaxed Binding + Bean Validation"| CP["@ConfigurationProperties Record · Siap di-inject ke @Service & Controller"]
 ```
 
 Berikut urutan prioritas praktis yang wajib dikuasai setiap developer Spring Boot (diurutkan dari yang **paling lemah** ke yang **paling kuat** menimpa nilai di bawahnya):

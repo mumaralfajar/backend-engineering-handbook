@@ -72,11 +72,11 @@ Sama seperti prinsip di [F01 · Cara kerja komputer & program](../../../00-fonda
 
 ```mermaid
 flowchart LR
-    JAVA["File Sumber Java<br/>RingkasanRekening.java"] --> JAVAC["Compiler javac<br/>Cek sintaks & tipe"]
-    JAVAC --> BC["Bytecode portabel<br/>RingkasanRekening.class"]
-    BC --> CL["JVM ClassLoader<br/>& Bytecode Verifier"]
-    CL --> HS["HotSpot Execution<br/>Interpreter → C1/C2 JIT"]
-    HS --> CPU["Instruksi Mesin Asli<br/>x64 / ARM64 di CPU"]
+    JAVA["File Sumber Java · RingkasanRekening.java"] --> JAVAC["Compiler javac · Cek sintaks & tipe"]
+    JAVAC --> BC["Bytecode portabel · RingkasanRekening.class"]
+    BC --> CL["JVM ClassLoader · & Bytecode Verifier"]
+    CL --> HS["HotSpot Execution · Interpreter → C1/C2 JIT"]
+    HS --> CPU["Instruksi Mesin Asli · x64 / ARM64 di CPU"]
 ```
 
 Mari telusuri langkah demi langkah dari kiri ke kanan:

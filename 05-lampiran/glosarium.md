@@ -1511,7 +1511,7 @@ Aturan lengkapnya ada di [PANDUAN-PENULISAN.md bagian 2](../PANDUAN-PENULISAN.md
 
 <a id="il"></a>**IL** (Intermediate Language) — Kode perantara portabel hasil kompilasi C# oleh compiler Roslyn yang disimpan di dalam assembly `.dll` lalu dieksekusi oleh CLR melalui RyuJIT.
 
-- Lihat juga: [CLR](#clr), [RyuJIT](#ryujit), [Bytecode](#bytecode), [F01: Source code ke machine code](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#source-code--machine-code-compiler-vs-interpreter-vs-jit)
+- Lihat juga: [CLR](#clr), [RyuJIT](#ryujit), [Bytecode](#bytecode), [F01: Source code ke machine code](../00-fondasi/F01-cara-kerja-komputer-dan-program/README.md#dari-source-code-ke-machine-code)
 
 <a id="ilist"></a>**IList** — Interface generic di .NET (`IList<T>`) yang memperluas `ICollection<T>` dengan akses berbasis indeks (`this[int index]`, `IndexOf`, `Insert`, `RemoveAt`). Untuk parameter atau return type baca-saja yang butuh indeks dan `Count`, pilih `IReadOnlyList<T>`.
 

@@ -76,8 +76,8 @@ Intinya: **ketika network partition terjadi**, sistem tidak bisa menjamin C dan 
 
 ```mermaid
 flowchart LR
-    U1[Pembeli Jakarta] --> J[(Node Jakarta<br/>stok = 1)]
-    U2[Pembeli Surabaya] --> S[(Node Surabaya<br/>stok = 1)]
+    U1[Pembeli Jakarta] --> J[(Node Jakarta · stok = 1)]
+    U2[Pembeli Surabaya] --> S[(Node Surabaya · stok = 1)]
     J x--x|jaringan putus| S
 ```
 

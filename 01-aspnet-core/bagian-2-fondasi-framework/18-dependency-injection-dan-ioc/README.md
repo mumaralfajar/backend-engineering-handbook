@@ -63,12 +63,12 @@ Salah satu bug paling licin dan berbahaya pada sistem DI adalah **[captive depen
 ```mermaid
 flowchart LR
     subgraph Salah ["Jebakan Captive Dependency"]
-        S1["Singleton Service<br/>(Hidup seumur aplikasi)"] -->|"Menahan selamanya!"| SC1["Scoped DbContext / Trace<br/>(Harusnya per-request)"]
+        S1["Singleton Service · (Hidup seumur aplikasi)"] -->|"Menahan selamanya!"| SC1["Scoped DbContext / Trace · (Harusnya per-request)"]
     end
 
     subgraph Benar ["Solusi Aman via IServiceScopeFactory"]
         S2["Singleton / Background Worker"] -->|"CreateScope() tiap siklus"| FAC["IServiceScopeFactory"]
-        FAC --> SC2["Scope Baru -> Scoped Service<br/>(Langsung di-dispose selesai tugas)"]
+        FAC --> SC2["Scope Baru -> Scoped Service · (Langsung di-dispose selesai tugas)"]
     end
 ```
 

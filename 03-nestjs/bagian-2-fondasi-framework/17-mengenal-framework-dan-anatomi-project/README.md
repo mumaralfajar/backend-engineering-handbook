@@ -57,11 +57,11 @@ Setiap aplikasi NestJS dimulai dari berkas `src/main.ts` melalui fungsi asinkron
 
 ```mermaid
 flowchart LR
-    M["main.ts<br/>import reflect-metadata"] --> NF["NestFactory.create(AppModule)"]
-    NF --> AD["HTTP Adapter<br/>(Express 5 atau Fastify 5)"]
-    AD --> IOC["IoC Container<br/>(Scan AppModule & Exports)"]
-    IOC --> HM["HealthModule<br/>(HealthController)"]
-    IOC --> CM["CatalogModule<br/>(CatalogController -> CatalogService)"]
+    M["main.ts · import reflect-metadata"] --> NF["NestFactory.create(AppModule)"]
+    NF --> AD["HTTP Adapter · (Express 5 atau Fastify 5)"]
+    AD --> IOC["IoC Container · (Scan AppModule & Exports)"]
+    IOC --> HM["HealthModule · (HealthController)"]
+    IOC --> CM["CatalogModule · (CatalogController -> CatalogService)"]
 ```
 
 ### Enkapsulasi Module, Controller, dan Provider

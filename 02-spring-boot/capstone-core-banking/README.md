@@ -127,18 +127,18 @@ Prinsip pemisahan tugas (segregation of duties): maker dan checker selalu orang 
 
 ```mermaid
 flowchart LR
-    CUS["Customer<br/>(CIF, KYC)"]
-    ACC["Account<br/>(rekening, saldo, limit)"]
-    TRX["Transaction<br/>(posting, ledger)"]
+    CUS["Customer · (CIF, KYC)"]
+    ACC["Account · (rekening, saldo, limit)"]
+    TRX["Transaction · (posting, ledger)"]
     GL["General Ledger"]
-    APR["Approval<br/>(maker-checker)"]
-    PGW["Payment Gateway<br/>(SNAP, QRIS, BI-FAST)"]
-    ATM["Channel ATM<br/>(ISO 8583)"]
-    RSK["Risk<br/>(fraud velocity)"]
+    APR["Approval · (maker-checker)"]
+    PGW["Payment Gateway · (SNAP, QRIS, BI-FAST)"]
+    ATM["Channel ATM · (ISO 8583)"]
+    RSK["Risk · (fraud velocity)"]
     NTF["Notification"]
     EOD["Batch EOD"]
-    EXT["Simulator eksternal<br/>(BI-FAST, switching QRIS, ATM)"]
-    AST["CS Assistant<br/>(RAG SOP, separate ways)"]
+    EXT["Simulator eksternal · (BI-FAST, switching QRIS, ATM)"]
+    AST["CS Assistant · (RAG SOP, separate ways)"]
 
     CUS -->|"customer-supplier: status KYC"| ACC
     ACC -->|"shared kernel: Money, AccountNumber"| TRX
@@ -745,13 +745,13 @@ Satu aplikasi Spring Boot dengan package-by-feature. Pada M2 ditambahkan Keycloa
 
 ```mermaid
 flowchart LR
-    U["Teller / CS / Supervisor<br/>(Swagger UI, Bruno)"] --> KC["Keycloak"]
-    U -->|"REST + JWT"| APP["corebanking-app<br/>(Spring Boot monolith)"]
+    U["Teller / CS / Supervisor · (Swagger UI, Bruno)"] --> KC["Keycloak"]
+    U -->|"REST + JWT"| APP["corebanking-app · (Spring Boot monolith)"]
     APP --> PG[("PostgreSQL")]
     APP -->|"outbox → publisher"| K[["Kafka"]]
     K --> APP
     APP -->|"RestClient + Resilience4j"| BF["Simulator BI-FAST"]
-    APP --> S3[("SeaweedFS (S3)<br/>e-statement")]
+    APP --> S3[("SeaweedFS (S3) · e-statement")]
     APP --> MP["Mailpit"]
 ```
 
@@ -761,7 +761,7 @@ Monolith dipecah menjadi modul Spring Modulith dengan batas yang diverifikasi. `
 
 ```mermaid
 flowchart LR
-    GW["Spring Cloud Gateway<br/>(opsional M3)"] --> MONO
+    GW["Spring Cloud Gateway · (opsional M3)"] --> MONO
     subgraph MONO["corebanking-app (modular monolith)"]
         C["customer"]
         A["account"]
@@ -771,8 +771,8 @@ flowchart LR
         B["batch"]
     end
     MONO --> PG[("PostgreSQL")]
-    PG -->|"Debezium CDC<br/>outbox"| K[["Kafka"]]
-    K --> N["notification-service<br/>(termasuk fraud rule)"]
+    PG -->|"Debezium CDC · outbox"| K[["Kafka"]]
+    K --> N["notification-service · (termasuk fraud rule)"]
     N --> MP["Mailpit"]
     N -->|"SSE / STOMP"| D["Dashboard supervisor"]
 ```
@@ -783,12 +783,12 @@ Target dekomposisi penuh (dokumentasi ADR, tidak wajib diimplementasikan semua):
 
 ```mermaid
 flowchart TB
-    ING["Ingress / Gateway API<br/>(TLS)"] --> APPS["corebanking-app<br/>Deployment, 2 replika, HPA"]
-    ING --> NS["notification-service<br/>Deployment, 2 replika"]
-    APPS --> DB[("PostgreSQL<br/>lokal: StatefulSet · EKS: RDS")]
-    APPS --> KF[["Kafka<br/>lokal: container · EKS: MSK"]]
+    ING["Ingress / Gateway API · (TLS)"] --> APPS["corebanking-app · Deployment, 2 replika, HPA"]
+    ING --> NS["notification-service · Deployment, 2 replika"]
+    APPS --> DB[("PostgreSQL · lokal: StatefulSet · EKS: RDS")]
+    APPS --> KF[["Kafka · lokal: container · EKS: MSK"]]
     KF --> NS
-    SEC["Secret<br/>lokal: K8s Secret · EKS: Secrets Manager"] -.-> APPS
+    SEC["Secret · lokal: K8s Secret · EKS: Secrets Manager"] -.-> APPS
     OTEL["OpenTelemetry Collector"] --> OBS["Prometheus · Loki · Tempo · Grafana"]
     APPS -.-> OTEL
     NS -.-> OTEL
@@ -801,16 +801,16 @@ Cluster lokal memakai kind (default materi, lihat [SETUP.md](../../SETUP.md#8-to
 
 ```mermaid
 flowchart LR
-    PARTNER["Mitra fiktif<br/>(SNAP client)"] -->|"HTTPS + signature"| PGW["payment-gateway<br/>(SNAP, QRIS)"]
-    ATMSIM["Simulator ATM<br/>(jPOS client)"] -->|"ISO 8583 / TCP"| ISO["atm-adapter<br/>(jPOS Q2)"]
-    PGW --> CORE["corebanking-app<br/>(transaction, account)"]
+    PARTNER["Mitra fiktif · (SNAP client)"] -->|"HTTPS + signature"| PGW["payment-gateway · (SNAP, QRIS)"]
+    ATMSIM["Simulator ATM · (jPOS client)"] -->|"ISO 8583 / TCP"| ISO["atm-adapter · (jPOS Q2)"]
+    PGW --> CORE["corebanking-app · (transaction, account)"]
     ISO --> CORE
     PGW -->|"BI-FAST"| BFS["Simulator BI-FAST"]
     PGW -->|"QRIS off-us"| QS["Simulator switching QRIS"]
-    CS["CS"] --> AST["modul assistant<br/>(Spring AI)"]
+    CS["CS"] --> AST["modul assistant · (Spring AI)"]
     AST --> VEC[("PostgreSQL + pgvector")]
-    AST --> LLM["Model lokal (Ollama)<br/>atau API LLM"]
-    CORE --> BATCH["batch EOD<br/>(Spring Batch)"]
+    AST --> LLM["Model lokal (Ollama) · atau API LLM"]
+    CORE --> BATCH["batch EOD · (Spring Batch)"]
 ```
 
 ---

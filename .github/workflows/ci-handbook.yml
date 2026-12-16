@@ -1,0 +1,150 @@
+name: Handbook Integrity CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-kerangka-markdown:
+    name: Verify Kerangka, Markdown & Infra Compose
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: Verify syllabus & stub structure
+        run: node scripts/generate-kerangka.mjs --check
+
+      - name: Run Markdown integrity verification
+        run: node .github/scripts/verify-markdown.mjs
+
+      - name: Validate Docker Compose profiles
+        run: docker compose -f infra/docker-compose.yml --profile "*" config --quiet
+
+  verify-aspnet-code:
+    name: Verify ASP.NET Core M17-M24
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/kode/AnatomiErp.slnx
+            mode: test
+          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/kode/DiErp.slnx
+            mode: test
+          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/19-configuration-dan-environment/kode/ConfigErp.slnx
+            mode: test
+          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/kode/RestErp.slnx
+            mode: test
+          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/kode/ValidationErp.slnx
+            mode: test
+          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/kode/PipelineErp.slnx
+            mode: test
+          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/kode/ErpCatalog.slnx
+            mode: build
+          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/kode/ErpCatalog.slnx
+            mode: build
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Build or Test (.NET 10)
+        run: |
+          if [ "${{ matrix.mode }}" = "test" ]; then
+            dotnet test "${{ matrix.slnx }}" -c Release
+          else
+            dotnet build "${{ matrix.slnx }}" -c Release
+          fi
+
+  verify-spring-code:
+    name: Verify Spring Boot M17-M24
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - project: 02-spring-boot/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/kode/bank-anatomi
+            goal: test
+          - project: 02-spring-boot/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/kode/bank-di
+            goal: test
+          - project: 02-spring-boot/bagian-2-fondasi-framework/19-configuration-dan-environment/kode/bank-config
+            goal: test
+          - project: 02-spring-boot/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/kode/bank-rest
+            goal: test
+          - project: 02-spring-boot/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/kode/bank-validation
+            goal: test
+          - project: 02-spring-boot/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/kode/bank-pipeline
+            goal: test
+          - project: 02-spring-boot/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/kode/bank-data
+            goal: test-compile
+          - project: 02-spring-boot/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/kode/bank-data
+            goal: test-compile
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Java 25
+        uses: actions/setup-java@v5
+        with:
+          distribution: 'temurin'
+          java-version: '25'
+          cache: 'maven'
+
+      - name: Maven ${{ matrix.goal }}
+        working-directory: ${{ matrix.project }}
+        run: |
+          chmod +x mvnw
+          ./mvnw -B ${{ matrix.goal }}
+
+  verify-nestjs-code:
+    name: Verify NestJS M17-M22
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project:
+          - 03-nestjs/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/kode/antrerapi-anatomi
+          - 03-nestjs/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/kode/antrerapi-di
+          - 03-nestjs/bagian-2-fondasi-framework/19-configuration-dan-environment/kode/antrerapi-config
+          - 03-nestjs/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/kode/antrerapi-rest
+          - 03-nestjs/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/kode/antrerapi-validation
+          - 03-nestjs/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/kode/antrerapi-pipeline
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: '10.15.0'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: 'pnpm'
+          cache-dependency-path: '${{ matrix.project }}/pnpm-lock.yaml'
+
+      - name: Install, Build, Typecheck & Test
+        working-directory: ${{ matrix.project }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+          pnpm run typecheck
+          pnpm test

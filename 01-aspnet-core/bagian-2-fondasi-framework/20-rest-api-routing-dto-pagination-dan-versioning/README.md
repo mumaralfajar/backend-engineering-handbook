@@ -46,12 +46,12 @@ Mesin routing ASP.NET Core mencocokkan metode HTTP dan pola URL sebelum memanggi
 
 ```mermaid
 flowchart LR
-    REQ["HTTP Request<br/>GET /api/v1/products/2"] --> VER["Asp.Versioning Reader<br/>(UrlSegment / Header)"]
-    VER -->|"Match v1.0"| GRP["Route Group<br/>/api/v{version}/products"]
-    GRP -->|"Constraint {id:int:min(1)}"| BIND["Model Binding<br/>[FromRoute] / [FromQuery] / [AsParameters]"]
-    BIND --> HND["Minimal API Handler<br/>Allow-list Sort & Catalog Query"]
-    HND -->|"ProductMapper.ToV1 / ToV2"| DTO["DTO + System.Text.Json<br/>(String Enum & WhenWritingNull)"]
-    DTO --> RES["TypedResults<br/>200 OK / 201 Created / 404 / 400"]
+    REQ["HTTP Request · GET /api/v1/products/2"] --> VER["Asp.Versioning Reader · (UrlSegment / Header)"]
+    VER -->|"Match v1.0"| GRP["Route Group · /api/v{version}/products"]
+    GRP -->|"Constraint {id:int:min(1)}"| BIND["Model Binding · [FromRoute] / [FromQuery] / [AsParameters]"]
+    BIND --> HND["Minimal API Handler · Allow-list Sort & Catalog Query"]
+    HND -->|"ProductMapper.ToV1 / ToV2"| DTO["DTO + System.Text.Json · (String Enum & WhenWritingNull)"]
+    DTO --> RES["TypedResults · 200 OK / 201 Created / 404 / 400"]
 ```
 
 Sementara itu, **`MapGroup("/api/v{version:apiVersion}/products")`** memungkinkan Anda menetapkan prefix path, versi API (`HasApiVersion`), kebijakan otorisasi, rate limiter, maupun endpoint filter validasi satu kali di level grup bagi seluruh endpoint CRUD di dalamnya. Selain constraint integer seperti `int:min(1)`, ASP.NET Core menyediakan constraint bawaan lain seperti `{slug:regex(^[a-z0-9-]+$)}`, `{kode:alpha:length(3,10)}`, serta `{sku:required}` sehingga pencocokan rute di pipeline ASP.NET Core berlangsung cepat dan deterministik bahkan saat aplikasi memiliki puluhan domain fitur paralel.

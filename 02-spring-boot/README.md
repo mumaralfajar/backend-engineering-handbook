@@ -134,16 +134,16 @@ Status penulisan setiap modul (belum ditulis, draft, selesai) bisa Anda lihat di
 flowchart TD
     F[00 · Fondasi bersama] --> B1[I · Bahasa Java]
     B1 --> B2[II · Fondasi framework]
-    B2 --> M1([Capstone M1<br/>domain, persistence, transaksi])
+    B2 --> M1([Capstone M1 · domain, persistence, transaksi])
     M1 --> B3[III · Production-ready]
-    B3 --> M2([Capstone M2<br/>security, test, Kafka, integrasi])
+    B3 --> M2([Capstone M2 · security, test, Kafka, integrasi])
     M2 --> B4[IV · Arsitektur]
-    B4 --> M3([Capstone M3<br/>modular monolith + DDD])
+    B4 --> M3([Capstone M3 · modular monolith + DDD])
     M3 --> B5[V · DevOps & operasi]
-    B5 --> M4([Capstone M4<br/>container, CI/CD, Kubernetes])
+    B5 --> M4([Capstone M4 · container, CI/CD, Kubernetes])
     M4 --> B6[VI · Integrasi]
     M4 --> B7[VII · Topik khusus]
-    B6 --> M5([Capstone M5<br/>SNAP/QRIS, ISO 8583, AI, hardening])
+    B6 --> M5([Capstone M5 · SNAP/QRIS, ISO 8583, AI, hardening])
     B7 --> M5
 ```
 
