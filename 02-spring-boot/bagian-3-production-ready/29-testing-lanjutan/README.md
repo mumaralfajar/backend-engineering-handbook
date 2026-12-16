@@ -107,7 +107,7 @@ Pada **Bank Kenari (PT Bank Kenari Nusantara)**, setiap pembaruan format pesan t
 
 ## Checkpoint capstone
 
-- [ ] Suite uji `MockMvc`, `Clock` deterministik, validasi Luhn `BR-36`, contract test BI-FAST, dan aturan dependensi lapisan siap diterapkan pada [Capstone Mini Core Banking Milestone M2](../../capstone-core-banking/README.md).
+- [x] Suite uji `MockMvc`, `Clock` deterministik, validasi Luhn `BR-36`, contract test BI-FAST, dan aturan dependensi lapisan telah diterapkan pada [Capstone Mini Core Banking Milestone M2](../../capstone-core-banking/README.md).
 
 ---
 

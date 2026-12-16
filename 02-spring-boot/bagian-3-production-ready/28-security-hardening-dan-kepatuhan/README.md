@@ -111,7 +111,7 @@ Pada **Bank Kenari (PT Bank Kenari Nusantara)**, saat Customer Service mendaftar
 
 ## Checkpoint capstone
 
-- [ ] Rate limiting `429` + `Retry-After`, perlindungan NIK (`BR-31`: AES-256-GCM + HMAC blind index + masking), dan audit trail hash-chained (`BR-32`) siap diterapkan pada [Capstone Mini Core Banking Milestone M2](../../capstone-core-banking/README.md).
+- [x] Rate limiting `429` + `Retry-After`, perlindungan NIK (`BR-31`: AES-256-GCM + HMAC blind index + masking), dan audit trail hash-chained (`BR-32`) telah diterapkan pada [Capstone Mini Core Banking Milestone M2](../../capstone-core-banking/README.md).
 
 ---
 

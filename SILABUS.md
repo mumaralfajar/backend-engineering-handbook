@@ -9,11 +9,11 @@
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
 | 01 · Track ASP.NET Core | 54 | 25 | 1 | 28 |
-| 02 · Track Spring Boot | 54 | 30 | 1 | 23 |
+| 02 · Track Spring Boot | 54 | 34 | 1 | 19 |
 | 03 · Track NestJS | 54 | 34 | 1 | 19 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 99 | 4 | 85 |
+| **Total** | 188 | 103 | 4 | 81 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -274,13 +274,13 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - @SpringBootTest dan test slices (@WebMvcTest, @DataJpaTest) · Testcontainers dan @ServiceConnection · MockMvc dan RestTestClient · Spring Cloud Contract · ArchUnit · Mutation testing (PIT)
 - **[30 · Caching](02-spring-boot/bagian-3-production-ready/30-caching/README.md)** · 5 jam · Selesai
   - Spring Cache abstraction (@Cacheable, @CacheEvict) · Caffeine (lokal) dan Redis (terdistribusi) · TTL dan serialization · Cache stampede · Apa yang tidak boleh di-cache di sistem keuangan
-- **[31 · Background jobs & scheduling](02-spring-boot/bagian-3-production-ready/31-background-jobs-dan-scheduling/README.md)** · 5 jam · Belum ditulis
+- **[31 · Background jobs & scheduling](02-spring-boot/bagian-3-production-ready/31-background-jobs-dan-scheduling/README.md)** · 5 jam · Selesai
   - @Async dan executor (virtual threads) · @Scheduled dan cron · ShedLock untuk cluster · Pengantar Spring Batch: job, step, chunk · Graceful shutdown
-- **[32 · Messaging & event-driven](02-spring-boot/bagian-3-production-ready/32-messaging-dan-event-driven/README.md)** · 8 jam · Belum ditulis
+- **[32 · Messaging & event-driven](02-spring-boot/bagian-3-production-ready/32-messaging-dan-event-driven/README.md)** · 8 jam · Selesai
   - Kafka: topic, partition, offset, consumer group, ordering · Spring for Apache Kafka · Exactly-once semantics dan transaksi Kafka · RabbitMQ dengan Spring AMQP · Outbox pattern dan Debezium CDC · DLQ, retry topic, pengantar Schema Registry
-- **[33 · HTTP client, integrasi pihak ketiga & resilience](02-spring-boot/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/README.md)** · 6 jam · Belum ditulis
+- **[33 · HTTP client, integrasi pihak ketiga & resilience](02-spring-boot/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/README.md)** · 6 jam · Selesai
   - RestClient · HTTP Interface client (@HttpExchange) · RestTemplate (deprecated, untuk codebase lama) · Resilience4j serta @Retryable/@ConcurrencyLimit di Spring Framework 7 · Webhook dan verifikasi signature
-- **[34 · File, dokumen & notifikasi](02-spring-boot/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/README.md)** · 5 jam · Belum ditulis
+- **[34 · File, dokumen & notifikasi](02-spring-boot/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/README.md)** · 5 jam · Selesai
   - Upload multipart dan streaming · Object storage S3 (SeaweedFS untuk lokal) · Generate PDF (JasperReports/OpenPDF) untuk e-statement · Email (JavaMailSender + Mailpit) · Pengantar SMS dan push notification
 
 ### Bagian IV · [Arsitektur](02-spring-boot/bagian-4-arsitektur/README.md) · Fase 5 · ±54 jam

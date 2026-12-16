@@ -106,7 +106,7 @@ Pada **Bank Kenari (PT Bank Kenari Nusantara)**, setiap teller dan supervisor lo
 
 ## Checkpoint capstone
 
-- [ ] Filter autentikasi JWT stateless, ekstraksi klaim `sub`/`role`/`branchCode`, rotasi refresh token, dan kesiapan OAuth2 Resource Server Keycloak siap diterapkan pada [Capstone Mini Core Banking Milestone M2](../../capstone-core-banking/README.md).
+- [x] Filter autentikasi JWT stateless, ekstraksi klaim `sub`/`role`/`branchCode`, rotasi refresh token, dan kesiapan OAuth2 Resource Server Keycloak telah diterapkan pada [Capstone Mini Core Banking Milestone M2](../../capstone-core-banking/README.md).
 
 ---
 

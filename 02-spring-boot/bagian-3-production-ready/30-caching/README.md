@@ -108,8 +108,8 @@ Pada **Bank Kenari (PT Bank Kenari Nusantara)**, parameter produk `TAB-KENARI` d
 
 ## Checkpoint capstone
 
-- [ ] Cache data referensi TTL 5 menit dengan evict saat update, single-flight coalescing, dan larangan cache saldo/hold (`Cache-Control: no-store`) siap diterapkan pada [Capstone Mini Core Banking Milestone M2](../../capstone-core-banking/README.md).
+- [x] Cache data referensi TTL 5 menit dengan evict saat update, single-flight coalescing, dan larangan cache saldo/hold (`Cache-Control: no-store`) telah diterapkan pada [Capstone Mini Core Banking Milestone M2](../../capstone-core-banking/README.md).
 
 ---
 
-← [29 · Testing lanjutan](../29-testing-lanjutan/README.md) · [Bagian III](../README.md) · [Silabus](../../../SILABUS.md) →
+← [29 · Testing lanjutan](../29-testing-lanjutan/README.md) · [Bagian III](../README.md) · [Silabus](../../../SILABUS.md) · [31 · Background jobs & scheduling](../31-background-jobs-dan-scheduling/README.md) →

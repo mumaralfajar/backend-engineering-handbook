@@ -15,7 +15,7 @@
     <artifactId>core-banking</artifactId>
     <version>0.1.0-SNAPSHOT</version>
     <name>core-banking</name>
-    <description>Mini Core Banking M1 (PT Bank Kenari Contoh / FinCore ACL)</description>
+    <description>Mini Core Banking M1 + M2 (PT Bank Kenari Contoh / FinCore ACL)</description>
 
     <properties>
         <java.version>25</java.version>

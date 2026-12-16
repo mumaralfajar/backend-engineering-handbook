@@ -112,7 +112,7 @@ Pada **Bank Kenari (PT Bank Kenari Nusantara)**, ketika seorang teller di cabang
 
 ## Checkpoint capstone
 
-- [ ] Pembatasan role (`TELLER`, `BACK_OFFICE`, `SUPERVISOR`), aturan maker-checker (`BR-29`, `BR-30`), isolasi cabang, dan kedaluwarsa EOD siap diterapkan pada [Capstone Mini Core Banking Milestone M2](../../capstone-core-banking/README.md).
+- [x] Pembatasan role (`TELLER`, `BACK_OFFICE`, `SUPERVISOR`), aturan maker-checker (`BR-29`, `BR-30`), isolasi cabang, dan kedaluwarsa EOD telah diterapkan pada [Capstone Mini Core Banking Milestone M2](../../capstone-core-banking/README.md).
 
 ---
 
