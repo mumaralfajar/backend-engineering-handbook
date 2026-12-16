@@ -122,7 +122,7 @@ jobs:
           ./mvnw -B ${{ matrix.goal }}
 
   verify-nestjs-code:
-    name: Verify NestJS M17-M22 & M25
+    name: Verify NestJS M17-M22, M25-M30 & Capstone
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -135,6 +135,11 @@ jobs:
           - 03-nestjs/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/kode/antrerapi-validation
           - 03-nestjs/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/kode/antrerapi-pipeline
           - 03-nestjs/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/antrerapi-transaksi
+          - 03-nestjs/bagian-3-production-ready/26-authentication/kode/antrerapi-auth
+          - 03-nestjs/bagian-3-production-ready/27-authorization/kode/antrerapi-authz
+          - 03-nestjs/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/kode/antrerapi-security
+          - 03-nestjs/bagian-3-production-ready/29-testing-lanjutan/kode/antrerapi-testing
+          - 03-nestjs/bagian-3-production-ready/30-caching/kode/antrerapi-caching
           - 03-nestjs/capstone-saas-booking/kode
     steps:
       - name: Checkout repository

@@ -10,10 +10,10 @@
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
 | 01 · Track ASP.NET Core | 54 | 25 | 1 | 28 |
 | 02 · Track Spring Boot | 54 | 25 | 1 | 28 |
-| 03 · Track NestJS | 54 | 25 | 1 | 28 |
+| 03 · Track NestJS | 54 | 30 | 1 | 23 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 85 | 4 | 99 |
+| **Total** | 188 | 90 | 4 | 94 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -407,15 +407,15 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian III · [Production-ready](03-nestjs/bagian-3-production-ready/README.md) · Fase 4 · ±54 jam
 
-- **[26 · Authentication](03-nestjs/bagian-3-production-ready/26-authentication/README.md)** · 7 jam · Belum ditulis
+- **[26 · Authentication](03-nestjs/bagian-3-production-ready/26-authentication/README.md)** · 7 jam · Selesai
   - Password hashing (Argon2/bcrypt) · Passport strategy (local, JWT) · Access token dan refresh token rotation · Guard autentikasi global dan @Public() · OAuth2 social login · Integrasi Keycloak (OIDC)
-- **[27 · Authorization](03-nestjs/bagian-3-production-ready/27-authorization/README.md)** · 5 jam · Belum ditulis
+- **[27 · Authorization](03-nestjs/bagian-3-production-ready/27-authorization/README.md)** · 5 jam · Selesai
   - Guard dan metadata (@Roles()) · RBAC · ABAC dengan CASL · Otorisasi per tenant · Policy terpusat
-- **[28 · Security hardening & kepatuhan](03-nestjs/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/README.md)** · 6 jam · Belum ditulis
+- **[28 · Security hardening & kepatuhan](03-nestjs/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/README.md)** · 6 jam · Selesai
   - OWASP API Security Top 10 · helmet dan CORS · @nestjs/throttler dan rate limit per tenant · Validasi input dan mass assignment · Secret management dan audit trail · UU PDP
-- **[29 · Testing lanjutan](03-nestjs/bagian-3-production-ready/29-testing-lanjutan/README.md)** · 7 jam · Belum ditulis
+- **[29 · Testing lanjutan](03-nestjs/bagian-3-production-ready/29-testing-lanjutan/README.md)** · 7 jam · Selesai
   - Test.createTestingModule dan override provider · E2E dengan Supertest · Testcontainers (PostgreSQL, Redis) · Contract test (Pact) · Test isolasi multi-tenant
-- **[30 · Caching](03-nestjs/bagian-3-production-ready/30-caching/README.md)** · 5 jam · Belum ditulis
+- **[30 · Caching](03-nestjs/bagian-3-production-ready/30-caching/README.md)** · 5 jam · Selesai
   - @nestjs/cache-manager dan Redis · Cache interceptor · Cache key per tenant · Invalidasi · ETag
 - **[31 · Background jobs & scheduling](03-nestjs/bagian-3-production-ready/31-background-jobs-dan-scheduling/README.md)** · 5 jam · Belum ditulis
   - @nestjs/schedule: cron, interval, timeout · BullMQ via @nestjs/bullmq: queue, worker, delayed job · Retry, backoff, concurrency · Bull Board · Graceful shutdown
