@@ -116,7 +116,7 @@ Pada **AntreRapi (PT Antre Rapi Nusantara)**, seorang kasir/resepsionis (`ADMIN`
 
 ## Checkpoint capstone
 
-- [ ] Guard `@Roles()`, kebijakan RBAC + ABAC (CASL) untuk `OWNER`/`ADMIN`/`STAFF`, serta isolasi otorisasi per tenant siap diterapkan pada [Capstone SaaS Booking Multi-tenant Milestone M2](../../capstone-saas-booking/README.md).
+- [x] Guard `@Roles()`, kebijakan RBAC + ABAC (CASL) untuk `OWNER`/`ADMIN`/`STAFF`, serta isolasi otorisasi per tenant telah diimplementasikan pada [Capstone SaaS Booking Multi-tenant Milestone M2](../../capstone-saas-booking/README.md).
 
 ---
 

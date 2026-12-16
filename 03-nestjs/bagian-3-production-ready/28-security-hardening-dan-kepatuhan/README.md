@@ -119,7 +119,7 @@ Pada **AntreRapi (PT Antre Rapi Nusantara)**, seorang pemilik salon memprotes ke
 
 ## Checkpoint capstone
 
-- [ ] Header keamanan, CORS `allowedOrigins` widget, rate limit per tenant (`429` + `Retry-After`), RLS, `AuditEntry` *append-only*, serta ekspor/anonimisasi data UU PDP siap diterapkan pada [Capstone SaaS Booking Multi-tenant Milestone M2](../../capstone-saas-booking/README.md).
+- [x] Header keamanan, CORS `allowedOrigins` widget, rate limit per tenant (`429` + `Retry-After`), RLS, `AuditEntry` *append-only*, serta ekspor/anonimisasi data UU PDP telah diimplementasikan pada [Capstone SaaS Booking Multi-tenant Milestone M2](../../capstone-saas-booking/README.md).
 
 ---
 

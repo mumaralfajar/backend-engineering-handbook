@@ -585,6 +585,9 @@ Arsitektur: satu aplikasi NestJS (layered per feature module), PostgreSQL di Doc
 - [ ] Pengingat BR-31–BR-33 terkirim ke Mailpit dan ke simulator WhatsApp; reschedule menghapus job lama (modul 31, 34).
 - [ ] Ekspor data pelanggan menghasilkan file di object storage S3-compatible lokal (SeaweedFS dari `infra/`) dengan signed URL 24 jam; penghapusan menganonimkan data sesuai BR-37 (modul 28, 34).
 
+> [!NOTE]
+> **Status Milestone M1 & M2 (NestJS 12):** Implementasi referensi **Milestone M1** dan **Milestone M2** kini tersedia di folder [`kode/`](kode/README.md) (`kode/test/saas-booking-m1.spec.ts` dan `kode/test/saas-booking-m2.spec.ts`) serta terverifikasi otomatis oleh CI (`vitest run`).
+
 **Modul terkait:** 26, 27, 28, 29, 30, 31, 32, 33, 34.
 
 ### 9.3 M3 · Arsitektur (setelah modul 35–41, ±20 jam)

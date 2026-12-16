@@ -110,7 +110,7 @@ Pada **AntreRapi (PT Antre Rapi Nusantara)**, bug paling mahal adalah jika pelan
 
 ## Checkpoint capstone
 
-- [ ] Suite E2E Supertest dengan `overrideProvider`, persiapan Testcontainers (PostgreSQL + Redis), contract test simulator gateway, dan test isolasi multi-tenant `404` siap diterapkan pada [Capstone SaaS Booking Multi-tenant Milestone M2](../../capstone-saas-booking/README.md).
+- [x] Suite E2E Supertest dengan `overrideProvider`, persiapan Testcontainers (PostgreSQL + Redis), contract test simulator gateway, dan test isolasi multi-tenant `404` telah diimplementasikan pada [Capstone SaaS Booking Multi-tenant Milestone M2](../../capstone-saas-booking/README.md).
 
 ---
 

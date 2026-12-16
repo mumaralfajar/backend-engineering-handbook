@@ -112,7 +112,7 @@ Pada **AntreRapi (PT Antre Rapi Nusantara)**, halaman widget `salon-melati` seri
 
 ## Checkpoint capstone
 
-- [ ] Cache `GET /v1/availability` berawalan `t:{tenantId}:`, invalidasi saat booking dibuat/dibatalkan, proteksi single-flight, dan dukungan `ETag` siap diterapkan pada [Capstone SaaS Booking Multi-tenant Milestone M2](../../capstone-saas-booking/README.md).
+- [x] Cache `GET /v1/availability` berawalan `t:{tenantId}:`, invalidasi saat booking dibuat/dibatalkan, proteksi single-flight, dan dukungan `ETag` telah diimplementasikan pada [Capstone SaaS Booking Multi-tenant Milestone M2](../../capstone-saas-booking/README.md).
 
 ---
 

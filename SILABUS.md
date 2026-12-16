@@ -10,10 +10,10 @@
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
 | 01 · Track ASP.NET Core | 54 | 25 | 1 | 28 |
 | 02 · Track Spring Boot | 54 | 25 | 1 | 28 |
-| 03 · Track NestJS | 54 | 30 | 1 | 23 |
+| 03 · Track NestJS | 54 | 34 | 1 | 19 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 90 | 4 | 94 |
+| **Total** | 188 | 94 | 4 | 90 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -417,13 +417,13 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Test.createTestingModule dan override provider · E2E dengan Supertest · Testcontainers (PostgreSQL, Redis) · Contract test (Pact) · Test isolasi multi-tenant
 - **[30 · Caching](03-nestjs/bagian-3-production-ready/30-caching/README.md)** · 5 jam · Selesai
   - @nestjs/cache-manager dan Redis · Cache interceptor · Cache key per tenant · Invalidasi · ETag
-- **[31 · Background jobs & scheduling](03-nestjs/bagian-3-production-ready/31-background-jobs-dan-scheduling/README.md)** · 5 jam · Belum ditulis
+- **[31 · Background jobs & scheduling](03-nestjs/bagian-3-production-ready/31-background-jobs-dan-scheduling/README.md)** · 5 jam · Selesai
   - @nestjs/schedule: cron, interval, timeout · BullMQ via @nestjs/bullmq: queue, worker, delayed job · Retry, backoff, concurrency · Bull Board · Graceful shutdown
-- **[32 · Messaging & event-driven](03-nestjs/bagian-3-production-ready/32-messaging-dan-event-driven/README.md)** · 8 jam · Belum ditulis
+- **[32 · Messaging & event-driven](03-nestjs/bagian-3-production-ready/32-messaging-dan-event-driven/README.md)** · 8 jam · Selesai
   - Event emitter internal (@nestjs/event-emitter) · Nest microservices transport (NATS, RabbitMQ) · Message pattern vs event pattern · Outbox pattern dan idempotent consumer · Dead-letter queue
-- **[33 · HTTP client, integrasi pihak ketiga & resilience](03-nestjs/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/README.md)** · 6 jam · Belum ditulis
+- **[33 · HTTP client, integrasi pihak ketiga & resilience](03-nestjs/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/README.md)** · 6 jam · Selesai
   - fetch bawaan Node dan @nestjs/axios · Timeout, retry, circuit breaker dengan cockatiel · Menerima webhook: raw body, verifikasi signature, idempotency
-- **[34 · File, dokumen & notifikasi](03-nestjs/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/README.md)** · 5 jam · Belum ditulis
+- **[34 · File, dokumen & notifikasi](03-nestjs/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/README.md)** · 5 jam · Selesai
   - Upload (multer/streaming) dan validasi · Object storage S3-compatible/GCS (SeaweedFS untuk lokal) · Signed URL · Email (Nodemailer + Mailpit) · Pengantar WhatsApp
 
 ### Bagian IV · [Arsitektur](03-nestjs/bagian-4-arsitektur/README.md) · Fase 5 · ±54 jam

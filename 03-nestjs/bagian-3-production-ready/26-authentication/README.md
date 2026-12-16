@@ -130,7 +130,7 @@ Pada **AntreRapi (PT Antre Rapi Nusantara)**, pemilik cabang kecantikan sering m
 
 ## Checkpoint capstone
 
-- [ ] Password hashing Argon2id/scrypt, access token 15 menit, refresh token rotation 14 hari dengan reuse detection, guard global `@Public()`, serta pemilihan `tenantId` pada token siap diterapkan pada [Capstone SaaS Booking Multi-tenant Milestone M2](../../capstone-saas-booking/README.md).
+- [x] Password hashing Argon2id/scrypt, access token 15 menit, refresh token rotation 14 hari dengan reuse detection, guard global `@Public()`, serta pemilihan `tenantId` pada token telah diimplementasikan pada [Capstone SaaS Booking Multi-tenant Milestone M2](../../capstone-saas-booking/README.md).
 
 ---
 
