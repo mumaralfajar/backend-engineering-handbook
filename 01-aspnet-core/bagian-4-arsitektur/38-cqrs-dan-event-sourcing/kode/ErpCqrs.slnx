@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.CqrsApi/Belajar.CqrsApi.csproj" />
+  <Project Path="tests/Belajar.CqrsApi.Tests/Belajar.CqrsApi.Tests.csproj" />
+</Solution>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.ArchApi/Belajar.ArchApi.csproj" />
+  <Project Path="tests/Belajar.ArchApi.Tests/Belajar.ArchApi.Tests.csproj" />
+</Solution>

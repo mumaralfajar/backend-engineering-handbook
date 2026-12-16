@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 34 | 1 | 19 |
+| 01 · Track ASP.NET Core | 54 | 38 | 1 | 15 |
 | 02 · Track Spring Boot | 54 | 41 | 1 | 12 |
 | 03 · Track NestJS | 54 | 41 | 1 | 12 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 126 | 4 | 58 |
+| **Total** | 188 | 130 | 4 | 54 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -142,13 +142,13 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian IV · [Arsitektur](01-aspnet-core/bagian-4-arsitektur/README.md) · Fase 5 · ±54 jam
 
-- **[35 · Arsitektur aplikasi: Layered, Clean, Hexagonal & Vertical Slice](01-aspnet-core/bagian-4-arsitektur/35-arsitektur-aplikasi/README.md)** · 7 jam · Belum ditulis
+- **[35 · Arsitektur aplikasi: Layered, Clean, Hexagonal & Vertical Slice](01-aspnet-core/bagian-4-arsitektur/35-arsitektur-aplikasi/README.md)** · 7 jam · Selesai
   - Layered architecture dan masalahnya · Clean Architecture dan dependency rule · Hexagonal (ports & adapters) · Vertical Slice · Solusi multi-project dan aturan referensi antar-project · Kapan memakai yang mana
-- **[36 · Domain-Driven Design](01-aspnet-core/bagian-4-arsitektur/36-domain-driven-design/README.md)** · 8 jam · Belum ditulis
+- **[36 · Domain-Driven Design](01-aspnet-core/bagian-4-arsitektur/36-domain-driven-design/README.md)** · 8 jam · Selesai
   - Strategic DDD: ubiquitous language, bounded context, context map · Tactical DDD: entity, value object, aggregate dan invariant, domain service, domain event, repository · Anemic vs rich domain model · EF Core owned type dan value converter untuk value object · Contoh domain ERP: item, BOM, stok
-- **[37 · Modular monolith](01-aspnet-core/bagian-4-arsitektur/37-modular-monolith/README.md)** · 7 jam · Belum ditulis
+- **[37 · Modular monolith](01-aspnet-core/bagian-4-arsitektur/37-modular-monolith/README.md)** · 7 jam · Selesai
   - Modul per bounded context sebagai project terpisah · Public contract vs internal · Komunikasi antarmodul (in-process event) · Database per modul (schema) · Test batas modul
-- **[38 · CQRS & event sourcing](01-aspnet-core/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/README.md)** · 7 jam · Belum ditulis
+- **[38 · CQRS & event sourcing](01-aspnet-core/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/README.md)** · 7 jam · Selesai
   - Command vs query, read model · CQRS dengan handler sendiri (dan catatan lisensi MediatR) · Event sourcing: event store, projection, snapshot · Kapan TIDAK memakainya
 - **[39 · Microservices](01-aspnet-core/bagian-4-arsitektur/39-microservices/README.md)** · 10 jam · Belum ditulis
   - Dekomposisi dari modular monolith · gRPC (Grpc.AspNetCore, protobuf) · YARP sebagai API gateway · Service discovery dengan Aspire · Saga (orchestration vs choreography) · Distributed transaction dan eventual consistency

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.ModulithApi/Belajar.ModulithApi.csproj" />
+  <Project Path="tests/Belajar.ModulithApi.Tests/Belajar.ModulithApi.Tests.csproj" />
+</Solution>
