@@ -104,7 +104,7 @@ Pada **AntreRapi**, modul Booking dan Billing memakai Hexagonal Architecture kar
 
 ## Checkpoint capstone
 
-- [ ] Gaya arsitektur terdokumentasi di ADR, pemisahan port/adapter pada Booking & Billing, serta ACL konversi `BR-30` siap diterapkan pada [Capstone SaaS Booking Milestone M3](../../capstone-saas-booking/README.md).
+- [x] Gaya arsitektur terdokumentasi di ADR, pemisahan port/adapter pada Booking & Billing, serta ACL konversi `BR-30` telah diterapkan pada [Capstone SaaS Booking Milestone M3](../../capstone-saas-booking/README.md).
 
 ---
 

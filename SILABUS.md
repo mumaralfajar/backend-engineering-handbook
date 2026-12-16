@@ -10,10 +10,10 @@
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
 | 01 · Track ASP.NET Core | 54 | 34 | 1 | 19 |
 | 02 · Track Spring Boot | 54 | 34 | 1 | 19 |
-| 03 · Track NestJS | 54 | 38 | 1 | 15 |
+| 03 · Track NestJS | 54 | 41 | 1 | 12 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 116 | 4 | 68 |
+| **Total** | 188 | 119 | 4 | 65 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -436,11 +436,11 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Nest module sebagai batas modul · Public API modul · dependency-cruiser untuk menegakkan aturan · Event antarmodul
 - **[38 · CQRS & event sourcing](03-nestjs/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/README.md)** · 7 jam · Selesai
   - Command vs query, read model · @nestjs/cqrs: CommandBus, QueryBus, EventBus, saga · Event sourcing: event store, projection, snapshot · Kapan TIDAK memakainya
-- **[39 · Microservices](03-nestjs/bagian-4-arsitektur/39-microservices/README.md)** · 10 jam · Belum ditulis
+- **[39 · Microservices](03-nestjs/bagian-4-arsitektur/39-microservices/README.md)** · 10 jam · Selesai
   - Nest microservices: transport TCP, NATS, RabbitMQ, Kafka, gRPC · Hybrid application · API gateway · Saga · Kapan microservices tidak diperlukan
-- **[40 · GraphQL & real-time](03-nestjs/bagian-4-arsitektur/40-graphql-dan-real-time/README.md)** · 7 jam · Belum ditulis
+- **[40 · GraphQL & real-time](03-nestjs/bagian-4-arsitektur/40-graphql-dan-real-time/README.md)** · 7 jam · Selesai
   - @nestjs/graphql code-first: resolver, DataLoader, subscription · WebSocket gateway dengan Socket.IO, room per tenant · Redis adapter untuk scale-out · Server-Sent Events
-- **[41 · Performance & scalability](03-nestjs/bagian-4-arsitektur/41-performance-dan-scalability/README.md)** · 8 jam · Belum ditulis
+- **[41 · Performance & scalability](03-nestjs/bagian-4-arsitektur/41-performance-dan-scalability/README.md)** · 8 jam · Selesai
   - clinic.js dan --cpu-prof · Event loop lag dan blocking · Fastify adapter · Cluster mode dan worker threads · Connection pooling (Prisma) · Load test dengan k6
 
 ### Bagian V · [DevOps & operasi](03-nestjs/bagian-5-devops/README.md) · Fase 6 · ±33 jam

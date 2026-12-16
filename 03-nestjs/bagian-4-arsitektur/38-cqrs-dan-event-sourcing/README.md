@@ -102,7 +102,7 @@ Pada **AntreRapi**, ketika owner salon membuka halaman analitik dashboard, aplik
 
 ## Checkpoint capstone
 
-- [ ] Pemisahan Command/Query, Read Model analitik per tenant dari event, dan dokumentasi trade-off tanpa event sourcing penuh siap diterapkan pada [Capstone SaaS Booking Milestone M3](../../capstone-saas-booking/README.md).
+- [x] Pemisahan Command/Query, Read Model analitik per tenant dari event, dan dokumentasi trade-off tanpa event sourcing penuh telah diterapkan pada [Capstone SaaS Booking Milestone M3](../../capstone-saas-booking/README.md).
 
 ---
 

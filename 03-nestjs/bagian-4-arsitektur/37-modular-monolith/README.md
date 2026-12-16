@@ -102,7 +102,7 @@ Pada **AntreRapi**, modul `booking` perlu memeriksa kuota bulanan tenant (`BR-23
 
 ## Checkpoint capstone
 
-- [ ] Struktur modular monolith (`index.ts` publik vs `internal/`), komunikasi antarmodul bebas siklus, dan aturan batas impor ala `dependency-cruiser` siap diterapkan pada [Capstone SaaS Booking Milestone M3](../../capstone-saas-booking/README.md).
+- [x] Struktur modular monolith (`index.ts` publik vs `internal/`), komunikasi antarmodul bebas siklus, dan aturan batas impor ala `dependency-cruiser` telah diterapkan pada [Capstone SaaS Booking Milestone M3](../../capstone-saas-booking/README.md).
 
 ---
 

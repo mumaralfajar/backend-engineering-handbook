@@ -102,7 +102,7 @@ Pada **AntreRapi**, logika penjadwalan ulang (`BR-13`) dan siklus dunning langga
 
 ## Checkpoint capstone
 
-- [ ] Value Object (`Money`, `TimeRange`, `TenantId`) dan Aggregate (`Booking`, `Subscription` dengan method perilaku tanpa setter status bebas) siap diterapkan pada [Capstone SaaS Booking Milestone M3](../../capstone-saas-booking/README.md).
+- [x] Value Object (`Money`, `TimeRange`, `TenantId`) dan Aggregate (`Booking`, `Subscription` dengan method perilaku tanpa setter status bebas) telah diterapkan pada [Capstone SaaS Booking Milestone M3](../../capstone-saas-booking/README.md).
 
 ---
 

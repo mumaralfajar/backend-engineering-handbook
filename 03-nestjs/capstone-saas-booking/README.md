@@ -586,7 +586,7 @@ Arsitektur: satu aplikasi NestJS (layered per feature module), PostgreSQL di Doc
 - [ ] Ekspor data pelanggan menghasilkan file di object storage S3-compatible lokal (SeaweedFS dari `infra/`) dengan signed URL 24 jam; penghapusan menganonimkan data sesuai BR-37 (modul 28, 34).
 
 > [!NOTE]
-> **Status Milestone M1 & M2 (NestJS 12):** Implementasi referensi **Milestone M1** dan **Milestone M2** kini tersedia di folder [`kode/`](kode/README.md) (`kode/test/saas-booking-m1.spec.ts` dan `kode/test/saas-booking-m2.spec.ts`) serta terverifikasi otomatis oleh CI (`vitest run`).
+> **Status Milestone M1, M2 & M3 (NestJS 12):** Implementasi referensi **Milestone M1**, **M2**, dan **M3** kini tersedia di folder [`kode/`](kode/README.md) (`kode/test/saas-booking-m1.spec.ts`, `saas-booking-m2.spec.ts`, dan `saas-booking-m3.spec.ts`) serta terverifikasi otomatis oleh CI (`vitest run`).
 
 **Modul terkait:** 26, 27, 28, 29, 30, 31, 32, 33, 34.
 
