@@ -83,7 +83,7 @@ Pada **AntreRapi (PT Antre Rapi Nusantara)**, dua pelanggan sering menekan tombo
 
 ## Checkpoint capstone
 
-- [ ] Transaksi atomik, penguncian anti double-booking, header `X-Tenant-Slug`, dan `Idempotency-Key` siap diterapkan pada [Capstone SaaS Booking Multi-tenant Milestone M1](../../capstone-saas-booking/README.md).
+- [x] Transaksi atomik, penguncian anti double-booking, header `X-Tenant-Slug`, dan `Idempotency-Key` siap diterapkan pada [Capstone SaaS Booking Multi-tenant Milestone M1](../../capstone-saas-booking/README.md).
 
 ---
 

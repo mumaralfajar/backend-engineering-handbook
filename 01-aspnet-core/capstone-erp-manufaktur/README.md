@@ -663,6 +663,9 @@ Contoh: 10 meja makan MM-160 @ Rp1.500.000, diskon 5% → harga jual Rp14.250.00
 
 Setiap fitur diberi kode `Mx-Fyy`. Bagian Checkpoint capstone di modul merujuk kode ini.
 
+> [!NOTE]
+> Milestone **M1** sudah terimplementasi dan terverifikasi di [`kode/`](kode/README.md) (`MiniErp.slnx`, .NET 10). Milestone M2–M5 masih berstatus draft bertahap.
+
 ### M1 · Domain inti, persistence, dan transaksi (setelah modul 17–25)
 
 Bentuk: satu project Web API (Controllers) dengan EF Core ke SQL Server di container.

@@ -77,7 +77,7 @@ Pada **Mini Core Banking (PT Bank Kenari Contoh)**, dua teller di Jakarta dan Ma
 
 ## Checkpoint capstone
 
-- [ ] Transaksi `@Transactional`, `@Version`, `FOR UPDATE` berurutan, dan `Idempotency-Key` siap diterapkan pada ledger [Capstone Mini Core Banking Milestone M1](../../capstone-core-banking/README.md).
+- [x] Transaksi `@Transactional`, `@Version`, `FOR UPDATE` berurutan, dan `Idempotency-Key` siap diterapkan pada ledger [Capstone Mini Core Banking Milestone M1](../../capstone-core-banking/README.md).
 
 ---
 

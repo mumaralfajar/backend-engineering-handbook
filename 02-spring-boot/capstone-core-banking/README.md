@@ -543,6 +543,9 @@ Rule berjalan asinkron atas event Kafka, jadi tidak memblokir transaksi yang mem
 
 Format acceptance criteria: Given/When/Then untuk perilaku, checklist untuk hal struktural. Setiap butir acceptance criteria harus punya test otomatis kecuali diberi tanda *(manual)*.
 
+> [!NOTE]
+> Milestone **M1** sudah terimplementasi dan terverifikasi di [`kode/`](kode/README.md) (Spring Boot 4.2.0 / Java 25). Milestone M2–M5 masih berstatus draft bertahap.
+
 ### M1 · Domain inti, persistence, dan transaksi (setelah modul 17–25, ±15 jam)
 
 **User story**

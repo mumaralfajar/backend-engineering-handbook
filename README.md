@@ -170,7 +170,7 @@ Materi ini ditulis bertahap. Progres per modul (Belum ditulis, Draft, Selesai) d
 | 0 | Kerangka repo, README, SILABUS, template modul, glosarium awal, `infra/docker-compose`, cek tools di mesin | — | Selesai |
 | 1 | 00-fondasi | 10 modul | Selesai |
 | 2 | Bagian I (bahasa) × 3 track | 48 modul | Selesai (48/48) |
-| 3 | Bagian II × 3 + capstone M1 | 27 modul | Sedang dikerjakan (M17–M25 × 3 selesai; tersisa Capstone M1) |
+| 3 | Bagian II × 3 + capstone M1 | 27 modul | Selesai (27/27 modul Bagian II + Capstone M1 × 3) |
 | 4 | Bagian III × 3 + capstone M2 | 27 modul | Belum dimulai |
 | 5 | Bagian IV × 3 + capstone M3 | 21 modul | Belum dimulai |
 | 6 | Bagian V × 3 + capstone M4 | 15 modul | Belum dimulai |

@@ -57,6 +57,8 @@ jobs:
             mode: build
           - slnx: 01-aspnet-core/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/ErpTransaksi.slnx
             mode: test
+          - slnx: 01-aspnet-core/capstone-erp-manufaktur/kode/MiniErp.slnx
+            mode: test
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -79,6 +81,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix:
         include:
           - project: 02-spring-boot/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/kode/bank-anatomi
@@ -98,6 +101,8 @@ jobs:
           - project: 02-spring-boot/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/kode/bank-data
             goal: test-compile
           - project: 02-spring-boot/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/bank-transaksi
+            goal: test
+          - project: 02-spring-boot/capstone-core-banking/kode
             goal: test
     steps:
       - name: Checkout repository
@@ -130,6 +135,7 @@ jobs:
           - 03-nestjs/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/kode/antrerapi-validation
           - 03-nestjs/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/kode/antrerapi-pipeline
           - 03-nestjs/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/antrerapi-transaksi
+          - 03-nestjs/capstone-saas-booking/kode
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7

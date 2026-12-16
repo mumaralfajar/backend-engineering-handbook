@@ -84,7 +84,7 @@ Pada **Mini ERP Manufaktur (PT Jati Rekaan Furnitama)**, gudang Jepara dan gudan
 
 ## Checkpoint capstone
 
-- [ ] Transaksi atomik, concurrency token, lock ordering anti-deadlock, serta `Idempotency-Key` siap diterapkan pada modul persediaan [Capstone Mini ERP Manufaktur Milestone M1](../../capstone-erp-manufaktur/README.md).
+- [x] Transaksi atomik, concurrency token, lock ordering anti-deadlock, serta `Idempotency-Key` siap diterapkan pada modul persediaan [Capstone Mini ERP Manufaktur Milestone M1](../../capstone-erp-manufaktur/README.md).
 
 ---
 
