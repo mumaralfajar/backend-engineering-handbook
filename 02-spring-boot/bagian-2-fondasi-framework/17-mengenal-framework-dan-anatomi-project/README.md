@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 17 · Mengenal framework & anatomi project
 
 > **Track:** Spring Boot (Java) · **Bagian II:** Fondasi framework · **Level:** Menengah · **Estimasi:** ±3 jam

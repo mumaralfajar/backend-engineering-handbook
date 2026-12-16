@@ -55,6 +55,8 @@ jobs:
             mode: build
           - slnx: 01-aspnet-core/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/kode/ErpCatalog.slnx
             mode: build
+          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/ErpTransaksi.slnx
+            mode: test
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -95,6 +97,8 @@ jobs:
             goal: test-compile
           - project: 02-spring-boot/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/kode/bank-data
             goal: test-compile
+          - project: 02-spring-boot/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/bank-transaksi
+            goal: test
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -113,7 +117,7 @@ jobs:
           ./mvnw -B ${{ matrix.goal }}
 
   verify-nestjs-code:
-    name: Verify NestJS M17-M22
+    name: Verify NestJS M17-M22 & M25
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -125,6 +129,7 @@ jobs:
           - 03-nestjs/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/kode/antrerapi-rest
           - 03-nestjs/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/kode/antrerapi-validation
           - 03-nestjs/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/kode/antrerapi-pipeline
+          - 03-nestjs/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/antrerapi-transaksi
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7

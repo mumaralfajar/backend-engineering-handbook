@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 22 · Request pipeline & cross-cutting concerns
 
 > **Track:** NestJS (TypeScript) · **Bagian II:** Fondasi framework · **Level:** Menengah · **Estimasi:** ±5 jam

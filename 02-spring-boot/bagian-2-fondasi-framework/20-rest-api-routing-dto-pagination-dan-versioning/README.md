@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 20 · REST API: routing, DTO, pagination & versioning
 
 > **Track:** Spring Boot (Java) · **Bagian II:** Fondasi framework · **Level:** Menengah · **Estimasi:** ±5 jam

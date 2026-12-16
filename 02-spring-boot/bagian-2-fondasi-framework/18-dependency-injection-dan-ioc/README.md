@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 18 · Dependency Injection & IoC
 
 > **Track:** Spring Boot (Java) · **Bagian II:** Fondasi framework · **Level:** Menengah · **Estimasi:** ±5 jam

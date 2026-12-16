@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 23 · Data access 1: ORM & migrations
 
 > **Track:** Spring Boot (Java) · **Bagian II:** Fondasi framework · **Level:** Menengah · **Estimasi:** ±6 jam

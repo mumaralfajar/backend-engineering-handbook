@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 16 | 9 | 29 |
-| 02 · Track Spring Boot | 54 | 16 | 9 | 29 |
-| 03 · Track NestJS | 54 | 16 | 9 | 29 |
+| 01 · Track ASP.NET Core | 54 | 25 | 1 | 28 |
+| 02 · Track Spring Boot | 54 | 25 | 1 | 28 |
+| 03 · Track NestJS | 54 | 25 | 1 | 28 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 58 | 28 | 102 |
+| **Total** | 188 | 85 | 4 | 99 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -100,23 +100,23 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian II · [Fondasi framework](01-aspnet-core/bagian-2-fondasi-framework/README.md) · Fase 3 · ±45 jam
 
-- **[17 · Mengenal framework & anatomi project](01-aspnet-core/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Draft
+- **[17 · Mengenal framework & anatomi project](01-aspnet-core/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Selesai
   - Sejarah singkat: .NET Framework → .NET Core → .NET · dotnet new webapi dan struktur project · Program.cs, WebApplication builder, generic host · Kestrel dan reverse proxy · Request pipeline dan environment (Development/Production) · Hot reload
-- **[18 · Dependency Injection & IoC](01-aspnet-core/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Draft
+- **[18 · Dependency Injection & IoC](01-aspnet-core/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Selesai
   - Konsep IoC dan DI · IServiceCollection dan lifetime Singleton/Scoped/Transient · Captive dependency dan scope validation · Keyed services dan factory registration · Anti-pattern service locator · Konvensi extension method AddXxx()
-- **[19 · Configuration & environment](01-aspnet-core/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Draft
+- **[19 · Configuration & environment](01-aspnet-core/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Selesai
   - Configuration provider: appsettings.json, environment variable, command line · appsettings.{Environment}.json · Options pattern (IOptions, IOptionsSnapshot, IOptionsMonitor) dan validasi saat startup · User Secrets · Konvensi 12-factor
-- **[20 · REST API: routing, DTO, pagination & versioning](01-aspnet-core/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/README.md)** · 5 jam · Draft
+- **[20 · REST API: routing, DTO, pagination & versioning](01-aspnet-core/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/README.md)** · 5 jam · Selesai
   - Controllers vs Minimal APIs (kapan memilih) · Routing, route constraint, route groups · Model binding ([FromBody], [FromQuery], ...) · DTO dan mapping manual, System.Text.Json, TypedResults · Pagination (offset vs cursor), filtering, sorting · API versioning (Asp.Versioning)
-- **[21 · Validation, error handling & dokumentasi API](01-aspnet-core/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/README.md)** · 5 jam · Draft
+- **[21 · Validation, error handling & dokumentasi API](01-aspnet-core/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/README.md)** · 5 jam · Selesai
   - Validasi bawaan Minimal APIs (.NET 10) dan DataAnnotations · FluentValidation · ProblemDetails (RFC 9457) dan IExceptionHandler · Status code yang konsisten · OpenAPI bawaan (Microsoft.AspNetCore.OpenApi) dan Scalar UI
-- **[22 · Request pipeline & cross-cutting concerns](01-aspnet-core/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/README.md)** · 5 jam · Draft
+- **[22 · Request pipeline & cross-cutting concerns](01-aspnet-core/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/README.md)** · 5 jam · Selesai
   - Middleware (urutan itu penting) dan custom middleware · Endpoint filter dan action filter · Structured logging dengan ILogger + Serilog · Correlation ID · Request/response logging yang aman · CORS dasar
-- **[23 · Data access 1: ORM & migrations](01-aspnet-core/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/README.md)** · 6 jam · Draft
+- **[23 · Data access 1: ORM & migrations](01-aspnet-core/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/README.md)** · 6 jam · Selesai
   - Konsep ORM dan trade-off-nya · EF Core: DbContext dan entity · Konfigurasi: convention, data annotation, Fluent API · CRUD dan change tracking · Migrations (dotnet ef) dan seeding · Koneksi ke SQL Server di container
-- **[24 · Data access 2: relasi & performa query](01-aspnet-core/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/README.md)** · 6 jam · Draft
+- **[24 · Data access 2: relasi & performa query](01-aspnet-core/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/README.md)** · 6 jam · Selesai
   - Relasi one-to-many, many-to-many, owned type · Eager (Include), explicit, dan lazy loading beserta bahayanya · N+1 dan projection ke DTO (Select) · AsNoTracking dan split query · Raw SQL dan Dapper untuk reporting · Index dan membaca execution plan
-- **[25 · Data access 3: transaksi, concurrency & idempotency](01-aspnet-core/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/README.md)** · 6 jam · Belum ditulis
+- **[25 · Data access 3: transaksi, concurrency & idempotency](01-aspnet-core/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/README.md)** · 6 jam · Selesai
   - Transaksi implicit (SaveChanges) dan explicit · Isolation level di SQL Server, termasuk READ COMMITTED SNAPSHOT · Optimistic concurrency dengan rowversion · Pessimistic lock (UPDLOCK) · Deadlock dan retry (execution strategy) · Idempotency key untuk API
 
 ### Bagian III · [Production-ready](01-aspnet-core/bagian-3-production-ready/README.md) · Fase 4 · ±54 jam
@@ -243,23 +243,23 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian II · [Fondasi framework](02-spring-boot/bagian-2-fondasi-framework/README.md) · Fase 3 · ±45 jam
 
-- **[17 · Mengenal framework & anatomi project](02-spring-boot/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Draft
+- **[17 · Mengenal framework & anatomi project](02-spring-boot/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Selesai
   - Spring Framework vs Spring Boot · Spring Initializr dan struktur project · Auto-configuration dan starter · @SpringBootApplication dan embedded Tomcat · DevTools · Package-by-feature vs package-by-layer
-- **[18 · Dependency Injection & IoC](02-spring-boot/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Draft
+- **[18 · Dependency Injection & IoC](02-spring-boot/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Selesai
   - IoC container dan ApplicationContext · Component scanning: @Component, @Service, @Repository · @Configuration dan @Bean · Constructor injection (kenapa bukan field injection) · Bean scope, @Qualifier, @Primary · @Profile, conditional bean, bean lifecycle
-- **[19 · Configuration & environment](02-spring-boot/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Draft
+- **[19 · Configuration & environment](02-spring-boot/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Selesai
   - application.yml/.properties · Profiles · Urutan prioritas property dan externalized config · @ConfigurationProperties dengan validasi; @Value dan keterbatasannya · Secrets: environment variable, pengantar Vault
-- **[20 · REST API: routing, DTO, pagination & versioning](02-spring-boot/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/README.md)** · 5 jam · Draft
+- **[20 · REST API: routing, DTO, pagination & versioning](02-spring-boot/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/README.md)** · 5 jam · Selesai
   - @RestController, @GetMapping dkk, @PathVariable, @RequestParam, @RequestBody · ResponseEntity · DTO dengan record dan mapping (manual/MapStruct) · Jackson 3 dan konvensi JSON · Pagination (Pageable, offset vs cursor) · API versioning bawaan Spring Framework 7
-- **[21 · Validation, error handling & dokumentasi API](02-spring-boot/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/README.md)** · 5 jam · Draft
+- **[21 · Validation, error handling & dokumentasi API](02-spring-boot/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/README.md)** · 5 jam · Selesai
   - Jakarta Bean Validation (@Valid, constraint custom) · @RestControllerAdvice dan @ExceptionHandler · ProblemDetail (RFC 9457) · springdoc-openapi dan Swagger UI
-- **[22 · Request pipeline & cross-cutting concerns](02-spring-boot/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/README.md)** · 5 jam · Draft
+- **[22 · Request pipeline & cross-cutting concerns](02-spring-boot/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/README.md)** · 5 jam · Selesai
   - Servlet filter vs HandlerInterceptor vs AOP (@Aspect) · Urutan eksekusi · SLF4J + Logback dan structured logging (JSON) bawaan Spring Boot · MDC dan correlation ID · CORS dasar
-- **[23 · Data access 1: ORM & migrations](02-spring-boot/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/README.md)** · 6 jam · Draft
+- **[23 · Data access 1: ORM & migrations](02-spring-boot/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/README.md)** · 6 jam · Selesai
   - JPA vs Hibernate vs Spring Data JPA · @Entity, @Id, generation strategy · JpaRepository, derived query, @Query · Persistence context dan entity state · Flyway migrations · Koneksi ke PostgreSQL di container
-- **[24 · Data access 2: relasi & performa query](02-spring-boot/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/README.md)** · 6 jam · Draft
+- **[24 · Data access 2: relasi & performa query](02-spring-boot/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/README.md)** · 6 jam · Selesai
   - @OneToMany, @ManyToOne, @ManyToMany · Fetch type LAZY/EAGER · N+1 dan solusinya: fetch join, @EntityGraph, batch size · Projection (interface/record DTO) · JdbcClient untuk query kompleks · Index dan EXPLAIN ANALYZE
-- **[25 · Data access 3: transaksi, concurrency & idempotency](02-spring-boot/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/README.md)** · 6 jam · Belum ditulis
+- **[25 · Data access 3: transaksi, concurrency & idempotency](02-spring-boot/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/README.md)** · 6 jam · Selesai
   - @Transactional: propagation, isolation, rollback rule, jebakan self-invocation · Optimistic locking dengan @Version · Pessimistic lock (SELECT ... FOR UPDATE, @Lock) · Deadlock dan retry · Idempotency key · Studi kasus: transfer saldo yang aman
 
 ### Bagian III · [Production-ready](02-spring-boot/bagian-3-production-ready/README.md) · Fase 4 · ±54 jam
@@ -386,23 +386,23 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian II · [Fondasi framework](03-nestjs/bagian-2-fondasi-framework/README.md) · Fase 3 · ±45 jam
 
-- **[17 · Mengenal framework & anatomi project](03-nestjs/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Draft
+- **[17 · Mengenal framework & anatomi project](03-nestjs/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/README.md)** · 3 jam · Selesai
   - Filosofi NestJS (opinionated, terinspirasi Angular) · Nest CLI: nest new, nest generate · main.ts dan bootstrap · Module, controller, provider · Platform Express vs Fastify · ESM vs CommonJS di NestJS 12
-- **[18 · Dependency Injection & IoC](03-nestjs/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Draft
+- **[18 · Dependency Injection & IoC](03-nestjs/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/README.md)** · 5 jam · Selesai
   - Provider dan @Injectable · Module: imports, exports, providers · Custom provider: useClass, useValue, useFactory, useExisting · Injection token · Scope DEFAULT/REQUEST/TRANSIENT dan dampaknya · Dynamic module (forRoot/forRootAsync), circular dependency dan forwardRef
-- **[19 · Configuration & environment](03-nestjs/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Draft
+- **[19 · Configuration & environment](03-nestjs/bagian-2-fondasi-framework/19-configuration-dan-environment/README.md)** · 4 jam · Selesai
   - @nestjs/config, .env, ConfigService · Validasi environment dengan Standard Schema (Zod) · Config namespace dan typed config · Konfigurasi per environment
-- **[20 · REST API: routing, DTO, pagination & versioning](03-nestjs/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/README.md)** · 5 jam · Draft
+- **[20 · REST API: routing, DTO, pagination & versioning](03-nestjs/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/README.md)** · 5 jam · Selesai
   - @Controller, @Get dkk, @Param, @Query, @Body · DTO, serialization, response shaping · Status code dan header · Pagination (offset vs cursor), filtering, sorting · Versioning (URI, header, media type)
-- **[21 · Validation, error handling & dokumentasi API](03-nestjs/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/README.md)** · 5 jam · Draft
+- **[21 · Validation, error handling & dokumentasi API](03-nestjs/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/README.md)** · 5 jam · Selesai
   - Validasi dengan Standard Schema (Zod) di NestJS 12 · ValidationPipe dan class-validator (codebase lama) · Exception filter global dan format error konsisten (RFC 9457) · @nestjs/swagger
-- **[22 · Request pipeline & cross-cutting concerns](03-nestjs/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/README.md)** · 5 jam · Draft
+- **[22 · Request pipeline & cross-cutting concerns](03-nestjs/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/README.md)** · 5 jam · Selesai
   - Lifecycle request: middleware → guard → interceptor → pipe → handler → interceptor → exception filter · Custom decorator · Logging dengan Pino (nestjs-pino) · Correlation ID dengan AsyncLocalStorage · CORS dasar
-- **[23 · Data access 1: ORM & migrations](03-nestjs/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/README.md)** · 6 jam · Draft
+- **[23 · Data access 1: ORM & migrations](03-nestjs/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/README.md)** · 6 jam · Selesai
   - Prisma: schema.prisma, Prisma Client, CRUD · prisma migrate dan seeding · Integrasi Prisma di NestJS (PrismaService) · TypeORM sebagai pembanding: entity, repository, migration · Koneksi ke PostgreSQL di container
-- **[24 · Data access 2: relasi & performa query](03-nestjs/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/README.md)** · 6 jam · Draft
+- **[24 · Data access 2: relasi & performa query](03-nestjs/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/README.md)** · 6 jam · Selesai
   - Relasi di Prisma · include vs select · N+1 dan solusinya · Pagination yang efisien · TypedSQL dan $queryRaw (dan bahaya SQL injection) · Index dan EXPLAIN ANALYZE
-- **[25 · Data access 3: transaksi, concurrency & idempotency](03-nestjs/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/README.md)** · 6 jam · Belum ditulis
+- **[25 · Data access 3: transaksi, concurrency & idempotency](03-nestjs/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/README.md)** · 6 jam · Selesai
   - Interactive transaction ($transaction) dan isolation level · Optimistic locking dengan kolom version · SELECT ... FOR UPDATE dan advisory lock PostgreSQL · Idempotency key · Studi kasus: mencegah double-booking
 
 ### Bagian III · [Production-ready](03-nestjs/bagian-3-production-ready/README.md) · Fase 4 · ±54 jam

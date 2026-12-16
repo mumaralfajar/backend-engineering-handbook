@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 17 · Mengenal framework & anatomi project
 
 > **Track:** ASP.NET Core (C#) · **Bagian II:** Fondasi framework · **Level:** Menengah · **Estimasi:** ±3 jam

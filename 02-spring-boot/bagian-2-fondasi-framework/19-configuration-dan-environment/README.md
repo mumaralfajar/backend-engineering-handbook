@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 19 · Configuration & environment
 
 > **Track:** Spring Boot (Java) · **Bagian II:** Fondasi framework · **Level:** Menengah · **Estimasi:** ±4 jam

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.TransaksiApi/Belajar.TransaksiApi.csproj" />
+  <Project Path="tests/Belajar.TransaksiApi.Tests/Belajar.TransaksiApi.Tests.csproj" />
+</Solution>

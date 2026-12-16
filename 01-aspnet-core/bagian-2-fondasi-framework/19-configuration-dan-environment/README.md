@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 19 · Configuration & environment
 
 > **Track:** ASP.NET Core (C#) · **Bagian II:** Fondasi framework · **Level:** Menengah · **Estimasi:** ±4 jam

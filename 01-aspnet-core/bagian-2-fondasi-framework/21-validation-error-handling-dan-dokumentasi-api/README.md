@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 21 · Validation, error handling & dokumentasi API
 
 > **Track:** ASP.NET Core (C#) · **Bagian II:** Fondasi framework · **Level:** Menengah · **Estimasi:** ±5 jam

@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Modul 24 · Data access 2: relasi & performa query
 
 > **Track:** NestJS (TypeScript) · **Bagian II:** Fondasi framework · **Level:** Menengah · **Estimasi:** ±6 jam
