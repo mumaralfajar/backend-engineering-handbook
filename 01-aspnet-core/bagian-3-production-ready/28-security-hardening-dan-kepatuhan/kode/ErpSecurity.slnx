@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.SecurityApi/Belajar.SecurityApi.csproj" />
+  <Project Path="tests/Belajar.SecurityApi.Tests/Belajar.SecurityApi.Tests.csproj" />
+</Solution>

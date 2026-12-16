@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.CachingApi/Belajar.CachingApi.csproj" />
+  <Project Path="tests/Belajar.CachingApi.Tests/Belajar.CachingApi.Tests.csproj" />
+</Solution>

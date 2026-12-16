@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.AuthzApi/Belajar.AuthzApi.csproj" />
+  <Project Path="tests/Belajar.AuthzApi.Tests/Belajar.AuthzApi.Tests.csproj" />
+</Solution>

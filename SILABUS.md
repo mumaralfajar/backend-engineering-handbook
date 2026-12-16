@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 25 | 1 | 28 |
+| 01 · Track ASP.NET Core | 54 | 30 | 1 | 23 |
 | 02 · Track Spring Boot | 54 | 34 | 1 | 19 |
 | 03 · Track NestJS | 54 | 34 | 1 | 19 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 103 | 4 | 81 |
+| **Total** | 188 | 108 | 4 | 76 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -121,15 +121,15 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian III · [Production-ready](01-aspnet-core/bagian-3-production-ready/README.md) · Fase 4 · ±54 jam
 
-- **[26 · Authentication](01-aspnet-core/bagian-3-production-ready/26-authentication/README.md)** · 7 jam · Belum ditulis
+- **[26 · Authentication](01-aspnet-core/bagian-3-production-ready/26-authentication/README.md)** · 7 jam · Selesai
   - Password hashing · Cookie vs token · ASP.NET Core Identity dan Identity API endpoints · JWT bearer: struktur, signing, validasi · Refresh token dan rotasi · OIDC dengan Microsoft Entra ID dan Keycloak, pengantar MFA
-- **[27 · Authorization](01-aspnet-core/bagian-3-production-ready/27-authorization/README.md)** · 5 jam · Belum ditulis
+- **[27 · Authorization](01-aspnet-core/bagian-3-production-ready/27-authorization/README.md)** · 5 jam · Selesai
   - Role-based dan claims-based · Policy-based dan IAuthorizationHandler · Resource-based authorization · Permission granular · Otorisasi multi-company (data scoping)
-- **[28 · Security hardening & kepatuhan](01-aspnet-core/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/README.md)** · 6 jam · Belum ditulis
+- **[28 · Security hardening & kepatuhan](01-aspnet-core/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/README.md)** · 6 jam · Selesai
   - OWASP API Security Top 10 · HTTPS dan HSTS, CORS, antiforgery · Rate limiting bawaan (AddRateLimiter) dan security header · Data Protection API dan secret management (Key Vault) · Audit trail · UU PDP (UU 27/2022): data pribadi, retensi, hak subjek data
-- **[29 · Testing lanjutan](01-aspnet-core/bagian-3-production-ready/29-testing-lanjutan/README.md)** · 7 jam · Belum ditulis
+- **[29 · Testing lanjutan](01-aspnet-core/bagian-3-production-ready/29-testing-lanjutan/README.md)** · 7 jam · Selesai
   - Integration test dengan WebApplicationFactory · Testcontainers (SQL Server, Redis) · Test data builder · Contract test · Architecture test (NetArchTest/ArchUnitNET) · Mutation testing (Stryker.NET) dan snapshot testing (Verify)
-- **[30 · Caching](01-aspnet-core/bagian-3-production-ready/30-caching/README.md)** · 5 jam · Belum ditulis
+- **[30 · Caching](01-aspnet-core/bagian-3-production-ready/30-caching/README.md)** · 5 jam · Selesai
   - IMemoryCache · HybridCache (L1 + L2, stampede protection) · Redis sebagai distributed cache · Output caching dan response caching · ETag dan conditional request · Invalidasi
 - **[31 · Background jobs & scheduling](01-aspnet-core/bagian-3-production-ready/31-background-jobs-dan-scheduling/README.md)** · 5 jam · Belum ditulis
   - BackgroundService dan IHostedService · Scoped service di background · Hangfire: fire-and-forget, delayed, recurring, dashboard · Quartz.NET · Graceful shutdown

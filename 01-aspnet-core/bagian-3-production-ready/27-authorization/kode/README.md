@@ -1,0 +1,15 @@
+# Kode · Modul 27 · Authorization (`ErpAuthz.slnx`)
+
+Proyek ASP.NET Core (.NET 10) untuk matriks approval PR berjenjang (`BR-05`), pemisahan tugas (`BR-07`), dan isolasi data multi-company (`M2-F03`).
+
+## Cara menjalankan & menguji
+
+```powershell
+dotnet test ErpAuthz.slnx
+```
+
+Atau:
+
+```powershell
+pwsh -NoProfile -File .\uji.ps1
+```
