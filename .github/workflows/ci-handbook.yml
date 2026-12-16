@@ -95,7 +95,7 @@ jobs:
           fi
 
   verify-spring-code:
-    name: Verify Spring Boot M17-M34 & Capstone
+    name: Verify Spring Boot M17-M38 & Capstone
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -137,6 +137,14 @@ jobs:
           - project: 02-spring-boot/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/kode/bank-resilience
             goal: test
           - project: 02-spring-boot/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/kode/bank-files-notif
+            goal: test
+          - project: 02-spring-boot/bagian-4-arsitektur/35-arsitektur-aplikasi/kode/bank-arch
+            goal: test
+          - project: 02-spring-boot/bagian-4-arsitektur/36-domain-driven-design/kode/bank-ddd
+            goal: test
+          - project: 02-spring-boot/bagian-4-arsitektur/37-modular-monolith/kode/bank-modulith
+            goal: test
+          - project: 02-spring-boot/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/kode/bank-cqrs
             goal: test
           - project: 02-spring-boot/capstone-core-banking/kode
             goal: test

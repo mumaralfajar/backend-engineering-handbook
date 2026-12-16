@@ -9,11 +9,11 @@
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
 | 01 · Track ASP.NET Core | 54 | 34 | 1 | 19 |
-| 02 · Track Spring Boot | 54 | 34 | 1 | 19 |
+| 02 · Track Spring Boot | 54 | 38 | 1 | 15 |
 | 03 · Track NestJS | 54 | 41 | 1 | 12 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 119 | 4 | 65 |
+| **Total** | 188 | 123 | 4 | 61 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -285,13 +285,13 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian IV · [Arsitektur](02-spring-boot/bagian-4-arsitektur/README.md) · Fase 5 · ±54 jam
 
-- **[35 · Arsitektur aplikasi: Layered, Clean, Hexagonal & Vertical Slice](02-spring-boot/bagian-4-arsitektur/35-arsitektur-aplikasi/README.md)** · 7 jam · Belum ditulis
+- **[35 · Arsitektur aplikasi: Layered, Clean, Hexagonal & Vertical Slice](02-spring-boot/bagian-4-arsitektur/35-arsitektur-aplikasi/README.md)** · 7 jam · Selesai
   - Layered architecture dan masalahnya · Clean Architecture dan dependency rule · Hexagonal (ports & adapters) · Vertical Slice · Package-by-feature dan ArchUnit untuk menjaga aturan · Kapan memakai yang mana
-- **[36 · Domain-Driven Design](02-spring-boot/bagian-4-arsitektur/36-domain-driven-design/README.md)** · 8 jam · Belum ditulis
+- **[36 · Domain-Driven Design](02-spring-boot/bagian-4-arsitektur/36-domain-driven-design/README.md)** · 8 jam · Selesai
   - Strategic DDD: ubiquitous language, bounded context, context map · Tactical DDD: entity, value object, aggregate dan invariant, domain service, domain event, repository · Anemic vs rich domain model · Aggregate Account dan Ledger · jMolecules (opsional)
-- **[37 · Modular monolith](02-spring-boot/bagian-4-arsitektur/37-modular-monolith/README.md)** · 7 jam · Belum ditulis
+- **[37 · Modular monolith](02-spring-boot/bagian-4-arsitektur/37-modular-monolith/README.md)** · 7 jam · Selesai
   - Spring Modulith: struktur modul · ApplicationModules.verify() · Event publication registry · Dokumentasi modul otomatis · Test per modul
-- **[38 · CQRS & event sourcing](02-spring-boot/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/README.md)** · 7 jam · Belum ditulis
+- **[38 · CQRS & event sourcing](02-spring-boot/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/README.md)** · 7 jam · Selesai
   - Command vs query, read model · CQRS tanpa library · Event sourcing untuk ledger (audit by design) · Projection dan snapshot · Kapan TIDAK memakainya
 - **[39 · Microservices](02-spring-boot/bagian-4-arsitektur/39-microservices/README.md)** · 10 jam · Belum ditulis
   - Dekomposisi dari modular monolith · Spring Cloud Gateway · Spring gRPC · Service discovery (Kubernetes vs Eureka) dan Spring Cloud Config · Saga (orchestration vs choreography) · Distributed tracing
