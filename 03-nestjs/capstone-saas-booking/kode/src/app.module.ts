@@ -7,11 +7,13 @@ import { M2SecurityCacheService } from './m2-security-cache.service.js';
 import { M3ArchitectureDddService } from './m3-architecture-ddd.service.js';
 import { M3Controller } from './m3.controller.js';
 import { M3MicroGqlPerfService } from './m3-micro-gql-perf.service.js';
+import { M4Controller } from './m4.controller.js';
+import { M4DevopsOpsService } from './m4-devops-ops.service.js';
 import { SaasBookingController } from './saas-booking.controller.js';
 import { SaasBookingService } from './saas-booking.service.js';
 
 @Module({
-  controllers: [SaasBookingController, M2Controller, M3Controller],
+  controllers: [SaasBookingController, M2Controller, M3Controller, M4Controller],
   providers: [
     SaasBookingService,
     M2AuthAuthzService,
@@ -19,6 +21,7 @@ import { SaasBookingService } from './saas-booking.service.js';
     M2AsyncIntegrationService,
     M3ArchitectureDddService,
     M3MicroGqlPerfService,
+    M4DevopsOpsService,
     {
       provide: M2_CLOCK,
       useValue: () => new Date(),

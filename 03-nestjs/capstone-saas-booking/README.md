@@ -524,7 +524,7 @@ stateDiagram-v2
 Setiap milestone diakhiri dengan tag Git (`capstone-m1`, dst.) dan seluruh test harus lulus. Acceptance criteria ditulis agar bisa langsung diubah menjadi test e2e (Supertest) atau test integrasi (Testcontainers).
 
 > [!NOTE]
-> Milestone **M1** sudah terimplementasi dan terverifikasi di [`kode/`](kode/README.md) (NestJS 12 / TypeScript 7). Milestone M2–M5 masih berstatus draft bertahap.
+> Milestone **M1**, **M2**, **M3**, dan **M4** sudah terimplementasi dan terverifikasi di [`kode/`](kode/README.md) (NestJS 12 / TypeScript 7). Milestone M5 masih berstatus draft bertahap.
 
 ### 9.1 M1 · Domain inti, persistence, dan transaksi (setelah modul 17–25, ±15 jam)
 

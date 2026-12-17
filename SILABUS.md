@@ -10,10 +10,10 @@
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
 | 01 · Track ASP.NET Core | 54 | 41 | 1 | 12 |
 | 02 · Track Spring Boot | 54 | 41 | 1 | 12 |
-| 03 · Track NestJS | 54 | 41 | 1 | 12 |
+| 03 · Track NestJS | 54 | 46 | 1 | 7 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 133 | 4 | 51 |
+| **Total** | 188 | 138 | 4 | 46 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -445,15 +445,15 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian V · [DevOps & operasi](03-nestjs/bagian-5-devops/README.md) · Fase 6 · ±33 jam
 
-- **[42 · Containerization & local development](03-nestjs/bagian-5-devops/42-containerization-dan-local-development/README.md)** · 5 jam · Belum ditulis
+- **[42 · Containerization & local development](03-nestjs/bagian-5-devops/42-containerization-dan-local-development/README.md)** · 5 jam · Selesai
   - Dockerfile multi-stage untuk Node + pnpm · Image distroless/non-root · .dockerignore · Docker Compose untuk development (hot reload)
-- **[43 · CI/CD & supply chain security](03-nestjs/bagian-5-devops/43-ci-cd-dan-supply-chain-security/README.md)** · 6 jam · Belum ditulis
+- **[43 · CI/CD & supply chain security](03-nestjs/bagian-5-devops/43-ci-cd-dan-supply-chain-security/README.md)** · 6 jam · Selesai
   - GitHub Actions: workflow, job, matrix, cache pnpm · Build, test, coverage otomatis · Code scanning (CodeQL), Dependabot, pnpm audit · SBOM, build dan push image (GHCR), image signing (cosign) · Environment, approval, versioning, release
-- **[44 · Observability](03-nestjs/bagian-5-devops/44-observability/README.md)** · 6 jam · Belum ditulis
+- **[44 · Observability](03-nestjs/bagian-5-devops/44-observability/README.md)** · 6 jam · Selesai
   - Tiga pilar: log, metric, trace · OpenTelemetry Node SDK · Pino dan korelasi log-trace · @nestjs/terminus untuk health check · Prometheus metrics dan Grafana · SLI/SLO
-- **[45 · Kubernetes](03-nestjs/bagian-5-devops/45-kubernetes/README.md)** · 8 jam · Belum ditulis
+- **[45 · Kubernetes](03-nestjs/bagian-5-devops/45-kubernetes/README.md)** · 8 jam · Selesai
   - Arsitektur: control plane, node, pod · Deployment, Service, Ingress/Gateway API · ConfigMap, Secret, probe, resource request/limit, HPA · Helm chart dan GitOps dengan Argo CD · Scaling worker BullMQ terpisah dari API
-- **[46 · Cloud deployment & operasi production](03-nestjs/bagian-5-devops/46-cloud-deployment-dan-operasi-production/README.md)** · 8 jam · Belum ditulis
+- **[46 · Cloud deployment & operasi production](03-nestjs/bagian-5-devops/46-cloud-deployment-dan-operasi-production/README.md)** · 8 jam · Selesai
   - GCP Cloud Run, Cloud SQL, Pub/Sub, Secret Manager, Memorystore · Terraform · Serverless untuk webhook · Zero-downtime deployment dan migrasi expand/contract · Feature flags · Backup, disaster recovery, runbook, incident response
 
 ### Bagian VI · [Integrasi](03-nestjs/bagian-6-integrasi/README.md) · Fase 7 · ±24 jam

@@ -1,0 +1,37 @@
+api:
+  replicaCount: 2
+  image:
+    repository: ghcr.io/antrerapi/api
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+  securityContext:
+    runAsNonRoot: true
+  probes:
+    livenessPath: /v1/m4/health/live
+    readinessPath: /v1/m4/health/ready
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 10
+    targetCPUUtilizationPercentage: 70
+
+worker:
+  separateDeployment: true
+  replicaCount: 1
+  image:
+    repository: ghcr.io/antrerapi/worker
+  securityContext:
+    runAsNonRoot: true
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
