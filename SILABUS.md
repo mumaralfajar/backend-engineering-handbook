@@ -10,10 +10,10 @@
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
 | 01 · Track ASP.NET Core | 54 | 46 | 1 | 7 |
 | 02 · Track Spring Boot | 54 | 46 | 1 | 7 |
-| 03 · Track NestJS | 54 | 46 | 1 | 7 |
+| 03 · Track NestJS | 54 | 49 | 1 | 4 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 148 | 4 | 36 |
+| **Total** | 188 | 151 | 4 | 33 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -458,11 +458,11 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian VI · [Integrasi](03-nestjs/bagian-6-integrasi/README.md) · Fase 7 · ±24 jam
 
-- **[47 · Integrasi layanan Indonesia](03-nestjs/bagian-6-integrasi/47-integrasi-layanan-indonesia/README.md)** · 8 jam · Belum ditulis
+- **[47 · Integrasi layanan Indonesia](03-nestjs/bagian-6-integrasi/47-integrasi-layanan-indonesia/README.md)** · 8 jam · Selesai
   - Midtrans dan Xendit: checkout, subscription/recurring, refund · Notifikasi webhook dan verifikasi signature · WhatsApp Business Platform (Cloud API): template message dan webhook · Email transaksional
-- **[48 · Integrasi & modernisasi legacy](03-nestjs/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/README.md)** · 8 jam · Belum ditulis
+- **[48 · Integrasi & modernisasi legacy](03-nestjs/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/README.md)** · 8 jam · Selesai
   - Migrasi bertahap Express/JavaScript → NestJS/TypeScript · Membungkus API lama dengan anti-corruption layer · Menangani integrasi pihak ketiga yang tidak andal
-- **[49 · AI/LLM](03-nestjs/bagian-6-integrasi/49-ai-llm/README.md)** · 8 jam · Belum ditulis
+- **[49 · AI/LLM](03-nestjs/bagian-6-integrasi/49-ai-llm/README.md)** · 8 jam · Selesai
   - Konsep: token, embedding, RAG, tool calling, MCP · Vercel AI SDK / LangChain.js dan streaming response · Tool calling dan RAG dengan pgvector · MCP server · Guardrails per tenant, biaya, evaluasi
 
 ### Bagian VII · [Topik khusus track](03-nestjs/bagian-7-topik-khusus/README.md) · Fase 7 · ±23 jam
