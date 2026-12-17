@@ -1,13 +1,18 @@
 package com.example.belajar.auth;
 
+import com.nimbusds.jose.JWSAlgorithm;
+import com.nimbusds.jose.JWSHeader;
+import com.nimbusds.jose.crypto.MACSigner;
+import com.nimbusds.jwt.JWTClaimsSet;
+import com.nimbusds.jwt.SignedJWT;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
 import java.time.Clock;
-import java.util.Base64;
+import java.time.Instant;
+import java.util.Date;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
@@ -37,13 +42,15 @@ public class JwtTokenService {
 
     private static final long ACCESS_TTL_SEC = 15 * 60;
     private static final long REFRESH_TTL_SEC = 14L * 24 * 60 * 60;
-    private static final byte[] SECRET = "bank-kenari-jwt-hmac-secret-256bit-key".getBytes(StandardCharsets.UTF_8);
 
     private final Clock clock;
+    private final byte[] signingKeyBytes;
     private final Map<String, RefreshRecord> refreshStore = new ConcurrentHashMap<>();
 
-    public JwtTokenService(Clock clock) {
+    @Autowired
+    public JwtTokenService(Clock clock, @Value("${app.auth.jwt-secret}") String jwtSecret) {
         this.clock = clock;
+        this.signingKeyBytes = jwtSecret.getBytes(StandardCharsets.UTF_8);
     }
 
     public TokenPair issue(String sub, String role, String branchCode) {
@@ -51,36 +58,26 @@ public class JwtTokenService {
     }
 
     private TokenPair issueWithFamily(String sub, String role, String branchCode, String familyId) {
-        long now = clock.instant().getEpochSecond();
-        long exp = now + ACCESS_TTL_SEC;
-        String header = b64Url("{\"alg\":\"HS256\",\"typ\":\"JWT\"}");
-        String payload = b64Url("{\"sub\":\"" + sub + "\",\"role\":\"" + role + "\",\"branchCode\":\"" + branchCode + "\",\"exp\":" + exp + "}");
-        String sig = hmacSha256(header + "." + payload);
-        String jwt = header + "." + payload + "." + sig;
+        Instant now = clock.instant();
+        Instant exp = now.plusSeconds(ACCESS_TTL_SEC);
 
-        String rt = "rt_" + UUID.randomUUID();
-        refreshStore.put(rt, new RefreshRecord(familyId, sub, role, branchCode, now + REFRESH_TTL_SEC));
-        return new TokenPair(jwt, rt, ACCESS_TTL_SEC);
-    }
+        try {
+            JWTClaimsSet claimsSet = new JWTClaimsSet.Builder()
+                    .subject(sub)
+                    .claim("role", role)
+                    .claim("branchCode", branchCode)
+                    .issueTime(Date.from(now))
+                    .expirationTime(Date.from(exp))
+                    .build();
+            SignedJWT signedJwt = new SignedJWT(new JWSHeader(JWSAlgorithm.HS256), claimsSet);
+            signedJwt.sign(new MACSigner(signingKeyBytes));
 
-    public Claims verifyAccessToken(String token) {
-        String[] parts = token.split("\\.");
-        if (parts.length != 3) {
-            throw new IllegalArgumentException("Format token JWT tidak valid.");
+            String rt = "rt_" + UUID.randomUUID();
+            refreshStore.put(rt, new RefreshRecord(familyId, sub, role, branchCode, now.getEpochSecond() + REFRESH_TTL_SEC));
+            return new TokenPair(signedJwt.serialize(), rt, ACCESS_TTL_SEC);
+        } catch (Exception ex) {
+            throw new IllegalStateException("Gagal menandatangani JWT", ex);
         }
-        String expectedSig = hmacSha256(parts[0] + "." + parts[1]);
-        if (!MessageDigest.isEqual(parts[2].getBytes(StandardCharsets.UTF_8), expectedSig.getBytes(StandardCharsets.UTF_8))) {
-            throw new IllegalArgumentException("Signature JWT tidak valid.");
-        }
-        String json = new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
-        String sub = extractJsonString(json, "sub");
-        String role = extractJsonString(json, "role");
-        String branchCode = extractJsonString(json, "branchCode");
-        long exp = extractJsonLong(json, "exp");
-        if (exp <= clock.instant().getEpochSecond()) {
-            throw new IllegalArgumentException("Access token sudah kedaluwarsa.");
-        }
-        return new Claims(sub, role, branchCode, exp);
     }
 
     public TokenPair rotateRefresh(String refreshToken) {
@@ -100,33 +97,5 @@ public class JwtTokenService {
         }
         rec.used = true;
         return issueWithFamily(rec.sub, rec.role, rec.branchCode, rec.familyId);
-    }
-
-    private static String b64Url(String raw) {
-        return Base64.getUrlEncoder().withoutPadding().encodeToString(raw.getBytes(StandardCharsets.UTF_8));
-    }
-
-    private static String hmacSha256(String data) {
-        try {
-            Mac mac = Mac.getInstance("HmacSHA256");
-            mac.init(new SecretKeySpec(SECRET, "HmacSHA256"));
-            return Base64.getUrlEncoder().withoutPadding().encodeToString(mac.doFinal(data.getBytes(StandardCharsets.UTF_8)));
-        } catch (Exception ex) {
-            throw new IllegalStateException(ex);
-        }
-    }
-
-    private static String extractJsonString(String json, String key) {
-        String marker = "\"" + key + "\":\"";
-        int start = json.indexOf(marker) + marker.length();
-        int end = json.indexOf('"', start);
-        return json.substring(start, end);
-    }
-
-    private static long extractJsonLong(String json, String key) {
-        String marker = "\"" + key + "\":";
-        int start = json.indexOf(marker) + marker.length();
-        int end = json.indexOf('}', start);
-        return Long.parseLong(json.substring(start, end).trim());
     }
 }

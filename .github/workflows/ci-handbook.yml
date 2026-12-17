@@ -306,8 +306,8 @@ jobs:
           ${{ matrix.projects }}
           EOF
 
-  verify-nestjs-m28-postgres-rls:
-    name: Verify NestJS M28 PostgreSQL RLS
+  verify-nestjs-postgres-labs:
+    name: Verify NestJS M25 & M28 PostgreSQL Labs
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -340,7 +340,15 @@ jobs:
           cache: 'pnpm'
           cache-dependency-path: '03-nestjs/**/pnpm-lock.yaml'
 
-      - name: Run PostgreSQL RLS & Append-Only Audit Integration Test
+      - name: Run NestJS M25 PostgreSQL Transaction & Locking Test
+        working-directory: 03-nestjs/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/antrerapi-transaksi
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/belajar
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run test:pg
+
+      - name: Run NestJS M28 PostgreSQL RLS & Append-Only Audit Integration Test
         working-directory: 03-nestjs/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/kode/antrerapi-security
         env:
           DATABASE_URL: postgres://postgres:postgres@localhost:5432/belajar
@@ -349,7 +357,7 @@ jobs:
           pnpm run test:rls
 
   verify-fase1-solusi:
-    name: Verify Solusi (M27, M28, M47, M49)
+    name: Verify Solusi (M25-M28, M47, M49)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -377,6 +385,8 @@ jobs:
         run: |
           set -euo pipefail
           for dir in \
+            01-aspnet-core/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/solusi \
+            01-aspnet-core/bagian-3-production-ready/26-authentication/solusi \
             01-aspnet-core/bagian-3-production-ready/27-authorization/solusi \
             01-aspnet-core/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/solusi \
             01-aspnet-core/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \
@@ -392,6 +402,7 @@ jobs:
         run: |
           set -euo pipefail
           for dir in \
+            02-spring-boot/bagian-3-production-ready/26-authentication/solusi \
             02-spring-boot/bagian-3-production-ready/27-authorization/solusi \
             02-spring-boot/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/solusi \
             02-spring-boot/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \
@@ -407,6 +418,8 @@ jobs:
         run: |
           set -euo pipefail
           for dir in \
+            03-nestjs/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/solusi \
+            03-nestjs/bagian-3-production-ready/26-authentication/solusi \
             03-nestjs/bagian-3-production-ready/27-authorization/solusi \
             03-nestjs/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/solusi \
             03-nestjs/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \

@@ -1,10 +1,11 @@
 package com.example.belajar.auth;
 
-import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -24,18 +25,17 @@ public class AuthController {
     private record UserAccount(String sub, String username, String passwordHash, String role, String branchCode) {}
 
     private final JwtTokenService tokenService;
+    private final PasswordHasher passwordHasher;
     private final Map<String, UserAccount> users;
 
     public AuthController(PasswordHasher hasher, JwtTokenService tokenService) {
         this.tokenService = tokenService;
+        this.passwordHasher = hasher;
         this.users = Map.of(
                 "teller.901", new UserAccount("usr-teller-1", "teller.901", hasher.hash("Kenari2026!"), "TELLER", "901"),
                 "spv.901", new UserAccount("usr-spv-1", "spv.901", hasher.hash("KenariSpv2026!"), "SUPERVISOR", "901")
         );
-        this.passwordHasher = hasher;
     }
-
-    private final PasswordHasher passwordHasher;
 
     @PostMapping("/login")
     public JwtTokenService.TokenPair login(@Valid @RequestBody LoginRequest req) {
@@ -58,7 +58,12 @@ public class AuthController {
     }
 
     @GetMapping("/me")
-    public JwtTokenService.Claims me(HttpServletRequest request) {
-        return (JwtTokenService.Claims) request.getAttribute(AuthFilter.ATTR_CLAIMS);
+    public JwtTokenService.Claims me(@AuthenticationPrincipal Jwt jwt) {
+        long exp = jwt.getExpiresAt() != null ? jwt.getExpiresAt().getEpochSecond() : 0L;
+        return new JwtTokenService.Claims(
+                jwt.getSubject(),
+                jwt.getClaimAsString("role"),
+                jwt.getClaimAsString("branchCode"),
+                exp);
     }
 }

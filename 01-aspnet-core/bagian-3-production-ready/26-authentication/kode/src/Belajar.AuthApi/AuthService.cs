@@ -1,7 +1,10 @@
 using System.Collections.Concurrent;
-using System.Security.Cryptography;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
 using System.Text;
-using System.Text.Json;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
 
 namespace Belajar.AuthApi;
 
@@ -13,37 +16,30 @@ public sealed class AuthService
     private sealed record RefreshRecord(string Sub, string Role, string CompanyCode, string FamilyId, bool Used);
 
     private readonly TimeProvider _time;
-    private readonly byte[] _hmacKey = Encoding.UTF8.GetBytes("jrf-erp-auth-signing-key-32bytes!");
+    private readonly byte[] _signingKey;
+    private readonly string _issuer;
+    private readonly string _audience;
+    private readonly PasswordHasher<string> _passwordHasher = new();
     private readonly ConcurrentDictionary<string, string> _users = new();
     private readonly ConcurrentDictionary<string, RefreshRecord> _refreshTokens = new();
     private readonly ConcurrentDictionary<string, bool> _revokedFamilies = new();
 
-    public AuthService(TimeProvider time)
+    public AuthService(TimeProvider time, IConfiguration configuration)
     {
         _time = time;
-        _users["purchasing.jrf"] = HashPassword("JrfSandi!2026");
+        string secret = configuration["Auth:SigningKey"] ?? "dev-only-jrf-erp-auth-signing-key-32b!";
+        _signingKey = Encoding.UTF8.GetBytes(secret);
+        _issuer = configuration["Auth:Issuer"] ?? "jrf-erp-auth";
+        _audience = configuration["Auth:Audience"] ?? "jrf-erp-api";
+        _users["purchasing.jrf"] = _passwordHasher.HashPassword("purchasing.jrf", "JrfSandi!2026");
     }
 
-    public static string HashPassword(string password)
-    {
-        byte[] salt = RandomNumberGenerator.GetBytes(16);
-        byte[] hash = Rfc2898DeriveBytes.Pbkdf2(password, salt, 100_000, HashAlgorithmName.SHA256, 32);
-        return $"{Convert.ToBase64String(salt)}.{Convert.ToBase64String(hash)}";
-    }
-
-    public static bool VerifyPassword(string password, string stored)
-    {
-        string[] parts = stored.Split('.');
-        if (parts.Length != 2) return false;
-        byte[] salt = Convert.FromBase64String(parts[0]);
-        byte[] expected = Convert.FromBase64String(parts[1]);
-        byte[] actual = Rfc2898DeriveBytes.Pbkdf2(password, salt, 100_000, HashAlgorithmName.SHA256, 32);
-        return CryptographicOperations.FixedTimeEquals(expected, actual);
-    }
+    public bool VerifyPassword(string username, string password, string storedHash) =>
+        _passwordHasher.VerifyHashedPassword(username, storedHash, password) != PasswordVerificationResult.Failed;
 
     public TokenPair? Login(string username, string password, string role = "StafPurchasing", string companyCode = "JRF")
     {
-        if (!_users.TryGetValue(username, out string? stored) || !VerifyPassword(password, stored))
+        if (!_users.TryGetValue(username, out string? stored) || !VerifyPassword(username, password, stored))
             return null;
 
         string familyId = Guid.NewGuid().ToString("N");
@@ -68,51 +64,29 @@ public sealed class AuthService
         return IssuePair(rec.Sub, rec.Role, rec.CompanyCode, rec.FamilyId);
     }
 
-    public AuthClaims? VerifyAccessToken(string? authHeader)
-    {
-        if (string.IsNullOrWhiteSpace(authHeader) || !authHeader.StartsWith("Bearer ", StringComparison.Ordinal))
-            return null;
-
-        string token = authHeader["Bearer ".Length..].Trim();
-        string[] parts = token.Split('.');
-        if (parts.Length != 2) return null;
-
-        byte[] expectedSig = ComputeHmac(parts[0]);
-        byte[] actualSig = Encoding.UTF8.GetBytes(parts[1]);
-        if (!CryptographicOperations.FixedTimeEquals(expectedSig, actualSig))
-            return null;
-
-        byte[] jsonBytes = Base64UrlDecode(parts[0]);
-        AuthClaims? claims = JsonSerializer.Deserialize<AuthClaims>(jsonBytes);
-        if (claims is null || _time.GetUtcNow().ToUnixTimeSeconds() > claims.ExpUnix)
-            return null;
-
-        return claims;
-    }
-
     private TokenPair IssuePair(string sub, string role, string companyCode, string familyId)
     {
-        long exp = _time.GetUtcNow().AddMinutes(15).ToUnixTimeSeconds();
-        string payload = Base64UrlEncode(JsonSerializer.SerializeToUtf8Bytes(new AuthClaims(sub, role, companyCode, exp)));
-        string sig = Encoding.UTF8.GetString(ComputeHmac(payload));
+        DateTime now = _time.GetUtcNow().UtcDateTime;
+        DateTime expires = now.AddMinutes(15);
+        long expUnix = new DateTimeOffset(expires, TimeSpan.Zero).ToUnixTimeSeconds();
+
+        var creds = new SigningCredentials(new SymmetricSecurityKey(_signingKey), SecurityAlgorithms.HmacSha256);
+        var token = new JwtSecurityToken(
+            issuer: _issuer,
+            audience: _audience,
+            claims:
+            [
+                new Claim("sub", sub),
+                new Claim("role", role),
+                new Claim("company", companyCode),
+            ],
+            notBefore: now,
+            expires: expires,
+            signingCredentials: creds);
+
+        string accessToken = new JwtSecurityTokenHandler().WriteToken(token);
         string refresh = Guid.NewGuid().ToString("N");
         _refreshTokens[refresh] = new RefreshRecord(sub, role, companyCode, familyId, false);
-        return new TokenPair($"{payload}.{sig}", refresh, exp);
-    }
-
-    private byte[] ComputeHmac(string data)
-    {
-        using var hmac = new HMACSHA256(_hmacKey);
-        return Encoding.UTF8.GetBytes(Base64UrlEncode(hmac.ComputeHash(Encoding.UTF8.GetBytes(data))));
-    }
-
-    private static string Base64UrlEncode(byte[] bytes) =>
-        Convert.ToBase64String(bytes).TrimEnd('=').Replace('+', '-').Replace('/', '_');
-
-    private static byte[] Base64UrlDecode(string s)
-    {
-        string padded = s.Replace('-', '+').Replace('_', '/');
-        padded = padded.PadRight(padded.Length + (4 - padded.Length % 4) % 4, '=');
-        return Convert.FromBase64String(padded);
+        return new TokenPair(accessToken, refresh, expUnix);
     }
 }

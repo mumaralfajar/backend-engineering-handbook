@@ -1,8 +1,8 @@
 import { HttpStatus, Inject, Injectable, UnauthorizedException } from '@nestjs/common';
-import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { JwtService } from '@nestjs/jwt';
+import { randomBytes } from 'node:crypto';
 
 export const CLOCK = Symbol('CLOCK');
-export const JWT_SECRET = Symbol('JWT_SECRET');
 
 export interface AccessTokenPayload {
   sub: string;
@@ -37,7 +37,7 @@ export class TokenService {
 
   constructor(
     @Inject(CLOCK) private readonly clock: () => Date,
-    @Inject(JWT_SECRET) private readonly secret: string,
+    @Inject(JwtService) private readonly jwtService: JwtService,
   ) {}
 
   issuePair(input: { sub: string; email: string; tenantId: string; role: string }, existingFamilyId?: string): TokenPair {
@@ -51,7 +51,7 @@ export class TokenService {
       exp: nowSec + ACCESS_TTL_SECONDS,
     };
 
-    const accessToken = this.signJwt(payload);
+    const accessToken = this.jwtService.sign(payload);
     const refreshToken = `rt_${randomBytes(24).toString('hex')}`;
     const familyId = existingFamilyId ?? `fam_${randomBytes(12).toString('hex')}`;
 
@@ -72,19 +72,13 @@ export class TokenService {
   }
 
   verifyAccessToken(token: string): AccessTokenPayload {
-    const parts = token.split('.');
-    if (parts.length !== 3) {
-      throw this.unauthorized('Format token JWT tidak valid.');
-    }
-    const [headerB64, payloadB64, sigB64] = parts;
-    const expectedSig = this.hmacSha256(`${headerB64}.${payloadB64}`);
-    const actualBuf = Buffer.from(sigB64, 'utf8');
-    const expectedBuf = Buffer.from(expectedSig, 'utf8');
-    if (actualBuf.length !== expectedBuf.length || !timingSafeEqual(actualBuf, expectedBuf)) {
-      throw this.unauthorized('Signature token tidak valid.');
+    let decoded: AccessTokenPayload;
+    try {
+      decoded = this.jwtService.verify<AccessTokenPayload>(token, { ignoreExpiration: true });
+    } catch {
+      throw this.unauthorized('Token JWT tidak valid.');
     }
 
-    const decoded = JSON.parse(Buffer.from(payloadB64, 'base64url').toString('utf8')) as AccessTokenPayload;
     const nowSec = Math.floor(this.clock().getTime() / 1000);
     if (decoded.exp <= nowSec) {
       throw this.unauthorized('Access token sudah kedaluwarsa.');
@@ -139,17 +133,6 @@ export class TokenService {
         rec.revoked = true;
       }
     }
-  }
-
-  private signJwt(payload: AccessTokenPayload): string {
-    const header = Buffer.from(JSON.stringify({ alg: 'HS256', typ: 'JWT' })).toString('base64url');
-    const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
-    const sig = this.hmacSha256(`${header}.${body}`);
-    return `${header}.${body}.${sig}`;
-  }
-
-  private hmacSha256(data: string): string {
-    return createHmac('sha256', this.secret).update(data).digest('base64url');
   }
 
   private unauthorized(detail: string): UnauthorizedException {

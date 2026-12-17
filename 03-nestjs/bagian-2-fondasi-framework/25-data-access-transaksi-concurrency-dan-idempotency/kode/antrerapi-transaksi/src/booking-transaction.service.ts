@@ -18,6 +18,7 @@ export interface BookingRecord {
   readonly version: number;
 }
 
+// Simulasi in-memory untuk pengujian cepat tanpa PostgreSQL; lihat pg-booking.repository.ts untuk transaksi DB nyata.
 @Injectable()
 export class BookingTransactionService {
   private readonly bookings = new Map<string, BookingRecord>();

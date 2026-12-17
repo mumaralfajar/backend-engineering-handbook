@@ -7,12 +7,14 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run test/booking-concurrency.spec.ts",
+    "test:pg": "vitest run test/postgres-transaksi.integration.spec.ts"
   },
   "dependencies": {
     "@nestjs/common": "12.6.3",
     "@nestjs/core": "12.6.3",
     "@nestjs/platform-express": "12.6.3",
+    "pg": "8.23.1",
     "reflect-metadata": "0.2.2",
     "rxjs": "7.8.2",
     "zod": "4.6.7"
@@ -21,6 +23,7 @@
     "@nestjs/testing": "12.6.3",
     "@swc/core": "1.16.30",
     "@types/node": "26.6.11",
+    "@types/pg": "8.23.1",
     "@types/supertest": "7.2.1",
     "supertest": "7.3.2",
     "typescript": "7.0.2",
