@@ -1,15 +1,21 @@
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
+using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using MiniErp.Api;
 using Xunit;
 
 namespace MiniErp.Tests;
 
-public sealed class MiniErpM3Tests(WebApplicationFactory<Program> factory)
-    : IClassFixture<WebApplicationFactory<Program>>
+public sealed class MiniErpM3Tests
 {
+    private static WebApplicationFactory<Program> CreateFactory()
+    {
+        var dbFile = Path.Combine(Path.GetTempPath(), $"erp_m3_{Guid.NewGuid():N}.db");
+        return new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
+            b.UseSetting("ConnectionStrings:MiniErp", $"Data Source={dbFile}"));
+    }
     [Fact]
     public void ValueObjectDanAggregateM3MenegakkanInvariant()
     {
@@ -28,6 +34,7 @@ public sealed class MiniErpM3Tests(WebApplicationFactory<Program> factory)
     [Fact]
     public async Task ModulithCqrsMicroservicesSagaDanGrpcContractBerjalan()
     {
+        await using var factory = CreateFactory();
         using var client = factory.CreateClient();
 
         var modRes = await client.GetAsync("/api/v1/m3/modulith/verify");
@@ -76,6 +83,7 @@ public sealed class MiniErpM3Tests(WebApplicationFactory<Program> factory)
     [Fact]
     public async Task GraphQlDataLoaderSignalRAccessDanPerfBurstBerjalan()
     {
+        await using var factory = CreateFactory();
         using var client = factory.CreateClient();
 
         var gql = await client.GetFromJsonAsync<M3GraphQlPoResponse>("/api/v1/m3/graphql/purchase-orders");
