@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.PerfApi/Belajar.PerfApi.csproj" />
+  <Project Path="tests/Belajar.PerfApi.Tests/Belajar.PerfApi.Tests.csproj" />
+</Solution>

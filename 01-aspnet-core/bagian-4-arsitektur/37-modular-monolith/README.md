@@ -71,7 +71,7 @@ Kerjakan 4 latihan berikut tanpa melihat folder `solusi/`, lalu jalankan dengan 
 
 ## Checkpoint Capstone
 
-- [ ] Batas modul publik vs `internal`, isolasi schema, dan architecture test siap diterapkan pada [Capstone Mini ERP Manufaktur M3](../../capstone-erp-manufaktur/README.md).
+- [x] Batas modul publik vs `internal`, isolasi schema, dan architecture test siap diterapkan pada [Capstone Mini ERP Manufaktur M3](../../capstone-erp-manufaktur/README.md).
 
 ---
 

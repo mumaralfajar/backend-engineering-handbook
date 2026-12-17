@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 38 | 1 | 15 |
+| 01 · Track ASP.NET Core | 54 | 41 | 1 | 12 |
 | 02 · Track Spring Boot | 54 | 41 | 1 | 12 |
 | 03 · Track NestJS | 54 | 41 | 1 | 12 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 130 | 4 | 54 |
+| **Total** | 188 | 133 | 4 | 51 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -150,11 +150,11 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
   - Modul per bounded context sebagai project terpisah · Public contract vs internal · Komunikasi antarmodul (in-process event) · Database per modul (schema) · Test batas modul
 - **[38 · CQRS & event sourcing](01-aspnet-core/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/README.md)** · 7 jam · Selesai
   - Command vs query, read model · CQRS dengan handler sendiri (dan catatan lisensi MediatR) · Event sourcing: event store, projection, snapshot · Kapan TIDAK memakainya
-- **[39 · Microservices](01-aspnet-core/bagian-4-arsitektur/39-microservices/README.md)** · 10 jam · Belum ditulis
+- **[39 · Microservices](01-aspnet-core/bagian-4-arsitektur/39-microservices/README.md)** · 10 jam · Selesai
   - Dekomposisi dari modular monolith · gRPC (Grpc.AspNetCore, protobuf) · YARP sebagai API gateway · Service discovery dengan Aspire · Saga (orchestration vs choreography) · Distributed transaction dan eventual consistency
-- **[40 · GraphQL & real-time](01-aspnet-core/bagian-4-arsitektur/40-graphql-dan-real-time/README.md)** · 7 jam · Belum ditulis
+- **[40 · GraphQL & real-time](01-aspnet-core/bagian-4-arsitektur/40-graphql-dan-real-time/README.md)** · 7 jam · Selesai
   - GraphQL dengan Hot Chocolate: schema, resolver, DataLoader, filtering · SignalR: hub, group, scale-out dengan Redis backplane · Server-Sent Events
-- **[41 · Performance & scalability](01-aspnet-core/bagian-4-arsitektur/41-performance-dan-scalability/README.md)** · 8 jam · Belum ditulis
+- **[41 · Performance & scalability](01-aspnet-core/bagian-4-arsitektur/41-performance-dan-scalability/README.md)** · 8 jam · Selesai
   - Mengukur dulu: BenchmarkDotNet · dotnet-counters, dotnet-trace, dotnet-dump · GC dan alokasi memori · Connection pooling dan async yang benar · Native AOT · Load test dengan k6 dan horizontal scaling
 
 ### Bagian V · [DevOps & operasi](01-aspnet-core/bagian-5-devops/README.md) · Fase 6 · ±33 jam

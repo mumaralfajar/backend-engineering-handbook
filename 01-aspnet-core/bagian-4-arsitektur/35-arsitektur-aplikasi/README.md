@@ -70,7 +70,7 @@ Kerjakan 4 latihan berikut tanpa melihat folder `solusi/`, lalu jalankan dengan 
 
 ## Checkpoint Capstone
 
-- [ ] Pola Hexagonal, Vertical Slice, dan aturan referensi project siap diterapkan pada [Capstone Mini ERP Manufaktur M3](../../capstone-erp-manufaktur/README.md).
+- [x] Pola Hexagonal, Vertical Slice, dan aturan referensi project siap diterapkan pada [Capstone Mini ERP Manufaktur M3](../../capstone-erp-manufaktur/README.md).
 
 ---
 

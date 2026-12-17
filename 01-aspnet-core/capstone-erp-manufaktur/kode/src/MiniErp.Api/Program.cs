@@ -8,6 +8,8 @@ builder.Services.AddScoped<ErpM1Service>();
 builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<ErpM2AuthSecurityService>();
 builder.Services.AddSingleton<ErpM2AsyncIntegrationService>();
+builder.Services.AddSingleton<ErpM3DomainService>();
+builder.Services.AddSingleton<ErpM3MicroRealtimePerfService>();
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
@@ -42,6 +44,7 @@ app.MapPost("/api/v1/invoices", (CreateInvoiceRequest req) =>
     Results.Ok(ErpM1Service.CalculateInvoice(req)));
 
 app.MapErpM2Endpoints();
+app.MapErpM3Endpoints();
 
 app.Run();
 

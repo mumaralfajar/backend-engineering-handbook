@@ -68,7 +68,7 @@ Kerjakan 4 latihan berikut tanpa melihat folder `solusi/`, lalu jalankan dengan 
 
 ## Checkpoint Capstone
 
-- [ ] Value Object (`Money`, `Quantity`, `Npwp`) dan Aggregate Root (`StockBalance`, `PurchaseOrder`) siap diterapkan pada [Capstone Mini ERP Manufaktur M3](../../capstone-erp-manufaktur/README.md).
+- [x] Value Object (`Money`, `Quantity`, `Npwp`) dan Aggregate Root (`StockBalance`, `PurchaseOrder`) siap diterapkan pada [Capstone Mini ERP Manufaktur M3](../../capstone-erp-manufaktur/README.md).
 
 ---
 

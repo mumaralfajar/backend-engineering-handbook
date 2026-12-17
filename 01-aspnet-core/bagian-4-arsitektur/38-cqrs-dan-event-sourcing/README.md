@@ -69,7 +69,7 @@ Kerjakan 4 latihan berikut tanpa melihat folder `solusi/`, lalu jalankan dengan 
 
 ## Checkpoint Capstone
 
-- [ ] Pola CQRS dengan handler sendiri dan proyeksi read model PPIC siap diterapkan pada [Capstone Mini ERP Manufaktur M3](../../capstone-erp-manufaktur/README.md).
+- [x] Pola CQRS dengan handler sendiri dan proyeksi read model PPIC siap diterapkan pada [Capstone Mini ERP Manufaktur M3](../../capstone-erp-manufaktur/README.md).
 
 ---
 
