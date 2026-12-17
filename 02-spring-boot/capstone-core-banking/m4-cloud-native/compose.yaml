@@ -1,0 +1,54 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    profiles: ["corebanking"]
+    environment:
+      POSTGRES_DB: corebanking
+      POSTGRES_USER: kenari
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-devpassword}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kenari"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  kafka:
+    image: apache/kafka:3.9.0
+    profiles: ["corebanking"]
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+
+  kafka-connect:
+    image: quay.io/debezium/connect:3.0
+    profiles: ["corebanking"]
+    depends_on:
+      - kafka
+      - postgres
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.0
+    profiles: ["corebanking"]
+    command: ["start-dev"]
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:3.80
+    profiles: ["corebanking"]
+    command: ["server", "-s3"]
+
+  mailpit:
+    image: axllent/mailpit:v1.21
+    profiles: ["corebanking"]
+
+  corebanking-app:
+    build:
+      context: ../kode
+    profiles: ["corebanking"]
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy

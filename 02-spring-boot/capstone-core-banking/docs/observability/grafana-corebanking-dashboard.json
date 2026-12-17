@@ -1,0 +1,18 @@
+{
+  "title": "Bank Kenari Core Banking — SLO & Business Metrics (M4)",
+  "uid": "kenari-corebanking-m4",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Posting Success Rate SLO (>= 99.5%)",
+      "type": "stat",
+      "targets": [{ "expr": "sum(rate(corebanking_transactions_total{status=\"SUCCESS\"}[1h])) / sum(rate(corebanking_transactions_total[1h])) * 100" }]
+    },
+    {
+      "id": 2,
+      "title": "Durasi EOD Harian (detik)",
+      "type": "timeseries",
+      "targets": [{ "expr": "corebanking_eod_duration_seconds" }]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+replicaCount: 2
+image:
+  repository: ghcr.io/kenari/corebanking-app
+  digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+serviceAccount:
+  annotations:
+    eks.amazonaws.com/role-arn: arn:aws:iam::123456789012:role/corebanking-irsa
+securityContext:
+  runAsNonRoot: true
+terminationGracePeriodSeconds: 30
+probes:
+  livenessPath: /api/v1/m4/health/liveness
+  readinessPath: /api/v1/m4/health/readiness
+resources:
+  requests:
+    cpu: 500m
+    memory: 768Mi
+  limits:
+    cpu: 1500m
+    memory: 1024Mi
+hpa:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 65

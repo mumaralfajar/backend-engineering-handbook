@@ -9,11 +9,11 @@
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
 | 01 · Track ASP.NET Core | 54 | 41 | 1 | 12 |
-| 02 · Track Spring Boot | 54 | 41 | 1 | 12 |
+| 02 · Track Spring Boot | 54 | 46 | 1 | 7 |
 | 03 · Track NestJS | 54 | 46 | 1 | 7 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 138 | 4 | 46 |
+| **Total** | 188 | 143 | 4 | 41 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -302,15 +302,15 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian V · [DevOps & operasi](02-spring-boot/bagian-5-devops/README.md) · Fase 6 · ±33 jam
 
-- **[42 · Containerization & local development](02-spring-boot/bagian-5-devops/42-containerization-dan-local-development/README.md)** · 5 jam · Belum ditulis
+- **[42 · Containerization & local development](02-spring-boot/bagian-5-devops/42-containerization-dan-local-development/README.md)** · 5 jam · Selesai
   - Dockerfile multi-stage dan layered JAR · Buildpacks (spring-boot:build-image) dan Jib · User non-root dan ukuran image · Spring Boot Docker Compose support · Testcontainers saat development
-- **[43 · CI/CD & supply chain security](02-spring-boot/bagian-5-devops/43-ci-cd-dan-supply-chain-security/README.md)** · 6 jam · Belum ditulis
+- **[43 · CI/CD & supply chain security](02-spring-boot/bagian-5-devops/43-ci-cd-dan-supply-chain-security/README.md)** · 6 jam · Selesai
   - GitHub Actions: workflow, job, matrix, cache Maven · Build, test, coverage otomatis · Code scanning (CodeQL), Dependabot, OWASP Dependency-Check · SBOM, build dan push image (GHCR), image signing (cosign) · Environment, approval, versioning, release
-- **[44 · Observability](02-spring-boot/bagian-5-devops/44-observability/README.md)** · 6 jam · Belum ditulis
+- **[44 · Observability](02-spring-boot/bagian-5-devops/44-observability/README.md)** · 6 jam · Selesai
   - Tiga pilar: log, metric, trace · Micrometer (Observation API) dan OpenTelemetry · Actuator · Prometheus, Grafana, Loki, Tempo · Health group untuk Kubernetes · SLI/SLO dan alerting
-- **[45 · Kubernetes](02-spring-boot/bagian-5-devops/45-kubernetes/README.md)** · 8 jam · Belum ditulis
+- **[45 · Kubernetes](02-spring-boot/bagian-5-devops/45-kubernetes/README.md)** · 8 jam · Selesai
   - Arsitektur: control plane, node, pod · Deployment, Service, Ingress/Gateway API · ConfigMap, Secret, probe, resource request/limit, HPA · Helm chart dan GitOps dengan Argo CD · Graceful shutdown dan probe Actuator · Catatan OpenShift untuk lingkungan bank
-- **[46 · Cloud deployment & operasi production](02-spring-boot/bagian-5-devops/46-cloud-deployment-dan-operasi-production/README.md)** · 8 jam · Belum ditulis
+- **[46 · Cloud deployment & operasi production](02-spring-boot/bagian-5-devops/46-cloud-deployment-dan-operasi-production/README.md)** · 8 jam · Selesai
   - AWS EKS/ECS, RDS PostgreSQL, MSK, Secrets Manager, IAM role · Terraform · Kubernetes on-prem untuk bank dan ketentuan OJK · Zero-downtime deployment dan migrasi expand/contract · Feature flags · Backup, disaster recovery, runbook, incident response
 
 ### Bagian VI · [Integrasi](02-spring-boot/bagian-6-integrasi/README.md) · Fase 7 · ±24 jam
