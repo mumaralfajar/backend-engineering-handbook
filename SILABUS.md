@@ -10,10 +10,10 @@
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
 | 01 · Track ASP.NET Core | 54 | 46 | 1 | 7 |
 | 02 · Track Spring Boot | 54 | 46 | 1 | 7 |
-| 03 · Track NestJS | 54 | 49 | 1 | 4 |
+| 03 · Track NestJS | 54 | 54 | 0 | 0 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 151 | 4 | 33 |
+| **Total** | 188 | 156 | 3 | 29 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -467,16 +467,16 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian VII · [Topik khusus track](03-nestjs/bagian-7-topik-khusus/README.md) · Fase 7 · ±23 jam
 
-- **[50 · Multi-tenancy lanjutan](03-nestjs/bagian-7-topik-khusus/50-multi-tenancy-lanjutan/README.md)** · 6 jam · Belum ditulis
+- **[50 · Multi-tenancy lanjutan](03-nestjs/bagian-7-topik-khusus/50-multi-tenancy-lanjutan/README.md)** · 6 jam · Selesai
   - Model: database-per-tenant, schema-per-tenant, shared + RLS · Tenant resolution: subdomain, header, JWT · Tenant context dengan AsyncLocalStorage (nestjs-cls) · Row-Level Security PostgreSQL dengan Prisma · Migrasi per tenant dan noisy neighbor
-- **[51 · Node.js internals](03-nestjs/bagian-7-topik-khusus/51-nodejs-internals/README.md)** · 6 jam · Belum ditulis
+- **[51 · Node.js internals](03-nestjs/bagian-7-topik-khusus/51-nodejs-internals/README.md)** · 6 jam · Selesai
   - Fase event loop dan libuv · Thread pool · Streams dan backpressure, Buffer · Memory leak dan heap snapshot · Diagnostics
-- **[52 · Monorepo & shared library](03-nestjs/bagian-7-topik-khusus/52-monorepo-dan-shared-library/README.md)** · 6 jam · Belum ditulis
+- **[52 · Monorepo & shared library](03-nestjs/bagian-7-topik-khusus/52-monorepo-dan-shared-library/README.md)** · 6 jam · Selesai
   - Nest monorepo mode vs pnpm workspace vs Nx/Turborepo · Shared library · Build dan deploy per app
-- **[53 · Serverless NestJS](03-nestjs/bagian-7-topik-khusus/53-serverless-nestjs/README.md)** · 5 jam · Belum ditulis
+- **[53 · Serverless NestJS](03-nestjs/bagian-7-topik-khusus/53-serverless-nestjs/README.md)** · 5 jam · Selesai
   - Arsitektur serverless · NestJS di Cloud Run functions dan AWS Lambda · Cold start dan mitigasinya · Kapan serverless cocok
 
-### Capstone · [SaaS Booking Multi-tenant](03-nestjs/capstone-saas-booking/README.md) · Draft
+### Capstone · [SaaS Booking Multi-tenant](03-nestjs/capstone-saas-booking/README.md) · Selesai
 
 | Milestone | Dikerjakan setelah | Fase | Estimasi | Isi |
 |---|---|---|---|---|

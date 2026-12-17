@@ -9,11 +9,14 @@ import { M3Controller } from './m3.controller.js';
 import { M3MicroGqlPerfService } from './m3-micro-gql-perf.service.js';
 import { M4Controller } from './m4.controller.js';
 import { M4DevopsOpsService } from './m4-devops-ops.service.js';
+import { M5Controller } from './m5.controller.js';
+import { M5IntegrasiAiService } from './m5-integrasi-ai.service.js';
+import { M5PlatformHardeningService } from './m5-platform-hardening.service.js';
 import { SaasBookingController } from './saas-booking.controller.js';
 import { SaasBookingService } from './saas-booking.service.js';
 
 @Module({
-  controllers: [SaasBookingController, M2Controller, M3Controller, M4Controller],
+  controllers: [SaasBookingController, M2Controller, M3Controller, M4Controller, M5Controller],
   providers: [
     SaasBookingService,
     M2AuthAuthzService,
@@ -22,6 +25,8 @@ import { SaasBookingService } from './saas-booking.service.js';
     M3ArchitectureDddService,
     M3MicroGqlPerfService,
     M4DevopsOpsService,
+    M5IntegrasiAiService,
+    M5PlatformHardeningService,
     {
       provide: M2_CLOCK,
       useValue: () => new Date(),

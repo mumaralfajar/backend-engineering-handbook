@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Capstone · SaaS Booking Multi-tenant
 
 > Track NestJS · Spesifikasi produk dan teknis · Dibangun bertahap dalam 5 milestone (±90 jam) · Kode capstone mulai dibangun di Fase 3
@@ -14,7 +13,7 @@ Dokumen ini adalah spesifikasi capstone track NestJS. Setiap modul Bagian II–V
 | M5 | Bagian VI–VII | 47–53 | 20 jam | Midtrans/Xendit sandbox, WhatsApp, legacy, AI, multi-tenancy lanjutan, hardening |
 
 > [!NOTE]
-> Spesifikasi ini berstatus draft. Detail teknis (nama package, versi, struktur folder) akan dikunci saat kode M1 ditulis di Fase 3. Aturan bisnis dan acceptance criteria di sini sudah dianggap stabil.
+> Spesifikasi dan implementasi referensi Milestone M1–M5 telah selesai pada [folder kode](kode/README.md).
 >
 > **UI pendamping:** Pasangan frontend untuk capstone ini adalah **AntreRapi Console** (React 19) di [frontend-engineering-handbook](https://github.com/mumaralfajar/frontend-engineering-handbook/tree/main/01-react/capstone-saas-booking-console). Kontrak header `X-Tenant-Slug` dan endpoint SSE diselaraskan dalam [ADR-001 Sinkronisasi Kontrak AntreRapi](docs/adr/ADR-001-sinkronisasi-kontrak-antrerapi.md).
 
