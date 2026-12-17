@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { JwtModule } from '@nestjs/jwt';
+import { JwtAuthGuard } from './jwt-auth.guard.js';
 import { M2AsyncIntegrationService } from './m2-async-integration.service.js';
 import { M2AuthAuthzService } from './m2-auth-authz.service.js';
 import { M2_CLOCK } from './m2-clock.token.js';
@@ -16,8 +18,15 @@ import { SaasBookingController } from './saas-booking.controller.js';
 import { SaasBookingService } from './saas-booking.service.js';
 
 @Module({
+  imports: [
+    JwtModule.register({
+      secret: process.env.JWT_SECRET ?? 'dev-only-antrerapi-capstone-jwt-32b!',
+      signOptions: { expiresIn: '15m' },
+    }),
+  ],
   controllers: [SaasBookingController, M2Controller, M3Controller, M4Controller, M5Controller],
   providers: [
+    JwtAuthGuard,
     SaasBookingService,
     M2AuthAuthzService,
     M2SecurityCacheService,

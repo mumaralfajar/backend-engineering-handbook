@@ -1,19 +1,32 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
   Headers,
   HttpCode,
+  Inject,
   Post,
   Query,
+  Req,
   UnauthorizedException,
 } from '@nestjs/common';
+import type { RawBodyRequest } from '@nestjs/common';
 import { z } from 'zod';
 import {
   PaymentGatewayIntegrationService,
   type MidtransWebhookPayload,
   type XenditWebhookPayload,
 } from './payment-gateway.service.js';
+
+export const INDO_SECRETS = Symbol('INDO_SECRETS');
+
+export interface IndoIntegrationSecrets {
+  midtransServerKey: string;
+  xenditCallbackToken: string;
+  whatsappVerifyToken: string;
+  whatsappAppSecret: string;
+}
 
 const WhatsAppTemplateSchema = z.object({
   phoneNumberId: z.string().min(1),
@@ -23,15 +36,16 @@ const WhatsAppTemplateSchema = z.object({
 
 @Controller()
 export class IndoIntegrationController {
-  constructor(private readonly service: PaymentGatewayIntegrationService) {}
+  constructor(
+    @Inject(PaymentGatewayIntegrationService) private readonly service: PaymentGatewayIntegrationService,
+    @Inject(INDO_SECRETS) private readonly secrets: IndoIntegrationSecrets,
+  ) {}
 
+  // Secret Midtrans selalu diambil dari konfigurasi server (INDO_SECRETS), TIDAK pernah dari header client!
   @Post('webhooks/midtrans')
   @HttpCode(200)
-  onMidtransWebhook(
-    @Body() body: MidtransWebhookPayload,
-    @Headers('x-server-key') serverKey = 'midtrans-sandbox-secret',
-  ) {
-    return this.service.handleMidtransWebhook(body, serverKey);
+  onMidtransWebhook(@Body() body: MidtransWebhookPayload) {
+    return this.service.handleMidtransWebhook(body, this.secrets.midtransServerKey);
   }
 
   @Post('webhooks/xendit')
@@ -40,7 +54,7 @@ export class IndoIntegrationController {
     @Body() body: XenditWebhookPayload,
     @Headers('x-callback-token') callbackToken = '',
   ) {
-    return this.service.handleXenditWebhook(body, callbackToken, 'xendit-verify-secret');
+    return this.service.handleXenditWebhook(body, callbackToken, this.secrets.xenditCallbackToken);
   }
 
   @Get('webhooks/whatsapp')
@@ -53,18 +67,21 @@ export class IndoIntegrationController {
       mode,
       verifyToken,
       challenge,
-      'wa-verify-token',
+      this.secrets.whatsappVerifyToken,
     );
   }
 
+  // Verifikasi HMAC-SHA256 WhatsApp wajib memakai req.rawBody persis (bukan JSON.stringify(body)).
   @Post('webhooks/whatsapp')
   @HttpCode(200)
   onWhatsAppEvent(
-    @Body() body: Record<string, unknown>,
+    @Req() req: RawBodyRequest<{ rawBody?: Buffer }>,
     @Headers('x-hub-signature-256') signature = '',
   ) {
-    const rawBuffer = Buffer.from(JSON.stringify(body), 'utf8');
-    if (!this.service.verifyWhatsAppSignature(rawBuffer, signature, 'wa-app-secret')) {
+    if (!req.rawBody) {
+      throw new BadRequestException('rawBody tidak tersedia; aktifkan { rawBody: true } di NestFactory.');
+    }
+    if (!this.service.verifyWhatsAppSignature(req.rawBody, signature, this.secrets.whatsappAppSecret)) {
       throw new UnauthorizedException('Signature WhatsApp tidak valid');
     }
     return { accepted: true };

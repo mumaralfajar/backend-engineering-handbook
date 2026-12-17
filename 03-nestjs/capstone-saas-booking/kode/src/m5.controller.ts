@@ -1,12 +1,13 @@
-import { Body, Controller, Get, Headers, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, Inject, Post, Query, Req, UseGuards } from '@nestjs/common';
+import { type CapstoneJwtRequest, JwtAuthGuard } from './jwt-auth.guard.js';
 import { M5IntegrasiAiService } from './m5-integrasi-ai.service.js';
 import { M5PlatformHardeningService } from './m5-platform-hardening.service.js';
 
 @Controller('v1/m5')
 export class M5Controller {
   constructor(
-    private readonly integrasiAi: M5IntegrasiAiService,
-    private readonly hardening: M5PlatformHardeningService,
+    @Inject(M5IntegrasiAiService) private readonly integrasiAi: M5IntegrasiAiService,
+    @Inject(M5PlatformHardeningService) private readonly hardening: M5PlatformHardeningService,
   ) {}
 
   @Post('payments/charge')
@@ -28,23 +29,31 @@ export class M5Controller {
     return this.integrasiAi.translateLegacyBooking(body);
   }
 
+  // Tenant & kuota diambil/dikelola di sisi server berdasarkan JWT terverifikasi.
+  @UseGuards(JwtAuthGuard)
   @Post('chatbot/turn')
   chatbotTurn(
+    @Req() req: CapstoneJwtRequest,
     @Body()
     body: {
       phoneNumberId: string;
       message: string;
       tools: Array<'checkAvailability' | 'createBooking' | 'getMyBookings' | 'cancelBooking'>;
       confirmation?: string;
-      quotaRemaining: number;
     },
   ) {
-    return this.integrasiAi.runChatbotTurn(body);
+    return this.integrasiAi.runChatbotTurn({
+      serverTenantSlug: req.user!.tenantId,
+      ...body,
+    });
   }
 
+  // Simulasi CLS + RLS: tenantId berasal dari JWT terautentikasi, bukan header x-tenant-id.
+  @UseGuards(JwtAuthGuard)
   @Get('rls-check')
-  rlsCheck(@Headers('x-tenant-id') tenantId = 'tenant-melati') {
-    return this.hardening.executeWithClsAndRls(tenantId, (sql) => ({ tenantId, sql }));
+  rlsCheck(@Req() req: CapstoneJwtRequest) {
+    const tenantId = req.user!.tenantId;
+    return this.hardening.executeWithClsAndRls(tenantId, (sql) => ({ simulationMode: true, tenantId, sql }));
   }
 
   @Get('export-csv')

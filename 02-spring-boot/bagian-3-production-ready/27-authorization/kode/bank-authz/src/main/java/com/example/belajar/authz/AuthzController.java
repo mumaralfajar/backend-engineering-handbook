@@ -1,8 +1,12 @@
 package com.example.belajar.authz;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -19,33 +23,38 @@ public class AuthzController {
     public record ProductUpdateRequest(@Positive long dailyLimit) {}
     public record HighValueTxRequest(ApprovalWorkflowService.TxType type, @Positive long amount) {}
 
+    // Role, sub, dan branch HANYA dibaca dari JWT terverifikasi — bukan dari header X-Actor-*.
     @PutMapping("/products/{code}")
+    @PreAuthorize("hasRole('BACK_OFFICE')")
     public Map<String, Object> updateProduct(
             @PathVariable String code,
-            @RequestHeader("X-Actor-Role") String role,
-            @RequestBody ProductUpdateRequest body
+            @AuthenticationPrincipal Jwt jwt,
+            @Valid @RequestBody ProductUpdateRequest body
     ) {
+        String role = jwt.getClaimAsString("role");
         long updated = workflow.updateProductLimit(role, code, body.dailyLimit());
         return Map.of("productCode", code, "dailyLimit", updated);
     }
 
     @PostMapping("/transfers/high-value")
     public ApprovalWorkflowService.ApprovalItem submitHighValue(
-            @RequestHeader("X-Actor-Sub") String sub,
-            @RequestHeader("X-Actor-Role") String role,
-            @RequestHeader("X-Actor-Branch") String branch,
-            @RequestBody HighValueTxRequest body
+            @AuthenticationPrincipal Jwt jwt,
+            @Valid @RequestBody HighValueTxRequest body
     ) {
+        String sub = jwt.getSubject();
+        String role = jwt.getClaimAsString("role");
+        String branch = jwt.getClaimAsString("branch");
         return workflow.submitTransaction(sub, role, branch, body.type(), body.amount());
     }
 
     @PostMapping("/approvals/{id}/approve")
     public ApprovalWorkflowService.ApprovalItem approve(
             @PathVariable String id,
-            @RequestHeader("X-Actor-Sub") String sub,
-            @RequestHeader("X-Actor-Role") String role,
-            @RequestHeader("X-Actor-Branch") String branch
+            @AuthenticationPrincipal Jwt jwt
     ) {
+        String sub = jwt.getSubject();
+        String role = jwt.getClaimAsString("role");
+        String branch = jwt.getClaimAsString("branch");
         return workflow.approve(id, sub, role, branch);
     }
 

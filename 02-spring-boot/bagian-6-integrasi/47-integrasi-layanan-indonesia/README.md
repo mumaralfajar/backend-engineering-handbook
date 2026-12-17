@@ -83,4 +83,12 @@ Kerjakan 4 latihan berikut tanpa melihat folder `solusi/`, lalu jalankan dengan 
 
 ---
 
+## Referensi resmi
+
+- [ASPI — Standar Nasional Open API Pembayaran (SNAP BI)](https://apidevportal.aspi-indonesia.or.id/)
+- [Bank Indonesia — Sistem Pembayaran, QRIS & BI-FAST](https://www.bi.go.id/id/fungsi-utama/sistem-pembayaran/default.aspx)
+- [EMVCo — QR Code Specification](https://www.emvco.com/emv-technologies/qr-codes/)
+
+---
+
 ← [46 · Cloud deployment & operasi production](../../bagian-5-devops/46-cloud-deployment-dan-operasi-production/README.md) · [Bagian VI](../README.md) · [Silabus](../../../SILABUS.md) · [48 · Integrasi & modernisasi legacy](../48-integrasi-dan-modernisasi-legacy/README.md) →

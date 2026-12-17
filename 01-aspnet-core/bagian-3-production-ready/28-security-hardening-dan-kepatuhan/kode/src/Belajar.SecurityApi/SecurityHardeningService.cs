@@ -1,6 +1,7 @@
 using System.Collections.Concurrent;
 using System.Security.Cryptography;
 using System.Text;
+using Microsoft.Extensions.Configuration;
 
 namespace Belajar.SecurityApi;
 
@@ -16,15 +17,34 @@ public sealed class SecurityHardeningService
     }
 
     private readonly TimeProvider _time;
-    private readonly byte[] _aesKey = Encoding.UTF8.GetBytes("jrf-pic-aes256-key-32bytes-long!");
-    private readonly byte[] _hmacKey = Encoding.UTF8.GetBytes("jrf-pic-hmac-blind-index-secret!");
+    private readonly byte[] _aesKey;
+    private readonly byte[] _hmacKey;
     private readonly ConcurrentDictionary<string, StoredContact> _contacts = new();
     private readonly ConcurrentDictionary<string, decimal> _creditLimits = new(new Dictionary<string, decimal> { ["CUST-01"] = 50_000_000m });
     private readonly List<AuditRecord> _audits = [];
     private readonly ConcurrentDictionary<string, WindowCounter> _buckets = new();
     private readonly object _auditLock = new();
 
-    public SecurityHardeningService(TimeProvider time) => _time = time;
+    public SecurityHardeningService(TimeProvider time, IConfiguration configuration)
+    {
+        _time = time;
+        _aesKey = DecodeKey(configuration["Security:AesKeyBase64"], "Security:AesKeyBase64");
+        _hmacKey = DecodeKey(configuration["Security:HmacKeyBase64"], "Security:HmacKeyBase64");
+    }
+
+    private static byte[] DecodeKey(string? base64, string name)
+    {
+        if (string.IsNullOrWhiteSpace(base64))
+        {
+            throw new InvalidOperationException($"Konfigurasi {name} wajib diisi dari Secret Manager / environment.");
+        }
+        byte[] key = Convert.FromBase64String(base64);
+        if (key.Length != 32)
+        {
+            throw new InvalidOperationException($"Konfigurasi {name} harus tepat 32 byte (256-bit).");
+        }
+        return key;
+    }
 
     public (bool Allowed, long RetryAfterSec) TryConsumeWrite(string actorSub, int limitPerMinute = 3)
     {

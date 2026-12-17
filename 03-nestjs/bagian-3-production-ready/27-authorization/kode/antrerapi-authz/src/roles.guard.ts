@@ -1,5 +1,14 @@
-import { CanActivate, ExecutionContext, ForbiddenException, HttpStatus, Inject, Injectable } from '@nestjs/common';
+import {
+  CanActivate,
+  ExecutionContext,
+  ForbiddenException,
+  HttpStatus,
+  Inject,
+  Injectable,
+  UnauthorizedException,
+} from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
+import { JwtService } from '@nestjs/jwt';
 import type { AuthUser, Role } from './authz.types.js';
 import { ROLES_KEY } from './roles.decorator.js';
 
@@ -9,12 +18,58 @@ export interface AuthzRequest {
 }
 
 @Injectable()
+export class JwtAuthGuard implements CanActivate {
+  constructor(@Inject(JwtService) private readonly jwtService: JwtService) {}
+
+  async canActivate(context: ExecutionContext): Promise<boolean> {
+    const req = context.switchToHttp().getRequest<AuthzRequest>();
+    const rawAuth = req.headers.authorization;
+    const authHeader = Array.isArray(rawAuth) ? rawAuth[0] : rawAuth;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      throw new UnauthorizedException({
+        type: 'https://antrerapi.test/errors/unauthorized',
+        title: 'Unauthorized',
+        status: HttpStatus.UNAUTHORIZED,
+        detail: 'Bearer JWT wajib disertakan.',
+      });
+    }
+
+    const token = authHeader.slice('Bearer '.length).trim();
+    try {
+      const payload = await this.jwtService.verifyAsync<{
+        sub: string;
+        tenantId: string;
+        role: Role;
+        staffId?: string;
+      }>(token);
+      req.user = {
+        userId: payload.sub,
+        tenantId: payload.tenantId,
+        role: payload.role,
+        staffId: payload.staffId,
+      };
+      return true;
+    } catch {
+      throw new UnauthorizedException({
+        type: 'https://antrerapi.test/errors/invalid-token',
+        title: 'Unauthorized',
+        status: HttpStatus.UNAUTHORIZED,
+        detail: 'JWT tidak valid atau kedaluwarsa.',
+      });
+    }
+  }
+}
+
+@Injectable()
 export class RolesGuard implements CanActivate {
   constructor(@Inject(Reflector) private readonly reflector: Reflector) {}
 
   canActivate(context: ExecutionContext): boolean {
     const req = context.switchToHttp().getRequest<AuthzRequest>();
-    req.user = this.extractSimulatedUser(req.headers);
+    const user = req.user;
+    if (!user) {
+      throw new UnauthorizedException('User belum terautentikasi.');
+    }
 
     const requiredRoles = this.reflector.getAllAndOverride<Role[]>(ROLES_KEY, [
       context.getHandler(),
@@ -24,30 +79,14 @@ export class RolesGuard implements CanActivate {
       return true;
     }
 
-    if (!requiredRoles.includes(req.user.role)) {
+    if (!requiredRoles.includes(user.role)) {
       throw new ForbiddenException({
         type: 'https://antrerapi.test/errors/forbidden-role',
         title: 'Forbidden',
         status: HttpStatus.FORBIDDEN,
-        detail: `Role ${req.user.role} tidak memiliki izin untuk mengakses resource ini.`,
+        detail: `Role ${user.role} tidak memiliki izin untuk mengakses resource ini.`,
       });
     }
     return true;
-  }
-
-  private extractSimulatedUser(headers: Record<string, string | string[] | undefined>): AuthUser {
-    const role = ((Array.isArray(headers['x-mock-role']) ? headers['x-mock-role'][0] : headers['x-mock-role']) ??
-      'STAFF') as Role;
-    const tenantId =
-      (Array.isArray(headers['x-tenant-slug']) ? headers['x-tenant-slug'][0] : headers['x-tenant-slug']) ??
-      'salon-melati';
-    const userId =
-      (Array.isArray(headers['x-mock-user-id']) ? headers['x-mock-user-id'][0] : headers['x-mock-user-id']) ??
-      'usr-demo';
-    const staffId = Array.isArray(headers['x-mock-staff-id'])
-      ? headers['x-mock-staff-id'][0]
-      : headers['x-mock-staff-id'];
-
-    return { userId, tenantId, role, staffId };
   }
 }

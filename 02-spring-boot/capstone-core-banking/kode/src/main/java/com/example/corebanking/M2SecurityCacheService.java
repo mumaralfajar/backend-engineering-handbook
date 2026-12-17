@@ -1,6 +1,7 @@
 package com.example.corebanking;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.Cipher;
@@ -25,8 +26,8 @@ public class M2SecurityCacheService {
     private record CachedProduct(String code, long dailyLimit, Instant expiresAt) {}
     private static final class Bucket { long window; int count; }
 
-    private final SecretKey aesKey = new SecretKeySpec("kenari-m2-aes-256-key-32-bytes!!".getBytes(StandardCharsets.UTF_8), "AES");
-    private final SecretKey hmacKey = new SecretKeySpec("kenari-m2-hmac-blind-index-key!!".getBytes(StandardCharsets.UTF_8), "HmacSHA256");
+    private final SecretKey aesKey;
+    private final SecretKey hmacKey;
     private final SecureRandom random = new SecureRandom();
 
     private final Map<String, CustomerSecureRecord> byBlindIndex = new ConcurrentHashMap<>();
@@ -39,12 +40,22 @@ public class M2SecurityCacheService {
     private Clock clock;
 
     @Autowired
-    public M2SecurityCacheService() {
-        this(Clock.systemUTC());
+    public M2SecurityCacheService(
+            @Value("${app.m2.aes-key-base64}") String aesKeyBase64,
+            @Value("${app.m2.hmac-key-base64}") String hmacKeyBase64) {
+        this(Clock.systemUTC(), aesKeyBase64, hmacKeyBase64);
     }
 
     public M2SecurityCacheService(Clock clock) {
+        this(clock,
+                Base64.getEncoder().encodeToString("dev-only-m2-aes256-key-32-bytes!".getBytes(StandardCharsets.UTF_8)),
+                Base64.getEncoder().encodeToString("dev-only-m2-hmac256-key-32-bytes".getBytes(StandardCharsets.UTF_8)));
+    }
+
+    public M2SecurityCacheService(Clock clock, String aesKeyBase64, String hmacKeyBase64) {
         this.clock = clock;
+        this.aesKey = new SecretKeySpec(Base64.getDecoder().decode(aesKeyBase64), "AES");
+        this.hmacKey = new SecretKeySpec(Base64.getDecoder().decode(hmacKeyBase64), "HmacSHA256");
     }
 
     public boolean checkRateLimit(String actorSub, int limitPerMinute) {

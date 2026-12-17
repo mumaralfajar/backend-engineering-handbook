@@ -1,26 +1,67 @@
+using System.Security.Claims;
+using System.Text;
 using Belajar.AuthzApi;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer();
+
+builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+    .Configure<IConfiguration>((options, config) =>
+    {
+        string signingKey = config["Auth:SigningKey"]
+            ?? throw new InvalidOperationException("Konfigurasi Auth:SigningKey wajib diisi.");
+        if (Encoding.UTF8.GetByteCount(signingKey) < 32)
+        {
+            throw new InvalidOperationException("Auth:SigningKey minimal 32 byte.");
+        }
+        options.MapInboundClaims = false;
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = config["Auth:Issuer"] ?? "erp-authz-local",
+            ValidateAudience = true,
+            ValidAudience = config["Auth:Audience"] ?? "erp-api",
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(signingKey)),
+            RoleClaimType = "role",
+            NameClaimType = "sub",
+        };
+    });
+
+builder.Services.AddAuthorization();
 builder.Services.AddSingleton<PrApprovalService>();
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
 
-static (string Sub, string Role, string Company) ReadActor(HttpRequest req) => (
-    req.Headers["X-Actor-Sub"].FirstOrDefault() ?? "anon",
-    req.Headers["X-Actor-Role"].FirstOrDefault() ?? "Guest",
-    req.Headers["X-Actor-Company"].FirstOrDefault() ?? "JRF"
-);
+app.UseAuthentication();
+app.UseAuthorization();
 
-app.MapPost("/api/v1/prs", (CreatePrRequest body, HttpRequest req, PrApprovalService svc) =>
+// Identitas pengguna HANYA dibaca dari ClaimsPrincipal terautentikasi, bukan dari header X-Actor-* client.
+static (string Sub, string Role, string Company) ReadVerifiedActor(ClaimsPrincipal user)
 {
-    var actor = ReadActor(req);
+    string sub = user.FindFirstValue("sub")
+        ?? throw new UnauthorizedAccessException("Claim sub tidak ditemukan.");
+    string role = user.FindFirstValue("role") ?? "Guest";
+    string company = user.FindFirstValue("company") ?? "JRF";
+    return (sub, role, company);
+}
+
+app.MapPost("/api/v1/prs", (CreatePrRequest body, ClaimsPrincipal user, PrApprovalService svc) =>
+{
+    var actor = ReadVerifiedActor(user);
     return Results.Ok(svc.CreatePr(actor.Company, actor.Sub, body.TotalAmount));
-});
+}).RequireAuthorization();
 
-app.MapPost("/api/v1/prs/{id}/approve", (string id, HttpRequest req, PrApprovalService svc) =>
+app.MapPost("/api/v1/prs/{id}/approve", (string id, ClaimsPrincipal user, PrApprovalService svc) =>
 {
-    var actor = ReadActor(req);
+    var actor = ReadVerifiedActor(user);
     try
     {
         return Results.Ok(svc.ApprovePr(id, actor.Sub, actor.Role, actor.Company));
@@ -29,11 +70,11 @@ app.MapPost("/api/v1/prs/{id}/approve", (string id, HttpRequest req, PrApprovalS
     {
         return Results.Problem(detail: ex.Message, statusCode: ex.StatusCode, type: ex.Type);
     }
-});
+}).RequireAuthorization();
 
-app.MapGet("/api/v1/pos/{id}", (string id, HttpRequest req, PrApprovalService svc) =>
+app.MapGet("/api/v1/pos/{id}", (string id, ClaimsPrincipal user, PrApprovalService svc) =>
 {
-    var actor = ReadActor(req);
+    var actor = ReadVerifiedActor(user);
     try
     {
         return Results.Ok(svc.GetPo(id, actor.Company));
@@ -42,7 +83,7 @@ app.MapGet("/api/v1/pos/{id}", (string id, HttpRequest req, PrApprovalService sv
     {
         return Results.Problem(detail: ex.Message, statusCode: ex.StatusCode, type: ex.Type);
     }
-});
+}).RequireAuthorization();
 
 app.Run();
 

@@ -11,7 +11,7 @@ Setelah menyelesaikan modul ini, Anda mampu:
 1. Memetakan risiko OWASP API Security Top 10 serta mengonfigurasi [CORS](../../../05-lampiran/glosarium.md#cors), proteksi [CSRF](../../../05-lampiran/glosarium.md#csrf), header keamanan HTTP, dan mitigasi [XSS](../../../05-lampiran/glosarium.md#xss).
 2. Menerapkan [rate limiting](../../../05-lampiran/glosarium.md#rate-limiting) per aktor/IP (seperti Bucket4j) yang mengembalikan status `429 Too Many Requests` beserta header `Retry-After`.
 3. Melindungi data pribadi NIK nasabah (`BR-31`) dengan [authenticated encryption](../../../05-lampiran/glosarium.md#authenticated-encryption) AES-256-GCM (IV acak 12 byte), blind index [HMAC](../../../05-lampiran/glosarium.md#hmac)-SHA256 berkunci terpisah, serta masking `3171********0001`.
-4. Membangun [audit trail](../../../05-lampiran/glosarium.md#audit-trail) append-only berantai hash (`BR-32`) untuk memenuhi standar UU Pelindungan Data Pribadi (UU PDP) dan regulasi OJK.
+4. Membangun [audit trail](../../../05-lampiran/glosarium.md#audit-trail) append-only berantai hash (`BR-32`) beserta *signed checkpoint anchor* eksternal, serta memahami batas threat model-nya dalam konteks UU PDP dan regulasi OJK.
 
 ---
 
@@ -38,7 +38,7 @@ flowchart LR
 ```
 
 - **Mengapa enkripsi + blind index?** Ciphertext AES-256-GCM dengan IV acak selalu berbeda untuk NIK yang sama sehingga aman dari analisis frekuensi, namun tidak bisa dicari langsung memakai `WHERE nik_enc = ?`. Blind index HMAC-SHA256 memakai kunci berbeda memungkinkan pencarian eksak tanpa membuka NIK asli.
-- **Audit trail berantai hash:** setiap entri audit menyimpan `prevHash` dan `entryHash = SHA-256(prevHash + "|" + payload)`. Jika satu baris diubah atau dihapus di storage, verifikasi rantai langsung mendeteksi ketidaksesuaian.
+- **Audit trail berantai hash (`BR-32`) & batas threat model:** setiap entri audit menyimpan `prevHash` dan `entryHash = SHA-256(prevHash + "|" + payload)`. Rantai SHA-256 tanpa kunci mendeteksi perubahan baris yang tidak disertai penghitungan ulang hash, **tetapi** pihak yang memiliki akses tulis untuk menulis ulang seluruh rantai atau memotong entri terakhir (*tail truncation*) tetap dapat menghasilkan rantai yang valid secara internal. Untuk bukti *tamper-evident* yang kuat, anchor checkpoint (`seq`, `entryHash`) secara eksternal dengan tanda tangan HMAC/asimetris atau simpan di penyimpanan immutable/WORM.
 
 > [!IMPORTANT]
 > **Di production:** Gunakan Bucket4j + Redis untuk rate limit terdistribusi lintas pod, simpan kunci AES-256-GCM dan kunci HMAC blind index secara terpisah di KMS/Vault (bukan di `application.yml`), dan pertimbangkan Hibernate Envers atau tabel append-only dengan hak `REVOKE UPDATE, DELETE` untuk jejak audit.
@@ -53,10 +53,10 @@ flowchart LR
 Folder [`kode/`](kode/README.md) berisi proyek Spring Boot 4.2.0 / Java 25 (`bank-security`) yang mengimplementasikan:
 
 - `KenariNikCryptoService`: [enkripsi](../../../05-lampiran/glosarium.md#encryption) AES-256-GCM (IV 12 byte acak setiap panggilan), blind index HMAC-SHA256 dengan kunci terpisah, serta fungsi `maskNik`.
-- `KenariAuditChainService`: pencatatan audit append-only berantai SHA-256 dan metode `verifyChain()` untuk mendeteksi manipulasi riwayat.
+- `KenariAuditChainService`: pencatatan audit append-only berantai SHA-256, `createCheckpoint()` / `verifyAgainstCheckpoint()` untuk mendeteksi *full-chain rewrite* maupun *tail truncation*.
 - `KenariRateBucketService`: pembatas request per aktor berbasis `Clock` yang dapat disuntikkan.
-- `KenariSecurityController`: endpoint `POST /api/v1/customers/nik-register`, `GET /api/v1/customers/by-nik`, dan `GET /api/v1/audit/verify` dengan respons `429` + `Retry-After` serta `ProblemDetail`.
-- `BankSecurityApplicationTests`: memverifikasi keunikan ciphertext per IV, pencarian via blind index dengan hasil termasking, deteksi tampering audit chain, dan pemblokiran `429`.
+- `KenariSecurityController`: endpoint terautentikasi JWT (`POST /api/v1/customers/nik-register`, `POST /api/v1/customers/lookup-by-nik`, dan `GET /api/v1/audit/verify`) dengan `@Valid`, respons `429` + `Retry-After`, serta `ProblemDetail`.
+- `BankSecurityApplicationTests`: memverifikasi `401`/`400`, keunikan ciphertext per IV, pencarian via blind index tanpa membocorkan `blindIndex` atau NIK di URL, deteksi tampering/rewrite/truncation audit chain, dan pemblokiran `429` yang kebal spoofing `X-Actor-Sub`.
 
 ```powershell
 cd kode\bank-security
@@ -85,7 +85,7 @@ cd kode\bank-security
 
 ## Di dunia nyata
 
-Pada **Bank Kenari (PT Bank Kenari Nusantara)**, saat Customer Service mendaftarkan nasabah baru, NIK tidak pernah disimpan sebagai teks polos maupun di-log secara utuh. Sistem mengenkripsi NIK dengan AES-256-GCM, menghitung blind index HMAC-SHA256 untuk cek duplikasi, mengembalikan format `3171********0001`, dan mencatat seluruh aktivitas ke audit log berantai hash sesuai ketentuan OJK dan UU PDP.
+Pada **Bank Kenari (PT Bank Kenari Nusantara)**, saat Customer Service mendaftarkan nasabah baru, NIK tidak pernah disimpan sebagai teks polos maupun di-log secara utuh. Sistem mengenkripsi NIK dengan AES-256-GCM, menghitung blind index HMAC-SHA256 untuk cek duplikasi, mengembalikan format `3171********0001`, dan mencatat aktivitas ke audit log berantai hash dengan checkpoint tertandatangani sebagai bagian dari kontrol teknis keamanan (sebagai pelengkap kewajiban hukum/prosedural lain dalam UU PDP dan POJK).
 
 ---
 
@@ -101,11 +101,12 @@ Pada **Bank Kenari (PT Bank Kenari Nusantara)**, saat Customer Service mendaftar
 ## Ringkasan dan Referensi resmi
 
 - **Security hardening** memadukan proteksi lapisan transport/HTTP (CORS, CSRF, rate limit `429`) dan perlindungan data sensitif di penyimpanan.
-- **AES-256-GCM + HMAC blind index + audit hash chain** memenuhi kebutuhan kerahasiaan, pencarian aman, dan integritas jejak audit (`BR-31`, `BR-32`).
+- **AES-256-GCM + HMAC blind index + audit hash chain ber-anchor** adalah kontrol teknis untuk kerahasiaan, pencarian aman, dan integritas jejak audit (`BR-31`, `BR-32`); pemenuhan regulasi UU PDP dan OJK tetap menuntut pemetaan kewajiban hukum (dasar pemrosesan, retensi, hak subjek, tata kelola) dan tinjauan kepatuhan menyeluruh.
 - Referensi resmi:
   - [Spring Security: CORS & CSRF](https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html)
   - [OWASP API Security Top 10](https://owasp.org/API-Security/)
   - [Bucket4j Documentation](https://bucket4j.com/)
+  - [UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi](https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022)
 
 ---
 

@@ -1,7 +1,7 @@
 # Modul 35 — Arsitektur Aplikasi: Layered, Clean, Hexagonal & Vertical Slice
 
 <!-- Prasyarat & target belajar -->
-> **Prasyarat:** [Modul 34 — File, Dokumen & Notifikasi](../../bagian-3-production-ready/34-file-dokumen-dan-notifikasi/README.md) · **Target:** Membandingkan dan menerapkan [Clean Architecture](../../../05-lampiran/glosarium.md#clean-architecture), [Hexagonal Architecture](../../../05-lampiran/glosarium.md#hexagonal-architecture), dan [Vertical Slice](../../../05-lampiran/glosarium.md#vertical-slice) pada sistem Mini ERP PT Karya Logam di ASP.NET Core.
+> **Prasyarat:** [Modul 34 — File, Dokumen & Notifikasi](../../bagian-3-production-ready/34-file-dokumen-dan-notifikasi/README.md) · **Target:** Membandingkan dan menerapkan [Clean Architecture](../../../05-lampiran/glosarium.md#clean-architecture), [Hexagonal Architecture](../../../05-lampiran/glosarium.md#hexagonal-architecture), dan [Vertical Slice](../../../05-lampiran/glosarium.md#vertical-slice) pada sistem Mini ERP PT Jati Rekaan Furnitama di ASP.NET Core.
 
 ---
 
@@ -29,7 +29,7 @@ flowchart LR
 4. **Kapan Memakai yang Mana:** Catat keputusan arsitektur di [ADR](../../../05-lampiran/glosarium.md#adr). Gunakan Hexagonal/Clean untuk modul transaksi inti (`Inventory`, `Production`), dan Vertical Slice untuk query pelaporan sederhana.
 
 > [!IMPORTANT]
-> **Di production:** Tegakkan aturan referensi antar-project di file `.csproj` (misalnya `Domain.csproj` tidak boleh memiliki `<ProjectReference>` ke `Infrastructure.csproj`). Compiler .NET akan langsung menggagalkan build jika ada dependensi terbalik.
+> **Di production:** Tegakkan aturan referensi antar-project di file `.csproj` (misalnya `Domain.csproj` tidak boleh memiliki `<ProjectReference>` ke `Infrastructure.csproj`). Compiler .NET dan MSBuild **hanya** menolak *circular reference* secara bawaan—bukan pelanggaran arah dependensi Clean Architecture. Untuk menegakkan arah arsitektur secara otomatis, gunakan architecture test (seperti NetArchTest/ArchUnitNET), Roslyn analyzer, atau target validasi MSBuild khusus di CI.
 
 > [!WARNING]
 > **Jebakan:** Membuat repository generik `IRepository<T>` yang membungkus `DbContext` secara naif di Clean Architecture sering membuat fitur EF Core seperti projection `Select` dan `AsNoTracking` hilang tanpa manfaat nyata. Definisikan port yang spesifik terhadap kebutuhan use case bisnis (`IStockLedgerPort`).

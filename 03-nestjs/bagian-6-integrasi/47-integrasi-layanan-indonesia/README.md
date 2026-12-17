@@ -87,4 +87,13 @@ Kerjakan 4 latihan berikut tanpa melihat folder `solusi/`, lalu jalankan dengan 
 
 ---
 
+## Referensi resmi
+
+- [Midtrans Docs — HTTP Notifications & Signature](https://docs.midtrans.com/)
+- [Xendit Developers — Invoices & Webhook Verification](https://developers.xendit.co/)
+- [Meta WhatsApp Cloud API — Webhooks](https://developers.facebook.com/docs/whatsapp/cloud-api/webhooks)
+- [RFC 2104 — HMAC: Keyed-Hashing for Message Authentication](https://datatracker.ietf.org/doc/html/rfc2104)
+
+---
+
 ← [46 · Cloud deployment & operasi production](../../bagian-5-devops/46-cloud-deployment-dan-operasi-production/README.md) · [Bagian VI](../README.md) · [Silabus](../../../SILABUS.md) · [48 · Integrasi & modernisasi legacy](../48-integrasi-dan-modernisasi-legacy/README.md) →

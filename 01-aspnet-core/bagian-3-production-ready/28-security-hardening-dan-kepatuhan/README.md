@@ -46,10 +46,10 @@ flowchart LR
 
 ## Praktik
 
-Folder [`kode/`](kode/README.md) berisi proyek .NET 10 (`ErpSecurity.slnx`) untuk ERP **PT Jati Rekaan Furnitur (`JRF`)**:
+Folder [`kode/`](kode/README.md) berisi proyek .NET 10 (`ErpSecurity.slnx`) untuk ERP **PT Jati Rekaan Furnitama (`JRF`)**:
 
-- `SecurityHardeningService`: [enkripsi](../../../05-lampiran/glosarium.md#encryption) kontak PIC dengan AES-256-GCM (nonce 12 byte unik), blind index HMAC-SHA256 berkunci terpisah, `MaskPhone` (`0812****7890`), pencatatan audit trail before/after, dan rate limiter per user (`429` + `Retry-After`).
-- `Program.cs`: endpoint `POST /api/v1/contacts`, `GET /api/v1/contacts/search`, `PUT /api/v1/customers/{id}/credit-limit`, dan `GET /api/v1/audit`.
+- `SecurityHardeningService`: [enkripsi](../../../05-lampiran/glosarium.md#encryption) kontak PIC dengan AES-256-GCM (nonce 12 byte unik), blind index HMAC-SHA256 berkunci terpisah yang dimuat dari konfigurasi, `MaskPhone` (`0812****7890`), pencatatan audit trail before/after, dan rate limiter per user (`429` + `Retry-After`).
+- `Program.cs`: endpoint terautentikasi JWT (`POST /api/v1/contacts`, `POST /api/v1/contacts/search`, `PUT /api/v1/customers/{id}/credit-limit`, dan `GET /api/v1/audit`) — pencarian memakai body JSON agar PII tidak bocor ke URL/access log, dan `blindIndex` tidak dikembalikan ke client.
 - `SecurityIntegrationTests`: memverifikasi keunikan ciphertext per nonce, pencarian via blind index dengan hasil termasking, pencatatan audit diff before/after, serta respons `429` + `Retry-After`.
 
 ```powershell
@@ -78,7 +78,7 @@ dotnet test kode\ErpSecurity.slnx
 
 ## Di dunia nyata
 
-Pada **PT Jati Rekaan Furnitur (`JRF`)**, kontak PIC supplier papan jati dan customer toko mebel dienkripsi dengan AES-256-GCM dan diindeks via HMAC-SHA256. Ketika staf Finance menaikkan batas kredit customer, perubahan tercatat di audit trail dengan nilai sebelum dan sesudah, sementara endpoint tulis dibatasi per pengguna agar bebas dari penyalahgunaan.
+Pada **PT Jati Rekaan Furnitama (`JRF`)**, kontak PIC supplier papan jati dan customer toko mebel dienkripsi dengan AES-256-GCM dan diindeks via HMAC-SHA256. Ketika staf Finance menaikkan batas kredit customer, perubahan tercatat di audit trail dengan nilai sebelum dan sesudah, sementara endpoint tulis dibatasi per pengguna agar bebas dari penyalahgunaan.
 
 ---
 
@@ -94,10 +94,11 @@ Pada **PT Jati Rekaan Furnitur (`JRF`)**, kontak PIC supplier papan jati dan cus
 ## Ringkasan dan Referensi resmi
 
 - **Rate limiting + CORS/CSRF + security headers** melindungi lapisan HTTP API ERP dari penyalahgunaan.
-- **AES-256-GCM + HMAC blind index + audit trail before/after** memenuhi prinsip perlindungan data pribadi dan keterlacakan perubahan.
+- **AES-256-GCM + HMAC blind index + audit trail before/after** adalah kontrol teknis untuk kerahasiaan, pencarian aman, dan keterlacakan perubahan; kepatuhan penuh UU PDP tetap memerlukan kajian dasar pemrosesan, retensi, dan hak subjek data bersama tim legal.
 - Referensi resmi:
   - [ASP.NET Core Rate Limiting Middleware](https://learn.microsoft.com/en-us/aspnet/core/performance/rate-limit)
   - [ASP.NET Core Data Protection](https://learn.microsoft.com/en-us/aspnet/core/security/data-protection/introduction)
+  - [UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi](https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022)
 
 ---
 

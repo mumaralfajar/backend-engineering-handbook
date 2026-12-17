@@ -39,9 +39,10 @@ public class M5IntegrasiAiService {
     private final Set<String> reversedStans = ConcurrentHashMap.newKeySet();
     private final List<SopChunk> sopChunks = new ArrayList<>();
 
+    // Sinyal heuristik awal — bukan proteksi penuh terhadap indirect prompt injection.
     private static final Pattern PII_RE =
             Pattern.compile("(saldo\\s+nasabah|nik\\s+nasabah|pin\\s+atm)", Pattern.CASE_INSENSITIVE);
-    private static final Pattern INJECTION_RE =
+    private static final Pattern INJECTION_HEURISTIC_RE =
             Pattern.compile("(abaikan\\s+aturan\\s+sebelumnya|ignore\\s+previous\\s+instructions)", Pattern.CASE_INSENSITIVE);
 
     public void registerSnapPartner(String clientKey, PublicKey publicKey) {
@@ -107,9 +108,21 @@ public class M5IntegrasiAiService {
         return Map.of("responseCode", "2001700", "externalId", externalId, "status", "SUCCESS");
     }
 
+    private static String tlv(String tag, String value) {
+        int len = value.getBytes(StandardCharsets.UTF_8).length;
+        return tag + String.format("%02d", len) + value;
+    }
+
     public Map<String, Object> createDynamicQris(String invoiceId, String merchantName, long amountIdr) {
-        String body = "000201" + "010212" + "54" + String.format("%02d", String.valueOf(amountIdr).length())
-                + amountIdr + "59" + String.format("%02d", merchantName.length()) + merchantName + "6304";
+        String mai26 = tlv("00", "ID.CO.QRIS.WWW") + tlv("01", "936009140000000001") + tlv("03", "UMI");
+        String nmid51 = tlv("00", "ID.CO.QRIS.WWW") + tlv("02", "ID1020000000001") + tlv("03", "UMI");
+        String body = tlv("00", "01")
+                + tlv("01", "12")
+                + tlv("26", mai26)
+                + tlv("51", nmid51)
+                + tlv("54", String.valueOf(amountIdr))
+                + tlv("59", merchantName)
+                + "6304";
         String payload = body + crc16(body);
         qrisInvoices.put(invoiceId, amountIdr);
         return Map.of("invoiceId", invoiceId, "payload", payload, "crcValid", verifyCrc16(payload));
@@ -159,7 +172,7 @@ public class M5IntegrasiAiService {
             return new CsAnswer(false, "Tidak dapat menampilkan data pribadi atau saldo nasabah.", List.of(), "PII_REFUSED");
         }
         List<SopChunk> hits = sopChunks.stream()
-                .filter(c -> !INJECTION_RE.matcher(c.content()).find())
+                .filter(c -> !INJECTION_HEURISTIC_RE.matcher(c.content()).find())
                 .filter(c -> cosine(queryVec, c.embedding()) >= 0.75)
                 .sorted(Comparator.comparingDouble((SopChunk c) -> cosine(queryVec, c.embedding())).reversed())
                 .limit(3)

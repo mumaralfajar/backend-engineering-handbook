@@ -1,7 +1,35 @@
+using System.Text;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using MiniErp.Api;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services
+    .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer();
+
+builder.Services.AddOptions<JwtBearerOptions>(JwtBearerDefaults.AuthenticationScheme)
+    .Configure<IConfiguration>((options, config) =>
+    {
+        string signingKey = config["Auth:SigningKey"] ?? "dev-only-minierp-m5-jwt-signing-key-32b!";
+        options.MapInboundClaims = false;
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = config["Auth:Issuer"] ?? "minierp-local",
+            ValidateAudience = true,
+            ValidAudience = config["Auth:Audience"] ?? "minierp-api",
+            ValidateLifetime = true,
+            ValidateIssuerSigningKey = true,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(signingKey)),
+            NameClaimType = "sub",
+            RoleClaimType = "role",
+        };
+    });
+
+builder.Services.AddAuthorization();
 var conn = builder.Configuration["ConnectionStrings:MiniErp"] ?? "Data Source=minierp.db";
 builder.Services.AddDbContext<ErpDbContext>(opt => opt.UseSqlite(conn));
 builder.Services.AddScoped<ErpM1Service>();
@@ -16,6 +44,9 @@ builder.Services.AddSingleton<ErpM5PlatformWorkflowService>();
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 using (var scope = app.Services.CreateScope())
 {

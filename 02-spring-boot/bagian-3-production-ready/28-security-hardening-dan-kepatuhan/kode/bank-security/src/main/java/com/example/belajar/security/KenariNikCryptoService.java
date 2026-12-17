@@ -1,5 +1,6 @@
 package com.example.belajar.security;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.Cipher;
@@ -16,11 +17,30 @@ public class KenariNikCryptoService {
     private static final int IV_LENGTH = 12;
     private static final int TAG_BITS = 128;
 
-    private final SecretKey aesKey = new SecretKeySpec(
-            "kenari-aes256-key-material-32byt".getBytes(StandardCharsets.UTF_8), "AES");
-    private final SecretKey hmacKey = new SecretKeySpec(
-            "kenari-hmac-blind-index-secret!!".getBytes(StandardCharsets.UTF_8), "HmacSHA256");
+    private final SecretKey aesKey;
+    private final SecretKey hmacKey;
     private final SecureRandom random = new SecureRandom();
+
+    public KenariNikCryptoService(
+            @Value("${app.crypto.aes-key-base64}") String aesKeyBase64,
+            @Value("${app.crypto.hmac-key-base64}") String hmacKeyBase64
+    ) {
+        byte[] aesBytes = decode32(aesKeyBase64, "app.crypto.aes-key-base64");
+        byte[] hmacBytes = decode32(hmacKeyBase64, "app.crypto.hmac-key-base64");
+        this.aesKey = new SecretKeySpec(aesBytes, "AES");
+        this.hmacKey = new SecretKeySpec(hmacBytes, "HmacSHA256");
+    }
+
+    private static byte[] decode32(String b64, String propName) {
+        if (b64 == null || b64.isBlank()) {
+            throw new IllegalStateException(propName + " wajib diisi dari KMS/Vault/environment.");
+        }
+        byte[] raw = Base64.getDecoder().decode(b64);
+        if (raw.length != 32) {
+            throw new IllegalStateException(propName + " harus tepat 32 byte (256-bit).");
+        }
+        return raw;
+    }
 
     public String encryptNik(String nik) {
         try {

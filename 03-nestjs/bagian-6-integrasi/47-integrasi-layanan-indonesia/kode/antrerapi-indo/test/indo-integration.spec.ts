@@ -15,13 +15,49 @@ describe('IndoIntegrationController (Modul 47)', () => {
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule],
     }).compile();
-    app = moduleRef.createNestApplication();
+    app = moduleRef.createNestApplication({ rawBody: true });
     await app.init();
     service = moduleRef.get(PaymentGatewayIntegrationService);
   });
 
   afterAll(async () => {
     await app.close();
+  });
+
+  it('menolak header x-server-key palsu dari caller dan menjaga fraud_status challenge tetap PENDING', async () => {
+    const attackerKey = 'attacker-forged-secret';
+    const forgedSig = createHash('sha512')
+      .update(`INV-FORGED-120056000.00${attackerKey}`, 'utf8')
+      .digest('hex');
+
+    const forgedRes = await request(app.getHttpServer())
+      .post('/webhooks/midtrans')
+      .set('x-server-key', attackerKey)
+      .send({
+        order_id: 'INV-FORGED-1',
+        status_code: '200',
+        gross_amount: '56000.00',
+        transaction_status: 'settlement',
+        signature_key: forgedSig,
+      });
+    expect(forgedRes.status).toBe(401);
+
+    const serverKey = 'midtrans-sandbox-secret';
+    const challengeSig = createHash('sha512')
+      .update(`INV-CHAL-120056000.00${serverKey}`, 'utf8')
+      .digest('hex');
+    const challengeRes = await request(app.getHttpServer())
+      .post('/webhooks/midtrans')
+      .send({
+        order_id: 'INV-CHAL-1',
+        status_code: '200',
+        gross_amount: '56000.00',
+        transaction_status: 'capture',
+        fraud_status: 'challenge',
+        signature_key: challengeSig,
+      });
+    expect(challengeRes.status).toBe(200);
+    expect(challengeRes.body).toMatchObject({ orderId: 'INV-CHAL-1', status: 'PENDING', applied: true });
   });
 
   it('memverifikasi webhook Midtrans SHA-512 dan menolak transisi mundur EXPIRED setelah PAID', async () => {
@@ -76,22 +112,24 @@ describe('IndoIntegrationController (Modul 47)', () => {
     expect(ok.body).toMatchObject({ orderId: 'INV-X-01', status: 'PAID', applied: true });
   });
 
-  it('memverifikasi challenge GET, signature POST WhatsApp, dan mengirim template utility', async () => {
+  it('memverifikasi challenge GET, signature rawBody WhatsApp dengan spasi kustom, dan mengirim template utility', async () => {
     const challengeRes = await request(app.getHttpServer())
       .get('/webhooks/whatsapp')
       .query({ 'hub.mode': 'subscribe', 'hub.verify_token': 'wa-verify-token', 'hub.challenge': '998877' });
     expect(challengeRes.status).toBe(200);
     expect(challengeRes.text).toBe('998877');
 
-    const payload = { object: 'whatsapp_business_account', entry: [] };
+    // Payload berformat spasi berbeda dari JSON.stringify untuk membuktikan verifikasi memakai req.rawBody
+    const rawJson = '{\n  "object": "whatsapp_business_account",\n  "entry": []\n}';
     const hmac = createHmac('sha256', 'wa-app-secret')
-      .update(Buffer.from(JSON.stringify(payload), 'utf8'))
+      .update(Buffer.from(rawJson, 'utf8'))
       .digest('hex');
 
     const eventRes = await request(app.getHttpServer())
       .post('/webhooks/whatsapp')
+      .set('Content-Type', 'application/json')
       .set('x-hub-signature-256', `sha256=${hmac}`)
-      .send(payload);
+      .send(rawJson);
     expect(eventRes.status).toBe(200);
     expect(eventRes.body).toEqual({ accepted: true });
 

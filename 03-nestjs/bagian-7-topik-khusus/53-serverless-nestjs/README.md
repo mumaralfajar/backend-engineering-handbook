@@ -11,7 +11,7 @@ Saat menjalankan NestJS di Cloud Run functions atau AWS Lambda, setiap instance 
 
 1. **Cache Bootstrap Promise di Luar Handler:** Simpan instance aplikasi (`Promise<Handler>`) di scope modul agar request berikutnya (warm invocation) langsung memakai ulang container IoC tanpa inisialisasi ulang.
 2. **Kurangi Ukuran Bundle & Lazy Module:** Muat hanya modul yang dibutuhkan fungsi tersebut (misalnya penerima webhook gateway tidak perlu memuat modul GraphQL atau RAG).
-3. **Database Connection Budget:** Seribu instance serverless paralel bisa langsung menghabiskan batas koneksi PostgreSQL. Wajib gunakan connection pooler (PgBouncer / Cloud SQL Proxy / RDS Proxy) dengan `connection_limit=1`–`2` per instance.
+3. **Database Connection Budget:** Seribu instance serverless paralel bisa langsung menghabiskan batas koneksi PostgreSQL. Wajib gunakan connection pooler (PgBouncer / RDS Proxy) dengan `connection_limit=1`–`2` per instance. Catatan: **Cloud SQL Auth Proxy** menyediakan konektivitas aman (IAM/TLS), *bukan* connection pooling—tetap pasangkan dengan PgBouncer atau Managed Connection Pooling.
 
 ```mermaid
 flowchart LR
@@ -72,6 +72,12 @@ Kerjakan 4 latihan berikut tanpa melihat folder `solusi/`, lalu jalankan dengan 
 ## Checkpoint Capstone
 
 - [x] Pola cached serverless handler, pengukuran cold start, dan guard koneksi database siap diterapkan pada [Capstone SaaS Booking M5](../../capstone-saas-booking/README.md).
+
+---
+
+## Referensi resmi
+
+- [Google Cloud Docs — About the Cloud SQL Auth Proxy](https://docs.cloud.google.com/sql/docs/mysql/sql-proxy)
 
 ---
 

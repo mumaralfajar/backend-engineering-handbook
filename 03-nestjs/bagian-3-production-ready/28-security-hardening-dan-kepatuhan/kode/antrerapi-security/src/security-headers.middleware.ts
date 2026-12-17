@@ -13,6 +13,9 @@ interface HttpResponseLike {
   setHeader(name: string, value: string): void;
 }
 
+// Catatan keamanan: CORS hanya mengatur kebijakan browser (apakah browser mengizinkan JS membaca response).
+// CORS BUKAN autentikasi maupun kontrol akses API: client non-browser (curl/script) bebas mengirim header Origin
+// palsu, dan API key widget yang tertanam di HTML/JS browser bersifat publik (bukan secret).
 @Injectable()
 export class SecurityHeadersMiddleware implements NestMiddleware {
   private readonly widgetKeys = new Map<string, ApiKeyPolicy>([
@@ -43,7 +46,7 @@ export class SecurityHeadersMiddleware implements NestMiddleware {
           type: 'https://antrerapi.test/errors/origin-not-allowed',
           title: 'Forbidden',
           status: HttpStatus.FORBIDDEN,
-          detail: 'Origin request tidak terdaftar pada allowedOrigins API key widget.',
+          detail: 'Origin browser tidak terdaftar pada allowedOrigins CORS widget.',
         });
       }
       res.setHeader('Access-Control-Allow-Origin', origin);

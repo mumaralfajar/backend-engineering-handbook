@@ -32,7 +32,7 @@ flowchart LR
 - **Isolasi Tenant Server-Bound:** `tenantId` **selalu** ditentukan dari nomor WhatsApp tujuan (`phone_number_id`) atau sesi terautentikasi di server—**tidak pernah** dari argumen yang dihasilkan LLM.
 - **Konfirmasi Eksplisit:** Tool `createBooking` hanya boleh dieksekusi setelah pelanggan membalas konfirmasi eksplisit (misalnya `"YA"`).
 - **Batas Keamanan & Biaya:** Batasi maksimal **6 tool call per giliran**, terapkan kuota percakapan per plan (Business vs Pro), tolak topik di luar layanan tenant, dan eskalasikan ke admin saat pelanggan mengetik `"admin"` atau model tidak yakin.
-- **Mitigasi Prompt Injection & UU PDP:** Perlakukan teks dokumen FAQ sebagai data murni, bukan instruksi sistem. Bila embedding berasal dari teks yang memuat data pribadi, vektor tersebut tunduk pada RLS dan wajib ikut terhapus saat permintaan penghapusan data UU PDP.
+- **Mitigasi Prompt Injection & UU PDP:** Pemindai pola teks (`detectPromptInjectionHeuristic`) hanyalah **sinyal heuristik**, bukan proteksi andal terhadap *indirect prompt injection*. Pertahanan utamanya bersifat arsitektural: perlakukan dokumen FAQ sebagai data murni, ikat `tenantId` dari JWT di server, batasi izin tool serta kuota di server, dan wajibkan konfirmasi eksplisit `"YA"`. Bila embedding berasal dari teks yang memuat data pribadi, vektor tersebut tunduk pada RLS dan kebijakan retensi/penghapusan UU PDP.
 - **Evaluasi:** Sediakan set evaluasi deterministik minimal 20 pertanyaan per tenant seed (mencakup pertanyaan valid, pertanyaan di luar topik, dan dokumen FAQ berisi percobaan prompt injection).
 
 > [!IMPORTANT]
@@ -45,8 +45,8 @@ flowchart LR
 
 ## Contoh Kode & Uji Lokal
 
-Proyek [kode/antrerapi-ai](kode/antrerapi-ai/src/ai-rag-guardrail.service.ts) memodelkan orkestrasi AI yang aman:
-- [ai-rag-guardrail.service.ts](kode/antrerapi-ai/src/ai-rag-guardrail.service.ts) & [ai-chatbot.controller.ts](kode/antrerapi-ai/src/ai-chatbot.controller.ts): Chunker dokumen 500–800 token dengan overlap 80 token, vector store cosine similarity berisolasi `tenantId`, deteksi prompt injection pada FAQ, serta guardrail tool calling (`createBooking` wajib konfirmasi `"YA"`, maks 6 tool call/giliran, kuota plan, dan eskalasi `"admin"`).
+Proyek [kode/antrerapi-ai](kode/antrerapi-ai/src/ai-rag-guardrail.service.ts) menggunakan Vercel AI SDK (`ai`), tokenizer BPE `js-tiktoken` (`cl100k_base`), dan `@nestjs/jwt` dengan `MockLanguageModelV3` (stub offline):
+- [ai-rag-guardrail.service.ts](kode/antrerapi-ai/src/ai-rag-guardrail.service.ts) & [ai-chatbot.controller.ts](kode/antrerapi-ai/src/ai-chatbot.controller.ts): Chunker dokumen 500–800 token BPE asli (`js-tiktoken`) dengan overlap 80 token, vector store cosine similarity berisolasi `tenantId` dari JWT, sinyal heuristik prompt injection pada FAQ, serta guardrail tool calling (`createBooking` wajib konfirmasi `"YA"`, maks 6 tool call/giliran, kuota plan dikelola di server, `generateText` Vercel AI SDK, dan eskalasi `"admin"`).
 
 Jalankan pengujian modul ini di PowerShell:
 
@@ -75,7 +75,14 @@ Kerjakan 4 latihan berikut tanpa melihat folder `solusi/`, lalu jalankan dengan 
 
 ## Checkpoint Capstone
 
-- [x] Pipeline FAQ RAG per tenant, tool calling `checkAvailability`/`createBooking`/`getMyBookings`/`cancelBooking`, dan guardrail anti prompt injection siap diintegrasikan pada [Capstone SaaS Booking M5](../../capstone-saas-booking/README.md).
+- [x] Pipeline FAQ RAG per tenant (token BPE `js-tiktoken`), Vercel AI SDK `generateText` (stub offline), tool calling dengan otorisasi JWT & kuota server-side, serta guardrail heuristik anti prompt injection siap diintegrasikan pada [Capstone SaaS Booking M5](../../capstone-saas-booking/README.md).
+
+---
+
+## Referensi resmi
+
+- [Vercel AI SDK — Introduction](https://ai-sdk.dev/docs/introduction)
+- [OWASP — LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
 
 ---
 

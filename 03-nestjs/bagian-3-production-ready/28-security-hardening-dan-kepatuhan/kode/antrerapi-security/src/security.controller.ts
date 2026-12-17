@@ -1,16 +1,13 @@
 import { BadRequestException, Body, Controller, Get, HttpStatus, Inject, Param, Patch, Post, Req, UseGuards } from '@nestjs/common';
 import { z } from 'zod';
 import { AuditTrailService } from './audit-trail.service.js';
+import { JwtAuthGuard, type TenantAuthenticatedRequest } from './jwt-auth.guard.js';
 import { PrivacyService } from './privacy.service.js';
 import { RateLimitGuard } from './rate-limit.guard.js';
 
 const UpdateServicePriceSchema = z.strictObject({
   priceIdr: z.number().int().positive(),
 });
-
-interface ReqWithHeaders {
-  headers: Record<string, string | string[] | undefined>;
-}
 
 @Controller('v1')
 export class SecurityController {
@@ -21,14 +18,17 @@ export class SecurityController {
     @Inject(PrivacyService) private readonly privacy: PrivacyService,
   ) {}
 
+  // Endpoint widget publik: dilindungi rate limiter per tenant, bukan autentikasi pengguna.
   @UseGuards(RateLimitGuard)
   @Get('widget/availability')
   widgetAvailability() {
     return { ok: true, slots: ['10:00', '11:00'] };
   }
 
+  // Endpoint internal tenant: wajib JWT terverifikasi (tenantId & actorId berasal dari claims, bukan header client).
+  @UseGuards(JwtAuthGuard)
   @Patch('services/potong-cuci')
-  updateServicePrice(@Body() body: unknown, @Req() req: ReqWithHeaders) {
+  updateServicePrice(@Body() body: unknown, @Req() req: TenantAuthenticatedRequest) {
     const parsed = UpdateServicePriceSchema.safeParse(body);
     if (!parsed.success) {
       throw new BadRequestException({
@@ -39,15 +39,13 @@ export class SecurityController {
       });
     }
 
-    const rawTenant = req.headers['x-tenant-slug'] ?? 'salon-melati';
-    const tenantId = Array.isArray(rawTenant) ? rawTenant[0] : rawTenant;
-
+    const user = req.user!;
     const beforePrice = this.currentPriceIdr;
     this.currentPriceIdr = parsed.data.priceIdr;
 
     const entry = this.audit.append({
-      tenantId,
-      actorId: 'usr-owner',
+      tenantId: user.tenantId,
+      actorId: user.sub,
       action: 'SERVICE_PRICE_UPDATED',
       before: { priceIdr: beforePrice },
       after: { priceIdr: this.currentPriceIdr },
@@ -56,13 +54,13 @@ export class SecurityController {
     return { priceIdr: this.currentPriceIdr, auditId: entry.id };
   }
 
+  @UseGuards(JwtAuthGuard)
   @Get('audit-entries')
-  getAudit(@Req() req: ReqWithHeaders) {
-    const rawTenant = req.headers['x-tenant-slug'] ?? 'salon-melati';
-    const tenantId = Array.isArray(rawTenant) ? rawTenant[0] : rawTenant;
-    return this.audit.listByTenant(tenantId);
+  getAudit(@Req() req: TenantAuthenticatedRequest) {
+    return this.audit.listByTenant(req.user!.tenantId);
   }
 
+  @UseGuards(JwtAuthGuard)
   @Get('privacy/customers/:id/export')
   exportCustomer(@Param('id') id: string) {
     const data = this.privacy.exportCustomer(id);
@@ -74,6 +72,7 @@ export class SecurityController {
     };
   }
 
+  @UseGuards(JwtAuthGuard)
   @Post('privacy/customers/:id/anonymize')
   anonymizeCustomer(@Param('id') id: string) {
     return this.privacy.anonymizeCustomer(id);

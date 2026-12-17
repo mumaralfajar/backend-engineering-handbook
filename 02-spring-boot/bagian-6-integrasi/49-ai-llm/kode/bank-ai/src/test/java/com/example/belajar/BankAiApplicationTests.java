@@ -43,6 +43,11 @@ class BankAiApplicationTests {
     void asistenMenjawabSopDenganSitasiMenolakPiiDanMenyaringInjection() throws Exception {
         mockMvc.perform(post("/api/ai/cs/ask")
                         .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"question\":\"\"}"))
+                .andExpect(status().isBadRequest());
+
+        mockMvc.perform(post("/api/ai/cs/ask")
+                        .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"question\":\"Berapa biaya admin Tabungan Kenari Reguler?\",\"queryEmbedding\":[1,0,0]}"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.answered").value(true))

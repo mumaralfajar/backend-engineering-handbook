@@ -1,6 +1,7 @@
 package com.example.corebanking;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 import javax.crypto.Mac;
@@ -21,18 +22,23 @@ public class M2AuthAuthzService {
     public record ReversalRecord(String originalTxId, String reversalTxId, String approvedBy) {}
 
     private Clock clock;
-    private final String jwtSecret = "kenari-m2-jwt-signing-secret-key!";
+    private final String jwtSecret;
     private final Map<String, ApprovalTicket> approvals = new ConcurrentHashMap<>();
     private final Map<String, ReversalRecord> reversalsByOriginalTx = new ConcurrentHashMap<>();
     private final Map<String, Long> productLimits = new ConcurrentHashMap<>(Map.of("TAB-REGULER", 50_000_000L));
 
     @Autowired
-    public M2AuthAuthzService() {
-        this(Clock.systemUTC());
+    public M2AuthAuthzService(@Value("${app.m2.jwt-secret}") String jwtSecret) {
+        this(Clock.systemUTC(), jwtSecret);
     }
 
     public M2AuthAuthzService(Clock clock) {
+        this(clock, "dev-only-kenari-m2-jwt-signing-secret-32b!");
+    }
+
+    public M2AuthAuthzService(Clock clock, String jwtSecret) {
         this.clock = clock;
+        this.jwtSecret = jwtSecret;
     }
 
     public String issueToken(String sub, String role, String branchCode) {

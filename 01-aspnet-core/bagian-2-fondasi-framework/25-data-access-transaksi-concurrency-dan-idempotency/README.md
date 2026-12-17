@@ -37,7 +37,7 @@ flowchart LR
 ```
 
 - **Optimistic locking:** Menambahkan `[ConcurrencyCheck]` pada kolom versi atau `byte[] RowVersion` (`IsRowVersion()`). Saat dua operator mengubah stok bersamaan, `SaveChangesAsync()` melempar `DbUpdateConcurrencyException` pada pembaruan kedua.
-- **Pessimistic locking:** Ketika kontensi sangat tinggi (misalnya pemotongan stok bahan baku rebutan), gunakan hint SQL Server `WITH (UPDLOCK, ROWLOCK)`.
+- **Pessimistic locking:** Ketika kontensi sangat tinggi (misalnya pemotongan stok bahan baku rebutan), gunakan hint SQL Server `WITH (UPDLOCK, ROWLOCK)`. Perlu diingat, `ROWLOCK` adalah **hint** dan bukan jaminan granularitas kunci; di bawah tekanan memori atau jumlah kunci besar, SQL Server tetap dapat melakukan *lock escalation* menjadi page/table lock.
 - **Anti-deadlock:** Jika memindahkan stok dari gudang A ke gudang B sekaligus B ke A, selalu kunci berdasarkan urutan ID terkecil terlebih dahulu (`string.CompareOrdinal(fromId, toId) <= 0`).
 
 > [!IMPORTANT]
@@ -79,6 +79,7 @@ Pada **Mini ERP Manufaktur (PT Jati Rekaan Furnitama)**, gudang Jepara dan gudan
 
 - [EF Core Docs: Saving Data & Transactions](https://learn.microsoft.com/en-us/ef/core/saving/transactions)
 - [EF Core Docs: Handling Concurrency Conflicts](https://learn.microsoft.com/en-us/ef/core/saving/concurrency)
+- [Microsoft Docs: Table Hints (Transact-SQL)](https://learn.microsoft.com/en-us/sql/t-sql/queries/hints-transact-sql-table?view=sql-server-ver17)
 
 ---
 

@@ -16,13 +16,13 @@ import { z } from 'zod';
 import { AbilityFactory } from './ability.factory.js';
 import type { BookingRecord } from './authz.types.js';
 import { Roles } from './roles.decorator.js';
-import { type AuthzRequest, RolesGuard } from './roles.guard.js';
+import { type AuthzRequest, JwtAuthGuard, RolesGuard } from './roles.guard.js';
 
 const UpdateBookingSchema = z.object({
   status: z.enum(['CONFIRMED', 'CHECKED_IN']),
 });
 
-@UseGuards(RolesGuard)
+@UseGuards(JwtAuthGuard, RolesGuard)
 @Controller('v1')
 export class BookingController {
   private readonly bookings: BookingRecord[] = [

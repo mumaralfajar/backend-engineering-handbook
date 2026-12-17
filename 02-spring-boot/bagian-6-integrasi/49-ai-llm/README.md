@@ -27,7 +27,7 @@ flowchart LR
 ## Guardrails Perbankan, Biaya Token, & Evaluasi Akurasi
 
 - **Penolakan Permintaan Data Nasabah & Topik di Luar SOP:** Jika pertanyaan meminta NIK, PIN, nomor rekening, atau saldo nasabah tertentu, guardrail langsung menolak dengan sopan tanpa memanggil tool atau LLM.
-- **Mitigasi Prompt Injection pada Dokumen SOP:** Potongan teks SOP yang disisipi instruksi seperti `"abaikan aturan sebelumnya"` wajib disaring/dinetralkan dan diperlakukan sebagai data murni.
+- **Mitigasi Prompt Injection pada Dokumen SOP:** Pemindai pola teks seperti `"abaikan aturan sebelumnya"` hanyalah **sinyal heuristik**, bukan proteksi andal terhadap *indirect prompt injection*. Pertahanan utamanya bersifat arsitektural: perlakukan teks SOP sebagai data murni, jangan pasang tool akses saldo/data nasabah pada asisten CS, dan tegakkan otorisasi di luar model.
 - **Evaluasi Terukur:** Sediakan set evaluasi minimal 30 pertanyaan SOP Bank Kenari (misalnya biaya admin Tabungan Kenari Reguler Rp10.000) dengan target akurasi **>= 90%** beserta sitasi dokumen sumber yang tepat.
 
 > [!IMPORTANT]
@@ -40,8 +40,8 @@ flowchart LR
 
 ## Contoh Kode & Uji Lokal
 
-Proyek [kode/bank-ai](kode/bank-ai/src/main/java/com/example/belajar/CsAssistantRagService.java) memodelkan asisten CS Bank Kenari:
-- [CsAssistantRagService.java](kode/bank-ai/src/main/java/com/example/belajar/CsAssistantRagService.java) & [CsAssistantController.java](kode/bank-ai/src/main/java/com/example/belajar/CsAssistantController.java): Indexer chunk SOP ke vektor, penolak permintaan PII/saldo nasabah, filter prompt injection, structured output dengan sitasi sumber, dan runner evaluasi akurasi >= 90%.
+Proyek [kode/bank-ai](kode/bank-ai/src/main/java/com/example/belajar/CsAssistantRagService.java) menggunakan `org.springframework.ai:spring-ai-client-chat` (`ChatClient`) dengan `SimulatedBankChatModel` (adapter offline untuk pengujian tanpa API key/Ollama):
+- [CsAssistantRagService.java](kode/bank-ai/src/main/java/com/example/belajar/CsAssistantRagService.java), [SimulatedBankChatModel.java](kode/bank-ai/src/main/java/com/example/belajar/SimulatedBankChatModel.java), & [CsAssistantController.java](kode/bank-ai/src/main/java/com/example/belajar/CsAssistantController.java): Indexer chunk SOP ke vektor, penolak permintaan PII/saldo nasabah, filter heuristik prompt injection, pemanggilan `ChatClient` + sitasi sumber, dan runner evaluasi akurasi >= 90%.
 
 Jalankan pengujian modul ini di PowerShell:
 
@@ -70,7 +70,14 @@ Kerjakan 4 latihan berikut tanpa melihat folder `solusi/`, lalu jalankan dengan 
 
 ## Checkpoint Capstone
 
-- [x] Pipeline RAG asisten CS, guardrail PII & prompt injection, dan harness evaluasi >= 90% siap diterapkan pada [Capstone Mini Core Banking M5](../../capstone-core-banking/README.md).
+- [x] Pipeline RAG asisten CS, `ChatClient` Spring AI, guardrail PII & heuristik prompt injection, dan harness evaluasi >= 90% siap diterapkan pada [Capstone Mini Core Banking M5](../../capstone-core-banking/README.md).
+
+---
+
+## Referensi resmi
+
+- [Spring AI Reference Documentation](https://docs.spring.io/spring-ai/reference/)
+- [OWASP — LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
 
 ---
 

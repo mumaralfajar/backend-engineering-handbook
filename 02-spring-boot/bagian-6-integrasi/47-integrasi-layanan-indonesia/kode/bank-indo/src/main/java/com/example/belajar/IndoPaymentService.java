@@ -1,9 +1,18 @@
 package com.example.belajar;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.PublicKey;
 import java.security.Signature;
+import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDate;
@@ -11,22 +20,50 @@ import java.util.Base64;
 import java.util.HexFormat;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import javax.crypto.Mac;
-import javax.crypto.spec.SecretKeySpec;
-import org.springframework.http.HttpStatus;
-import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
 
 @Service
 public class IndoPaymentService {
 
+    private record IssuedToken(String partnerId, Instant expiresAt) {}
+    private record BiFastEntry(String fingerprint, Map<String, Object> response) {}
+
+    private final Clock clock;
+    private final String defaultPartnerSecret;
     private final Map<String, PublicKey> partnerKeys = new ConcurrentHashMap<>();
+    private final Map<String, String> partnerSecrets = new ConcurrentHashMap<>();
+    private final Map<String, IssuedToken> issuedTokens = new ConcurrentHashMap<>();
     private final Set<String> usedExternalIds = ConcurrentHashMap.newKeySet();
-    private final Map<String, Map<String, Object>> biFastLedger = new ConcurrentHashMap<>();
+    private final Map<String, BiFastEntry> biFastLedger = new ConcurrentHashMap<>();
+
+    @Autowired
+    public IndoPaymentService(
+            Clock clock,
+            @Value("${app.snap.default-client-secret}") String defaultPartnerSecret) {
+        this.clock = clock;
+        this.defaultPartnerSecret = defaultPartnerSecret;
+    }
+
+    public IndoPaymentService() {
+        this(Clock.systemUTC(), "dev-only-snap-client-secret-32b!");
+    }
 
     public void registerPartnerPublicKey(String clientKey, PublicKey publicKey) {
         partnerKeys.put(clientKey, publicKey);
+    }
+
+    public void registerPartnerSecret(String partnerId, String clientSecret) {
+        partnerSecrets.put(partnerId, clientSecret);
+    }
+
+    public String getPartnerSecret(String partnerId) {
+        return partnerSecrets.getOrDefault(partnerId, defaultPartnerSecret);
+    }
+
+    public Map<String, Object> issueB2bToken(
+            String clientKey, String timestampIso, String signatureBase64) {
+        return issueB2bToken(clientKey, timestampIso, signatureBase64, clock.instant());
     }
 
     public Map<String, Object> issueB2bToken(
@@ -53,11 +90,25 @@ public class IndoPaymentService {
         } catch (Exception ex) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "4017300: Gagal memverifikasi signature");
         }
+        String token = "snap-b2b-" + clientKey + "-" + UUID.randomUUID();
+        issuedTokens.put(token, new IssuedToken(clientKey, serverNow.plusSeconds(900)));
         return Map.of(
                 "responseCode", "2007300",
-                "accessToken", "snap-b2b-" + clientKey + "-900",
+                "accessToken", token,
                 "tokenType", "Bearer",
                 "expiresIn", 900);
+    }
+
+    public void validateAccessTokenAndTimestamp(String partnerId, String accessToken, String timestampIso) {
+        IssuedToken tok = issuedTokens.get(accessToken);
+        Instant now = clock.instant();
+        if (tok == null || !tok.partnerId().equals(partnerId) || now.isAfter(tok.expiresAt())) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "4011700: Access token tidak valid atau kedaluwarsa");
+        }
+        Instant reqTime = Instant.parse(timestampIso);
+        if (Math.abs(Duration.between(reqTime, now).getSeconds()) > 300) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "4011700: X-TIMESTAMP melebihi toleransi 5 menit");
+        }
     }
 
     public boolean verifySymmetricSignature(
@@ -101,9 +152,14 @@ public class IndoPaymentService {
                 "status", "SUCCESS");
     }
 
+    // Simulasi edukasi EMVCo MPM / QRIS TLV (menyertakan tag 26, 51, 54, dan CRC-16 tag 63).
     public String generateDynamicQrisPayload(String merchantName, long amountIdr) {
+        String mai26 = tlv("00", "ID.CO.QRIS.WWW") + tlv("01", "936009140000000001") + tlv("03", "UMI");
+        String nmid51 = tlv("00", "ID.CO.QRIS.WWW") + tlv("02", "ID1020000000001") + tlv("03", "UMI");
         String base = tlv("00", "01")
                 + tlv("01", "12")
+                + tlv("26", mai26)
+                + tlv("51", nmid51)
                 + tlv("52", "5812")
                 + tlv("53", "360")
                 + tlv("54", String.valueOf(amountIdr))
@@ -124,16 +180,27 @@ public class IndoPaymentService {
     }
 
     public Map<String, Object> simulateBiFastTransfer(String externalId, String fromAcc, String toBank, long amountIdr) {
-        return biFastLedger.computeIfAbsent(externalId, k -> Map.of(
-                "externalId", k,
+        String fp = fromAcc + "|" + toBank + "|" + amountIdr;
+        BiFastEntry created = new BiFastEntry(fp, Map.of(
+                "simulationMode", true,
+                "externalId", externalId,
                 "fromAccount", fromAcc,
                 "toBankCode", toBank,
                 "amountIdr", amountIdr,
                 "status", "SETTLED"));
+        BiFastEntry existing = biFastLedger.putIfAbsent(externalId, created);
+        if (existing != null && !existing.fingerprint().equals(fp)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "4091701: X-EXTERNAL-ID dipakai ulang dengan payload berbeda");
+        }
+        return existing != null ? existing.response() : created.response();
     }
 
     private static String tlv(String tag, String value) {
-        return tag + String.format("%02d", value.length()) + value;
+        int len = value.getBytes(StandardCharsets.UTF_8).length;
+        if (len > 99) {
+            throw new IllegalArgumentException("Panjang nilai TLV melebihi 99 byte untuk tag " + tag);
+        }
+        return tag + String.format("%02d", len) + value;
     }
 
     public static String computeCrc16Ccitt(String input) {

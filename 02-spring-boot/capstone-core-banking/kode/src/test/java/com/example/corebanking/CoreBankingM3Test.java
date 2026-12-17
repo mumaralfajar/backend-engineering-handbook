@@ -31,6 +31,9 @@ class CoreBankingM3Test {
     private MockMvc mockMvc;
 
     @Autowired
+    private M2AuthAuthzService authzService;
+
+    @Autowired
     private M3MicroRealtimePerfService microRealtimeService;
 
     @Test
@@ -85,14 +88,23 @@ class CoreBankingM3Test {
 
     @Test
     void graphqlAuditSseDanHotAccountBurstMemenuhiSla() throws Exception {
+        String tellerTok = "Bearer " + authzService.issueToken("teller-m3", "TELLER", "901");
+        String auditorTok = "Bearer " + authzService.issueToken("auditor-m3", "AUDITOR", "000");
+
         mockMvc.perform(post("/api/v1/m3/graphql")
-                        .header("X-Role", "TELLER")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"accountNumbers\":[\"9010000017\"],\"first\":2}"))
+                .andExpect(status().isUnauthorized());
+
+        mockMvc.perform(post("/api/v1/m3/graphql")
+                        .header("Authorization", tellerTok)
+                        .header("X-Role", "AUDITOR")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"accountNumbers\":[\"9010000017\"],\"first\":2}"))
                 .andExpect(status().isForbidden());
 
         mockMvc.perform(post("/api/v1/m3/graphql")
-                        .header("X-Role", "AUDITOR")
+                        .header("Authorization", auditorTok)
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"accountNumbers\":[\"9010000017\",\"9020000015\"],\"first\":2}"))
                 .andExpect(status().isOk())

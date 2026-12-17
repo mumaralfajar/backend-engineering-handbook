@@ -82,7 +82,7 @@ dotnet test kode\ErpAuthz.slnx
 
 ## Di dunia nyata
 
-Pada **PT Jati Rekaan Furnitur (`JRF`)**, PR pembelian papan jati senilai Rp43.000.000 wajib melewati persetujuan berjenjang Supervisor Purchasing lalu Manajer Purchasing. Jika seorang Supervisor yang juga memegang peran pelaksana membuat PR tersebut dan mencoba menyetujuinya sendiri, ERP menolak dengan `403` (`approval/self-approval-not-allowed`).
+Pada **PT Jati Rekaan Furnitama (`JRF`)**, PR pembelian papan jati senilai Rp43.000.000 wajib melewati persetujuan berjenjang Supervisor Purchasing lalu Manajer Purchasing. Jika seorang Supervisor yang juga memegang peran pelaksana membuat PR tersebut dan mencoba menyetujuinya sendiri, ERP menolak dengan `403` (`approval/self-approval-not-allowed`).
 
 ---
 

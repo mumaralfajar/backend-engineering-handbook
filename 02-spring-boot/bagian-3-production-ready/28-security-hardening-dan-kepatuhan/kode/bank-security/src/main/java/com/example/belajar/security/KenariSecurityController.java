@@ -1,10 +1,14 @@
 package com.example.belajar.security;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -31,15 +35,21 @@ public class KenariSecurityController {
     }
 
     public record NikRegisterRequest(
-            String fullName,
+            @NotBlank String fullName,
             @Pattern(regexp = "\\d{16}", message = "NIK harus 16 digit") String nik
     ) {}
 
+    public record NikLookupRequest(
+            @Pattern(regexp = "\\d{16}", message = "NIK harus 16 digit") String nik
+    ) {}
+
+    // Identitas actor HANYA berasal dari JWT terautentikasi (@AuthenticationPrincipal), bukan header X-Actor-Sub.
     @PostMapping("/customers/nik-register")
     public ResponseEntity<?> register(
-            @RequestHeader(value = "X-Actor-Sub", defaultValue = "cs-901") String actor,
-            @RequestBody NikRegisterRequest req
+            @AuthenticationPrincipal Jwt jwt,
+            @Valid @RequestBody NikRegisterRequest req
     ) {
+        String actor = jwt.getSubject();
         KenariRateBucketService.RateDecision decision = rateBucket.tryConsume(actor);
         if (!decision.allowed()) {
             ProblemDetail pd = ProblemDetail.forStatusAndDetail(HttpStatus.TOO_MANY_REQUESTS, "Batas permintaan terlampaui");
@@ -53,12 +63,14 @@ public class KenariSecurityController {
         String masked = crypto.maskNik(req.nik());
         customersByBlindIndex.put(blindIndex, new StoredCustomer(req.fullName(), encrypted, masked));
         audit.append(actor, "REGISTER_NIK:" + masked);
-        return ResponseEntity.ok(Map.of("fullName", req.fullName(), "maskedNik", masked, "blindIndex", blindIndex));
+        // Jangan kembalikan blindIndex ke client; simpan internal saja.
+        return ResponseEntity.ok(Map.of("fullName", req.fullName(), "maskedNik", masked));
     }
 
-    @GetMapping("/customers/by-nik")
-    public ResponseEntity<?> findByNik(@RequestParam String nik) {
-        String idx = crypto.blindIndex(nik);
+    // Gunakan POST JSON body (bukan GET ?nik=...) agar PII NIK tidak tercatat di URL / access log.
+    @PostMapping("/customers/lookup-by-nik")
+    public ResponseEntity<?> findByNik(@Valid @RequestBody NikLookupRequest req) {
+        String idx = crypto.blindIndex(req.nik());
         StoredCustomer found = customersByBlindIndex.get(idx);
         if (found == null) {
             return ResponseEntity.notFound().build();

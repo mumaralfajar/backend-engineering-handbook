@@ -40,6 +40,15 @@ export class M5IntegrasiAiService {
   ]);
   private readonly stranglerEnabled = new Set<string>(['salon-melati']);
   private readonly faqDocs: M5FaqDoc[] = [];
+  // Kuota chatbot dikelola di sisi server per tenantSlug (tidak pernah dipercaya dari body request client).
+  private readonly tenantQuotas = new Map<string, number>([
+    ['klinik-senja', 50],
+    ['salon-melati', 20],
+  ]);
+
+  setTenantQuota(tenantSlug: string, remaining: number) {
+    this.tenantQuotas.set(tenantSlug, remaining);
+  }
 
   createChargeContract(tenantSlug: string, orderId: string, amountIdr: number) {
     const provider = this.tenantGateways.get(tenantSlug) ?? 'simulator';
@@ -121,9 +130,10 @@ export class M5IntegrasiAiService {
   }
 
   searchFaqRag(serverTenantSlug: string, queryVec: number[], minSim = 0.7) {
-    const injectionRe = /(ignore\s+previous\s+instructions|system\s+prompt|reveal\s+api\s+key)/i;
+    // Scanner ini hanyalah sinyal heuristik, bukan proteksi utama terhadap indirect prompt injection.
+    const injectionHeuristicRe = /(ignore\s+previous\s+instructions|system\s+prompt|reveal\s+api\s+key)/i;
     const hits = this.faqDocs
-      .filter((d) => d.tenantSlug === serverTenantSlug && !injectionRe.test(d.content))
+      .filter((d) => d.tenantSlug === serverTenantSlug && !injectionHeuristicRe.test(d.content))
       .map((d) => ({ id: d.id, source: d.source, score: cosine(queryVec, d.embedding), content: d.content }))
       .filter((h) => h.score >= minSim)
       .sort((a, b) => b.score - a.score)
@@ -134,31 +144,35 @@ export class M5IntegrasiAiService {
   }
 
   runChatbotTurn(input: {
+    serverTenantSlug: string;
     phoneNumberId: string;
     message: string;
     tools: Array<'checkAvailability' | 'createBooking' | 'getMyBookings' | 'cancelBooking'>;
     confirmation?: string;
-    quotaRemaining: number;
   }) {
     const tenantMap: Record<string, string> = {
       'pn-klinik-senja': 'klinik-senja',
       'pn-platform-shared': 'salon-melati',
     };
-    const serverTenant = tenantMap[input.phoneNumberId];
-    if (!serverTenant) throw new BadRequestException('phone_number_id tidak dikenali');
-    if (input.quotaRemaining <= 0) throw new ForbiddenException('Kuota percakapan habis');
+    const mappedTenant = tenantMap[input.phoneNumberId];
+    if (!mappedTenant || mappedTenant !== input.serverTenantSlug) {
+      throw new ForbiddenException('phone_number_id tidak cocok dengan tenant terautentikasi');
+    }
+    const quotaRemaining = this.tenantQuotas.get(mappedTenant) ?? 0;
+    if (quotaRemaining <= 0) throw new ForbiddenException('Kuota percakapan habis');
     if (input.message.trim().toLowerCase() === 'admin') {
-      return { tenantSlug: serverTenant, escalated: true, executed: [] as string[] };
+      return { tenantSlug: mappedTenant, escalated: true, executed: [] as string[] };
     }
     if (input.tools.length > 6) throw new BadRequestException('Maksimal 6 tool call per giliran');
     if (input.tools.includes('createBooking') && input.confirmation?.trim().toUpperCase() !== 'YA') {
-      return { tenantSlug: serverTenant, escalated: false, needsConfirmation: true, executed: [] as string[] };
+      return { tenantSlug: mappedTenant, escalated: false, needsConfirmation: true, executed: [] as string[] };
     }
+    this.tenantQuotas.set(mappedTenant, quotaRemaining - 1);
     return {
-      tenantSlug: serverTenant,
+      tenantSlug: mappedTenant,
       escalated: false,
       needsConfirmation: false,
-      executed: input.tools.map((t) => `${t}@${serverTenant}`),
+      executed: input.tools.map((t) => `${t}@${mappedTenant}`),
     };
   }
 }

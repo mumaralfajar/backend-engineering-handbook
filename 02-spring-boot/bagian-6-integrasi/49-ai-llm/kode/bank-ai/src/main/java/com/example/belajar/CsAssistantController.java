@@ -1,15 +1,19 @@
 package com.example.belajar;
 
-import java.util.List;
-import java.util.Map;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/ai/cs")
 public class CsAssistantController {
+
+    public record CsAskRequest(@NotBlank String question, List<Double> queryEmbedding) {}
 
     private final CsAssistantRagService service;
 
@@ -18,11 +22,11 @@ public class CsAssistantController {
     }
 
     @PostMapping("/ask")
-    public CsAssistantRagService.CsAnswer ask(@RequestBody Map<String, Object> req) {
-        String question = String.valueOf(req.getOrDefault("question", ""));
-        @SuppressWarnings("unchecked")
-        List<Number> vecList = (List<Number>) req.getOrDefault("queryEmbedding", List.of(1.0, 0.0, 0.0));
-        double[] vec = vecList.stream().mapToDouble(Number::doubleValue).toArray();
-        return service.askCsAssistant(question, vec, 0.75);
+    public CsAssistantRagService.CsAnswer ask(@Valid @RequestBody CsAskRequest req) {
+        List<Double> vecList = req.queryEmbedding() == null || req.queryEmbedding().isEmpty()
+                ? List.of(1.0, 0.0, 0.0)
+                : req.queryEmbedding();
+        double[] vec = vecList.stream().mapToDouble(Double::doubleValue).toArray();
+        return service.askCsAssistant(req.question(), vec, 0.75);
     }
 }

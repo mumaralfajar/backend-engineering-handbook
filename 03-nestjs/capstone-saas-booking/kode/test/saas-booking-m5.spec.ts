@@ -1,6 +1,7 @@
 import 'reflect-metadata';
 import { createHash, createHmac } from 'node:crypto';
 import type { INestApplication } from '@nestjs/common';
+import { JwtService } from '@nestjs/jwt';
 import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -12,6 +13,9 @@ describe('Capstone SaaS Booking — Milestone M5 (Integrasi, AI, Hardening)', ()
   let app: INestApplication;
   let integrasiAi: M5IntegrasiAiService;
   let hardening: M5PlatformHardeningService;
+  let jwtService: JwtService;
+
+  const signToken = (sub: string, tenantId: string) => jwtService.sign({ sub, tenantId });
 
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
@@ -21,6 +25,7 @@ describe('Capstone SaaS Booking — Milestone M5 (Integrasi, AI, Hardening)', ()
     await app.init();
     integrasiAi = moduleRef.get(M5IntegrasiAiService);
     hardening = moduleRef.get(M5PlatformHardeningService);
+    jwtService = moduleRef.get(JwtService);
 
     integrasiAi.indexFaq({
       id: 'faq-1',
@@ -86,13 +91,37 @@ describe('Capstone SaaS Booking — Milestone M5 (Integrasi, AI, Hardening)', ()
     expect(legacy.body.route).toBe('nestjs-acl');
     expect(legacy.body.domain.amountIdr).toBe(120000);
 
-    const needConfirm = await request(app.getHttpServer())
+    const unauthTurn = await request(app.getHttpServer())
       .post('/v1/m5/chatbot/turn')
       .send({
         phoneNumberId: 'pn-klinik-senja',
         message: 'booking besok jam 10',
         tools: ['createBooking'],
-        quotaRemaining: 10,
+      });
+    expect(unauthTurn.status).toBe(401);
+
+    // Kuota 0 di server -> mengirim quotaRemaining: 999 di body tetap ditolak 403
+    integrasiAi.setTenantQuota('salon-melati', 0);
+    const melatiToken = signToken('usr-melati', 'salon-melati');
+    const quotaBypass = await request(app.getHttpServer())
+      .post('/v1/m5/chatbot/turn')
+      .set('Authorization', `Bearer ${melatiToken}`)
+      .send({
+        phoneNumberId: 'pn-platform-shared',
+        message: 'cek jadwal',
+        tools: ['checkAvailability'],
+        quotaRemaining: 999,
+      });
+    expect(quotaBypass.status).toBe(403);
+
+    const klinikToken = signToken('usr-klinik', 'klinik-senja');
+    const needConfirm = await request(app.getHttpServer())
+      .post('/v1/m5/chatbot/turn')
+      .set('Authorization', `Bearer ${klinikToken}`)
+      .send({
+        phoneNumberId: 'pn-klinik-senja',
+        message: 'booking besok jam 10',
+        tools: ['createBooking'],
       });
     expect(needConfirm.body).toMatchObject({ tenantSlug: 'klinik-senja', needsConfirmation: true });
 
@@ -102,11 +131,17 @@ describe('Capstone SaaS Booking — Milestone M5 (Integrasi, AI, Hardening)', ()
     expect(rag.hits[0].id).toBe('faq-1');
   });
 
-  it('memverifikasi CLS+RLS, CSV streaming, monorepo affected apps, serverless cache, dan OWASP', async () => {
+  it('memverifikasi CLS+RLS (tenant dari JWT, bukan x-tenant-id), CSV streaming, monorepo affected apps, serverless cache, dan OWASP', async () => {
+    const unauthRls = await request(app.getHttpServer()).get('/v1/m5/rls-check');
+    expect(unauthRls.status).toBe(401);
+
+    const klinikToken = signToken('usr-klinik', 'tenant-klinik');
     const rls = await request(app.getHttpServer())
       .get('/v1/m5/rls-check')
-      .set('x-tenant-id', 'tenant-klinik');
+      .set('Authorization', `Bearer ${klinikToken}`)
+      .set('x-tenant-id', 'tenant-lain-palsu');
     expect(rls.status).toBe(200);
+    expect(rls.body.tenantId).toBe('tenant-klinik');
     expect(rls.body.sql).toBe("SELECT set_config('app.tenant_id', 'tenant-klinik', true)");
 
     const csv = await request(app.getHttpServer()).get('/v1/m5/export-csv?rows=200');

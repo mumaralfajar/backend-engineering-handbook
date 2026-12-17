@@ -14,6 +14,7 @@ export interface MidtransWebhookPayload {
   status_code: string;
   gross_amount: string;
   transaction_status: string;
+  transaction_id?: string;
   fraud_status?: string;
   signature_key: string;
 }
@@ -67,7 +68,9 @@ export class PaymentGatewayIntegrationService {
   mapMidtransStatus(transactionStatus: string, fraudStatus?: string): PaymentStatus {
     if (transactionStatus === 'settlement') return 'PAID';
     if (transactionStatus === 'capture') {
-      return fraudStatus === 'deny' ? 'FAILED' : 'PAID';
+      if (fraudStatus === 'deny') return 'FAILED';
+      if (fraudStatus === 'challenge') return 'PENDING';
+      return 'PAID';
     }
     if (transactionStatus === 'pending') return 'PENDING';
     if (transactionStatus === 'expire') return 'EXPIRED';
@@ -111,7 +114,7 @@ export class PaymentGatewayIntegrationService {
     if (!this.verifyMidtransSignature(payload, serverKey)) {
       throw new UnauthorizedException('Signature Midtrans tidak valid');
     }
-    const idempotencyKey = `midtrans:${payload.order_id}:${payload.transaction_status}`;
+    const idempotencyKey = `midtrans:${payload.order_id}:${payload.transaction_status}:${payload.fraud_status ?? ''}:${payload.transaction_id ?? ''}`;
     if (this.processedKeys.has(idempotencyKey)) {
       return {
         orderId: payload.order_id,

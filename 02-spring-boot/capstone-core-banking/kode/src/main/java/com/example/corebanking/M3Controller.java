@@ -25,13 +25,16 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 public class M3Controller {
     private final M3ArchitectureDomainService domainService;
     private final M3MicroRealtimePerfService microRealtimeService;
+    private final M2AuthAuthzService authzService;
 
     public M3Controller(
             M3ArchitectureDomainService domainService,
-            M3MicroRealtimePerfService microRealtimeService
+            M3MicroRealtimePerfService microRealtimeService,
+            M2AuthAuthzService authzService
     ) {
         this.domainService = domainService;
         this.microRealtimeService = microRealtimeService;
+        this.authzService = authzService;
     }
 
     public record DebitRequest(String accountNumber, BigDecimal amount, String note) {}
@@ -73,15 +76,23 @@ public class M3Controller {
         return microRealtimeService.fraudAlerts();
     }
 
+    // Role diverifikasi dari Bearer JWT (bukan header X-Role mentah dari client).
     @PostMapping("/graphql")
     public GraphQlAuditPayload queryGraphQl(
-            @RequestHeader(value = "X-Role", defaultValue = "TELLER") String role,
+            @RequestHeader(value = "Authorization", required = false) String authHeader,
             @RequestBody GraphQlRequest req
     ) {
-        if (!"AUDITOR".equalsIgnoreCase(role) && !"SUPERVISOR".equalsIgnoreCase(role)) {
+        var actor = authzService.verifyToken(authHeader);
+        if (!"AUDITOR".equalsIgnoreCase(actor.role()) && !"SUPERVISOR".equalsIgnoreCase(actor.role())) {
             throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Akses GraphQL khusus AUDITOR atau SUPERVISOR");
         }
         return microRealtimeService.executeGraphQlAudit(req.accountNumbers(), req.first(), req.after());
+    }
+
+    @org.springframework.web.bind.annotation.ExceptionHandler(IllegalArgumentException.class)
+    @org.springframework.web.bind.annotation.ResponseStatus(HttpStatus.UNAUTHORIZED)
+    public Map<String, String> handleUnauthorized(IllegalArgumentException ex) {
+        return Map.of("error", ex.getMessage());
     }
 
     @GetMapping(value = "/approvals/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)

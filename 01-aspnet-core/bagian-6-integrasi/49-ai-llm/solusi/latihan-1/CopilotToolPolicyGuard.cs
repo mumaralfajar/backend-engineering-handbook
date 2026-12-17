@@ -1,10 +1,18 @@
 using System;
 using System.Collections.Generic;
+using System.Security.Claims;
 
 var auditLog = new List<string>();
-bool AuthorizeTool(string role, string toolName)
+var allowlist = new Dictionary<string, HashSet<string>>(StringComparer.Ordinal)
 {
-    if (role == "Sales" && toolName == "GetLastPurchasePrice")
+    ["GetLastPurchasePrice"] = new(StringComparer.OrdinalIgnoreCase) { "Purchasing", "Finance" },
+    ["GetStock"] = new(StringComparer.OrdinalIgnoreCase) { "Sales", "Purchasing", "Finance" },
+};
+
+bool AuthorizeTool(ClaimsPrincipal principal, string toolName)
+{
+    string role = principal.FindFirst("role")?.Value ?? "Guest";
+    if (!allowlist.TryGetValue(toolName, out var allowedRoles) || !allowedRoles.Contains(role))
     {
         auditLog.Add($"DENY:{role}:{toolName}");
         return false;
@@ -12,9 +20,12 @@ bool AuthorizeTool(string role, string toolName)
     return true;
 }
 
-if (AuthorizeTool("Sales", "GetLastPurchasePrice") || auditLog.Count != 1)
+var salesUser = new ClaimsPrincipal(new ClaimsIdentity([new Claim("role", "Sales")], "Bearer"));
+var purchasingUser = new ClaimsPrincipal(new ClaimsIdentity([new Claim("role", "Purchasing")], "Bearer"));
+
+if (AuthorizeTool(salesUser, "GetLastPurchasePrice") || auditLog.Count != 1)
     throw new Exception("Sales tidak boleh akses harga beli");
-if (!AuthorizeTool("Purchasing", "GetLastPurchasePrice"))
+if (!AuthorizeTool(purchasingUser, "GetLastPurchasePrice"))
     throw new Exception("Purchasing harus diizinkan");
 
 Console.WriteLine("LULUS CopilotToolPolicyGuard");
