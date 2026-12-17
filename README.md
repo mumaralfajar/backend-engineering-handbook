@@ -174,7 +174,7 @@ Materi ini ditulis bertahap. Progres per modul (Belum ditulis, Draft, Selesai) d
 | 4 | Bagian III × 3 + capstone M2 | 27 modul | Selesai (27/27 modul Bagian III + Capstone M2 × 3) |
 | 5 | Bagian IV × 3 + capstone M3 | 21 modul | Selesai (21/21 modul + 3 Capstone M3) |
 | 6 | Bagian V × 3 + capstone M4 | 15 modul | Selesai (15/15 modul + 3 Capstone M4) |
-| 7 | Bagian VI–VII × 3 + capstone M5 (final) | 21 modul | Sedang berjalan (7/21 modul + 1/3 Capstone M5 — Track NestJS 100% selesai) |
+| 7 | Bagian VI–VII × 3 + capstone M5 (final) | 21 modul | Sedang berjalan (10/21 modul + 1/3 Capstone M5 — NestJS 100%, Spring Boot Bagian VI M47–M49 selesai) |
 | 8 | 04-perbandingan, 05-lampiran, review konsistensi menyeluruh | 9 modul + lampiran | Belum dimulai |
 
 Setiap fase diakhiri dengan review sebelum lanjut ke fase berikutnya. Fase 0 dan Fase 1 telah lulus review: generator kerangka (`node scripts/generate-kerangka.mjs --check`), seluruh pengujian `00-fondasi` (`F01`–`F10`), serta smoke test profil Docker `infra/` (`nest`, `spring`, `aspnet`) lulus. Konfigurasi `JAVA_HOME` scope User telah diarahkan ke JDK 25 sesuai [SETUP.md bagian 5.4–5.6](SETUP.md#54-set-java_home-dan-path-scope-user) (pembersihan entri Java lama di Machine PATH bersifat opsional dengan hak Administrator bila belum dijalankan di mesin lokal).

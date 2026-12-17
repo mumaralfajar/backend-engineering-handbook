@@ -9,11 +9,11 @@
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
 | 01 · Track ASP.NET Core | 54 | 46 | 1 | 7 |
-| 02 · Track Spring Boot | 54 | 46 | 1 | 7 |
+| 02 · Track Spring Boot | 54 | 49 | 1 | 4 |
 | 03 · Track NestJS | 54 | 54 | 0 | 0 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 156 | 3 | 29 |
+| **Total** | 188 | 159 | 3 | 26 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -315,11 +315,11 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian VI · [Integrasi](02-spring-boot/bagian-6-integrasi/README.md) · Fase 7 · ±24 jam
 
-- **[47 · Integrasi layanan Indonesia](02-spring-boot/bagian-6-integrasi/47-integrasi-layanan-indonesia/README.md)** · 8 jam · Belum ditulis
+- **[47 · Integrasi layanan Indonesia](02-spring-boot/bagian-6-integrasi/47-integrasi-layanan-indonesia/README.md)** · 8 jam · Selesai
   - SNAP BI: access token B2B (signature asimetris) dan signature simetris transaksi · Header X-TIMESTAMP, X-SIGNATURE, X-EXTERNAL-ID, dan kode respons · QRIS: payload EMVCo MPM (TLV, CRC16), statis vs dinamis · BI-FAST (simulasi alur) · Simulator lokal untuk semua integrasi
-- **[48 · Integrasi & modernisasi legacy](02-spring-boot/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/README.md)** · 8 jam · Belum ditulis
+- **[48 · Integrasi & modernisasi legacy](02-spring-boot/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/README.md)** · 8 jam · Selesai
   - ISO 8583 dengan jPOS (MTI, bitmap, data element) untuk channel ATM/EDC · SOAP dengan Spring Web Services · File batch via SFTP (Spring Integration) · Strangler fig dan anti-corruption layer
-- **[49 · AI/LLM](02-spring-boot/bagian-6-integrasi/49-ai-llm/README.md)** · 8 jam · Belum ditulis
+- **[49 · AI/LLM](02-spring-boot/bagian-6-integrasi/49-ai-llm/README.md)** · 8 jam · Selesai
   - Konsep: token, embedding, RAG, tool calling, MCP · Spring AI 2.0: ChatClient, advisor, structured output · Tool calling dan RAG dengan PGvector · MCP server/client · Model lokal (Ollama) · Guardrails, biaya, evaluasi
 
 ### Bagian VII · [Topik khusus track](02-spring-boot/bagian-7-topik-khusus/README.md) · Fase 7 · ±23 jam

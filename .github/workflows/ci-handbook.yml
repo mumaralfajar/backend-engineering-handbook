@@ -119,7 +119,7 @@ jobs:
           fi
 
   verify-spring-code:
-    name: Verify Spring Boot M17-M46 & Capstone
+    name: Verify Spring Boot M17-M49 & Capstone
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -185,6 +185,12 @@ jobs:
           - project: 02-spring-boot/bagian-5-devops/45-kubernetes/kode/bank-k8s
             goal: test
           - project: 02-spring-boot/bagian-5-devops/46-cloud-deployment-dan-operasi-production/kode/bank-cloud
+            goal: test
+          - project: 02-spring-boot/bagian-6-integrasi/47-integrasi-layanan-indonesia/kode/bank-indo
+            goal: test
+          - project: 02-spring-boot/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/kode/bank-legacy
+            goal: test
+          - project: 02-spring-boot/bagian-6-integrasi/49-ai-llm/kode/bank-ai
             goal: test
           - project: 02-spring-boot/capstone-core-banking/kode
             goal: test
