@@ -11,9 +11,9 @@
 | 01 · Track ASP.NET Core | 54 | 54 | 0 | 0 |
 | 02 · Track Spring Boot | 54 | 54 | 0 | 0 |
 | 03 · Track NestJS | 54 | 54 | 0 | 0 |
-| 04 · Perbandingan | 9 | 0 | 0 | 9 |
+| 04 · Perbandingan | 9 | 9 | 0 | 0 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 172 | 1 | 15 |
+| **Total** | 188 | 181 | 1 | 6 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -490,15 +490,15 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ## 04 · [Perbandingan](04-perbandingan/README.md) · Fase 8
 
-- **[P01 · Filosofi, ekosistem & pasar kerja Indonesia](04-perbandingan/P01-filosofi-ekosistem-dan-pasar-kerja/README.md)** · 2 jam · Belum ditulis
-- **[P02 · Rosetta Stone: satu konsep, tiga implementasi](04-perbandingan/P02-rosetta-stone/README.md)** · 3 jam · Belum ditulis
-- **[P03 · Dependency injection & lifecycle](04-perbandingan/P03-dependency-injection-dan-lifecycle/README.md)** · 2 jam · Belum ditulis
-- **[P04 · Request pipeline: middleware, filter, interceptor, guard](04-perbandingan/P04-request-pipeline/README.md)** · 2 jam · Belum ditulis
-- **[P05 · Data access: EF Core vs JPA vs Prisma](04-perbandingan/P05-data-access-dan-orm/README.md)** · 3 jam · Belum ditulis
-- **[P06 · Model concurrency: async/await vs virtual threads vs event loop](04-perbandingan/P06-model-concurrency/README.md)** · 3 jam · Belum ditulis
-- **[P07 · Security & testing](04-perbandingan/P07-security-dan-testing/README.md)** · 2 jam · Belum ditulis
-- **[P08 · Performa & footprint (benchmark sendiri)](04-perbandingan/P08-performa-dan-footprint/README.md)** · 4 jam · Belum ditulis
-- **[P09 · Kapan memilih yang mana](04-perbandingan/P09-kapan-memilih-yang-mana/README.md)** · 2 jam · Belum ditulis
+- **[P01 · Filosofi, ekosistem & pasar kerja Indonesia](04-perbandingan/P01-filosofi-ekosistem-dan-pasar-kerja/README.md)** · 2 jam · Selesai
+- **[P02 · Rosetta Stone: satu konsep, tiga implementasi](04-perbandingan/P02-rosetta-stone/README.md)** · 3 jam · Selesai
+- **[P03 · Dependency injection & lifecycle](04-perbandingan/P03-dependency-injection-dan-lifecycle/README.md)** · 2 jam · Selesai
+- **[P04 · Request pipeline: middleware, filter, interceptor, guard](04-perbandingan/P04-request-pipeline/README.md)** · 2 jam · Selesai
+- **[P05 · Data access: EF Core vs JPA vs Prisma](04-perbandingan/P05-data-access-dan-orm/README.md)** · 3 jam · Selesai
+- **[P06 · Model concurrency: async/await vs virtual threads vs event loop](04-perbandingan/P06-model-concurrency/README.md)** · 3 jam · Selesai
+- **[P07 · Security & testing](04-perbandingan/P07-security-dan-testing/README.md)** · 2 jam · Selesai
+- **[P08 · Performa & footprint (benchmark sendiri)](04-perbandingan/P08-performa-dan-footprint/README.md)** · 4 jam · Selesai
+- **[P09 · Kapan memilih yang mana](04-perbandingan/P09-kapan-memilih-yang-mana/README.md)** · 2 jam · Selesai
 
 ## 05 · [Lampiran](05-lampiran/README.md)
 
