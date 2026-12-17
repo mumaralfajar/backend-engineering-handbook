@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.AiApi/Belajar.AiApi.csproj" />
+  <Project Path="tests/Belajar.AiApi.Tests/Belajar.AiApi.Tests.csproj" />
+</Solution>

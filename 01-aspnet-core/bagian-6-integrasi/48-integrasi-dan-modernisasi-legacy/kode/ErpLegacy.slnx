@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.LegacyApi/Belajar.LegacyApi.csproj" />
+  <Project Path="tests/Belajar.LegacyApi.Tests/Belajar.LegacyApi.Tests.csproj" />
+</Solution>

@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 46 | 1 | 7 |
+| 01 · Track ASP.NET Core | 54 | 49 | 1 | 4 |
 | 02 · Track Spring Boot | 54 | 54 | 0 | 0 |
 | 03 · Track NestJS | 54 | 54 | 0 | 0 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 164 | 2 | 22 |
+| **Total** | 188 | 167 | 2 | 19 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -172,11 +172,11 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian VI · [Integrasi](01-aspnet-core/bagian-6-integrasi/README.md) · Fase 7 · ±24 jam
 
-- **[47 · Integrasi layanan Indonesia](01-aspnet-core/bagian-6-integrasi/47-integrasi-layanan-indonesia/README.md)** · 8 jam · Belum ditulis
+- **[47 · Integrasi layanan Indonesia](01-aspnet-core/bagian-6-integrasi/47-integrasi-layanan-indonesia/README.md)** · 8 jam · Selesai
   - e-Faktur/Coretax DJP via PJAP (simulasi): alur faktur pajak, NPWP, NITKU · Mini-lab SATUSEHAT (FHIR R4): OAuth2 client credentials, resource Patient dan Encounter · Pengantar integrasi bank host-to-host untuk pembayaran supplier
-- **[48 · Integrasi & modernisasi legacy](01-aspnet-core/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/README.md)** · 8 jam · Belum ditulis
+- **[48 · Integrasi & modernisasi legacy](01-aspnet-core/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/README.md)** · 8 jam · Selesai
   - Memetakan aplikasi .NET Framework · Migrasi bertahap ke .NET 10 · WCF → CoreWCF atau gRPC · Strangler fig dengan YARP · Integrasi stored procedure dan database lama
-- **[49 · AI/LLM](01-aspnet-core/bagian-6-integrasi/49-ai-llm/README.md)** · 8 jam · Belum ditulis
+- **[49 · AI/LLM](01-aspnet-core/bagian-6-integrasi/49-ai-llm/README.md)** · 8 jam · Selesai
   - Konsep: token, embedding, RAG, tool calling, MCP · Microsoft.Extensions.AI (IChatClient) · Microsoft Agent Framework · Vector search (SQL Server 2025 / Azure AI Search) · Azure OpenAI dan model lokal (Ollama) · Guardrails, biaya, evaluasi
 
 ### Bagian VII · [Topik khusus track](01-aspnet-core/bagian-7-topik-khusus/README.md) · Fase 7 · ±23 jam
