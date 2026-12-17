@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Capstone · Mini Core Banking
 
 > Track Spring Boot · Dibangun bertahap dalam 5 milestone (±90 jam) · Spesifikasi produk dan teknis · Kode capstone mulai dibangun di Fase 3

@@ -9,11 +9,11 @@
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
 | 01 · Track ASP.NET Core | 54 | 46 | 1 | 7 |
-| 02 · Track Spring Boot | 54 | 49 | 1 | 4 |
+| 02 · Track Spring Boot | 54 | 54 | 0 | 0 |
 | 03 · Track NestJS | 54 | 54 | 0 | 0 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 159 | 3 | 26 |
+| **Total** | 188 | 164 | 2 | 22 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -324,16 +324,16 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian VII · [Topik khusus track](02-spring-boot/bagian-7-topik-khusus/README.md) · Fase 7 · ±23 jam
 
-- **[50 · Spring Batch lanjutan](02-spring-boot/bagian-7-topik-khusus/50-spring-batch-lanjutan/README.md)** · 6 jam · Belum ditulis
+- **[50 · Spring Batch lanjutan](02-spring-boot/bagian-7-topik-khusus/50-spring-batch-lanjutan/README.md)** · 6 jam · Selesai
   - Job, step, chunk-oriented processing · Reader, processor, writer · Restart, skip, retry · Partitioning dan paralelisme · Job repository · Desain EOD: cut-off dan business date
-- **[51 · Reactive dengan WebFlux & R2DBC](02-spring-boot/bagian-7-topik-khusus/51-reactive-webflux-dan-r2dbc/README.md)** · 6 jam · Belum ditulis
+- **[51 · Reactive dengan WebFlux & R2DBC](02-spring-boot/bagian-7-topik-khusus/51-reactive-webflux-dan-r2dbc/README.md)** · 6 jam · Selesai
   - Reactor: Mono, Flux, backpressure · Spring WebFlux · R2DBC · Kapan reactive masih relevan di era virtual threads
-- **[52 · JVM internals & troubleshooting production](02-spring-boot/bagian-7-topik-khusus/52-jvm-internals-dan-troubleshooting-production/README.md)** · 6 jam · Belum ditulis
+- **[52 · JVM internals & troubleshooting production](02-spring-boot/bagian-7-topik-khusus/52-jvm-internals-dan-troubleshooting-production/README.md)** · 6 jam · Selesai
   - Memory area JVM dan class loading · GC log · Analisis heap dump dan thread dump · Memory leak dan CPU tinggi · Tools: jcmd, JFR, Eclipse MAT
-- **[53 · Kotlin untuk developer Spring (opsional)](02-spring-boot/bagian-7-topik-khusus/53-kotlin-untuk-developer-spring/README.md)** · 5 jam · Belum ditulis
+- **[53 · Kotlin untuk developer Spring (opsional)](02-spring-boot/bagian-7-topik-khusus/53-kotlin-untuk-developer-spring/README.md)** · 5 jam · Selesai
   - Dasar Kotlin · Null safety dan data class · Pengantar coroutines · Spring Boot dengan Kotlin
 
-### Capstone · [Mini Core Banking](02-spring-boot/capstone-core-banking/README.md) · Draft
+### Capstone · [Mini Core Banking](02-spring-boot/capstone-core-banking/README.md) · Selesai
 
 | Milestone | Dikerjakan setelah | Fase | Estimasi | Isi |
 |---|---|---|---|---|
