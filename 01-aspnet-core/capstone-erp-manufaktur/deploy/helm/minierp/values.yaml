@@ -1,0 +1,41 @@
+monolith:
+  replicaCount: 2
+  image:
+    repository: ghcr.io/karyalogam/minierp-api
+    digest: sha256:0000000000000000000000000000000000000000000000000000000000000000
+  securityContext:
+    runAsNonRoot: true
+  rollingUpdate:
+    maxUnavailable: 0
+    maxSurge: 1
+  probes:
+    livenessPath: /health/live
+    readinessPath: /health/ready
+  resources:
+    requests:
+      cpu: 150m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 256Mi
+  hpa:
+    enabled: true
+    minReplicas: 2
+    maxReplicas: 6
+
+inventoryService:
+  replicaCount: 2
+  image:
+    repository: ghcr.io/karyalogam/minierp-inventory
+  securityContext:
+    runAsNonRoot: true
+  probes:
+    livenessPath: /health/live
+    readinessPath: /health/ready
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 400m
+      memory: 256Mi

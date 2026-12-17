@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 41 | 1 | 12 |
+| 01 · Track ASP.NET Core | 54 | 46 | 1 | 7 |
 | 02 · Track Spring Boot | 54 | 46 | 1 | 7 |
 | 03 · Track NestJS | 54 | 46 | 1 | 7 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 143 | 4 | 41 |
+| **Total** | 188 | 148 | 4 | 36 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -159,15 +159,15 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian V · [DevOps & operasi](01-aspnet-core/bagian-5-devops/README.md) · Fase 6 · ±33 jam
 
-- **[42 · Containerization & local development](01-aspnet-core/bagian-5-devops/42-containerization-dan-local-development/README.md)** · 5 jam · Belum ditulis
+- **[42 · Containerization & local development](01-aspnet-core/bagian-5-devops/42-containerization-dan-local-development/README.md)** · 5 jam · Selesai
   - Dockerfile multi-stage · Image chiseled dan user non-root · dotnet publish ke container tanpa Dockerfile · Aspire AppHost untuk orkestrasi lokal (SQL Server, Redis, RabbitMQ)
-- **[43 · CI/CD & supply chain security](01-aspnet-core/bagian-5-devops/43-ci-cd-dan-supply-chain-security/README.md)** · 6 jam · Belum ditulis
+- **[43 · CI/CD & supply chain security](01-aspnet-core/bagian-5-devops/43-ci-cd-dan-supply-chain-security/README.md)** · 6 jam · Selesai
   - GitHub Actions: workflow, job, matrix, cache · Build, test, coverage otomatis · Code scanning (CodeQL), Dependabot, NuGet audit · SBOM, build dan push image (GHCR), image signing (cosign) · Environment, approval, versioning, release
-- **[44 · Observability](01-aspnet-core/bagian-5-devops/44-observability/README.md)** · 6 jam · Belum ditulis
+- **[44 · Observability](01-aspnet-core/bagian-5-devops/44-observability/README.md)** · 6 jam · Selesai
   - Tiga pilar: log, metric, trace · OpenTelemetry .NET (auto dan manual instrumentation) · Aspire Dashboard · Prometheus dan Grafana · Health check (liveness/readiness) · SLI/SLO dan alerting
-- **[45 · Kubernetes](01-aspnet-core/bagian-5-devops/45-kubernetes/README.md)** · 8 jam · Belum ditulis
+- **[45 · Kubernetes](01-aspnet-core/bagian-5-devops/45-kubernetes/README.md)** · 8 jam · Selesai
   - Arsitektur: control plane, node, pod · Deployment, Service, Ingress/Gateway API · ConfigMap, Secret, probe, resource request/limit, HPA · Helm chart dan GitOps dengan Argo CD · Cluster lokal (kind/Docker Desktop) · Manifest ERP dan publish dari Aspire ke Kubernetes
-- **[46 · Cloud deployment & operasi production](01-aspnet-core/bagian-5-devops/46-cloud-deployment-dan-operasi-production/README.md)** · 8 jam · Belum ditulis
+- **[46 · Cloud deployment & operasi production](01-aspnet-core/bagian-5-devops/46-cloud-deployment-dan-operasi-production/README.md)** · 8 jam · Selesai
   - Azure Container Apps, Azure SQL, Service Bus, Key Vault, Managed Identity · azd dan Bicep; App Service sebagai alternatif · Zero-downtime deployment: rolling, blue-green, canary · Migrasi database expand/contract · Feature flags · Backup, disaster recovery, runbook, incident response
 
 ### Bagian VI · [Integrasi](01-aspnet-core/bagian-6-integrasi/README.md) · Fase 7 · ±24 jam

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.DockerApi/Belajar.DockerApi.csproj" />
+  <Project Path="tests/Belajar.DockerApi.Tests/Belajar.DockerApi.Tests.csproj" />
+</Solution>

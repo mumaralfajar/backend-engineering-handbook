@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.K8sApi/Belajar.K8sApi.csproj" />
+  <Project Path="tests/Belajar.K8sApi.Tests/Belajar.K8sApi.Tests.csproj" />
+</Solution>

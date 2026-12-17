@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.CicdApi/Belajar.CicdApi.csproj" />
+  <Project Path="tests/Belajar.CicdApi.Tests/Belajar.CicdApi.Tests.csproj" />
+</Solution>

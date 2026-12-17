@@ -664,7 +664,7 @@ Contoh: 10 meja makan MM-160 @ Rp1.500.000, diskon 5% → harga jual Rp14.250.00
 Setiap fitur diberi kode `Mx-Fyy`. Bagian Checkpoint capstone di modul merujuk kode ini.
 
 > [!NOTE]
-> Milestone **M1**, **M2**, dan **M3** sudah terimplementasi dan terverifikasi di [`kode/`](kode/README.md) (`MiniErp.slnx`, .NET 10). Milestone M4–M5 masih berstatus draft bertahap.
+> Milestone **M1**, **M2**, **M3**, dan **M4** sudah terimplementasi dan terverifikasi di [`kode/`](kode/README.md) (`MiniErp.slnx`, .NET 10). Milestone M5 masih berstatus draft bertahap.
 
 ### M1 · Domain inti, persistence, dan transaksi (setelah modul 17–25)
 

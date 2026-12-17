@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.CloudApi/Belajar.CloudApi.csproj" />
+  <Project Path="tests/Belajar.CloudApi.Tests/Belajar.CloudApi.Tests.csproj" />
+</Solution>
