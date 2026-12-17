@@ -10,7 +10,7 @@ Setelah menyelesaikan modul ini, Anda mampu:
 
 1. Membedakan [scalability](../../../05-lampiran/glosarium.md#scalability) vertikal vs horizontal (aplikasi stateless di belakang load balancer).
 2. Menjalankan [load test](../../../05-lampiran/glosarium.md#load-test) dengan k6 pada `GET /v1/availability` dan `POST /v1/bookings`, serta membaca metrik p50, p95, dan p99 (bukan sekadar rata-rata).
-3. Mendiagnosis bottleneck CPU memakai Clinic.js atau `node --cpu-prof`, memantau lag [event loop](../../../05-lampiran/glosarium.md#event-loop), dan mencegah [memory leak](../../../05-lampiran/glosarium.md#memory-leak) dengan struktur cache berkapasitas terbatas (*bounded*).
+3. Mendiagnosis bottleneck CPU memakai Clinic.js atau `node --cpu-prof`, memantau lag [event loop](../../../05-lampiran/glosarium.md#event-loop), dan mencegah [memory leak](../../../05-lampiran/glosarium.md#memory-leak) dengan struktur cache berkapasitas terbatas (bounded).
 4. Mengoptimalkan [connection pooling](../../../05-lampiran/glosarium.md#connection-pooling) (PgBouncer / Prisma) serta menerapkan [backpressure](../../../05-lampiran/glosarium.md#backpressure) pada antrean kerja.
 
 ---

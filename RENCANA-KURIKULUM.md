@@ -255,7 +255,7 @@ backend-engineering-handbook/
 
 ### Spring Boot: Mini Core Banking
 - **Fitur:** CIF nasabah & KYC sederhana; produk & rekening tabungan; setor/tarik/transfer intrabank; transfer antarbank (simulasi BI-FAST); pembayaran QRIS (simulasi); **ledger double-entry** & General Ledger; **maker-checker**; **EOD batch** (bunga harian, biaya admin, posting GL, rekonsiliasi, e-statement); Open API ala SNAP BI untuk mitra; notifikasi & fraud rule sederhana via Kafka; channel ATM legacy via ISO 8583; asisten CS internal berbasis RAG atas SOP produk.
-- **Penekanan production:** konsistensi saldo di bawah concurrency tinggi, idempotency, audit trail, presisi `BigDecimal`, cut-off dan *business date* vs *system date*.
+- **Penekanan production:** konsistensi saldo di bawah concurrency tinggi, idempotency, audit trail, presisi `BigDecimal`, cut-off dan business date vs system date.
 - **Saat microservices:** customer, account, transaction, payment-gateway (SNAP/QRIS), notification, batch. Di spesifikasi capstone, yang wajib diekstrak di M3 hanya notification-service; payment-gateway menjadi tantangan opsional dan dekomposisi penuh cukup didokumentasikan sebagai ADR (disetujui pada review Fase 0, 8 Desember 2026).
 
 ### ASP.NET Core: Mini ERP Manufaktur (pabrik furnitur fiktif)
@@ -272,7 +272,7 @@ backend-engineering-handbook/
 
 ## 9. Modul perbandingan & lampiran
 
-**04 · Perbandingan (9 modul):** P01 Filosofi, ekosistem & pasar kerja Indonesia · P02 *Rosetta Stone* (konsep → implementasi di tiga framework) · P03 DI & lifecycle · P04 Request pipeline · P05 Data access (EF Core vs JPA vs Prisma) · P06 Model concurrency (thread pool + async vs virtual threads vs event loop) · P07 Security & testing · P08 Performa & footprint (benchmark sendiri + cara membaca benchmark) · P09 Kapan memilih yang mana.
+**04 · Perbandingan (9 modul):** P01 Filosofi, ekosistem & pasar kerja Indonesia · P02 Rosetta Stone (konsep → implementasi di tiga framework) · P03 DI & lifecycle · P04 Request pipeline · P05 Data access (EF Core vs JPA vs Prisma) · P06 Model concurrency (thread pool + async vs virtual threads vs event loop) · P07 Security & testing · P08 Performa & footprint (benchmark sendiri + cara membaca benchmark) · P09 Kapan memilih yang mana.
 
 **05 · Lampiran:** glosarium istilah · cheat sheet CLI (dotnet, mvn, nest, docker, kubectl, git) · setup lingkungan di Windows & troubleshooting · bank soal interview junior/mid/senior per track · daftar referensi resmi.
 

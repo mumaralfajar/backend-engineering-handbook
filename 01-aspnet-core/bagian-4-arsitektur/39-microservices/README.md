@@ -7,7 +7,7 @@
 
 ## Dekomposisi Bertahap: Ekstraksi Service `Inventory`
 
-Pada sistem Mini ERP PT Karya Logam, modul `Inventory` adalah kandidat pertama untuk diekstrak dari Modular Monolith menjadi service terpisah (Minimal APIs + gRPC) di belakang YARP (*Yet Another Reverse Proxy*), sementara modul lain (`Purchasing`, `Sales`, `Production`) tetap berada di monolith.
+Pada sistem Mini ERP PT Karya Logam, modul `Inventory` adalah kandidat pertama untuk diekstrak dari Modular Monolith menjadi service terpisah (Minimal APIs + gRPC) di belakang YARP (Yet Another Reverse Proxy), sementara modul lain (`Purchasing`, `Sales`, `Production`) tetap berada di monolith.
 
 ```mermaid
 flowchart LR

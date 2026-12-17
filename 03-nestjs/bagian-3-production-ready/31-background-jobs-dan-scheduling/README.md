@@ -9,7 +9,7 @@
 Setelah menyelesaikan modul ini, Anda mampu:
 
 1. Menjadwalkan tugas berkala dengan `@nestjs/schedule` menggunakan [Cron expression](../../../05-lampiran/glosarium.md#cron-expression), interval, dan timeout.
-2. Menjalankan [Background job](../../../05-lampiran/glosarium.md#background-job) dan *delayed job* berbasis [Queue](../../../05-lampiran/glosarium.md#queue) [Redis](../../../05-lampiran/glosarium.md#redis) (BullMQ via `@nestjs/bullmq`), seperti kedaluwarsa hold DP, pengingat booking H-1/2 jam, dan penagihan ulang (*dunning*).
+2. Menjalankan [Background job](../../../05-lampiran/glosarium.md#background-job) dan delayed job berbasis [Queue](../../../05-lampiran/glosarium.md#queue) [Redis](../../../05-lampiran/glosarium.md#redis) (BullMQ via `@nestjs/bullmq`), seperti kedaluwarsa hold DP, pengingat booking H-1/2 jam, dan penagihan ulang (dunning).
 3. Mengatur strategi [Retry](../../../05-lampiran/glosarium.md#retry) dengan exponential [Backoff](../../../05-lampiran/glosarium.md#backoff), batas concurrency worker, serta pemindahan ke [DLQ](../../../05-lampiran/glosarium.md#dlq) saat percobaan habis.
 4. Memantau status antrean lewat Bull Board dan menerapkan [Graceful shutdown](../../../05-lampiran/glosarium.md#graceful-shutdown) agar job yang sedang berjalan selesai tuntas sebelum container dimatikan.
 
@@ -19,7 +19,7 @@ Setelah menyelesaikan modul ini, Anda mampu:
 
 ### 1. `@nestjs/schedule` vs BullMQ (`@nestjs/bullmq`)
 
-`@nestjs/schedule` cocok untuk tugas terjadwal ringan di satu proses atau dengan distributed lock (misalnya sweep invoice jatuh tempo tiap jam lewat `@Cron('0 * * * *')`). Namun, untuk pekerjaan yang harus tetap bertahan saat server restart, butuh *delay* spesifik per item (misalnya kedaluwarsa hold DP 15 menit setelah booking dibuat), serta butuh retry otomatis, gunakan **BullMQ** di atas Redis.
+`@nestjs/schedule` cocok untuk tugas terjadwal ringan di satu proses atau dengan distributed lock (misalnya sweep invoice jatuh tempo tiap jam lewat `@Cron('0 * * * *')`). Namun, untuk pekerjaan yang harus tetap bertahan saat server restart, butuh delay spesifik per item (misalnya kedaluwarsa hold DP 15 menit setelah booking dibuat), serta butuh retry otomatis, gunakan **BullMQ** di atas Redis.
 
 ```mermaid
 flowchart LR
@@ -35,7 +35,7 @@ flowchart LR
 
 - **Pembatalan saat reschedule:** ketika pelanggan menjadwal ulang booking dari jam `10:00` ke `14:00`, worker wajib menghapus delayed job pengingat lama berdasarkan `jobId` deterministik (misalnya `reminder:${bookingId}:h1`) sebelum menjadwalkan yang baru.
 - **Retry & backoff eksponensial:** waktu tunda antar-percobaan dihitung dengan rumus `baseDelayMs * 2^(attempt - 1)` agar layanan eksternal yang sedang terganggu tidak langsung dibanjiri percobaan ulang.
-- **Bull Board & graceful shutdown:** pasang `@bull-board/nestjs` untuk memantau job *waiting/active/failed/delayed* (lindungi dengan auth admin), dan aktifkan `app.enableShutdownHooks()` + `worker.close()` agar proses menunggu job aktif selesai sebelum keluar (`SIGTERM`).
+- **Bull Board & graceful shutdown:** pasang `@bull-board/nestjs` untuk memantau job waiting/active/failed/delayed (lindungi dengan auth admin), dan aktifkan `app.enableShutdownHooks()` + `worker.close()` agar proses menunggu job aktif selesai sebelum keluar (`SIGTERM`).
 
 > [!IMPORTANT]
 > **Di production:** Jalankan worker BullMQ sebagai proses atau deployment terpisah (`worker`) dari API HTTP agar beban job berat tidak mengganggu latensi endpoint pelanggan. Pada `@nestjs/schedule`, pastikan hanya satu instance yang mengeksekusi cron (pakai distributed lock Redis atau jalankan di worker tunggal) agar dunning tidak berjalan ganda.
@@ -90,7 +90,7 @@ Pada **AntreRapi (PT Antre Rapi Nusantara)**, pelanggan yang memilih membayar DP
 ## Latihan
 
 1. **Latihan 1 (`solusi/latihan-1/`):** Implementasikan fungsi `isCronMinuteMatch(date, targetHour, targetMinute)` untuk mencocokkan jendela eksekusi cron harian dalam zona waktu WIB (`+07:00`).
-2. **Latihan 2 (`solusi/latihan-2/`):** Bangun kalkulator `computeExponentialBackoffMs(baseMs, attempt)` dengan batas atas (*cap*).
+2. **Latihan 2 (`solusi/latihan-2/`):** Bangun kalkulator `computeExponentialBackoffMs(baseMs, attempt)` dengan batas atas (cap).
 3. **Latihan 3 (`solusi/latihan-3/`):** Rancang `DelayedReminderQueue` yang mendukung penjadwalan dan pembatalan job pengingat deterministik saat reschedule.
 4. **Latihan 4 (`solusi/latihan-4/`):** Implementasikan `GracefulWorkerDrainer` yang menolak job baru saat shutdown dimulai dan menunggu seluruh job aktif tuntas.
 

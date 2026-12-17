@@ -10,5 +10,5 @@ pwsh -NoProfile -File ..\..\kode\uji.ps1
 
 ## Kenapa solusinya begini
 
-- Memeriksa kesamaan field `@Version` sebelum mutasi mencegah *lost update* saat dua teller mengubah rekening yang sama.
+- Memeriksa kesamaan field `@Version` sebelum mutasi mencegah lost update saat dua teller mengubah rekening yang sama.
 - Berkas: `OptimisticVersionGuard.java`.

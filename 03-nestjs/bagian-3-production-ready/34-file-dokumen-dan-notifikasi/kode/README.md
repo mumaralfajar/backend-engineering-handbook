@@ -1,6 +1,6 @@
 # Kode · Modul 34 · File, dokumen & notifikasi (`antrerapi-files-notif`)
 
-Proyek contoh NestJS 12 (TypeScript, ESM) untuk validasi upload (*magic bytes* + MIME + ukuran), object storage key per tenant, signed URL 24 jam, serta simulator notifikasi email (Mailpit) & WhatsApp template message.
+Proyek contoh NestJS 12 (TypeScript, ESM) untuk validasi upload (magic bytes + MIME + ukuran), object storage key per tenant, signed URL 24 jam, serta simulator notifikasi email (Mailpit) & WhatsApp template message.
 
 ## Cara menjalankan & menguji
 

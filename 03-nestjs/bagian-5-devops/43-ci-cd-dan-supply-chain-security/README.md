@@ -25,8 +25,8 @@ flowchart LR
 
 - **CodeQL & `pnpm audit`:** Mendeteksi pola kode berbahaya (SQL injection, XSS) serta CVE pada dependency npm. CVE berderajat `high`/`critical` tanpa waiver terdokumentasi langsung menggagalkan pipeline.
 - **Dependabot:** Membuka PR pembaruan dependency secara berkala agar versi library tidak usang.
-- **[SBOM](../../../05-lampiran/glosarium.md#sbom) & Image Signing (cosign):** Setelah image didorong ke GHCR (*GitHub Container Registry*), pipeline menghasilkan daftar komponen (SPDX/CycloneDX SBOM) dan menandatangani digest image menggunakan `cosign` (*keyless OIDC*) agar cluster production hanya menjalankan image asli buatan CI.
-- **Environment Approval & Versioning:** Deploy ke production memakai GitHub Environments (*manual reviewer*), [Secret Management](../../../05-lampiran/glosarium.md#secret-management) via OIDC/Workload Identity tanpa static key, dan tag semver (`v1.4.0`).
+- **[SBOM](../../../05-lampiran/glosarium.md#sbom) & Image Signing (cosign):** Setelah image didorong ke GHCR (GitHub Container Registry), pipeline menghasilkan daftar komponen (SPDX/CycloneDX SBOM) dan menandatangani digest image menggunakan `cosign` (keyless OIDC) agar cluster production hanya menjalankan image asli buatan CI.
+- **Environment Approval & Versioning:** Deploy ke production memakai GitHub Environments (manual reviewer), [Secret Management](../../../05-lampiran/glosarium.md#secret-management) via OIDC/Workload Identity tanpa static key, dan tag semver (`v1.4.0`).
 
 > [!IMPORTANT]
 > **Di production:** Jangan pernah menggunakan tag mutable seperti `:latest` saat deploy dari CI ke Kubernetes/Cloud Run. Gunakan digest SHA-256 (`ghcr.io/org/antrerapi@sha256:...`) yang sudah ditandatangani oleh `cosign`.

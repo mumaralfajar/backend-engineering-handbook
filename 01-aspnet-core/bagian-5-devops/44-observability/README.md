@@ -28,7 +28,7 @@ flowchart LR
 - **[SLI/SLO](../../../05-lampiran/glosarium.md#sli-slo) & Alerting:** Pantau tingkat keberhasilan konfirmasi SO dan p95 latency terhadap error budget SLO.
 
 > [!IMPORTANT]
-> **Di production:** Pisahkan tag `live` dan `ready` pada `app.MapHealthChecks(...)` sehingga gangguan sementara di SQL Server membuat Pod berstatus *NotReady* (tidak menerima trafik) tanpa memicu *restart loop* pada `livenessProbe`.
+> **Di production:** Pisahkan tag `live` dan `ready` pada `app.MapHealthChecks(...)` sehingga gangguan sementara di SQL Server membuat Pod berstatus NotReady (tidak menerima trafik) tanpa memicu restart loop pada `livenessProbe`.
 
 > [!WARNING]
 > **Jebakan:** Menyambungkan `livenessProbe` ke pengecekan database eksternal adalah anti-pattern klasik: ketika database restart selama 10 detik, seluruh Pod aplikasi ikut di-kill dan restart bersamaan.

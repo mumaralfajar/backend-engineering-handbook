@@ -9,8 +9,8 @@
 
 Optimasi tanpa pengukuran sering membuang waktu di bagian yang salah. Pada JVM Java 25:
 1. **JDK Flight Recorder (JFR) & JDK Mission Control:** Merekam alokasi objek, lock contention, dan jeda GC dengan overhead < 1% di production (`jcmd <pid> JFR.start duration=60s filename=recording.jfr`).
-2. **async-profiler:** Membuat *flame graph* CPU dan alokasi memori yang akurat hingga ke level native frame tanpa *safepoint bias*.
-3. **GC (G1 vs Generational ZGC):** G1 cocok untuk throughput umum dengan heap 1–4 GB; Generational ZGC (`-XX:+UseZGC`) dipilih jika aplikasi sensitif terhadap *tail latency* p99 karena jeda stop-the-world hampir di bawah 1 milidetik.
+2. **async-profiler:** Membuat flame graph CPU dan alokasi memori yang akurat hingga ke level native frame tanpa safepoint bias.
+3. **GC (G1 vs Generational ZGC):** G1 cocok untuk throughput umum dengan heap 1–4 GB; Generational ZGC (`-XX:+UseZGC`) dipilih jika aplikasi sensitif terhadap tail latency p99 karena jeda stop-the-world hampir di bawah 1 milidetik.
 
 ---
 
@@ -32,13 +32,13 @@ flowchart LR
 ## GraalVM Native Image, AOT Cache, & Mitigasi Hot Account (`J-21`)
 
 - **AOT Cache (Project Leyden / AppCDS) & GraalVM Native Image:** AOT Cache mempercepat startup JVM tanpa mengorbankan optimasi JIT puncak, sedangkan Native Image memangkas startup menjadi puluhan milidetik untuk workload serverless atau skala cepat.
-- **Hot Account (`J-21`):** Jika satu rekening merchant menerima 30 TPS kredit paralel (`FOR UPDATE` pada satu baris), antrean lock akan memanjang. Mitigasi yang teruji: *sharded sub-account* atau agregasi batch periodik ke rekening induk setelah diukur dengan [Load Test](../../../05-lampiran/glosarium.md#load-test) k6.
+- **Hot Account (`J-21`):** Jika satu rekening merchant menerima 30 TPS kredit paralel (`FOR UPDATE` pada satu baris), antrean lock akan memanjang. Mitigasi yang teruji: sharded sub-account atau agregasi batch periodik ke rekening induk setelah diukur dengan [Load Test](../../../05-lampiran/glosarium.md#load-test) k6.
 
 > [!IMPORTANT]
 > **Di production:** Tetapkan budget latency dan ukuran pool secara eksplisit: transfer intrabank 50 TPS p95 <= 150 ms, inquiry 200 TPS p95 <= 50 ms, dan HikariCP maksimal 20 koneksi per instance. Simpan hasil k6 + rekaman JFR di `docs/performance/`.
 
 > [!WARNING]
-> **Jebakan:** Membuka ribuan Virtual Threads tanpa batas ke database atau downstream API tanpa [Backpressure](../../../05-lampiran/glosarium.md#backpressure) (misalnya `Semaphore` atau bulkhead) akan membuat HikariCP kehabisan koneksi (*connection timeout*) dalam hitungan detik.
+> **Jebakan:** Membuka ribuan Virtual Threads tanpa batas ke database atau downstream API tanpa [Backpressure](../../../05-lampiran/glosarium.md#backpressure) (misalnya `Semaphore` atau bulkhead) akan membuat HikariCP kehabisan koneksi (connection timeout) dalam hitungan detik.
 
 ---
 

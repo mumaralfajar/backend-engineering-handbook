@@ -23,7 +23,7 @@ flowchart LR
 
 ## SBOM, GHCR, Cosign, & Release Approval
 
-- **[SBOM](../../../05-lampiran/glosarium.md#sbom) & Cosign:** Push image ke GHCR, terbitkan SBOM SPDX/CycloneDX, lalu tanda tangani digest image memakai `cosign` (*keyless OIDC*).
+- **[SBOM](../../../05-lampiran/glosarium.md#sbom) & Cosign:** Push image ke GHCR, terbitkan SBOM SPDX/CycloneDX, lalu tanda tangani digest image memakai `cosign` (keyless OIDC).
 - **Environment Approval & Versioning:** Gunakan GitHub Environments untuk approval rilis ke staging/production, [Secret Management](../../../05-lampiran/glosarium.md#secret-management) via OIDC Federated Credentials ke Azure, serta tag SemVer (`v1.2.0`) untuk [Rolling Update](../../../05-lampiran/glosarium.md#rolling-update).
 
 > [!IMPORTANT]

@@ -12,7 +12,7 @@ Pada klaster [Kubernetes](../../../05-lampiran/glosarium.md#kubernetes), aplikas
    - `livenessProbe`: `/actuator/health/liveness` (restart Pod bila JVM macet/deadlock).
    - `readinessProbe`: `/actuator/health/readiness` (cabut Pod dari Service load balancer bila PostgreSQL/Kafka tidak siap atau Pod sedang shutdown).
 2. **[Graceful Shutdown](../../../05-lampiran/glosarium.md#graceful-shutdown) & [Rolling Update](../../../05-lampiran/glosarium.md#rolling-update):** Set `server.shutdown=graceful` dan `terminationGracePeriodSeconds: 30` agar saat rolling update, request transfer yang sedang berjalan selesai tuntas tanpa error ke client.
-3. **Resource Request/Limit & [HPA](../../../05-lampiran/glosarium.md#hpa):** Tetapkan batas memori JVM (`-XX:MaxRAMPercentage=75.0`) selaras dengan `resources.limits.memory` container agar tidak terkena *OOMKilled*.
+3. **Resource Request/Limit & [HPA](../../../05-lampiran/glosarium.md#hpa):** Tetapkan batas memori JVM (`-XX:MaxRAMPercentage=75.0`) selaras dengan `resources.limits.memory` container agar tidak terkena OOMKilled.
 
 ```mermaid
 flowchart LR
@@ -33,7 +33,7 @@ flowchart LR
 > **Di production:** Untuk batch EOD di Kubernetes yang berjalan pada 2 replika atau lebih, pastikan ada kunci terdistribusi (ShedLock) atau jalankan sebagai Kubernetes `CronJob` tunggal agar bunga harian tidak pernah dihitung ganda.
 
 > [!WARNING]
-> **Jebakan:** Tidak menyelaraskan `-Xmx` / `MaxRAMPercentage` dengan `resources.limits.memory` pada container Spring Boot sering memicu *OOMKilled* saat GC atau lonjakan beban karena JVM mengira ia memiliki seluruh RAM node host.
+> **Jebakan:** Tidak menyelaraskan `-Xmx` / `MaxRAMPercentage` dengan `resources.limits.memory` pada container Spring Boot sering memicu OOMKilled saat GC atau lonjakan beban karena JVM mengira ia memiliki seluruh RAM node host.
 
 ---
 

@@ -2,7 +2,7 @@
 
 > **Bagian:** 04 · Perbandingan · **Estimasi:** ±4 jam · **Prasyarat:** Minimal menyelesaikan Bagian V di minimal dua track, Docker dan k6 terpasang.
 
-Artikel benchmark di internet sering menyesatkan karena hanya mengadu endpoint `Hello World` tanpa database, tanpa validasi, dan tanpa memanaskan JIT terlebih dahulu. Modul ini tidak menyajikan angka ajaib yang terlepas dari konteks—sebaliknya, ia memberi Anda **metodologi benchmark lokal yang adil**, skrip `k6` + PowerShell yang siap dijalankan terhadap ketiga aplikasi capstone di mesin Anda sendiri, serta pemahaman jujur tentang profil CPU, RAM, startup time, dan tail latency (p95/p99) dari ketiga runtime.
+Artikel benchmark di internet sering menyesatkan karena hanya mengadu endpoint `Hello World` tanpa database, tanpa validasi, dan tanpa memanaskan JIT terlebih dahulu. Modul ini tidak menyajikan angka ajaib yang terlepas dari konteks—sebaliknya, ia memberi Anda **metodologi benchmark lokal yang adil**, skrip k6 + PowerShell yang siap dijalankan terhadap ketiga aplikasi capstone di mesin Anda sendiri, serta pemahaman jujur tentang profil CPU, RAM, startup time, dan tail latency (p95/p99) dari ketiga runtime.
 
 ---
 

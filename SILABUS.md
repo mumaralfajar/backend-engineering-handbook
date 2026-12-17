@@ -12,8 +12,8 @@
 | 02 · Track Spring Boot | 54 | 54 | 0 | 0 |
 | 03 · Track NestJS | 54 | 54 | 0 | 0 |
 | 04 · Perbandingan | 9 | 9 | 0 | 0 |
-| 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 181 | 1 | 6 |
+| 05 · Lampiran | 7 | 7 | 0 | 0 |
+| **Total** | 188 | 188 | 0 | 0 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -502,10 +502,10 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ## 05 · [Lampiran](05-lampiran/README.md)
 
-- **[Glosarium istilah](05-lampiran/glosarium.md)** · Fase 0 · Draft
-- **[Cheat sheet CLI (dotnet, mvn, nest, docker, kubectl, git)](05-lampiran/cheat-sheet-cli.md)** · Fase 8 · Belum ditulis
-- **[Troubleshooting lingkungan di Windows](05-lampiran/troubleshooting-windows.md)** · Fase 8 · Belum ditulis
-- **[Bank soal interview: ASP.NET Core](05-lampiran/soal-interview-aspnet-core.md)** · Fase 8 · Belum ditulis
-- **[Bank soal interview: Spring Boot](05-lampiran/soal-interview-spring-boot.md)** · Fase 8 · Belum ditulis
-- **[Bank soal interview: NestJS](05-lampiran/soal-interview-nestjs.md)** · Fase 8 · Belum ditulis
-- **[Daftar referensi resmi & bacaan lanjutan](05-lampiran/referensi.md)** · Fase 8 · Belum ditulis
+- **[Glosarium istilah](05-lampiran/glosarium.md)** · Fase 0 · Selesai
+- **[Cheat sheet CLI (dotnet, mvn, nest, docker, kubectl, git)](05-lampiran/cheat-sheet-cli.md)** · Fase 8 · Selesai
+- **[Troubleshooting lingkungan di Windows](05-lampiran/troubleshooting-windows.md)** · Fase 8 · Selesai
+- **[Bank soal interview: ASP.NET Core](05-lampiran/soal-interview-aspnet-core.md)** · Fase 8 · Selesai
+- **[Bank soal interview: Spring Boot](05-lampiran/soal-interview-spring-boot.md)** · Fase 8 · Selesai
+- **[Bank soal interview: NestJS](05-lampiran/soal-interview-nestjs.md)** · Fase 8 · Selesai
+- **[Daftar referensi resmi & bacaan lanjutan](05-lampiran/referensi.md)** · Fase 8 · Selesai

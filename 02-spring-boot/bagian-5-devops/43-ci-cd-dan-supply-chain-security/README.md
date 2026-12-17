@@ -24,7 +24,7 @@ flowchart LR
 
 ## SBOM, GHCR, Cosign, & Environment Approval
 
-- **[SBOM](../../../05-lampiran/glosarium.md#sbom) & Cosign:** Setelah image didorong ke GHCR, pipeline membuat SBOM (CycloneDX/SPDX) dan menandatangani digest image menggunakan `cosign` (*keyless OIDC*).
+- **[SBOM](../../../05-lampiran/glosarium.md#sbom) & Cosign:** Setelah image didorong ke GHCR, pipeline membuat SBOM (CycloneDX/SPDX) dan menandatangani digest image menggunakan `cosign` (keyless OIDC).
 - **Environment & Approval:** Pemisahan environment `staging` dan `production` di GitHub Actions dengan persetujuan manual serta [Secret Management](../../../05-lampiran/glosarium.md#secret-management) berbasis OIDC.
 - **Versioning & Release:** Gunakan tag SemVer (`v2.1.0`) dan immutable digest saat memicu [Rolling Update](../../../05-lampiran/glosarium.md#rolling-update).
 

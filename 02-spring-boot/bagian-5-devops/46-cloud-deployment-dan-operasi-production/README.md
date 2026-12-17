@@ -9,7 +9,7 @@
 
 Di industri perbankan Indonesia, klaster production inti umumnya berjalan on-prem (seperti OpenShift) mengikuti ketentuan penempatan data & sistem elektronik OJK/BI, sementara AWS EKS + RDS PostgreSQL + MSK + Secrets Manager dipakai sebagai lingkungan cloud terkelola:
 - **Terraform & Peringatan Biaya:** Terraform mendefinisikan VPC, EKS, RDS, MSK, dan Secrets Manager secara deklaratif. Selalu sertakan perintah `terraform destroy` pada panduan latihan cloud agar biaya lab tidak membengkak.
-- **[Secret Management](../../../05-lampiran/glosarium.md#secret-management) via IAM Role:** Pod di EKS membaca secret dari AWS Secrets Manager menggunakan **IRSA** (*IAM Roles for Service Accounts*) atau **EKS Pod Identity**—tanpa static `AWS_ACCESS_KEY_ID` di `.env`.
+- **[Secret Management](../../../05-lampiran/glosarium.md#secret-management) via IAM Role:** Pod di EKS membaca secret dari AWS Secrets Manager menggunakan **IRSA** (IAM Roles for Service Accounts) atau **EKS Pod Identity**—tanpa static `AWS_ACCESS_KEY_ID` di `.env`.
 
 ```mermaid
 flowchart LR
@@ -27,10 +27,10 @@ flowchart LR
    - **Rilis 2 (Contract):** Baru hapus `full_name` setelah seluruh replika lama berhenti.
 2. **[Blue-Green Deployment](../../../05-lampiran/glosarium.md#blue-green-deployment) / [Canary Release](../../../05-lampiran/glosarium.md#canary-release) & [Rollback](../../../05-lampiran/glosarium.md#rollback):** Pastikan [Graceful Shutdown](../../../05-lampiran/glosarium.md#graceful-shutdown) aktif di setiap rollout.
 3. **Feature Flags:** Aktifkan fitur baru secara bertahap per cabang tanpa redeploy.
-4. **Backup, DR, & Runbook:** Target Bank Kenari adalah **RPO <= 15 menit** (WAL archiving/snapshot) dan **RTO <= 1 jam**, diverifikasi dengan *restore drill* dan runbook untuk skenario EOD gagal maupun Kafka mati.
+4. **Backup, DR, & Runbook:** Target Bank Kenari adalah **RPO <= 15 menit** (WAL archiving/snapshot) dan **RTO <= 1 jam**, diverifikasi dengan restore drill dan runbook untuk skenario EOD gagal maupun Kafka mati.
 
 > [!IMPORTANT]
-> **Di production:** Latih *restore drill* PostgreSQL ke titik waktu tertentu (*Point-in-Time Recovery*) secara berkala; backup yang tidak pernah diuji restore-nya sama dengan tidak punya backup.
+> **Di production:** Latih restore drill PostgreSQL ke titik waktu tertentu (Point-in-Time Recovery) secara berkala; backup yang tidak pernah diuji restore-nya sama dengan tidak punya backup.
 
 > [!WARNING]
 > **Jebakan:** Menjalankan `DROP COLUMN full_name` pada rilis yang sama saat kode baru masih berdampingan dengan Pod versi lama selama rolling update akan langsung menyebabkan `PSQLException` pada Pod versi lama.

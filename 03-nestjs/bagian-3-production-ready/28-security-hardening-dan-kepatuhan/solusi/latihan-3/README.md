@@ -10,5 +10,5 @@ node --test .\audit-diff.test.ts
 
 ## Kenapa solusinya begini
 
-- Membekukan objek catatan audit dengan `Object.freeze` mencerminkan kebijakan *append-only* di memori sebelum disimpan ke tabel PostgreSQL tanpa izin `UPDATE`/`DELETE`.
+- Membekukan objek catatan audit dengan `Object.freeze` mencerminkan kebijakan append-only di memori sebelum disimpan ke tabel PostgreSQL tanpa izin `UPDATE`/`DELETE`.
 - Berkas: `audit-diff.test.ts`.

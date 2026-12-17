@@ -8,8 +8,8 @@
 
 Setelah menyelesaikan modul ini, Anda mampu:
 
-1. Menggunakan `Test.createTestingModule(...).overrideProvider(...)` untuk menyuntikkan *fake clock*, simulator payment gateway, atau repository uji tanpa menyentuh layanan nyata.
-2. Menulis test E2E HTTP dengan Supertest dan pola *Test Data Builder* agar skenario uji tetap ringkas dan mudah dirawat.
+1. Menggunakan `Test.createTestingModule(...).overrideProvider(...)` untuk menyuntikkan fake clock, simulator payment gateway, atau repository uji tanpa menyentuh layanan nyata.
+2. Menulis test E2E HTTP dengan Supertest dan pola Test Data Builder agar skenario uji tetap ringkas dan mudah dirawat.
 3. Memahami peran [Testcontainers](../../../05-lampiran/glosarium.md#testcontainers) (PostgreSQL & Redis) untuk menguji fitur spesifik engine seperti Row-Level Security (RLS) dan exclusion constraint secara nyata di CI.
 4. Menerapkan [Contract test](../../../05-lampiran/glosarium.md#contract-test) (seperti Pact atau verifier kontrak webhook) antara AntreRapi API, payment gateway simulator, dan AntreRapi Console.
 5. Merancang matriks test isolasi multi-tenant yang memastikan setiap endpoint mengembalikan `404 Not Found` saat mengakses ID milik tenant lain, serta mengenal konsep [Mutation testing](../../../05-lampiran/glosarium.md#mutation-testing).
@@ -20,7 +20,7 @@ Setelah menyelesaikan modul ini, Anda mampu:
 
 ### 1. Piramida Testing di NestJS & Provider Override
 
-Saat menguji aturan bisnis berbasis waktu—seperti batas pembatalan (*cancel cutoff*) 2 jam sebelum jadwal—memakai `new Date()` langsung membuat test rapuh (*flaky*). Solusinya: suntikkan token `CLOCK` ke service, lalu ganti nilainya di test lewat `.overrideProvider(CLOCK).useValue(...)`.
+Saat menguji aturan bisnis berbasis waktu—seperti batas pembatalan (cancel cutoff) 2 jam sebelum jadwal—memakai `new Date()` langsung membuat test rapuh (flaky). Solusinya: suntikkan token `CLOCK` ke service, lalu ganti nilainya di test lewat `.overrideProvider(CLOCK).useValue(...)`.
 
 ```mermaid
 flowchart LR
@@ -76,7 +76,7 @@ pnpm test
 | Kesalahan | Dampak | Perbaikan |
 |---|---|---|
 | Memakai `setTimeout` atau `Date.now()` langsung dalam test kebijakan waktu | Test lambat dan gagal di tengah malam/zona waktu berbeda | Suntikkan `CLOCK` provider dan override di `Test.createTestingModule` |
-| Hanya menguji skenario sukses (*happy path*) untuk multi-tenancy | Celah IDOR lolos ke production | Wajibkan test lintas tenant yang mengasert `404` |
+| Hanya menguji skenario sukses (happy path) untuk multi-tenancy | Celah IDOR lolos ke production | Wajibkan test lintas tenant yang mengasert `404` |
 | Mengandalkan mock manual untuk query SQL kompleks / RLS | Bug SQL atau kebijakan RLS baru ketahuan di production | Gunakan Testcontainers PostgreSQL untuk suite integrasi |
 
 ---

@@ -10,5 +10,5 @@ node --test .\wa-template-quota.test.ts
 
 ## Kenapa solusinya begini
 
-- Hanya mengizinkan template kategori *utility* yang disetujui dan menegakkan kuota bulanan per tenant sebelum memanggil API eksternal.
+- Hanya mengizinkan template kategori utility yang disetujui dan menegakkan kuota bulanan per tenant sebelum memanggil API eksternal.
 - Berkas: `wa-template-quota.test.ts`.

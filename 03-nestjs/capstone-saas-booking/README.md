@@ -374,7 +374,7 @@ Tabel pendukung yang tidak digambar: `PublicHoliday`, `CollectiveLeave`, `Tenant
 > [!WARNING]
 > **Jebakan:** Prisma tidak bisa mendeklarasikan exclusion constraint, kolom generated `tstzrange`, maupun policy RLS di `schema.prisma`. Ketiganya ditulis sebagai SQL di file migration (`prisma migrate dev --create-only`, lalu edit). Kolom `blockedRange` dideklarasikan sebagai `Unsupported("tstzrange")` agar Prisma tidak mencoba menghapusnya saat migration berikutnya.
 >
-> Ekspresi kolom generated di PostgreSQL wajib memakai fungsi IMMUTABLE. `timestamptz + interval` bersifat STABLE karena bergantung pada setting `TimeZone` sesi, sehingga `GENERATED ALWAYS AS (tstzrange(starts_at, starts_at + make_interval(...)))` ditolak dengan error *generation expression is not immutable*. Karena itu `blocked_until` dihitung di aplikasi, dan kolom generated cukup `tstzrange(starts_at, blocked_until, '[)')`.
+> Ekspresi kolom generated di PostgreSQL wajib memakai fungsi IMMUTABLE. `timestamptz + interval` bersifat STABLE karena bergantung pada setting `TimeZone` sesi, sehingga `GENERATED ALWAYS AS (tstzrange(starts_at, starts_at + make_interval(...)))` ditolak dengan error generation expression is not immutable. Karena itu `blocked_until` dihitung di aplikasi, dan kolom generated cukup `tstzrange(starts_at, blocked_until, '[)')`.
 
 ## 8. Aturan bisnis kunci
 
@@ -798,7 +798,7 @@ flowchart LR
 > NATS bukan layanan terkelola GCP. Di M4 Anda memilih dan mendokumentasikan salah satu: menjalankan NATS di VM/GKE kecil, atau mengganti transport ke Pub/Sub dengan custom transporter. Keduanya sah. Yang dinilai adalah alasan di ADR. Hal yang sama berlaku untuk MongoDB (layanan terkelola pihak ketiga vs self-hosted).
 
 > [!WARNING]
-> **Jebakan:** worker BullMQ, `notification-service`, dan `billing-service` adalah consumer pull-based (Redis/NATS) yang tidak melayani HTTP dan butuh proses yang hidup terus. Cloud Run *service* bisa scale-to-zero, secara default hanya mengalokasikan CPU selama request, dan mewajibkan container listen di `$PORT`. Pilihan utamanya adalah **Cloud Run worker pools** (GA sejak April 2026), yang dirancang untuk workload non-request seperti consumer queue. Alternatifnya: Cloud Run service dengan instance minimum ≥ 1, CPU selalu dialokasikan, dan endpoint health HTTP. Bila tidak, delayed job dan pesan NATS tidak diproses saat tidak ada trafik.
+> **Jebakan:** worker BullMQ, `notification-service`, dan `billing-service` adalah consumer pull-based (Redis/NATS) yang tidak melayani HTTP dan butuh proses yang hidup terus. Cloud Run service bisa scale-to-zero, secara default hanya mengalokasikan CPU selama request, dan mewajibkan container listen di `$PORT`. Pilihan utamanya adalah **Cloud Run worker pools** (GA sejak April 2026), yang dirancang untuk workload non-request seperti consumer queue. Alternatifnya: Cloud Run service dengan instance minimum ≥ 1, CPU selalu dialokasikan, dan endpoint health HTTP. Bila tidak, delayed job dan pesan NATS tidak diproses saat tidak ada trafik.
 
 ## 12. Integrasi eksternal
 

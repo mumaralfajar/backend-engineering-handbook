@@ -30,7 +30,7 @@ flowchart LR
 > **Di production:** Targetkan ukuran image di bawah **150 MB** per service memakai varian `noble-chiseled` dan pastikan container tidak pernah berjalan sebagai `root`.
 
 > [!WARNING]
-> **Jebakan:** Karena image *chiseled* tidak memiliki `/bin/sh` maupun `curl`/`wget`, `HEALTHCHECK` Docker berbasis shell tidak akan berjalan; andalkan probe HTTP native dari Kubernetes (`httpGet` ke `/health/live`).
+> **Jebakan:** Karena image chiseled tidak memiliki `/bin/sh` maupun `curl`/`wget`, `HEALTHCHECK` Docker berbasis shell tidak akan berjalan; andalkan probe HTTP native dari Kubernetes (`httpGet` ke `/health/live`).
 
 ---
 
@@ -51,7 +51,7 @@ pwsh -NoProfile -File .\kode\uji.ps1
 
 ## Hubungan ke Capstone Mini ERP Manufaktur
 
-Pada [Capstone Mini ERP Manufaktur](../../capstone-erp-manufaktur/README.md), modul ini mewujudkan `M4-F01`: semua service memakai image container non-root (*chiseled*) < 150 MB dan dijalankan lokal lewat Aspire.
+Pada [Capstone Mini ERP Manufaktur](../../capstone-erp-manufaktur/README.md), modul ini mewujudkan `M4-F01`: semua service memakai image container non-root (chiseled) < 150 MB dan dijalankan lokal lewat Aspire.
 
 ---
 

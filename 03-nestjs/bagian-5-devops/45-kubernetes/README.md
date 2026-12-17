@@ -11,7 +11,7 @@ Pada sistem produksi AntreRapi, menjalankan HTTP API dan worker antrean BullMQ d
 
 Oleh karena itu, manifest [Kubernetes](../../../05-lampiran/glosarium.md#kubernetes) memisahkan keduanya:
 1. **Deployment `antrerapi-api`:** Melayani trafik HTTP via Service + Ingress/Gateway API, dilengkapi `livenessProbe` (`/health/live`), `readinessProbe` (`/health/ready`), dan [HPA](../../../05-lampiran/glosarium.md#hpa) berdasarkan CPU/request.
-2. **Deployment `antrerapi-worker`:** Menjalankan consumer BullMQ secara terpisah tanpa membuka port HTTP publik, di-scale berdasarkan kedalaman antrean (*queue depth*) atau CPU.
+2. **Deployment `antrerapi-worker`:** Menjalankan consumer BullMQ secara terpisah tanpa membuka port HTTP publik, di-scale berdasarkan kedalaman antrean (queue depth) atau CPU.
 
 ```mermaid
 flowchart LR

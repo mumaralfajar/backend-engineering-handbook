@@ -27,7 +27,7 @@ flowchart LR
     INV -->|"Ya"| EVT["Perbarui State + Catat BookingRescheduled"]
 ```
 
-- **Value Object (`Money`, `TimeRange`, `TenantId`):** tidak punya identitas unik dan tidak bisa diubah setelah dibuat (*immutable*). Dua `Money(56000n)` dianggap sama nilainya. Validasi seperti `startsAt < endsAt` atau nominal tidak negatif terjadi di factory/constructor `Value Object`.
+- **Value Object (`Money`, `TimeRange`, `TenantId`):** tidak punya identitas unik dan tidak bisa diubah setelah dibuat (immutable). Dua `Money(56000n)` dianggap sama nilainya. Validasi seperti `startsAt < endsAt` atau nominal tidak negatif terjadi di factory/constructor `Value Object`.
 - **Aggregate (`Booking` & `Subscription`):** perubahan status tidak boleh dilakukan oleh service lain lewat `booking.status = 'CANCELLED'`. Service lain wajib memanggil `booking.reschedule(...)`, `booking.cancel(policy, clock)`, atau `subscription.markPastDue()`, sehingga aturan `BR-13` (maksimal 2 kali reschedule, minimal 3 jam sebelum mulai) dan `BR-26` (dunning `PAST_DUE` -> `SUSPENDED`) selalu terjaga.
 
 ### 2. Menghindari Anemic Domain Model

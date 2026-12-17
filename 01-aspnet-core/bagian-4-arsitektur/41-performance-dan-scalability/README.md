@@ -7,7 +7,7 @@
 
 ## Mengukur Dulu: BenchmarkDotNet & `dotnet-*` CLI Tools
 
-Jangan menebak *bottleneck*. Di ekosistem .NET 10:
+Jangan menebak bottleneck. Di ekosistem .NET 10:
 1. **BenchmarkDotNet:** Mengukur mikro-benchmark (misalnya perbandingan `string.Split` vs `ReadOnlySpan<char>.Split`) lengkap dengan kolom `Allocated` byte agar kita tahu alokasi memori di Gen0/Gen1/Gen2 GC.
 2. **`dotnet-counters`:** Memantau metric real-time (`cpu-usage`, `gc-heap-size`, `threadpool-queue-length`, `http-request-duration`).
 3. **`dotnet-trace` & `dotnet-dump`:** Mengambil flame graph CPU atau snapshot memori di container Linux tanpa menghentikan proses.
@@ -16,8 +16,8 @@ Jangan menebak *bottleneck*. Di ekosistem .NET 10:
 
 ## GC, Zero-Allocation `Span<T>`, Connection Pooling, & Native AOT
 
-1. **Mengurangi Alokasi Memori (`Span<T>`, `ArrayPool<T>`):** Parsing ribuan baris BOM (*Bill of Materials*) memakai `string.Split('|')` menciptakan banyak array dan string sementara yang memicu GC. Memakai `ReadOnlySpan<char>` memotong teks tanpa alokasi heap tambahan.
-2. **Async yang Benar & [Backpressure](../../../05-lampiran/glosarium.md#backpressure):** Jangan pernah memanggil `.Result` atau `.Wait()` pada `Task` karena memblokir [Thread Pool](../../../05-lampiran/glosarium.md#thread-pool) (*thread starvation*). Gunakan `SemaphoreSlim` untuk membatasi konkurensi ke downstream atau database.
+1. **Mengurangi Alokasi Memori (`Span<T>`, `ArrayPool<T>`):** Parsing ribuan baris BOM (Bill of Materials) memakai `string.Split('|')` menciptakan banyak array dan string sementara yang memicu GC. Memakai `ReadOnlySpan<char>` memotong teks tanpa alokasi heap tambahan.
+2. **Async yang Benar & [Backpressure](../../../05-lampiran/glosarium.md#backpressure):** Jangan pernah memanggil `.Result` atau `.Wait()` pada `Task` karena memblokir [Thread Pool](../../../05-lampiran/glosarium.md#thread-pool) (thread starvation). Gunakan `SemaphoreSlim` untuk membatasi konkurensi ke downstream atau database.
 3. **[Connection Pooling](../../../05-lampiran/glosarium.md#connection-pooling) & Native AOT:** Batasi `Max Pool Size` SQL Server/PostgreSQL sesuai kapasitas database (misalnya 20–50 per instance). Untuk microservice ringan (`Inventory`), **Native AOT** (`PublishAot=true`) memangkas waktu startup dan pemakaian RAM secara drastis.
 4. **Load Test k6 & Horizontal Scaling:** Jalankan skrip k6 untuk memverifikasi p95 latency sebelum dan sesudah optimasi, lalu simpan hasilnya di `docs/performance/`.
 
@@ -29,7 +29,7 @@ flowchart LR
 ```
 
 > [!IMPORTANT]
-> **Di production:** Selalu ukur *baseline* dengan k6 dan BenchmarkDotNet sebelum melakukan optimasi, lalu simpan bukti perbandingan sebelum/sesudah (p50, p95, p99, dan alokasi memori) di dokumentasi performa.
+> **Di production:** Selalu ukur baseline dengan k6 dan BenchmarkDotNet sebelum melakukan optimasi, lalu simpan bukti perbandingan sebelum/sesudah (p50, p95, p99, dan alokasi memori) di dokumentasi performa.
 
 > [!WARNING]
 > **Jebakan:** Menggunakan `.Result` atau `Task.Wait()` di dalam endpoint ASP.NET Core pada beban tinggi cepat menghabiskan seluruh worker thread di ThreadPool dan membuat latency melonjak hingga request timeout.

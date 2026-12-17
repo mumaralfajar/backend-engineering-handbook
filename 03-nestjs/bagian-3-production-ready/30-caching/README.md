@@ -11,7 +11,7 @@ Setelah menyelesaikan modul ini, Anda mampu:
 1. Menerapkan pola [Cache-aside](../../../05-lampiran/glosarium.md#cache-aside) dengan [Redis](../../../05-lampiran/glosarium.md#redis) atau `@nestjs/cache-manager` serta memantau rasio [Cache hit & miss](../../../05-lampiran/glosarium.md#cache-hit-miss).
 2. Membentuk kunci [Cache](../../../05-lampiran/glosarium.md#cache) berawalan tenant (`t:{tenantId}:availability:{date}:{serviceId}`) agar data antar-usaha tidak pernah tertukar.
 3. Melakukan [Cache invalidation](../../../05-lampiran/glosarium.md#cache-invalidation) secara aktif ketika terjadi pembuatan, pembatalan, atau jadwal ulang booking pada tanggal terkait.
-4. Mencegah [Cache stampede](../../../05-lampiran/glosarium.md#cache-stampede) saat puluhan request datang serentak pada kunci yang baru kedaluwarsa menggunakan pola *single-flight* (`coalesce`).
+4. Mencegah [Cache stampede](../../../05-lampiran/glosarium.md#cache-stampede) saat puluhan request datang serentak pada kunci yang baru kedaluwarsa menggunakan pola single-flight (`coalesce`).
 5. Menggunakan HTTP `ETag` dan header `If-None-Match` (`304 Not Modified`) untuk menghemat bandwidth widget dan dashboard.
 
 ---
@@ -35,7 +35,7 @@ flowchart LR
 
 ### 2. Single-Flight & HTTP `ETag`
 
-- **Single-flight (`coalesce`):** saat 20 request masuk bersamaan ketika cache kosong, hanya 1 pemanggilan loader database yang dijalankan; 19 request lainnya ikut menunggu promise yang sama sehingga database tidak terhantam *cache stampede*.
+- **Single-flight (`coalesce`):** saat 20 request masuk bersamaan ketika cache kosong, hanya 1 pemanggilan loader database yang dijalankan; 19 request lainnya ikut menunggu promise yang sama sehingga database tidak terhantam cache stampede.
 - **`ETag` + `304 Not Modified`:** server menghitung hash deterministik (misalnya SHA-256 pendek) atas body JSON dan menaruhnya di header `ETag`. Apabila client mengirim `If-None-Match` dengan nilai yang sama, server cukup membalas `304 Not Modified` tanpa mengirim ulang payload JSON.
 
 > [!IMPORTANT]
@@ -53,7 +53,7 @@ Folder [`kode/`](kode/README.md) berisi proyek NestJS 12 (`antrerapi-caching`) y
 - `buildTenantCacheKey`: pembentuk kunci `t:{tenantId}:...` yang menolak `tenantId` kosong.
 - `InMemoryTtlCacheStore`: store cache-aside dengan injectable `CACHE_CLOCK`, statistik hit/miss, invalidasi per kunci/prefix, dan mekanisme `coalesce` anti cache stampede.
 - `AvailabilityController`: `GET /v1/availability` (mendukung header `ETag` / `If-None-Match` → `304`), `POST /v1/bookings` (menginvalidasi cache tanggal terkait), dan `GET /v1/cache/stats`.
-- Suite uji Vitest + Supertest (`test/caching.spec.ts`) memverifikasi cache hit/miss, isolasi antar-tenant, invalidasi pasca-booking, 20 request paralel (*single-flight*), serta `304 Not Modified`.
+- Suite uji Vitest + Supertest (`test/caching.spec.ts`) memverifikasi cache hit/miss, isolasi antar-tenant, invalidasi pasca-booking, 20 request paralel (single-flight), serta `304 Not Modified`.
 
 ```powershell
 cd kode\antrerapi-caching
@@ -68,8 +68,8 @@ pnpm test
 ## Konvensi & best practice production
 
 - **Format kunci seragam:** `t:{tenantId}:{domain}:{identifier}` memudahkan audit dan penghapusan selektif di Redis.
-- **Invalidasi *best-effort* + TTL pengaman:** sekalipun event invalidasi sempat tertunda, TTL 30–60 detik membatasi durasi data basi (*stale data*).
-- **Jangan pakai `KEYS *` di Redis production:** gunakan nama kunci eksak atau `SCAN` / versi generasi (*cache key versioning*) per tenant agar Redis tidak terblokir.
+- **Invalidasi best-effort + TTL pengaman:** sekalipun event invalidasi sempat tertunda, TTL 30–60 detik membatasi durasi data basi (stale data).
+- **Jangan pakai `KEYS *` di Redis production:** gunakan nama kunci eksak atau `SCAN` / versi generasi (cache key versioning) per tenant agar Redis tidak terblokir.
 
 ---
 
@@ -77,7 +77,7 @@ pnpm test
 
 | Kesalahan | Dampak | Perbaikan |
 |---|---|---|
-| Memakai `CacheInterceptor` default tanpa `tenantId` | Kebocoran data antar-tenant (*cross-tenant cache poisoning*) | Override `trackBy()` atau bangun kunci eksplisit `t:{tenantId}:...` |
+| Memakai `CacheInterceptor` default tanpa `tenantId` | Kebocoran data antar-tenant (cross-tenant cache poisoning) | Override `trackBy()` atau bangun kunci eksplisit `t:{tenantId}:...` |
 | Tidak melakukan invalidasi saat booking dibuat | Pelanggan masih melihat slot yang baru saja terisi | Hapus kunci cache tanggal terkait setelah transaksi booking commit |
 | Memanggil `REDIS KEYS *` saat invalidasi | Thread tunggal Redis macet pada traffic tinggi | Hapus kunci deterministik langsung atau naikkan epoch versi kunci |
 

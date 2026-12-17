@@ -10,5 +10,5 @@ node --test .\role-matrix.test.ts
 
 ## Kenapa solusinya begini
 
-- Evaluator menerapkan prinsip *fail closed*: daftar role kosong atau role asing otomatis menghasilkan `false`.
+- Evaluator menerapkan prinsip fail closed: daftar role kosong atau role asing otomatis menghasilkan `false`.
 - Berkas: `role-matrix.test.ts`.

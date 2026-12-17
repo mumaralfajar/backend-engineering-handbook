@@ -9,7 +9,7 @@
 Setelah menyelesaikan modul ini, Anda mampu:
 
 1. Memisahkan efek samping (log aktivitas, notifikasi) dari request handler utama menggunakan [Event](../../../05-lampiran/glosarium.md#event) dan [Domain event](../../../05-lampiran/glosarium.md#domain-event) (`@nestjs/event-emitter`).
-2. Membedakan pola *request-response* (`@MessagePattern`) dan [Pub-sub](../../../05-lampiran/glosarium.md#pub-sub) (`@EventPattern`) pada transport [Message broker](../../../05-lampiran/glosarium.md#message-broker) NestJS microservices (NATS, RabbitMQ).
+2. Membedakan pola request-response (`@MessagePattern`) dan [Pub-sub](../../../05-lampiran/glosarium.md#pub-sub) (`@EventPattern`) pada transport [Message broker](../../../05-lampiran/glosarium.md#message-broker) NestJS microservices (NATS, RabbitMQ).
 3. Menerapkan [Outbox pattern](../../../05-lampiran/glosarium.md#outbox-pattern) agar penulisan state booking dan catatan event terjadi dalam satu transaksi database atomik.
 4. Merancang [Idempotent consumer](../../../05-lampiran/glosarium.md#idempotent-consumer) untuk menghadapi jaminan pengiriman [At-least-once](../../../05-lampiran/glosarium.md#at-least-once) dan memindahkan pesan gagal ke [DLQ](../../../05-lampiran/glosarium.md#dlq), memahami konsekuensi [Eventual consistency](../../../05-lampiran/glosarium.md#eventual-consistency).
 
@@ -19,7 +19,7 @@ Setelah menyelesaikan modul ini, Anda mampu:
 
 ### 1. Outbox Pattern & Idempotent Consumer
 
-Mengirim pesan ke NATS/RabbitMQ langsung setelah `COMMIT` PostgreSQL punya celah klasik (*dual-write problem*): jika broker mati atau proses crash tepat setelah commit, event hilang selamanya. Sebaliknya, jika mengirim sebelum commit lalu transaksi rollback, consumer memproses booking yang sebenarnya tidak ada.
+Mengirim pesan ke NATS/RabbitMQ langsung setelah `COMMIT` PostgreSQL punya celah klasik (dual-write problem): jika broker mati atau proses crash tepat setelah commit, event hilang selamanya. Sebaliknya, jika mengirim sebelum commit lalu transaksi rollback, consumer memproses booking yang sebenarnya tidak ada.
 
 Solusinya adalah **Transactional Outbox**: simpan baris `OutboxEvent` di tabel PostgreSQL dalam transaksi yang sama dengan `Booking`. Proses relay terpisah membaca baris `PENDING` lalu mengirimkannya ke broker.
 
@@ -49,10 +49,10 @@ flowchart LR
 
 ## Praktik
 
-Folder [`kode/`](kode/README.md) berisi proyek NestJS 12 (`antrerapi-messaging`) yang memodelkan alur *transactional outbox* dan *idempotent consumer* secara mandiri:
+Folder [`kode/`](kode/README.md) berisi proyek NestJS 12 (`antrerapi-messaging`) yang memodelkan alur transactional outbox dan idempotent consumer secara mandiri:
 
 - `OutboxService`: menyimpan booking dan event (`booking.confirmed`, `booking.rescheduled`, `booking.cancelled`) secara atomik dengan envelope standar (`eventId`, `type`, `version`, `tenantId`, `occurredAt`, `payload`), lalu merelay event `PENDING`.
-- `ConsumerService`: consumer idempotent berdasarkan `eventId` yang menulis `ActivityLog` dan melempar pesan beracun (*poison pill*) ke DLQ.
+- `ConsumerService`: consumer idempotent berdasarkan `eventId` yang menulis `ActivityLog` dan melempar pesan beracun (poison pill) ke DLQ.
 - `MessagingController`: endpoint `POST /v1/bookings`, `POST /v1/outbox/relay`, `POST /v1/events/deliver`, `GET /v1/activity-logs`, dan `GET /v1/dlq`.
 
 ```powershell
@@ -69,7 +69,7 @@ pnpm test
 
 - **Envelope event seragam:** selalu sertakan `eventId`, `type`, `version`, `tenantId`, `occurredAt`, dan `payload`.
 - **Naikkan `version` saat skema payload berubah:** jangan mematahkan consumer lama secara mendadak.
-- **Jangan pernah membuang pesan gagal secara diam-diam:** arahkan pesan yang gagal setelah batas retry ke DLQ untuk inspeksi dan *replay* manual.
+- **Jangan pernah membuang pesan gagal secara diam-diam:** arahkan pesan yang gagal setelah batas retry ke DLQ untuk inspeksi dan replay manual.
 
 ---
 
@@ -77,7 +77,7 @@ pnpm test
 
 | Kesalahan | Dampak | Perbaikan |
 |---|---|---|
-| Melakukan `broker.publish()` di dalam blok tanpa outbox (*dual write*) | State DB dan event tidak sinkron saat crash | Tulis ke tabel `outbox` dalam transaksi DB yang sama |
+| Melakukan `broker.publish()` di dalam blok tanpa outbox (dual write) | State DB dan event tidak sinkron saat crash | Tulis ke tabel `outbox` dalam transaksi DB yang sama |
 | Consumer tidak mengecek `eventId` | Notifikasi WhatsApp atau activity log tercatat ganda saat retry | Simpan `eventId` terproses dan abaikan duplikat |
 | Mengandalkan urutan ketat lintas event tanpa `version`/timestamp | Event `rescheduled` bisa tertimpa `confirmed` yang datang terlambat | Sertakan `occurredAt` atau nomor versi agregat |
 
@@ -100,8 +100,8 @@ Pada **AntreRapi (PT Antre Rapi Nusantara)**, begitu `POST /v1/bookings` mengemb
 
 ## Ringkasan dan Referensi resmi
 
-- **Transactional outbox** menghilangkan celah *dual-write* antara database dan message broker.
-- **Idempotent consumer (`eventId`)** aman menghadapi jaminan pengiriman *at-least-once*.
+- **Transactional outbox** menghilangkan celah dual-write antara database dan message broker.
+- **Idempotent consumer (`eventId`)** aman menghadapi jaminan pengiriman at-least-once.
 - **DLQ** menjaga antrean utama tidak tersumbat oleh pesan cacat.
 - Referensi resmi:
   - [NestJS Docs: Microservices](https://docs.nestjs.com/microservices/basics)

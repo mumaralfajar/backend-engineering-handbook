@@ -25,7 +25,7 @@ flowchart LR
 ## `.dockerignore`, Docker Compose Dev, & Graceful Shutdown
 
 - **`.dockerignore`:** Wajib mengecualikan `node_modules`, `dist`, `.git`, `.env`, dan `coverage` agar build context Docker tetap kecil (< beberapa KB) dan secret `.env` lokal tidak pernah ter-copy ke layer image.
-- **Docker Compose Dev (`compose.dev.yaml`):** Mengaktifkan *hot reload* dengan bind mount sumber kode + `HEALTHCHECK` untuk PostgreSQL, Redis, dan NATS agar API baru menyala setelah dependency siap ([Health Check](../../../05-lampiran/glosarium.md#health-check)).
+- **Docker Compose Dev (`compose.dev.yaml`):** Mengaktifkan hot reload dengan bind mount sumber kode + `HEALTHCHECK` untuk PostgreSQL, Redis, dan NATS agar API baru menyala setelah dependency siap ([Health Check](../../../05-lampiran/glosarium.md#health-check)).
 - **[Graceful Shutdown](../../../05-lampiran/glosarium.md#graceful-shutdown):** Panggil `app.enableShutdownHooks()` di `main.ts` agar saat Docker/Kubernetes mengirim sinyal `SIGTERM`, NestJS menunggu request aktif selesai sebelum menutup koneksi database.
 
 > [!IMPORTANT]

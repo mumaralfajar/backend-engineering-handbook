@@ -8,7 +8,7 @@
 
 Setelah menyelesaikan modul ini, Anda mampu:
 
-1. Membedakan [monolith](../../../05-lampiran/glosarium.md#monolith) terstruktur ([modular monolith](../../../05-lampiran/glosarium.md#modular-monolith)) dari bola lumpur (*big ball of mud*) maupun microservices prematur.
+1. Membedakan [monolith](../../../05-lampiran/glosarium.md#monolith) terstruktur ([modular monolith](../../../05-lampiran/glosarium.md#modular-monolith)) dari bola lumpur (big ball of mud) maupun microservices prematur.
 2. Menyusun modul dengan [package by feature](../../../05-lampiran/glosarium.md#package-by-feature) yang memiliki kontrak publik eksplisit (`index.ts`) dan folder `internal/` tertutup.
 3. Mencegah [circular dependency](../../../05-lampiran/glosarium.md#circular-dependency) (`forwardRef` sebagai gejala desain buruk) dan menegakkan batas impor antarmodul secara otomatis di CI memakai `dependency-cruiser`.
 4. Mengomunikasikan modul secara aman lewat public facade atau event internal (`EventEmitter2`), serta memisahkan kepemilikan schema/tabel database per modul.

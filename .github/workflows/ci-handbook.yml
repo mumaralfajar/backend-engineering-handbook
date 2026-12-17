@@ -10,10 +10,15 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
   verify-kerangka-markdown:
     name: Verify Kerangka, Markdown & Infra Compose
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -33,88 +38,63 @@ jobs:
         run: docker compose -f infra/docker-compose.yml --profile "*" config --quiet
 
   verify-aspnet-code:
-    name: Verify ASP.NET Core M17-M53 & Capstone
+    name: Verify ASP.NET Core (${{ matrix.batch }})
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
         include:
-          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/kode/AnatomiErp.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/kode/DiErp.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/19-configuration-dan-environment/kode/ConfigErp.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/kode/RestErp.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/kode/ValidationErp.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/kode/PipelineErp.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/kode/ErpCatalog.slnx
-            mode: build
-          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/kode/ErpCatalog.slnx
-            mode: build
-          - slnx: 01-aspnet-core/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/ErpTransaksi.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-3-production-ready/26-authentication/kode/ErpAuth.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-3-production-ready/27-authorization/kode/ErpAuthz.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/kode/ErpSecurity.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-3-production-ready/29-testing-lanjutan/kode/ErpTesting.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-3-production-ready/30-caching/kode/ErpCaching.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-3-production-ready/31-background-jobs-dan-scheduling/kode/ErpJobs.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-3-production-ready/32-messaging-dan-event-driven/kode/ErpMessaging.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/kode/ErpResilience.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/kode/ErpFilesNotif.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-4-arsitektur/35-arsitektur-aplikasi/kode/ErpArch.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-4-arsitektur/36-domain-driven-design/kode/ErpDdd.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-4-arsitektur/37-modular-monolith/kode/ErpModulith.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/kode/ErpCqrs.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-4-arsitektur/39-microservices/kode/ErpMicro.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-4-arsitektur/40-graphql-dan-real-time/kode/ErpRealtime.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-4-arsitektur/41-performance-dan-scalability/kode/ErpPerf.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-5-devops/42-containerization-dan-local-development/kode/ErpDocker.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-5-devops/43-ci-cd-dan-supply-chain-security/kode/ErpCicd.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-5-devops/44-observability/kode/ErpObs.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-5-devops/45-kubernetes/kode/ErpK8s.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-5-devops/46-cloud-deployment-dan-operasi-production/kode/ErpCloud.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-6-integrasi/47-integrasi-layanan-indonesia/kode/ErpIndo.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/kode/ErpLegacy.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-6-integrasi/49-ai-llm/kode/ErpAi.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-7-topik-khusus/50-ef-core-lanjutan/kode/ErpEfAdv.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-7-topik-khusus/51-aspire-lanjutan-dan-cloud-native-dotnet/kode/ErpAspire.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-7-topik-khusus/52-workflow-dan-approval-engine/kode/ErpWorkflow.slnx
-            mode: test
-          - slnx: 01-aspnet-core/bagian-7-topik-khusus/53-ui-internal-razor-pages-dan-blazor/kode/ErpInternalUi.slnx
-            mode: test
-          - slnx: 01-aspnet-core/capstone-erp-manufaktur/kode/MiniErp.slnx
-            mode: test
+          - batch: Bagian II (M17-M25)
+            targets: |
+              test:01-aspnet-core/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/kode/AnatomiErp.slnx
+              test:01-aspnet-core/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/kode/DiErp.slnx
+              test:01-aspnet-core/bagian-2-fondasi-framework/19-configuration-dan-environment/kode/ConfigErp.slnx
+              test:01-aspnet-core/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/kode/RestErp.slnx
+              test:01-aspnet-core/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/kode/ValidationErp.slnx
+              test:01-aspnet-core/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/kode/PipelineErp.slnx
+              build:01-aspnet-core/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/kode/ErpCatalog.slnx
+              build:01-aspnet-core/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/kode/ErpCatalog.slnx
+              test:01-aspnet-core/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/ErpTransaksi.slnx
+          - batch: Bagian III (M26-M34)
+            targets: |
+              test:01-aspnet-core/bagian-3-production-ready/26-authentication/kode/ErpAuth.slnx
+              test:01-aspnet-core/bagian-3-production-ready/27-authorization/kode/ErpAuthz.slnx
+              test:01-aspnet-core/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/kode/ErpSecurity.slnx
+              test:01-aspnet-core/bagian-3-production-ready/29-testing-lanjutan/kode/ErpTesting.slnx
+              test:01-aspnet-core/bagian-3-production-ready/30-caching/kode/ErpCaching.slnx
+              test:01-aspnet-core/bagian-3-production-ready/31-background-jobs-dan-scheduling/kode/ErpJobs.slnx
+              test:01-aspnet-core/bagian-3-production-ready/32-messaging-dan-event-driven/kode/ErpMessaging.slnx
+              test:01-aspnet-core/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/kode/ErpResilience.slnx
+              test:01-aspnet-core/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/kode/ErpFilesNotif.slnx
+          - batch: Bagian IV (M35-M41)
+            targets: |
+              test:01-aspnet-core/bagian-4-arsitektur/35-arsitektur-aplikasi/kode/ErpArch.slnx
+              test:01-aspnet-core/bagian-4-arsitektur/36-domain-driven-design/kode/ErpDdd.slnx
+              test:01-aspnet-core/bagian-4-arsitektur/37-modular-monolith/kode/ErpModulith.slnx
+              test:01-aspnet-core/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/kode/ErpCqrs.slnx
+              test:01-aspnet-core/bagian-4-arsitektur/39-microservices/kode/ErpMicro.slnx
+              test:01-aspnet-core/bagian-4-arsitektur/40-graphql-dan-real-time/kode/ErpRealtime.slnx
+              test:01-aspnet-core/bagian-4-arsitektur/41-performance-dan-scalability/kode/ErpPerf.slnx
+          - batch: Bagian V (M42-M46)
+            targets: |
+              test:01-aspnet-core/bagian-5-devops/42-containerization-dan-local-development/kode/ErpDocker.slnx
+              test:01-aspnet-core/bagian-5-devops/43-ci-cd-dan-supply-chain-security/kode/ErpCicd.slnx
+              test:01-aspnet-core/bagian-5-devops/44-observability/kode/ErpObs.slnx
+              test:01-aspnet-core/bagian-5-devops/45-kubernetes/kode/ErpK8s.slnx
+              test:01-aspnet-core/bagian-5-devops/46-cloud-deployment-dan-operasi-production/kode/ErpCloud.slnx
+          - batch: Bagian VI-VII (M47-M53)
+            targets: |
+              test:01-aspnet-core/bagian-6-integrasi/47-integrasi-layanan-indonesia/kode/ErpIndo.slnx
+              test:01-aspnet-core/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/kode/ErpLegacy.slnx
+              test:01-aspnet-core/bagian-6-integrasi/49-ai-llm/kode/ErpAi.slnx
+              test:01-aspnet-core/bagian-7-topik-khusus/50-ef-core-lanjutan/kode/ErpEfAdv.slnx
+              test:01-aspnet-core/bagian-7-topik-khusus/51-aspire-lanjutan-dan-cloud-native-dotnet/kode/ErpAspire.slnx
+              test:01-aspnet-core/bagian-7-topik-khusus/52-workflow-dan-approval-engine/kode/ErpWorkflow.slnx
+              test:01-aspnet-core/bagian-7-topik-khusus/53-ui-internal-razor-pages-dan-blazor/kode/ErpInternalUi.slnx
+          - batch: Capstone Mini ERP
+            targets: |
+              test:01-aspnet-core/capstone-erp-manufaktur/kode/MiniErp.slnx
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -125,97 +105,80 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Build or Test (.NET 10)
+        shell: bash
         run: |
-          if [ "${{ matrix.mode }}" = "test" ]; then
-            dotnet test "${{ matrix.slnx }}" -c Release
-          else
-            dotnet build "${{ matrix.slnx }}" -c Release
-          fi
+          set -euo pipefail
+          while IFS=: read -r mode slnx; do
+            [ -z "$slnx" ] && continue
+            echo "::group::$mode $slnx"
+            if [ "$mode" = "test" ]; then
+              dotnet test "$slnx" -c Release
+            else
+              dotnet build "$slnx" -c Release
+            fi
+            echo "::endgroup::"
+          done <<'EOF'
+          ${{ matrix.targets }}
+          EOF
 
   verify-spring-code:
-    name: Verify Spring Boot M17-M53 & Capstone
+    name: Verify Spring Boot (${{ matrix.batch }})
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     strategy:
       fail-fast: false
-      max-parallel: 2
       matrix:
         include:
-          - project: 02-spring-boot/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/kode/bank-anatomi
-            goal: test
-          - project: 02-spring-boot/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/kode/bank-di
-            goal: test
-          - project: 02-spring-boot/bagian-2-fondasi-framework/19-configuration-dan-environment/kode/bank-config
-            goal: test
-          - project: 02-spring-boot/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/kode/bank-rest
-            goal: test
-          - project: 02-spring-boot/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/kode/bank-validation
-            goal: test
-          - project: 02-spring-boot/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/kode/bank-pipeline
-            goal: test
-          - project: 02-spring-boot/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/kode/bank-data
-            goal: test-compile
-          - project: 02-spring-boot/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/kode/bank-data
-            goal: test-compile
-          - project: 02-spring-boot/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/bank-transaksi
-            goal: test
-          - project: 02-spring-boot/bagian-3-production-ready/26-authentication/kode/bank-auth
-            goal: test
-          - project: 02-spring-boot/bagian-3-production-ready/27-authorization/kode/bank-authz
-            goal: test
-          - project: 02-spring-boot/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/kode/bank-security
-            goal: test
-          - project: 02-spring-boot/bagian-3-production-ready/29-testing-lanjutan/kode/bank-testing
-            goal: test
-          - project: 02-spring-boot/bagian-3-production-ready/30-caching/kode/bank-caching
-            goal: test
-          - project: 02-spring-boot/bagian-3-production-ready/31-background-jobs-dan-scheduling/kode/bank-jobs
-            goal: test
-          - project: 02-spring-boot/bagian-3-production-ready/32-messaging-dan-event-driven/kode/bank-messaging
-            goal: test
-          - project: 02-spring-boot/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/kode/bank-resilience
-            goal: test
-          - project: 02-spring-boot/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/kode/bank-files-notif
-            goal: test
-          - project: 02-spring-boot/bagian-4-arsitektur/35-arsitektur-aplikasi/kode/bank-arch
-            goal: test
-          - project: 02-spring-boot/bagian-4-arsitektur/36-domain-driven-design/kode/bank-ddd
-            goal: test
-          - project: 02-spring-boot/bagian-4-arsitektur/37-modular-monolith/kode/bank-modulith
-            goal: test
-          - project: 02-spring-boot/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/kode/bank-cqrs
-            goal: test
-          - project: 02-spring-boot/bagian-4-arsitektur/39-microservices/kode/bank-micro
-            goal: test
-          - project: 02-spring-boot/bagian-4-arsitektur/40-graphql-dan-real-time/kode/bank-realtime
-            goal: test
-          - project: 02-spring-boot/bagian-4-arsitektur/41-performance-dan-scalability/kode/bank-perf
-            goal: test
-          - project: 02-spring-boot/bagian-5-devops/42-containerization-dan-local-development/kode/bank-docker
-            goal: test
-          - project: 02-spring-boot/bagian-5-devops/43-ci-cd-dan-supply-chain-security/kode/bank-cicd
-            goal: test
-          - project: 02-spring-boot/bagian-5-devops/44-observability/kode/bank-obs
-            goal: test
-          - project: 02-spring-boot/bagian-5-devops/45-kubernetes/kode/bank-k8s
-            goal: test
-          - project: 02-spring-boot/bagian-5-devops/46-cloud-deployment-dan-operasi-production/kode/bank-cloud
-            goal: test
-          - project: 02-spring-boot/bagian-6-integrasi/47-integrasi-layanan-indonesia/kode/bank-indo
-            goal: test
-          - project: 02-spring-boot/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/kode/bank-legacy
-            goal: test
-          - project: 02-spring-boot/bagian-6-integrasi/49-ai-llm/kode/bank-ai
-            goal: test
-          - project: 02-spring-boot/bagian-7-topik-khusus/50-spring-batch-lanjutan/kode/bank-batch
-            goal: test
-          - project: 02-spring-boot/bagian-7-topik-khusus/51-reactive-webflux-dan-r2dbc/kode/bank-reactive
-            goal: test
-          - project: 02-spring-boot/bagian-7-topik-khusus/52-jvm-internals-dan-troubleshooting-production/kode/bank-jvm
-            goal: test
-          - project: 02-spring-boot/bagian-7-topik-khusus/53-kotlin-untuk-developer-spring/kode/bank-kotlin
-            goal: test
-          - project: 02-spring-boot/capstone-core-banking/kode
-            goal: test
+          - batch: Bagian II (M17-M25)
+            targets: |
+              test:02-spring-boot/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/kode/bank-anatomi
+              test:02-spring-boot/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/kode/bank-di
+              test:02-spring-boot/bagian-2-fondasi-framework/19-configuration-dan-environment/kode/bank-config
+              test:02-spring-boot/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/kode/bank-rest
+              test:02-spring-boot/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/kode/bank-validation
+              test:02-spring-boot/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/kode/bank-pipeline
+              test-compile:02-spring-boot/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/kode/bank-data
+              test-compile:02-spring-boot/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/kode/bank-data
+              test:02-spring-boot/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/bank-transaksi
+          - batch: Bagian III (M26-M34)
+            targets: |
+              test:02-spring-boot/bagian-3-production-ready/26-authentication/kode/bank-auth
+              test:02-spring-boot/bagian-3-production-ready/27-authorization/kode/bank-authz
+              test:02-spring-boot/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/kode/bank-security
+              test:02-spring-boot/bagian-3-production-ready/29-testing-lanjutan/kode/bank-testing
+              test:02-spring-boot/bagian-3-production-ready/30-caching/kode/bank-caching
+              test:02-spring-boot/bagian-3-production-ready/31-background-jobs-dan-scheduling/kode/bank-jobs
+              test:02-spring-boot/bagian-3-production-ready/32-messaging-dan-event-driven/kode/bank-messaging
+              test:02-spring-boot/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/kode/bank-resilience
+              test:02-spring-boot/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/kode/bank-files-notif
+          - batch: Bagian IV (M35-M41)
+            targets: |
+              test:02-spring-boot/bagian-4-arsitektur/35-arsitektur-aplikasi/kode/bank-arch
+              test:02-spring-boot/bagian-4-arsitektur/36-domain-driven-design/kode/bank-ddd
+              test:02-spring-boot/bagian-4-arsitektur/37-modular-monolith/kode/bank-modulith
+              test:02-spring-boot/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/kode/bank-cqrs
+              test:02-spring-boot/bagian-4-arsitektur/39-microservices/kode/bank-micro
+              test:02-spring-boot/bagian-4-arsitektur/40-graphql-dan-real-time/kode/bank-realtime
+              test:02-spring-boot/bagian-4-arsitektur/41-performance-dan-scalability/kode/bank-perf
+          - batch: Bagian V (M42-M46)
+            targets: |
+              test:02-spring-boot/bagian-5-devops/42-containerization-dan-local-development/kode/bank-docker
+              test:02-spring-boot/bagian-5-devops/43-ci-cd-dan-supply-chain-security/kode/bank-cicd
+              test:02-spring-boot/bagian-5-devops/44-observability/kode/bank-obs
+              test:02-spring-boot/bagian-5-devops/45-kubernetes/kode/bank-k8s
+              test:02-spring-boot/bagian-5-devops/46-cloud-deployment-dan-operasi-production/kode/bank-cloud
+          - batch: Bagian VI-VII (M47-M53)
+            targets: |
+              test:02-spring-boot/bagian-6-integrasi/47-integrasi-layanan-indonesia/kode/bank-indo
+              test:02-spring-boot/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/kode/bank-legacy
+              test:02-spring-boot/bagian-6-integrasi/49-ai-llm/kode/bank-ai
+              test:02-spring-boot/bagian-7-topik-khusus/50-spring-batch-lanjutan/kode/bank-batch
+              test:02-spring-boot/bagian-7-topik-khusus/51-reactive-webflux-dan-r2dbc/kode/bank-reactive
+              test:02-spring-boot/bagian-7-topik-khusus/52-jvm-internals-dan-troubleshooting-production/kode/bank-jvm
+              test:02-spring-boot/bagian-7-topik-khusus/53-kotlin-untuk-developer-spring/kode/bank-kotlin
+          - batch: Capstone Core Banking
+            targets: |
+              test:02-spring-boot/capstone-core-banking/kode
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -227,55 +190,88 @@ jobs:
           java-version: '25'
           cache: 'maven'
 
-      - name: Maven ${{ matrix.goal }}
-        working-directory: ${{ matrix.project }}
+      - name: Maven Batch Test
+        shell: bash
         run: |
-          chmod +x mvnw
-          ./mvnw -B ${{ matrix.goal }}
+          set -euo pipefail
+          ROOT_DIR="$PWD"
+          while IFS=: read -r goal project; do
+            [ -z "$project" ] && continue
+            echo "::group::$goal $project"
+            cd "$ROOT_DIR/$project"
+            chmod +x mvnw
+            attempt=1
+            until ./mvnw -B "$goal"; do
+              if [ "$attempt" -ge 3 ]; then
+                echo "Maven $goal failed for $project after $attempt attempts"
+                exit 1
+              fi
+              sleep_sec=$((attempt * 10))
+              echo "Transient Maven failure (attempt $attempt/3), retrying in ${sleep_sec}s..."
+              sleep "$sleep_sec"
+              attempt=$((attempt + 1))
+            done
+            echo "::endgroup::"
+          done <<'EOF'
+          ${{ matrix.targets }}
+          EOF
 
   verify-nestjs-code:
-    name: Verify NestJS M17-M22, M25-M53 & Capstone
+    name: Verify NestJS (${{ matrix.batch }})
     runs-on: ubuntu-latest
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        project:
-          - 03-nestjs/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/kode/antrerapi-anatomi
-          - 03-nestjs/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/kode/antrerapi-di
-          - 03-nestjs/bagian-2-fondasi-framework/19-configuration-dan-environment/kode/antrerapi-config
-          - 03-nestjs/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/kode/antrerapi-rest
-          - 03-nestjs/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/kode/antrerapi-validation
-          - 03-nestjs/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/kode/antrerapi-pipeline
-          - 03-nestjs/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/antrerapi-transaksi
-          - 03-nestjs/bagian-3-production-ready/26-authentication/kode/antrerapi-auth
-          - 03-nestjs/bagian-3-production-ready/27-authorization/kode/antrerapi-authz
-          - 03-nestjs/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/kode/antrerapi-security
-          - 03-nestjs/bagian-3-production-ready/29-testing-lanjutan/kode/antrerapi-testing
-          - 03-nestjs/bagian-3-production-ready/30-caching/kode/antrerapi-caching
-          - 03-nestjs/bagian-3-production-ready/31-background-jobs-dan-scheduling/kode/antrerapi-jobs
-          - 03-nestjs/bagian-3-production-ready/32-messaging-dan-event-driven/kode/antrerapi-messaging
-          - 03-nestjs/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/kode/antrerapi-resilience
-          - 03-nestjs/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/kode/antrerapi-files-notif
-          - 03-nestjs/bagian-4-arsitektur/35-arsitektur-aplikasi/kode/antrerapi-arch
-          - 03-nestjs/bagian-4-arsitektur/36-domain-driven-design/kode/antrerapi-ddd
-          - 03-nestjs/bagian-4-arsitektur/37-modular-monolith/kode/antrerapi-modmon
-          - 03-nestjs/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/kode/antrerapi-cqrs
-          - 03-nestjs/bagian-4-arsitektur/39-microservices/kode/antrerapi-micro
-          - 03-nestjs/bagian-4-arsitektur/40-graphql-dan-real-time/kode/antrerapi-gql-rt
-          - 03-nestjs/bagian-4-arsitektur/41-performance-dan-scalability/kode/antrerapi-perf
-          - 03-nestjs/bagian-5-devops/42-containerization-dan-local-development/kode/antrerapi-docker
-          - 03-nestjs/bagian-5-devops/43-ci-cd-dan-supply-chain-security/kode/antrerapi-cicd
-          - 03-nestjs/bagian-5-devops/44-observability/kode/antrerapi-obs
-          - 03-nestjs/bagian-5-devops/45-kubernetes/kode/antrerapi-k8s
-          - 03-nestjs/bagian-5-devops/46-cloud-deployment-dan-operasi-production/kode/antrerapi-cloud
-          - 03-nestjs/bagian-6-integrasi/47-integrasi-layanan-indonesia/kode/antrerapi-indo
-          - 03-nestjs/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/kode/antrerapi-legacy
-          - 03-nestjs/bagian-6-integrasi/49-ai-llm/kode/antrerapi-ai
-          - 03-nestjs/bagian-7-topik-khusus/50-multi-tenancy-lanjutan/kode/antrerapi-multitenancy
-          - 03-nestjs/bagian-7-topik-khusus/51-nodejs-internals/kode/antrerapi-internals
-          - 03-nestjs/bagian-7-topik-khusus/52-monorepo-dan-shared-library/kode/antrerapi-monorepo
-          - 03-nestjs/bagian-7-topik-khusus/53-serverless-nestjs/kode/antrerapi-serverless
-          - 03-nestjs/capstone-saas-booking/kode
+        include:
+          - batch: Bagian II (M17-M25)
+            projects: |
+              03-nestjs/bagian-2-fondasi-framework/17-mengenal-framework-dan-anatomi-project/kode/antrerapi-anatomi
+              03-nestjs/bagian-2-fondasi-framework/18-dependency-injection-dan-ioc/kode/antrerapi-di
+              03-nestjs/bagian-2-fondasi-framework/19-configuration-dan-environment/kode/antrerapi-config
+              03-nestjs/bagian-2-fondasi-framework/20-rest-api-routing-dto-pagination-dan-versioning/kode/antrerapi-rest
+              03-nestjs/bagian-2-fondasi-framework/21-validation-error-handling-dan-dokumentasi-api/kode/antrerapi-validation
+              03-nestjs/bagian-2-fondasi-framework/22-request-pipeline-dan-cross-cutting-concerns/kode/antrerapi-pipeline
+              03-nestjs/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/antrerapi-transaksi
+          - batch: Bagian III (M26-M34)
+            projects: |
+              03-nestjs/bagian-3-production-ready/26-authentication/kode/antrerapi-auth
+              03-nestjs/bagian-3-production-ready/27-authorization/kode/antrerapi-authz
+              03-nestjs/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/kode/antrerapi-security
+              03-nestjs/bagian-3-production-ready/29-testing-lanjutan/kode/antrerapi-testing
+              03-nestjs/bagian-3-production-ready/30-caching/kode/antrerapi-caching
+              03-nestjs/bagian-3-production-ready/31-background-jobs-dan-scheduling/kode/antrerapi-jobs
+              03-nestjs/bagian-3-production-ready/32-messaging-dan-event-driven/kode/antrerapi-messaging
+              03-nestjs/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/kode/antrerapi-resilience
+              03-nestjs/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/kode/antrerapi-files-notif
+          - batch: Bagian IV (M35-M41)
+            projects: |
+              03-nestjs/bagian-4-arsitektur/35-arsitektur-aplikasi/kode/antrerapi-arch
+              03-nestjs/bagian-4-arsitektur/36-domain-driven-design/kode/antrerapi-ddd
+              03-nestjs/bagian-4-arsitektur/37-modular-monolith/kode/antrerapi-modmon
+              03-nestjs/bagian-4-arsitektur/38-cqrs-dan-event-sourcing/kode/antrerapi-cqrs
+              03-nestjs/bagian-4-arsitektur/39-microservices/kode/antrerapi-micro
+              03-nestjs/bagian-4-arsitektur/40-graphql-dan-real-time/kode/antrerapi-gql-rt
+              03-nestjs/bagian-4-arsitektur/41-performance-dan-scalability/kode/antrerapi-perf
+          - batch: Bagian V (M42-M46)
+            projects: |
+              03-nestjs/bagian-5-devops/42-containerization-dan-local-development/kode/antrerapi-docker
+              03-nestjs/bagian-5-devops/43-ci-cd-dan-supply-chain-security/kode/antrerapi-cicd
+              03-nestjs/bagian-5-devops/44-observability/kode/antrerapi-obs
+              03-nestjs/bagian-5-devops/45-kubernetes/kode/antrerapi-k8s
+              03-nestjs/bagian-5-devops/46-cloud-deployment-dan-operasi-production/kode/antrerapi-cloud
+          - batch: Bagian VI-VII (M47-M53)
+            projects: |
+              03-nestjs/bagian-6-integrasi/47-integrasi-layanan-indonesia/kode/antrerapi-indo
+              03-nestjs/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/kode/antrerapi-legacy
+              03-nestjs/bagian-6-integrasi/49-ai-llm/kode/antrerapi-ai
+              03-nestjs/bagian-7-topik-khusus/50-multi-tenancy-lanjutan/kode/antrerapi-multitenancy
+              03-nestjs/bagian-7-topik-khusus/51-nodejs-internals/kode/antrerapi-internals
+              03-nestjs/bagian-7-topik-khusus/52-monorepo-dan-shared-library/kode/antrerapi-monorepo
+              03-nestjs/bagian-7-topik-khusus/53-serverless-nestjs/kode/antrerapi-serverless
+          - batch: Capstone SaaS Booking
+            projects: |
+              03-nestjs/capstone-saas-booking/kode
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -290,12 +286,22 @@ jobs:
         with:
           node-version: '26'
           cache: 'pnpm'
-          cache-dependency-path: '${{ matrix.project }}/pnpm-lock.yaml'
+          cache-dependency-path: '03-nestjs/**/pnpm-lock.yaml'
 
       - name: Install, Build, Typecheck & Test
-        working-directory: ${{ matrix.project }}
+        shell: bash
         run: |
-          pnpm install --frozen-lockfile
-          pnpm run build
-          pnpm run typecheck
-          pnpm test
+          set -euo pipefail
+          ROOT_DIR="$PWD"
+          while IFS= read -r project; do
+            [ -z "$project" ] && continue
+            echo "::group::$project"
+            cd "$ROOT_DIR/$project"
+            pnpm install --frozen-lockfile
+            pnpm run build
+            pnpm run typecheck
+            pnpm test
+            echo "::endgroup::"
+          done <<'EOF'
+          ${{ matrix.projects }}
+          EOF

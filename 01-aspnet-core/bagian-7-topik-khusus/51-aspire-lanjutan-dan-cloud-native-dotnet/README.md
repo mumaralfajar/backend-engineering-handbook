@@ -32,7 +32,7 @@ flowchart LR
 > **Di production:** Simpan parameter koneksi dan secret AppHost di Azure Key Vault atau Kubernetes Secret saat melakukan `azd up`, jangan pernah menanam password production di `appsettings.json` AppHost.
 
 > [!WARNING]
-> **Jebakan:** Lupa menambahkan `.WaitFor(db)` pada service API di AppHost membuat container API langsung crash berkali-kali (*CrashLoopBackOff*) saat pertama kali dijalankan sebelum SQL Server siap menerima koneksi.
+> **Jebakan:** Lupa menambahkan `.WaitFor(db)` pada service API di AppHost membuat container API langsung crash berkali-kali (CrashLoopBackOff) saat pertama kali dijalankan sebelum SQL Server siap menerima koneksi.
 
 ---
 

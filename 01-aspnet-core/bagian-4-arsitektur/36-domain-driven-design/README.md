@@ -7,7 +7,7 @@
 
 ## Strategic DDD: Ubiquitous Language & Bounded Context ERP
 
-Di sistem manufaktur PT Karya Logam, istilah **"Item"** di konteks `Purchasing` berarti barang yang dibeli dari supplier (punya harga beli & MOQ), sedangkan di `Inventory` berarti unit fisik dengan lokasi rak dan stok tersedia, dan di `Production` berarti komponen BOM (*Bill of Materials*). Memaksa satu class `Item` raksasa melahirkan [Anemic Domain Model](../../../05-lampiran/glosarium.md#anemic-domain-model) yang rapuh.
+Di sistem manufaktur PT Karya Logam, istilah **"Item"** di konteks `Purchasing` berarti barang yang dibeli dari supplier (punya harga beli & MOQ), sedangkan di `Inventory` berarti unit fisik dengan lokasi rak dan stok tersedia, dan di `Production` berarti komponen BOM (Bill of Materials). Memaksa satu class `Item` raksasa melahirkan [Anemic Domain Model](../../../05-lampiran/glosarium.md#anemic-domain-model) yang rapuh.
 
 ```mermaid
 flowchart LR

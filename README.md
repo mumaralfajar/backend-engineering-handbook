@@ -157,7 +157,7 @@ Stack lengkap per track (database, broker, cloud, observability) ada di [RENCANA
 4. **Mulai belajar.** Buka [F01 · Cara kerja komputer & program](00-fondasi/F01-cara-kerja-komputer-dan-program/README.md), atau langsung ke track pilihan Anda lewat [SILABUS.md](SILABUS.md).
 
 > [!TIP]
-> Kalau Anda menemui kendala khas Windows (PATH, line ending, port bentrok, WSL2), lihat [SETUP.md bagian 10](SETUP.md#10-troubleshooting) dan [troubleshooting di infra/README.md](infra/README.md#troubleshooting). Lampiran troubleshooting Windows yang lebih lengkap direncanakan di Fase 8.
+> Kalau Anda menemui kendala khas Windows (PATH, line ending, port bentrok, WSL2), lihat [SETUP.md bagian 10](SETUP.md#10-troubleshooting), [infra/README.md](infra/README.md#troubleshooting), dan [troubleshooting Windows](05-lampiran/troubleshooting-windows.md).
 
 ---
 
@@ -175,7 +175,7 @@ Materi ini ditulis bertahap. Progres per modul (Belum ditulis, Draft, Selesai) d
 | 5 | Bagian IV × 3 + capstone M3 | 21 modul | Selesai (21/21 modul + 3 Capstone M3) |
 | 6 | Bagian V × 3 + capstone M4 | 15 modul | Selesai (15/15 modul + 3 Capstone M4) |
 | 7 | Bagian VI–VII × 3 + capstone M5 (final) | 21 modul | Selesai (21/21 modul + 3 Capstone M5) |
-| 8 | 04-perbandingan, 05-lampiran, review konsistensi menyeluruh | 9 modul + lampiran | Sedang berjalan (9/9 modul perbandingan selesai; lampiran menyusul) |
+| 8 | 04-perbandingan, 05-lampiran, review konsistensi menyeluruh | 9 modul + lampiran | Selesai (9/9 modul perbandingan + 7/7 lampiran + audit menyeluruh) |
 
 Setiap fase diakhiri dengan review sebelum lanjut ke fase berikutnya. Fase 0 dan Fase 1 telah lulus review: generator kerangka (`node scripts/generate-kerangka.mjs --check`), seluruh pengujian `00-fondasi` (`F01`–`F10`), serta smoke test profil Docker `infra/` (`nest`, `spring`, `aspnet`) lulus. Konfigurasi `JAVA_HOME` scope User telah diarahkan ke JDK 25 sesuai [SETUP.md bagian 5.4–5.6](SETUP.md#54-set-java_home-dan-path-scope-user) (pembersihan entri Java lama di Machine PATH bersifat opsional dengan hak Administrator bila belum dijalankan di mesin lokal).
 

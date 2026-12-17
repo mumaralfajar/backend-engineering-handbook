@@ -10,4 +10,4 @@ Dokumen ini merangkum skenario uji beban (k6) dan profil JVM (JFR) untuk memenuh
 
 ## Profiling JFR
 
-Rekaman JFR (`jcmd <pid> JFR.start duration=60s filename=m3-profile.jfr`) digunakan untuk memverifikasi tidak ada *thread pinning* pada jalur Virtual Threads dan alokasi objek per transaksi tetap stabil.
+Rekaman JFR (`jcmd <pid> JFR.start duration=60s filename=m3-profile.jfr`) digunakan untuk memverifikasi tidak ada thread pinning pada jalur Virtual Threads dan alokasi objek per transaksi tetap stabil.

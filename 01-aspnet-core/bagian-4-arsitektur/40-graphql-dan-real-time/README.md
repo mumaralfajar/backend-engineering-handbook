@@ -24,7 +24,7 @@ flowchart LR
 
 ## SignalR Group, Redis Backplane, & Server-Sent Events (SSE)
 
-1. **SignalR Hub & Group:** Alert stok di bawah *reorder point* dikirim ke grup SignalR `warehouse:{code}` dengan pola [Pub/Sub](../../../05-lampiran/glosarium.md#pub-sub). Pengguna yang hanya punya akses gudang `WH01` dilarang membaca alert gudang `WH02`.
+1. **SignalR Hub & Group:** Alert stok di bawah reorder point dikirim ke grup SignalR `warehouse:{code}` dengan pola [Pub/Sub](../../../05-lampiran/glosarium.md#pub-sub). Pengguna yang hanya punya akses gudang `WH01` dilarang membaca alert gudang `WH02`.
 2. **Scale-out dengan Redis Backplane:** Ketika aplikasi berjalan di lebih dari 1 instance, `AddStackExchangeRedis(...)` menyinkronkan pesan grup SignalR antar-instance.
 3. **Server-Sent Events (`text/event-stream`):** Alternatif ringan satu arah di ASP.NET Core 10 (`Results.ServerSentEvents` atau stream `data: ...\n\n`) untuk feed status Work Order tanpa handshake WebSocket penuh.
 

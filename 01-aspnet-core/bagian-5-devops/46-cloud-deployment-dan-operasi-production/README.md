@@ -27,13 +27,13 @@ flowchart LR
    - **Rilis 1 (Expand):** Tambah `street` & `city` nullable; aplikasi menulis ke kolom lama dan baru.
    - **Rilis 2 (Contract):** Baru hapus `address` setelah seluruh revisi lama berhenti melayani trafik.
 2. **Strategi Rilis ([Rolling Update](../../../05-lampiran/glosarium.md#rolling-update), [Blue-Green Deployment](../../../05-lampiran/glosarium.md#blue-green-deployment), [Canary Release](../../../05-lampiran/glosarium.md#canary-release)) & [Rollback](../../../05-lampiran/glosarium.md#rollback):** Pastikan [Graceful Shutdown](../../../05-lampiran/glosarium.md#graceful-shutdown) aktif dan siapkan `Microsoft.FeatureManagement` untuk menyalakan fitur baru bertahap.
-3. **Backup, PITR Restore, & Runbook:** Dokumentasikan prosedur penanganan 3 insiden utama (database penuh, broker down, job MRP gagal) serta hasil uji *Point-in-Time Restore* (PITR) terhadap target NFR-12.
+3. **Backup, PITR Restore, & Runbook:** Dokumentasikan prosedur penanganan 3 insiden utama (database penuh, broker down, job MRP gagal) serta hasil uji Point-in-Time Restore (PITR) terhadap target NFR-12.
 
 > [!IMPORTANT]
 > **Di production:** Jangan pernah memasukkan secret atau password SQL di `appsettings.Production.json` maupun file Bicep; gunakan `@Microsoft.KeyVault(...)` atau Managed Identity.
 
 > [!WARNING]
-> **Jebakan:** Menghapus kolom `address` sebelum revisi aplikasi lama dimatikan saat *blue-green* atau *canary* akan memicu `SqlException: Invalid column name 'address'` pada instance revisi lama.
+> **Jebakan:** Menghapus kolom `address` sebelum revisi aplikasi lama dimatikan saat blue-green atau canary akan memicu `SqlException: Invalid column name 'address'` pada instance revisi lama.
 
 ---
 

@@ -1,7 +1,6 @@
-<!-- status:draft -->
 # Glosarium istilah
 
-> Glosarium awal (Fase 0) · Diperbarui setiap kali sebuah modul memperkenalkan istilah baru
+> Kamus istilah lintas track (ASP.NET Core, Spring Boot, NestJS) · Lengkap hingga Fase 8
 
 ← [Lampiran](README.md) · [Silabus](../SILABUS.md)
 

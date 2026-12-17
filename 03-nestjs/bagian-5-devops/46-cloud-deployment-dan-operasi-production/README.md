@@ -7,10 +7,10 @@
 
 ## Arsitektur Cloud Run, Cloud SQL, & Terraform
 
-Untuk startup seperti PT Antre Rapi Nusantara, **GCP Cloud Run** menawarkan biaya mendekati nol saat idle (*scale-to-zero* atau `min_instances = 1` untuk API) dan pemisahan beban:
+Untuk startup seperti PT Antre Rapi Nusantara, **GCP Cloud Run** menawarkan biaya mendekati nol saat idle (scale-to-zero atau `min_instances = 1` untuk API) dan pemisahan beban:
 - **Cloud Run Service:** Menjalankan `api` (HTTP + WebSocket/SSE dengan session affinity).
 - **Cloud Run Worker Pool:** Menjalankan `worker` BullMQ, `notification-service`, dan `billing-service` yang terhubung ke Memorystore Redis, Cloud SQL PostgreSQL, serta Pub/Sub/NATS.
-- **Terraform & Secret Manager:** Seluruh infrastruktur dideklarasikan sebagai kode (*Infrastructure as Code*), sedangkan kredensial dibaca dari Secret Manager—tidak pernah di-commit ke Git atau Terraform state plaintext.
+- **Terraform & Secret Manager:** Seluruh infrastruktur dideklarasikan sebagai kode (Infrastructure as Code), sedangkan kredensial dibaca dari Secret Manager—tidak pernah di-commit ke Git atau Terraform state plaintext.
 
 ```mermaid
 flowchart LR

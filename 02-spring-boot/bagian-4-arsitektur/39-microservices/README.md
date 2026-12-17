@@ -32,7 +32,7 @@ flowchart LR
 - **[Saga](../../../05-lampiran/glosarium.md#saga) (Orchestration vs Choreography):** Pada transfer antarbank BI-FAST, orchestrator menjalankan langkah `RESERVE_BALANCE -> SEND_BIFAST -> CONFIRM_POSTING`. Jika pengiriman BI-FAST gagal definitif, orchestrator menjalankan kompensasi `RELEASE_HOLD` agar saldo nasabah kembali utuh.
 
 > [!IMPORTANT]
-> **Di production:** Selalu gunakan [Outbox Pattern](../../../05-lampiran/glosarium.md#outbox-pattern) (Debezium CDC atau polling) dan [Idempotency Key](../../../05-lampiran/glosarium.md#idempotency-key) pada setiap langkah Saga. Jangan melakukan *dual write* (simpan DB lalu panggil Kafka langsung) karena crash di antara keduanya menyebabkan kehilangan event permanen (`J-12`).
+> **Di production:** Selalu gunakan [Outbox Pattern](../../../05-lampiran/glosarium.md#outbox-pattern) (Debezium CDC atau polling) dan [Idempotency Key](../../../05-lampiran/glosarium.md#idempotency-key) pada setiap langkah Saga. Jangan melakukan dual write (simpan DB lalu panggil Kafka langsung) karena crash di antara keduanya menyebabkan kehilangan event permanen (`J-12`).
 
 > [!WARNING]
 > **Jebakan:** Menganggap timeout jaringan ke BI-FAST sebagai kegagalan (`FAILED`) lalu langsung mengembalikan dana nasabah dapat "menciptakan uang" jika transaksi ternyata sukses di bank tujuan (`BR-35`, `J-14`). Gunakan status `UNKNOWN` + rekonsiliasi inquiry, serta lindungi jalur keluar dengan [Circuit Breaker](../../../05-lampiran/glosarium.md#circuit-breaker).
@@ -65,7 +65,7 @@ Pada [Capstone Core Banking](../../capstone-core-banking/README.md), pola di mod
 Kerjakan 4 latihan berikut tanpa melihat folder `solusi/`, lalu jalankan dengan Java single-file launcher (`java -ea <NamaFile>.java`):
 
 1. **Latihan 1 — Saga Orchestrator dengan Kompensasi:** Implementasikan langkah `RESERVE_BALANCE -> SEND_BIFAST -> CONFIRM_POSTING` yang memicu `RELEASE_HOLD` bila `SEND_BIFAST` gagal. (Bandingkan dengan [solusi/latihan-1](solusi/latihan-1/README.md))
-2. **Latihan 2 — Outbox CDC Router:** Simulasikan jeda (*pause*) pada Debezium CDC sehingga event tetap aman di tabel outbox lalu terkirim lengkap saat CDC aktif kembali. (Bandingkan dengan [solusi/latihan-2](solusi/latihan-2/README.md))
+2. **Latihan 2 — Outbox CDC Router:** Simulasikan jeda (pause) pada Debezium CDC sehingga event tetap aman di tabel outbox lalu terkirim lengkap saat CDC aktif kembali. (Bandingkan dengan [solusi/latihan-2](solusi/latihan-2/README.md))
 3. **Latihan 3 — Gateway Path Router & Trace ID:** Rancang router path yang memetakan prefix URL ke service tujuan dan menambahkan `X-Trace-Id` jika belum ada. (Bandingkan dengan [solusi/latihan-3](solusi/latihan-3/README.md))
 4. **Latihan 4 — Guard Dekomposisi Service:** Buat validator arsitektur yang menolak pemisahan `account` dan `transaction` jika belum ada mekanisme kompensasi saga. (Bandingkan dengan [solusi/latihan-4](solusi/latihan-4/README.md))
 

@@ -1,6 +1,6 @@
 # Kode · Modul 28 · Security hardening & kepatuhan (`antrerapi-security`)
 
-Proyek contoh NestJS 12 (TypeScript, ESM) untuk security headers & CORS `allowedOrigins` widget, rate limiting per tenant (`429` + `Retry-After`), validasi ketat anti mass assignment (`z.strictObject`), `AuditEntry` *append-only*, serta masking & anonimisasi UU PDP.
+Proyek contoh NestJS 12 (TypeScript, ESM) untuk security headers & CORS `allowedOrigins` widget, rate limiting per tenant (`429` + `Retry-After`), validasi ketat anti mass assignment (`z.strictObject`), `AuditEntry` append-only, serta masking & anonimisasi UU PDP.
 
 ## Cara menjalankan & menguji
 

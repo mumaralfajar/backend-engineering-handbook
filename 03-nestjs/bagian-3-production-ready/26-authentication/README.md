@@ -10,7 +10,7 @@ Setelah menyelesaikan modul ini, Anda mampu:
 
 1. Mengamankan kredensial pengguna dengan password hashing modern ([Argon2id](../../../05-lampiran/glosarium.md#argon2id) atau `scrypt`) dan perbandingan constant-time.
 2. Membangun strategi autentikasi Passport (Local & [JWT](../../../05-lampiran/glosarium.md#jwt)) serta guard autentikasi global yang dipadukan dengan dekorator `@Public()`.
-3. Menerapkan access token berumur pendek (15 menit) dan refresh token rotation (14 hari) dengan deteksi pemakaian ulang (*reuse detection*) yang mencabut seluruh keluarga token.
+3. Menerapkan access token berumur pendek (15 menit) dan refresh token rotation (14 hari) dengan deteksi pemakaian ulang (reuse detection) yang mencabut seluruh keluarga token.
 4. Menyertakan klaim `tenantId` aktif di dalam token dan menyediakan endpoint pemilihan/perpindahan tenant secara aman.
 5. Memahami alur integrasi [OAuth 2.0](../../../05-lampiran/glosarium.md#oauth-2-0) social login dan [OIDC](../../../05-lampiran/glosarium.md#oidc) (seperti Keycloak) untuk akun platform admin.
 
@@ -46,11 +46,11 @@ sequenceDiagram
     A-->>C: 401 Unauthorized (RFC 9457)
 ```
 
-Access token berumur singkat (15 menit) dikirim di header `Authorization: Bearer <token>`. Jika bocor, dampaknya terbatas. Refresh token berumur panjang (14 hari) bersifat sekali pakai (*one-time use*): setiap pembaruan menerbitkan refresh token baru dalam keluarga (*family*) yang sama dan menandai token lama sudah dipakai. Apabila token lama dipakai ulang, sistem langsung mencabut seluruh keluarga token tersebut karena indikasi kuat token telah dicuri.
+Access token berumur singkat (15 menit) dikirim di header `Authorization: Bearer <token>`. Jika bocor, dampaknya terbatas. Refresh token berumur panjang (14 hari) bersifat sekali pakai (one-time use): setiap pembaruan menerbitkan refresh token baru dalam keluarga (family) yang sama dan menandai token lama sudah dipakai. Apabila token lama dipakai ulang, sistem langsung mencabut seluruh keluarga token tersebut karena indikasi kuat token telah dicuri.
 
 ### 3. Guard Global, `@Public()`, dan Multi-Tenant Claim
 
-Daftarkan `AuthGuard` secara global lewat `APP_GUARD` agar seluruh endpoint terlindungi secara default (*secure by default*). Endpoint seperti `POST /v1/auth/login`, `POST /v1/auth/refresh`, atau widget publik diberi penanda `@Public()` menggunakan `SetMetadata`.
+Daftarkan `AuthGuard` secara global lewat `APP_GUARD` agar seluruh endpoint terlindungi secara default (secure by default). Endpoint seperti `POST /v1/auth/login`, `POST /v1/auth/refresh`, atau widget publik diberi penanda `@Public()` menggunakan `SetMetadata`.
 
 Untuk aplikasi SaaS multi-tenant seperti AntreRapi, satu pengguna (`User`) bisa menjadi `OWNER` di `salon-melati` dan `STAFF` di `barber-jaya`. Karena itu, JWT membawa klaim `tenantId` aktif dan `role`. Saat pengguna berpindah tenant lewat `POST /v1/auth/switch-tenant`, server memverifikasi keanggotaan di tenant tujuan lalu menerbitkan pasangan token baru.
 

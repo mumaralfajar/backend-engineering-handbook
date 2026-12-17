@@ -87,7 +87,7 @@ Pada **Bank Kenari (PT Bank Kenari Nusantara)**, setiap malam pukul 23:55 WIB jo
 
 ## Latihan
 
-1. **Latihan 1 (`solusi/latihan-1/`):** Implementasikan `DistributedJobLock` dengan masa sewa (*lease*) berbasis `Clock` yang menolak akuisisi ganda sebelum masa sewa habis.
+1. **Latihan 1 (`solusi/latihan-1/`):** Implementasikan `DistributedJobLock` dengan masa sewa (lease) berbasis `Clock` yang menolak akuisisi ganda sebelum masa sewa habis.
 2. **Latihan 2 (`solusi/latihan-2/`):** Bangun `IdempotentAccrualCalculator` dengan kunci `(accountNumber, accrualDate)` agar eksekusi ganda pada tanggal sama menghasilkan total akrual identik.
 3. **Latihan 3 (`solusi/latihan-3/`):** Buat `ExponentialBackoffQueue` yang menghitung jeda backoff `baseMs * 2^attempt` dan memindahkan item ke DLQ setelah `maxAttempts`.
 4. **Latihan 4 (`solusi/latihan-4/`):** Implementasikan `EodBusinessDateRoller` yang memajukan tanggal bisnis melewati akhir pekan ke hari kerja berikutnya.

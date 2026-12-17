@@ -27,7 +27,7 @@ flowchart LR
 ## `@nestjs/terminus` Health Check & SLI/SLO Burn Rate
 
 - **Health Check:** Pisahkan `/health/live` (liveness: apakah proses hidup?) dari `/health/ready` (readiness: apakah PostgreSQL & Redis siap menerima trafik?).
-- **[SLI/SLO](../../../05-lampiran/glosarium.md#sli-slo) & Alert Burn Rate:** Jika SLO ketersediaan adalah `99.5%` (error budget `0.5%`), alert *burn rate* memicu notifikasi bila laju error menghabiskan error budget jauh lebih cepat dari normal (misalnya > 14× dalam 1 jam).
+- **[SLI/SLO](../../../05-lampiran/glosarium.md#sli-slo) & Alert Burn Rate:** Jika SLO ketersediaan adalah `99.5%` (error budget `0.5%`), alert burn rate memicu notifikasi bila laju error menghabiskan error budget jauh lebih cepat dari normal (misalnya > 14× dalam 1 jam).
 
 > [!IMPORTANT]
 > **Di production:** Inisialisasi OpenTelemetry SDK (`tracing.ts`) sebelum mengimpor `@nestjs/core` agar auto-instrumentation HTTP, Prisma, dan BullMQ dapat menempel dengan sempurna.

@@ -15,7 +15,7 @@ Saat aplikasi Core Banking mengalami lonjakan latensi atau `OutOfMemoryError` di
    - **Thread Stack & Direct Memory:** Stack per thread dan buffer I/O native (`ByteBuffer.allocateDirect`).
 2. **GC Log (`-Xlog:gc*:file=gc.log:time,uptime,level,tags`):** Pantau frekuensi Full GC dan pause p99. Pause > 200 ms pada G1GC menandakan heap hampir penuh atau alokasi objek sementara terlalu besar.
 3. **Tools Diagnostik (`jcmd`, JFR, Eclipse MAT):**
-   - `jcmd <pid> GC.heap_dump /tmp/heap.hprof` → buka di **Eclipse MAT** untuk melihat *Dominator Tree* dan *Retained Heap*.
+   - `jcmd <pid> GC.heap_dump /tmp/heap.hprof` → buka di **Eclipse MAT** untuk melihat Dominator Tree dan Retained Heap.
    - `jcmd <pid> Thread.print` → cek deadlock atau thread `BLOCKED` saat load test.
    - `jcmd <pid> JFR.start duration=60s filename=/tmp/rec.jfr` → profil CPU hotspot, alokasi, dan virtual thread pinning dengan overhead < 1%.
 

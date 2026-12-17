@@ -33,7 +33,7 @@ flowchart LR
 > **Di production:** Jangan jalankan container JVM sebagai `root`, jangan simpan secret di `ENV`/`ARG` Dockerfile, dan pasang [Health Check](../../../05-lampiran/glosarium.md#health-check) pada `/actuator/health/liveness`.
 
 > [!WARNING]
-> **Jebakan:** Menggunakan image `jdk` penuh di stage runtime menambah ukuran image > 200 MB tanpa manfaat dan memperluas *attack surface* dengan tools kompilasi yang tidak dibutuhkan di production.
+> **Jebakan:** Menggunakan image `jdk` penuh di stage runtime menambah ukuran image > 200 MB tanpa manfaat dan memperluas attack surface dengan tools kompilasi yang tidak dibutuhkan di production.
 
 ---
 

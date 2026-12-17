@@ -10,7 +10,7 @@ Setelah menyelesaikan modul ini, Anda mampu:
 
 1. Memilih antara `fetch` bawaan Node.js 26 (`AbortSignal.timeout`) dan `@nestjs/axios` untuk panggilan HTTP keluar.
 2. Menerapkan pola [Resilience](../../../05-lampiran/glosarium.md#resilience): [Timeout](../../../05-lampiran/glosarium.md#timeout) eksplisit (5 detik), [Retry](../../../05-lampiran/glosarium.md#retry) dengan exponential [Backoff](../../../05-lampiran/glosarium.md#backoff) hanya pada error transien (`5xx`/timeout), serta [Circuit breaker](../../../05-lampiran/glosarium.md#circuit-breaker) (Cockatiel).
-3. Menerima [Webhook](../../../05-lampiran/glosarium.md#webhook) secara aman: membaca *raw body*, memverifikasi signature [HMAC](../../../05-lampiran/glosarium.md#hmac)/SHA-512 secara constant-time (`401` bila salah), menjaga [Idempotency](../../../05-lampiran/glosarium.md#idempotency) pengiriman ulang, dan merespons cepat (< 2 detik).
+3. Menerima [Webhook](../../../05-lampiran/glosarium.md#webhook) secara aman: membaca raw body, memverifikasi signature [HMAC](../../../05-lampiran/glosarium.md#hmac)/SHA-512 secara constant-time (`401` bila salah), menjaga [Idempotency](../../../05-lampiran/glosarium.md#idempotency) pengiriman ulang, dan merespons cepat (< 2 detik).
 
 ---
 
@@ -18,7 +18,7 @@ Setelah menyelesaikan modul ini, Anda mampu:
 
 ### 1. Timeout, Retry Selektif & Circuit Breaker (Cockatiel)
 
-Layanan pihak ketiga seperti payment gateway atau WhatsApp Cloud API suatu saat pasti melambat atau mengembalikan `503 Service Unavailable`. Tanpa batas waktu (*timeout*), koneksi HTTP keluar akan menggantung hingga worker kehabisan memory atau thread pool.
+Layanan pihak ketiga seperti payment gateway atau WhatsApp Cloud API suatu saat pasti melambat atau mengembalikan `503 Service Unavailable`. Tanpa batas waktu (timeout), koneksi HTTP keluar akan menggantung hingga worker kehabisan memory atau thread pool.
 
 ```mermaid
 stateDiagram-v2
@@ -33,7 +33,7 @@ Aturan penting saat memanggil API eksternal:
 
 1. **Timeout wajib ada:** misalnya `AbortSignal.timeout(5000)` pada `fetch`.
 2. **Retry hanya untuk error transien:** ulangi maksimal 3 kali untuk `5xx` atau timeout, **jangan pernah** retry `400`/`401`/`422` karena request yang salah akan tetap gagal.
-3. **Circuit breaker:** di production NestJS, package `cockatiel` membungkus `retry` dan `circuitBreaker` agar begitu gateway down, aplikasi langsung melakukan *fail-fast* (`503` [Problem Details](../../../05-lampiran/glosarium.md#problem-details)) selama masa cooldown alih-alih memperparah antrean.
+3. **Circuit breaker:** di production NestJS, package `cockatiel` membungkus `retry` dan `circuitBreaker` agar begitu gateway down, aplikasi langsung melakukan fail-fast (`503` [Problem Details](../../../05-lampiran/glosarium.md#problem-details)) selama masa cooldown alih-alih memperparah antrean.
 
 ### 2. Menerima Webhook dengan Aman & Idempotent
 

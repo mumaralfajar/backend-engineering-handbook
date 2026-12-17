@@ -34,7 +34,7 @@ flowchart TD
 
 ### 2. Policy Terpusat (`AbilityFactory`)
 
-Di production NestJS, package `@casl/ability` menyediakan `AbilityBuilder` untuk mendefinisikan aturan seperti `can('update', 'Booking', { staffId: user.staffId, tenantId: user.tenantId })`. Prinsip intinya adalah **satu sumber kebenaran** (*single source of truth*): seluruh aturan `OWNER`, `ADMIN`, dan `STAFF` hidup di `AbilityFactory`, lalu dipakai oleh Guard maupun Service.
+Di production NestJS, package `@casl/ability` menyediakan `AbilityBuilder` untuk mendefinisikan aturan seperti `can('update', 'Booking', { staffId: user.staffId, tenantId: user.tenantId })`. Prinsip intinya adalah **satu sumber kebenaran** (single source of truth): seluruh aturan `OWNER`, `ADMIN`, dan `STAFF` hidup di `AbilityFactory`, lalu dipakai oleh Guard maupun Service.
 
 | Aksi | `OWNER` | `ADMIN` | `STAFF` |
 |---|---|---|---|
@@ -43,7 +43,7 @@ Di production NestJS, package `@casl/ability` menyediakan `AbilityBuilder` untuk
 | Ubah semua booking di tenant | Ya | Ya | Hanya milik sendiri (`staffId`) |
 
 > [!IMPORTANT]
-> **Di production:** Gunakan `@casl/ability` bersama `CaslAbilityFactory` dan pisahkan pembatasan tenant ke layer database (PostgreSQL Row-Level Security di Modul 28). Jika sebuah resource milik tenant lain, kembalikan `404 Not Found` (bukan `403`) agar attacker tidak bisa menebak keberadaan ID milik usaha lain (*enumeration*).
+> **Di production:** Gunakan `@casl/ability` bersama `CaslAbilityFactory` dan pisahkan pembatasan tenant ke layer database (PostgreSQL Row-Level Security di Modul 28). Jika sebuah resource milik tenant lain, kembalikan `404 Not Found` (bukan `403`) agar attacker tidak bisa menebak keberadaan ID milik usaha lain (enumeration).
 
 > [!WARNING]
 > **Jebakan:** Menulis logika `if (user.role === 'STAFF' && ...)` secara berulang dan berbeda-beda di setiap controller membuat aturan cepat tidak sinkron. Selalu pusatkan pengecekan kepemilikan di policy factory.
@@ -83,19 +83,19 @@ pnpm test
 |---|---|---|
 | Hanya mengecek `@Roles('STAFF', 'ADMIN', 'OWNER')` tanpa mengecek `staffId` | Staf A bisa mengubah atau membatalkan booking milik Staf B | Evaluasi kondisi atribut `{ staffId: user.staffId }` di policy factory |
 | Mengembalikan `403` untuk ID milik tenant lain | Membocorkan fakta bahwa UUID tersebut ada di sistem | Filter query dengan `tenantId` dan kembalikan `404` bila tidak ditemukan |
-| Mengambil `role` dari header request atau body | Pengguna bisa menaikkan hak akses sendiri (*privilege escalation*) | Baca `role` dan `tenantId` hanya dari klaim [JWT](../../../05-lampiran/glosarium.md#jwt) yang sudah terverifikasi |
+| Mengambil `role` dari header request atau body | Pengguna bisa menaikkan hak akses sendiri (privilege escalation) | Baca `role` dan `tenantId` hanya dari klaim [JWT](../../../05-lampiran/glosarium.md#jwt) yang sudah terverifikasi |
 
 ---
 
 ## Di dunia nyata
 
-Pada **AntreRapi (PT Antre Rapi Nusantara)**, seorang kasir/resepsionis (`ADMIN`) di `salon-melati` perlu membuat layanan baru dan menjadwal ulang semua booking pelanggan, tetapi tidak boleh melihat tagihan langganan pemilik (`OWNER`). Sementara itu, kapster (`STAFF`) hanya boleh menandai *check-in* atau *selesai* pada booking miliknya sendiri—mencoba mengubah booking kapster lain ditolak `403 Forbidden`.
+Pada **AntreRapi (PT Antre Rapi Nusantara)**, seorang kasir/resepsionis (`ADMIN`) di `salon-melati` perlu membuat layanan baru dan menjadwal ulang semua booking pelanggan, tetapi tidak boleh melihat tagihan langganan pemilik (`OWNER`). Sementara itu, kapster (`STAFF`) hanya boleh menandai check-in atau *selesai* pada booking miliknya sendiri—mencoba mengubah booking kapster lain ditolak `403 Forbidden`.
 
 ---
 
 ## Latihan
 
-1. **Latihan 1 (`solusi/latihan-1/`):** Bangun evaluator RBAC `hasRequiredRole(userRole, allowedRoles)` dengan perilaku *fail closed*.
+1. **Latihan 1 (`solusi/latihan-1/`):** Bangun evaluator RBAC `hasRequiredRole(userRole, allowedRoles)` dengan perilaku fail closed.
 2. **Latihan 2 (`solusi/latihan-2/`):** Implementasikan aturan ABAC `canModifyBooking(user, booking)` agar `STAFF` hanya bisa mengubah booking miliknya sendiri.
 3. **Latihan 3 (`solusi/latihan-3/`):** Buat penjaga batas tenant `findTenantScopedRecord(records, tenantId, id)` yang melempar error setara `404` bila record milik tenant lain.
 4. **Latihan 4 (`solusi/latihan-4/`):** Rancang `PolicyComposer` terpusat untuk mengevaluasi matriks aksi `OWNER`, `ADMIN`, dan `STAFF` pada berbagai subjek domain.

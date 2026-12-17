@@ -8,7 +8,7 @@
 
 Setelah menyelesaikan modul ini, Anda mampu:
 
-1. Memisahkan jalur penulisan (*command*) dan jalur pembacaan (*query*) menggunakan pola [CQRS](../../../05-lampiran/glosarium.md#cqrs) (`@nestjs/cqrs` `CommandBus` & `QueryBus`).
+1. Memisahkan jalur penulisan (command) dan jalur pembacaan (query) menggunakan pola [CQRS](../../../05-lampiran/glosarium.md#cqrs) (`@nestjs/cqrs` `CommandBus` & `QueryBus`).
 2. Membangun [Read Model](../../../05-lampiran/glosarium.md#read-model) analitik dashboard di MongoDB yang diperbarui asinkron dari domain event dengan sifat [eventual consistency](../../../05-lampiran/glosarium.md#eventual-consistency).
 3. Memahami konsep [Event Sourcing](../../../05-lampiran/glosarium.md#event-sourcing) dan [Snapshot](../../../05-lampiran/glosarium.md#snapshot) untuk merekonstruksi state dari urutan event.
 4. Menjelaskan keputusan arsitektur AntreRapi: memakai CQRS ringan (read model analitik) dan menolak event sourcing penuh untuk Booking karena PostgreSQL + exclusion constraint adalah [Source of Truth](../../../05-lampiran/glosarium.md#source-of-truth) terbaik untuk anti-double-booking.
