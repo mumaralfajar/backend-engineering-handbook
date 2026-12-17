@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.WorkflowApi/Belajar.WorkflowApi.csproj" />
+  <Project Path="tests/Belajar.WorkflowApi.Tests/Belajar.WorkflowApi.Tests.csproj" />
+</Solution>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Belajar.EfAdvApi/Belajar.EfAdvApi.csproj" />
+  <Project Path="tests/Belajar.EfAdvApi.Tests/Belajar.EfAdvApi.Tests.csproj" />
+</Solution>

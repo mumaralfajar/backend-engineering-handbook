@@ -1,4 +1,3 @@
-<!-- status:draft -->
 # Capstone · Mini ERP Manufaktur
 
 > Track ASP.NET Core · Dibangun bertahap dalam 5 milestone (±90 jam) · Spesifikasi produk dan teknis

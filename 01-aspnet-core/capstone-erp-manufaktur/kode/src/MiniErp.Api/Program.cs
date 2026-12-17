@@ -11,6 +11,8 @@ builder.Services.AddSingleton<ErpM2AsyncIntegrationService>();
 builder.Services.AddSingleton<ErpM3DomainService>();
 builder.Services.AddSingleton<ErpM3MicroRealtimePerfService>();
 builder.Services.AddSingleton<ErpM4DevopsOpsService>();
+builder.Services.AddSingleton<ErpM5IntegrasiAiService>();
+builder.Services.AddSingleton<ErpM5PlatformWorkflowService>();
 builder.Services.AddProblemDetails();
 
 var app = builder.Build();
@@ -47,6 +49,7 @@ app.MapPost("/api/v1/invoices", (CreateInvoiceRequest req) =>
 app.MapErpM2Endpoints();
 app.MapErpM3Endpoints();
 app.MapErpM4Endpoints();
+app.MapErpM5Endpoints();
 
 app.Run();
 

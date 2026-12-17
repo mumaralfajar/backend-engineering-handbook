@@ -8,12 +8,12 @@
 | Bagian | Unit | Selesai | Draft | Belum ditulis |
 |---|---|---|---|---|
 | 00 · Fondasi bersama | 10 | 10 | 0 | 0 |
-| 01 · Track ASP.NET Core | 54 | 49 | 1 | 4 |
+| 01 · Track ASP.NET Core | 54 | 54 | 0 | 0 |
 | 02 · Track Spring Boot | 54 | 54 | 0 | 0 |
 | 03 · Track NestJS | 54 | 54 | 0 | 0 |
 | 04 · Perbandingan | 9 | 0 | 0 | 9 |
 | 05 · Lampiran | 7 | 0 | 1 | 6 |
-| **Total** | 188 | 167 | 2 | 19 |
+| **Total** | 188 | 172 | 1 | 15 |
 
 ## Estimasi waktu belajar (jam)
 
@@ -181,16 +181,16 @@ Estimasi ini untuk membaca, mengetik ulang contoh, dan mengerjakan latihan. Modu
 
 ### Bagian VII · [Topik khusus track](01-aspnet-core/bagian-7-topik-khusus/README.md) · Fase 7 · ±23 jam
 
-- **[50 · EF Core lanjutan](01-aspnet-core/bagian-7-topik-khusus/50-ef-core-lanjutan/README.md)** · 6 jam · Belum ditulis
+- **[50 · EF Core lanjutan](01-aspnet-core/bagian-7-topik-khusus/50-ef-core-lanjutan/README.md)** · 6 jam · Selesai
   - Interceptor (audit, soft delete) · Global query filter (multi-company, soft delete) · Compiled query dan compiled model · ExecuteUpdate/ExecuteDelete dan bulk operation · Temporal table dan value converter · Performa EF Core
-- **[51 · Aspire lanjutan & cloud-native .NET](01-aspnet-core/bagian-7-topik-khusus/51-aspire-lanjutan-dan-cloud-native-dotnet/README.md)** · 6 jam · Belum ditulis
+- **[51 · Aspire lanjutan & cloud-native .NET](01-aspnet-core/bagian-7-topik-khusus/51-aspire-lanjutan-dan-cloud-native-dotnet/README.md)** · 6 jam · Selesai
   - AppHost dan integrasi · Service defaults: telemetry, resilience, health · Deploy dari Aspire (azd, Kubernetes) · Polyglot di Aspire
-- **[52 · Workflow & approval engine](01-aspnet-core/bagian-7-topik-khusus/52-workflow-dan-approval-engine/README.md)** · 6 jam · Belum ditulis
+- **[52 · Workflow & approval engine](01-aspnet-core/bagian-7-topik-khusus/52-workflow-dan-approval-engine/README.md)** · 6 jam · Selesai
   - State machine · Approval bertingkat yang bisa dikonfigurasi · Delegasi dan eskalasi · Audit · Integrasi notifikasi
-- **[53 · UI internal dengan Razor Pages & Blazor SSR (opsional)](01-aspnet-core/bagian-7-topik-khusus/53-ui-internal-razor-pages-dan-blazor/README.md)** · 5 jam · Belum ditulis
+- **[53 · UI internal dengan Razor Pages & Blazor SSR (opsional)](01-aspnet-core/bagian-7-topik-khusus/53-ui-internal-razor-pages-dan-blazor/README.md)** · 5 jam · Selesai
   - Kapan server-side UI cocok untuk sistem internal · Razor Pages · Blazor static SSR dan interaktivitas · Autentikasi dengan Entra ID
 
-### Capstone · [Mini ERP Manufaktur](01-aspnet-core/capstone-erp-manufaktur/README.md) · Draft
+### Capstone · [Mini ERP Manufaktur](01-aspnet-core/capstone-erp-manufaktur/README.md) · Selesai
 
 | Milestone | Dikerjakan setelah | Fase | Estimasi | Isi |
 |---|---|---|---|---|
