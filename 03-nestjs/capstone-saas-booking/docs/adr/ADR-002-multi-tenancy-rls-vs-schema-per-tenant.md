@@ -9,7 +9,7 @@
 |---|---|---|
 | **Biaya migration** | 1x `prisma migrate deploy` untuk seluruh tenant | Harus mengulang migration N kali (lambat & rawan gagal parsial saat N > 500) |
 | **Connection pool** | Satu pool bersama dengan `set_config('app.tenant_id', ..., true)` lokal dalam transaksi | Prepared statement & search_path cache membengkak di pooler |
-| **Noisy neighbor** | Dimitrigasi lewat rate limit per tenant, kuota plan, dan batas concurrency queue | Tetap berbagi CPU/IOPS server yang sama kecuali dipisah database |
+| **Noisy neighbor** | Dimitigasi lewat rate limit per tenant, kuota plan, dan batas concurrency queue | Tetap berbagi CPU/IOPS server yang sama kecuali dipisah database |
 | **Risiko kebocoran** | Dicegah berlapis: `nestjs-cls` + Prisma extension + `FORCE ROW LEVEL SECURITY` + role non-`BYPASSRLS` | Terisolasi nama schema, namun bug `search_path` di koneksi pool tetap berbahaya |
 
 ## Keputusan

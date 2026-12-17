@@ -20,6 +20,6 @@
 - **Tujuan Pemrosesan:** Menjawab FAQ layanan tenant dan membantu booking pelanggan via WhatsApp Business Platform.
 - **Minimasi Data:** `tenantId` ditentukan dari `phone_number_id` tujuan di server (tidak pernah dari output LLM). Riwayat percakapan hanya menyimpan referensi booking, bukan kredensial pembayaran.
 - **Risiko & Mitigasi:**
-  - *Prompt injection pada dokumen FAQ:* Teks FAQ diperlakukan sebagai data dan disaring sebelum masuk prompt.
-  - *Kebocoran lintas tenant di pgvector:* Embedding FAQ disimpan di tabel ber-RLS `tenant_id` dengan filter wajib per tenant.
-  - *Hak penghapusan data (UU PDP):* Embedding yang berasal dari data pribadi pelanggan ikut terhapus/dianonimkan bersama data utama.
+  - **Prompt injection pada dokumen FAQ:** Teks FAQ diperlakukan sebagai data dan disaring sebelum masuk prompt.
+  - **Kebocoran lintas tenant di pgvector:** Embedding FAQ disimpan di tabel ber-RLS `tenant_id` dengan filter wajib per tenant.
+  - **Hak penghapusan data (UU PDP):** Embedding yang berasal dari data pribadi pelanggan ikut terhapus/dianonimkan bersama data utama.
