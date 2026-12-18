@@ -394,8 +394,77 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm run test:redis
 
+  verify-m32-messaging-labs:
+    name: Verify M32 Broker Labs (RabbitMQ & NATS JetStream)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      rabbitmq:
+        image: rabbitmq:4.4.1-management-alpine
+        ports:
+          - 5672:5672
+        options: >-
+          --health-cmd="rabbitmq-diagnostics -q ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: '10.15.0'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: 'pnpm'
+          cache-dependency-path: '03-nestjs/**/pnpm-lock.yaml'
+
+      - name: Run ASP.NET M32 RabbitMQ Integration Test
+        env:
+          RABBITMQ_URL: amqp://guest:guest@localhost:5672
+          CI_REQUIRE_RABBITMQ: 'true'
+        run: |
+          dotnet test 01-aspnet-core/bagian-3-production-ready/32-messaging-dan-event-driven/kode/ErpMessaging.slnx -c Release --filter "FullyQualifiedName~RabbitMqIntegrationTests"
+
+      - name: Start NATS JetStream container
+        shell: bash
+        run: |
+          docker run -d --name nats-ci -p 4222:4222 -p 8222:8222 nats:2.15.3-alpine --jetstream --http_port 8222
+          for i in $(seq 1 20); do
+            if curl -fsS "http://localhost:8222/healthz?js-enabled-only=true" >/dev/null; then
+              echo "NATS JetStream ready"
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "NATS JetStream failed to become ready"
+          exit 1
+
+      - name: Run NestJS M32 NATS JetStream Integration Test
+        working-directory: 03-nestjs/bagian-3-production-ready/32-messaging-dan-event-driven/kode/antrerapi-messaging
+        env:
+          NATS_URL: nats://localhost:4222
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run test:nats
+
+      - name: Stop NATS JetStream container
+        if: always()
+        shell: bash
+        run: docker rm -f nats-ci || true
+
   verify-fase1-solusi:
-    name: Verify Solusi (M25-M31, M47, M49)
+    name: Verify Solusi (M25-M34, M47, M49)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -430,6 +499,9 @@ jobs:
             01-aspnet-core/bagian-3-production-ready/29-testing-lanjutan/solusi \
             01-aspnet-core/bagian-3-production-ready/30-caching/solusi \
             01-aspnet-core/bagian-3-production-ready/31-background-jobs-dan-scheduling/solusi \
+            01-aspnet-core/bagian-3-production-ready/32-messaging-dan-event-driven/solusi \
+            01-aspnet-core/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/solusi \
+            01-aspnet-core/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/solusi \
             01-aspnet-core/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \
             01-aspnet-core/bagian-6-integrasi/49-ai-llm/solusi; do
             find "$dir" -name '*.cs' | sort | while read -r f; do
@@ -449,6 +521,9 @@ jobs:
             02-spring-boot/bagian-3-production-ready/29-testing-lanjutan/solusi \
             02-spring-boot/bagian-3-production-ready/30-caching/solusi \
             02-spring-boot/bagian-3-production-ready/31-background-jobs-dan-scheduling/solusi \
+            02-spring-boot/bagian-3-production-ready/32-messaging-dan-event-driven/solusi \
+            02-spring-boot/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/solusi \
+            02-spring-boot/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/solusi \
             02-spring-boot/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \
             02-spring-boot/bagian-6-integrasi/49-ai-llm/solusi; do
             find "$dir" -name '*.java' | sort | while read -r f; do
@@ -469,6 +544,9 @@ jobs:
             03-nestjs/bagian-3-production-ready/29-testing-lanjutan/solusi \
             03-nestjs/bagian-3-production-ready/30-caching/solusi \
             03-nestjs/bagian-3-production-ready/31-background-jobs-dan-scheduling/solusi \
+            03-nestjs/bagian-3-production-ready/32-messaging-dan-event-driven/solusi \
+            03-nestjs/bagian-3-production-ready/33-http-client-integrasi-pihak-ketiga-dan-resilience/solusi \
+            03-nestjs/bagian-3-production-ready/34-file-dokumen-dan-notifikasi/solusi \
             03-nestjs/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \
             03-nestjs/bagian-6-integrasi/49-ai-llm/solusi; do
             find "$dir" -name '*.test.ts' | sort | while read -r f; do

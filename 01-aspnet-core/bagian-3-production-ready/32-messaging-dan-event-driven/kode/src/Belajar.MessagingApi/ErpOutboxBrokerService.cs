@@ -4,6 +4,10 @@ namespace Belajar.MessagingApi;
 
 public sealed record OutboxMessage(string EventId, string GrNumber, decimal Value, bool Published);
 
+/// <summary>
+/// Offline in-memory simulator untuk unit/E2E test tanpa broker RabbitMQ.
+/// Untuk integrasi RabbitMQ nyata, gunakan <see cref="RabbitMqOutboxRelay"/>.
+/// </summary>
 public sealed class ErpOutboxBrokerService
 {
     private readonly ConcurrentDictionary<string, OutboxMessage> _outbox = new();

@@ -16,6 +16,10 @@ export interface OutboxRecord {
   status: 'PENDING' | 'PUBLISHED';
 }
 
+/**
+ * Offline in-memory mock untuk unit/E2E test tanpa broker NATS eksternal.
+ * Untuk adapter JetStream nyata, gunakan NatsJetStreamRelay di nats-jetstream.adapter.ts.
+ */
 @Injectable()
 export class OutboxService {
   private readonly bookings = new Map<string, { id: string; tenantId: string; customerName: string }>();

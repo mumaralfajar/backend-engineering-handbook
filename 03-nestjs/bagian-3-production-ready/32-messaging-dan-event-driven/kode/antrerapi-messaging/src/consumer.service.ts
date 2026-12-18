@@ -13,6 +13,9 @@ export interface DlqEntry {
   reason: string;
 }
 
+/**
+ * Idempotent consumer & DLQ handler (dipakai baik oleh mock test maupun NatsJetStreamRelay).
+ */
 @Injectable()
 export class ConsumerService {
   private readonly processedIds = new Set<string>();
