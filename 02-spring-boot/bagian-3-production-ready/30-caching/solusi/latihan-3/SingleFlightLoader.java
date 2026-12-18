@@ -1,5 +1,8 @@
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Supplier;
 
@@ -21,19 +24,33 @@ public final class SingleFlightLoader {
         }
     }
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         SingleFlightLoader sf = new SingleFlightLoader();
         AtomicInteger calls = new AtomicInteger();
         Supplier<String> slowLoader = () -> {
             calls.incrementAndGet();
-            try { Thread.sleep(30); } catch (InterruptedException ignored) {}
+            try { Thread.sleep(80); } catch (InterruptedException ignored) {}
             return "TAB-KENARI-V1";
         };
-        CompletableFuture<?>[] tasks = new CompletableFuture[6];
-        for (int i = 0; i < tasks.length; i++) {
-            tasks[i] = CompletableFuture.runAsync(() -> sf.getOrLoad("TAB-KENARI", slowLoader));
+        int workers = 6;
+        CountDownLatch ready = new CountDownLatch(workers);
+        CountDownLatch start = new CountDownLatch(1);
+        ExecutorService pool = Executors.newFixedThreadPool(workers);
+        try {
+            CompletableFuture<?>[] tasks = new CompletableFuture[workers];
+            for (int i = 0; i < workers; i++) {
+                tasks[i] = CompletableFuture.runAsync(() -> {
+                    ready.countDown();
+                    try { start.await(); } catch (InterruptedException ignored) {}
+                    sf.getOrLoad("TAB-KENARI", slowLoader);
+                }, pool);
+            }
+            ready.await();
+            start.countDown();
+            CompletableFuture.allOf(tasks).join();
+        } finally {
+            pool.shutdown();
         }
-        CompletableFuture.allOf(tasks).join();
         assert calls.get() == 1 : "Loader seharusnya hanya dipanggil 1 kali, aktual=" + calls.get();
         System.out.println("LULUS SingleFlightLoader");
     }
