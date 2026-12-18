@@ -356,8 +356,46 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm run test:rls
 
+  verify-nestjs-redis-labs:
+    name: Verify NestJS M30 Redis Cache Lab
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      redis:
+        image: redis:8.12.1-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd="redis-cli ping"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+        with:
+          version: '10.15.0'
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: 'pnpm'
+          cache-dependency-path: '03-nestjs/**/pnpm-lock.yaml'
+
+      - name: Run NestJS M30 Redis Cache Integration Test
+        working-directory: 03-nestjs/bagian-3-production-ready/30-caching/kode/antrerapi-caching
+        env:
+          REDIS_URL: redis://localhost:6379
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run test:redis
+
   verify-fase1-solusi:
-    name: Verify Solusi (M25-M28, M47, M49)
+    name: Verify Solusi (M25-M31, M47, M49)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -389,6 +427,9 @@ jobs:
             01-aspnet-core/bagian-3-production-ready/26-authentication/solusi \
             01-aspnet-core/bagian-3-production-ready/27-authorization/solusi \
             01-aspnet-core/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/solusi \
+            01-aspnet-core/bagian-3-production-ready/29-testing-lanjutan/solusi \
+            01-aspnet-core/bagian-3-production-ready/30-caching/solusi \
+            01-aspnet-core/bagian-3-production-ready/31-background-jobs-dan-scheduling/solusi \
             01-aspnet-core/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \
             01-aspnet-core/bagian-6-integrasi/49-ai-llm/solusi; do
             find "$dir" -name '*.cs' | sort | while read -r f; do
@@ -405,6 +446,9 @@ jobs:
             02-spring-boot/bagian-3-production-ready/26-authentication/solusi \
             02-spring-boot/bagian-3-production-ready/27-authorization/solusi \
             02-spring-boot/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/solusi \
+            02-spring-boot/bagian-3-production-ready/29-testing-lanjutan/solusi \
+            02-spring-boot/bagian-3-production-ready/30-caching/solusi \
+            02-spring-boot/bagian-3-production-ready/31-background-jobs-dan-scheduling/solusi \
             02-spring-boot/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \
             02-spring-boot/bagian-6-integrasi/49-ai-llm/solusi; do
             find "$dir" -name '*.java' | sort | while read -r f; do
@@ -422,6 +466,9 @@ jobs:
             03-nestjs/bagian-3-production-ready/26-authentication/solusi \
             03-nestjs/bagian-3-production-ready/27-authorization/solusi \
             03-nestjs/bagian-3-production-ready/28-security-hardening-dan-kepatuhan/solusi \
+            03-nestjs/bagian-3-production-ready/29-testing-lanjutan/solusi \
+            03-nestjs/bagian-3-production-ready/30-caching/solusi \
+            03-nestjs/bagian-3-production-ready/31-background-jobs-dan-scheduling/solusi \
             03-nestjs/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \
             03-nestjs/bagian-6-integrasi/49-ai-llm/solusi; do
             find "$dir" -name '*.test.ts' | sort | while read -r f; do

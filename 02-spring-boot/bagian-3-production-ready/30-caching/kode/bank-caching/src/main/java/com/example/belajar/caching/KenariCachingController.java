@@ -1,5 +1,6 @@
 package com.example.belajar.caching;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Positive;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
@@ -31,7 +32,7 @@ public class KenariCachingController {
     @PutMapping("/products/{code}")
     public KenariProductCacheService.ProductParam updateProduct(
             @PathVariable String code,
-            @RequestBody UpdateProductRequest body
+            @RequestBody @Valid UpdateProductRequest body
     ) {
         return productCache.updateProduct(code, body.dailyLimit());
     }

@@ -1,4 +1,5 @@
 using System.Collections.Concurrent;
+using Microsoft.Extensions.Caching.Hybrid;
 
 namespace Belajar.CachingApi;
 
@@ -6,19 +7,21 @@ public sealed record ItemCatalog(string Code, string Name, decimal UnitPrice);
 
 public sealed class ErpCatalogCacheService
 {
-    private sealed record CacheEntry(ItemCatalog Value, string Tag, DateTimeOffset ExpiresAtUtc);
+    public sealed record CachedItemEnvelope(ItemCatalog Item, DateTimeOffset ExpiresAtUtc);
 
+    private static readonly TimeSpan CacheTtl = TimeSpan.FromMinutes(5);
+
+    private readonly HybridCache _hybridCache;
     private readonly TimeProvider _time;
     private readonly ConcurrentDictionary<string, ItemCatalog> _source = new();
     private readonly ConcurrentDictionary<string, decimal> _liveStock = new();
-    private readonly ConcurrentDictionary<string, CacheEntry> _cache = new();
-    private readonly ConcurrentDictionary<string, Task<ItemCatalog>> _inFlight = new();
     private int _sourceReads;
     private int _hits;
     private int _misses;
 
-    public ErpCatalogCacheService(TimeProvider time)
+    public ErpCatalogCacheService(HybridCache hybridCache, TimeProvider time)
     {
+        _hybridCache = hybridCache;
         _time = time;
         _source["MM-160"] = new ItemCatalog("MM-160", "Meja Makan Jati 160", 1_500_000m);
         _liveStock["MM-160"] = 25m;
@@ -28,54 +31,72 @@ public sealed class ErpCatalogCacheService
     public int Hits => Volatile.Read(ref _hits);
     public int Misses => Volatile.Read(ref _misses);
 
-    public async Task<ItemCatalog> GetItemAsync(string code)
+    public async Task<ItemCatalog> GetItemAsync(string code, CancellationToken ct = default)
     {
-        DateTimeOffset now = _time.GetUtcNow();
-        if (_cache.TryGetValue(code, out CacheEntry? entry) && now < entry.ExpiresAtUtc)
+        string cacheKey = $"erp:catalog:item:{code}";
+        var entryOptions = new HybridCacheEntryOptions
+        {
+            Expiration = CacheTtl,
+            LocalCacheExpiration = CacheTtl,
+        };
+        string[] tags = [$"item:{code}", "catalog"];
+
+        bool factoryRan = false;
+        CachedItemEnvelope envelope = await _hybridCache.GetOrCreateAsync(
+            cacheKey,
+            async token =>
+            {
+                factoryRan = true;
+                return await LoadFromSourceAsync(code, token);
+            },
+            options: entryOptions,
+            tags: tags,
+            cancellationToken: ct);
+
+        // Deterministic TimeProvider check for tests that advance fake clocks beyond MemoryCache tick time.
+        if (envelope.ExpiresAtUtc <= _time.GetUtcNow())
+        {
+            await _hybridCache.RemoveAsync(cacheKey, ct);
+            factoryRan = false;
+            envelope = await _hybridCache.GetOrCreateAsync(
+                cacheKey,
+                async token =>
+                {
+                    factoryRan = true;
+                    return await LoadFromSourceAsync(code, token);
+                },
+                options: entryOptions,
+                tags: tags,
+                cancellationToken: ct);
+        }
+
+        if (factoryRan)
+        {
+            Interlocked.Increment(ref _misses);
+        }
+        else
         {
             Interlocked.Increment(ref _hits);
-            return entry.Value;
         }
 
-        Interlocked.Increment(ref _misses);
-        Task<ItemCatalog> task = _inFlight.GetOrAdd(code, c => LoadAndCacheAsync(c, now));
-        try
-        {
-            return await task;
-        }
-        finally
-        {
-            _inFlight.TryRemove(new KeyValuePair<string, Task<ItemCatalog>>(code, task));
-        }
+        return envelope.Item;
     }
 
-    private async Task<ItemCatalog> LoadAndCacheAsync(string code, DateTimeOffset now)
+    private async Task<CachedItemEnvelope> LoadFromSourceAsync(string code, CancellationToken ct)
     {
-        await Task.Yield();
+        await Task.Delay(15, ct);
         Interlocked.Increment(ref _sourceReads);
         ItemCatalog item = _source[code];
-        _cache[code] = new CacheEntry(item, $"item:{code}", now.AddMinutes(5));
-        return item;
+        return new CachedItemEnvelope(item, _time.GetUtcNow().Add(CacheTtl));
     }
 
-    public ItemCatalog UpdateItemPrice(string code, decimal newPrice)
+    public async Task<ItemCatalog> UpdateItemPriceAsync(string code, decimal newPrice, CancellationToken ct = default)
     {
         ItemCatalog current = _source[code];
         ItemCatalog updated = current with { UnitPrice = newPrice };
         _source[code] = updated;
-        EvictByTag($"item:{code}");
+        await _hybridCache.RemoveByTagAsync($"item:{code}", ct);
         return updated;
-    }
-
-    public void EvictByTag(string tag)
-    {
-        foreach (var kvp in _cache)
-        {
-            if (kvp.Value.Tag == tag)
-            {
-                _cache.TryRemove(kvp.Key, out _);
-            }
-        }
     }
 
     public decimal GetLiveStock(string code) => _liveStock[code];

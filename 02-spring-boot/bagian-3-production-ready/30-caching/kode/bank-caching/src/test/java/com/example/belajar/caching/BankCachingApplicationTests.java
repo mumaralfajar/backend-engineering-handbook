@@ -5,6 +5,8 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.cache.CacheManager;
+import org.springframework.cache.caffeine.CaffeineCacheManager;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
@@ -16,6 +18,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.stream.IntStream;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -32,6 +35,9 @@ class BankCachingApplicationTests {
 
     @Autowired
     private KenariLiveBalanceService liveBalance;
+
+    @Autowired
+    private CacheManager cacheManager;
 
     @BeforeEach
     void reset() {
@@ -94,5 +100,15 @@ class BankCachingApplicationTests {
                 .andExpect(status().isOk())
                 .andExpect(header().string("Cache-Control", "no-store"))
                 .andExpect(jsonPath("$.balance").value(12_500_000L));
+    }
+
+    @Test
+    void cacheManagerMemakaiCaffeineDanValidasiLimitNegatifDitolak() throws Exception {
+        assertInstanceOf(CaffeineCacheManager.class, cacheManager);
+
+        mockMvc.perform(put("/api/v1/products/TAB-KENARI")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"dailyLimit\":-1}"))
+                .andExpect(status().isBadRequest());
     }
 }

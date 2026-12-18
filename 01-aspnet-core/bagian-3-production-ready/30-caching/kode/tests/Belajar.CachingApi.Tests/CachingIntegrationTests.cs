@@ -1,5 +1,7 @@
+using System.Net;
 using System.Net.Http.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.Caching.Hybrid;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Xunit;
@@ -25,6 +27,7 @@ public sealed class CachingIntegrationTests
                 s.AddSingleton<TimeProvider>(clock);
             }));
 
+        Assert.NotNull(factory.Services.GetService<HybridCache>());
         var svc = factory.Services.GetRequiredService<ErpCatalogCacheService>();
         HttpClient client = factory.CreateClient();
 
@@ -32,12 +35,24 @@ public sealed class CachingIntegrationTests
         await Task.WhenAll(parallel);
         Assert.Equal(1, svc.SourceReads);
 
-        ItemCatalog? hit = await client.GetFromJsonAsync<ItemCatalog>("/api/v1/items/MM-160");
+        HttpResponseMessage firstHttp = await client.GetAsync("/api/v1/items/MM-160");
+        firstHttp.EnsureSuccessStatusCode();
+        string? etag = firstHttp.Headers.ETag?.Tag;
+        Assert.False(string.IsNullOrWhiteSpace(etag));
+        ItemCatalog? hit = await firstHttp.Content.ReadFromJsonAsync<ItemCatalog>();
         Assert.Equal(1_500_000m, hit!.UnitPrice);
         Assert.True(svc.Hits >= 1);
 
+        using var conditionalReq = new HttpRequestMessage(HttpMethod.Get, "/api/v1/items/MM-160");
+        conditionalReq.Headers.TryAddWithoutValidation("If-None-Match", etag);
+        HttpResponseMessage notModified = await client.SendAsync(conditionalReq);
+        Assert.Equal(HttpStatusCode.NotModified, notModified.StatusCode);
+
         await client.PutAsJsonAsync("/api/v1/items/MM-160", new { unitPrice = 1_650_000m });
-        ItemCatalog? afterEvict = await client.GetFromJsonAsync<ItemCatalog>("/api/v1/items/MM-160");
+        HttpResponseMessage afterEvictRes = await client.GetAsync("/api/v1/items/MM-160");
+        afterEvictRes.EnsureSuccessStatusCode();
+        Assert.NotEqual(etag, afterEvictRes.Headers.ETag?.Tag);
+        ItemCatalog? afterEvict = await afterEvictRes.Content.ReadFromJsonAsync<ItemCatalog>();
         Assert.Equal(1_650_000m, afterEvict!.UnitPrice);
 
         clock.Now = clock.Now.AddMinutes(6);

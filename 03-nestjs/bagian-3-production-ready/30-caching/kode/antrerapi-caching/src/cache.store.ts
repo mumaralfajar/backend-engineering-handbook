@@ -12,8 +12,22 @@ export interface CacheStats {
   misses: number;
 }
 
+export interface CacheStorePort {
+  getOrLoad<T>(
+    key: string,
+    ttlMs: number,
+    loader: () => Promise<T>,
+  ): Promise<{ value: T; cacheStatus: 'HIT' | 'MISS' }>;
+  invalidateByPrefix(prefix: string): Promise<number> | number;
+  getStats(): CacheStats;
+}
+
+/**
+ * Offline in-memory mock untuk unit/E2E test tanpa server Redis eksternal.
+ * Untuk adapter terdistribusi di production, gunakan RedisTtlCacheStore (ioredis).
+ */
 @Injectable()
-export class InMemoryTtlCacheStore {
+export class InMemoryTtlCacheStore implements CacheStorePort {
   private readonly store = new Map<string, CacheEntry<unknown>>();
   private readonly inFlight = new Map<string, Promise<unknown>>();
   private hits = 0;
@@ -21,7 +35,11 @@ export class InMemoryTtlCacheStore {
 
   constructor(@Inject(CACHE_CLOCK) private readonly clock: () => Date) {}
 
-  async getOrLoad<T>(key: string, ttlMs: number, loader: () => Promise<T>): Promise<{ value: T; cacheStatus: 'HIT' | 'MISS' }> {
+  async getOrLoad<T>(
+    key: string,
+    ttlMs: number,
+    loader: () => Promise<T>,
+  ): Promise<{ value: T; cacheStatus: 'HIT' | 'MISS' }> {
     const now = this.clock().getTime();
     const existing = this.store.get(key);
     if (existing && now < existing.expiresAtMs) {
