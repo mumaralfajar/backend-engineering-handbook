@@ -1,4 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, type OnModuleDestroy } from '@nestjs/common';
+import { ROOT_CONTEXT, TraceFlags, trace } from '@opentelemetry/api';
+import {
+  BasicTracerProvider,
+  InMemorySpanExporter,
+  SimpleSpanProcessor,
+  type ReadableSpan,
+} from '@opentelemetry/sdk-trace-base';
 import { randomBytes } from 'node:crypto';
 
 export interface StructuredLogEntry {
@@ -8,11 +15,24 @@ export interface StructuredLogEntry {
   context: Record<string, unknown>;
 }
 
+const TRACEPARENT_PATTERN = /^00-([0-9a-f]{32})-([0-9a-f]{16})-([0-9a-f]{2})$/i;
+
 @Injectable()
-export class ObservabilityService {
+export class ObservabilityService implements OnModuleDestroy {
   private totalRequests = 0;
   private totalErrors = 0;
   private readonly logs: StructuredLogEntry[] = [];
+
+  // Exporter in-memory: lab offline tanpa OTLP Collector. Di production ganti dengan OTLPTraceExporter.
+  private readonly spanExporter = new InMemorySpanExporter();
+  private readonly tracerProvider = new BasicTracerProvider({
+    spanProcessors: [new SimpleSpanProcessor(this.spanExporter)],
+  });
+  private readonly tracer = this.tracerProvider.getTracer('antrerapi-obs', '1.0.0');
+
+  async onModuleDestroy(): Promise<void> {
+    await this.tracerProvider.shutdown();
+  }
 
   resolveTraceId(traceparent?: string): string {
     if (traceparent) {
@@ -22,6 +42,51 @@ export class ObservabilityService {
       }
     }
     return randomBytes(16).toString('hex');
+  }
+
+  /**
+   * Memulai span OpenTelemetry nyata sebagai anak dari konteks W3C `traceparent` yang masuk.
+   * Atribut span hanya berisi data non-PII; nomor telepon mentah tidak pernah dilampirkan.
+   */
+  traceBookingOperation(
+    traceparent: string | undefined,
+    tenantSlug: string,
+    rawContext: Record<string, unknown>,
+  ): { traceId: string; log: StructuredLogEntry } {
+    const match = traceparent ? TRACEPARENT_PATTERN.exec(traceparent) : null;
+    const parentContext = match
+      ? trace.setSpanContext(ROOT_CONTEXT, {
+          traceId: match[1]!.toLowerCase(),
+          spanId: match[2]!.toLowerCase(),
+          traceFlags: TraceFlags.SAMPLED,
+          isRemote: true,
+        })
+      : ROOT_CONTEXT;
+
+    const span = this.tracer.startSpan(
+      'booking.trace',
+      {
+        attributes: {
+          'tenant.slug': tenantSlug,
+          'customer.phone.redacted': '[REDACTED]',
+        },
+      },
+      parentContext,
+    );
+    const traceId = span.spanContext().traceId;
+    try {
+      return { traceId, log: this.recordRedactedLog(traceId, 'Booking diproses', rawContext) };
+    } finally {
+      span.end();
+    }
+  }
+
+  getFinishedSpans(): ReadableSpan[] {
+    return this.spanExporter.getFinishedSpans();
+  }
+
+  resetSpans(): void {
+    this.spanExporter.reset();
   }
 
   recordRedactedLog(traceId: string, message: string, rawContext: Record<string, unknown>, isError = false): StructuredLogEntry {

@@ -2,25 +2,61 @@ package com.example.belajar.obs;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.hamcrest.Matchers.not;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import io.micrometer.core.instrument.MeterRegistry;
+import io.opentelemetry.api.common.AttributeKey;
+import io.opentelemetry.sdk.testing.exporter.InMemorySpanExporter;
+import io.opentelemetry.sdk.trace.data.SpanData;
+import io.opentelemetry.sdk.trace.export.SimpleSpanProcessor;
+import io.opentelemetry.sdk.trace.SpanProcessor;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
-@SpringBootTest
+@SpringBootTest(properties = {
+        "management.otlp.metrics.export.enabled=false",
+        "management.opentelemetry.tracing.export.otlp.enabled=false"
+})
 @AutoConfigureMockMvc
+@Import(BankObsApplicationTests.InMemoryTracingConfig.class)
 class BankObsApplicationTests {
+
+    @TestConfiguration(proxyBeanMethods = false)
+    static class InMemoryTracingConfig {
+        @Bean
+        InMemorySpanExporter inMemorySpanExporter() {
+            return InMemorySpanExporter.create();
+        }
+
+        @Bean
+        SpanProcessor inMemorySpanProcessor(InMemorySpanExporter exporter) {
+            return SimpleSpanProcessor.create(exporter);
+        }
+    }
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private InMemorySpanExporter spanExporter;
+
+    @Autowired
+    private MeterRegistry meterRegistry;
 
     @Test
     void traceIdMaskingNikPrometheusDanSloBerjalan() throws Exception {
@@ -41,5 +77,17 @@ class BankObsApplicationTests {
         mockMvc.perform(get("/api/v1/obs/slo").param("successRatePct", "99.7").param("p95Ms", "120"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.sloMet").value(true));
+
+        SpanData span = spanExporter.getFinishedSpanItems().stream()
+                .filter(s -> "corebanking.transaction.trace".equals(s.getName()))
+                .findFirst()
+                .orElseThrow();
+        assertEquals(traceId, span.getTraceId());
+        assertEquals("************0001", span.getAttributes().get(AttributeKey.stringKey("bank.nik.masked")));
+        assertFalse(span.getAttributes().asMap().values().stream()
+                .anyMatch(v -> String.valueOf(v).contains("3171000000000001")));
+
+        assertNotNull(meterRegistry.find("corebanking_transactions").counter());
+        assertTrue(meterRegistry.get("corebanking_transactions").counter().count() >= 1.0);
     }
 }

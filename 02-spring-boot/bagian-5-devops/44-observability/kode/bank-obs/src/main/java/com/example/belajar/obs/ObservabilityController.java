@@ -1,8 +1,14 @@
 package com.example.belajar.obs;
 
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
+import io.opentelemetry.api.OpenTelemetry;
+import io.opentelemetry.api.trace.Span;
+import io.opentelemetry.api.trace.Tracer;
+import io.opentelemetry.context.Context;
+import io.opentelemetry.context.propagation.TextMapGetter;
 import java.util.Map;
 import java.util.UUID;
-import java.util.concurrent.atomic.AtomicInteger;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -13,9 +19,34 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class ObservabilityController {
-    private final AtomicInteger transferSuccessCount = new AtomicInteger(0);
+    private static final TextMapGetter<String> TRACEPARENT_GETTER = new TextMapGetter<>() {
+        @Override
+        public Iterable<String> keys(String carrier) {
+            return java.util.List.of("traceparent");
+        }
+
+        @Override
+        public String get(String carrier, String key) {
+            return "traceparent".equals(key) ? carrier : null;
+        }
+    };
+
+    private final OpenTelemetry openTelemetry;
+    private final Tracer tracer;
+    private final Counter transferSuccessCounter;
 
     public record TraceTxRequest(String channel, String nik, long amount) {}
+
+    public ObservabilityController(OpenTelemetry openTelemetry, MeterRegistry meterRegistry) {
+        this.openTelemetry = openTelemetry;
+        this.tracer = openTelemetry.getTracer("com.example.belajar.obs", "1.0.0");
+        this.transferSuccessCounter = Counter.builder("corebanking_transactions")
+                .description("Total transaksi core banking")
+                .tag("type", "TRANSFER")
+                .tag("channel", "TELLER")
+                .tag("status", "SUCCESS")
+                .register(meterRegistry);
+    }
 
     @GetMapping("/actuator/health/liveness")
     public Map<String, String> liveness() {
@@ -32,15 +63,32 @@ public class ObservabilityController {
             @RequestHeader(value = "traceparent", required = false) String traceparent,
             @RequestBody TraceTxRequest req
     ) {
-        String traceId = extractTraceId(traceparent);
-        transferSuccessCount.incrementAndGet();
+        Context parent = Context.root();
+        if (traceparent != null) {
+            parent = openTelemetry.getPropagators().getTextMapPropagator()
+                    .extract(Context.root(), traceparent, TRACEPARENT_GETTER);
+        }
+
         String maskedNik = maskNik(req.nik());
-        return Map.of(
-                "traceId", traceId,
-                "channel", req.channel(),
-                "maskedNik", maskedNik,
-                "logLine", "{\"traceId\":\"" + traceId + "\",\"nik\":\"" + maskedNik + "\"}"
-        );
+        Span span = tracer.spanBuilder("corebanking.transaction.trace").setParent(parent).startSpan();
+        try {
+            // Hanya atribut non-PII: NIK mentah tidak pernah dilampirkan ke span.
+            span.setAttribute("bank.channel", req.channel());
+            span.setAttribute("bank.nik.masked", maskedNik);
+            transferSuccessCounter.increment();
+
+            String traceId = span.getSpanContext().isValid()
+                    ? span.getSpanContext().getTraceId()
+                    : UUID.randomUUID().toString().replace("-", "");
+            return Map.of(
+                    "traceId", traceId,
+                    "channel", req.channel(),
+                    "maskedNik", maskedNik,
+                    "logLine", "{\"traceId\":\"" + traceId + "\",\"nik\":\"" + maskedNik + "\"}"
+            );
+        } finally {
+            span.end();
+        }
     }
 
     @GetMapping(value = "/actuator/prometheus", produces = MediaType.TEXT_PLAIN_VALUE)
@@ -49,7 +97,7 @@ public class ObservabilityController {
                 # HELP corebanking_transactions_total Total transaksi core banking
                 # TYPE corebanking_transactions_total counter
                 corebanking_transactions_total{type="TRANSFER",channel="TELLER",status="SUCCESS"} %d
-                """.formatted(transferSuccessCount.get());
+                """.formatted((long) transferSuccessCounter.count());
     }
 
     @GetMapping("/api/v1/obs/slo")
@@ -59,16 +107,6 @@ public class ObservabilityController {
     ) {
         boolean compliant = successRatePct >= 99.5 && p95Ms <= 300.0;
         return Map.of("successRatePct", successRatePct, "p95Ms", p95Ms, "sloMet", compliant);
-    }
-
-    private static String extractTraceId(String traceparent) {
-        if (traceparent != null) {
-            String[] parts = traceparent.split("-");
-            if (parts.length >= 2 && parts[1].matches("[0-9a-fA-F]{32}")) {
-                return parts[1];
-            }
-        }
-        return UUID.randomUUID().toString().replace("-", "");
     }
 
     private static String maskNik(String nik) {

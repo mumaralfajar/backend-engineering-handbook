@@ -1,7 +1,9 @@
+using System.Diagnostics;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text.Json;
 using Microsoft.AspNetCore.Mvc.Testing;
+using Microsoft.Extensions.DependencyInjection;
 using Xunit;
 
 namespace Belajar.ObsApi.Tests;
@@ -34,5 +36,13 @@ public sealed class ObsIntegrationTests(WebApplicationFactory<Program> factory)
 
         string metrics = await (await client.GetAsync("/metrics")).Content.ReadAsStringAsync();
         Assert.Contains("minierp_sales_orders_confirmed_total 1", metrics);
+
+        var exported = factory.Services.GetRequiredService<List<Activity>>();
+        Activity[] snapshot;
+        lock (exported) { snapshot = exported.ToArray(); }
+        Activity soSpan = Assert.Single(snapshot, a => a.OperationName == "so.confirm");
+        Assert.Equal(traceId, soSpan.TraceId.ToString());
+        Assert.Equal("********7890", soSpan.GetTagItem("pic.phone.masked")?.ToString());
+        Assert.DoesNotContain(soSpan.TagObjects, t => (t.Value?.ToString() ?? "").Contains("081234567890"));
     }
 }

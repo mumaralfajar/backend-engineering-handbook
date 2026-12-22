@@ -20,8 +20,7 @@ export class ObservabilityController {
     @Headers('traceparent') traceparent: string | undefined,
     @Body() body: { tenantSlug: string; phone?: string },
   ) {
-    const traceId = this.obs.resolveTraceId(traceparent);
-    const log = this.obs.recordRedactedLog(traceId, 'Booking diproses', body);
+    const { traceId, log } = this.obs.traceBookingOperation(traceparent, body.tenantSlug, body);
     return { traceId, log };
   }
 

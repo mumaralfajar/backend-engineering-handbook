@@ -464,7 +464,7 @@ jobs:
         run: docker rm -f nats-ci || true
 
   verify-fase1-solusi:
-    name: Verify Solusi (M25-M41, M47, M49)
+    name: Verify Solusi (M25-M47, M49)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -509,6 +509,11 @@ jobs:
             01-aspnet-core/bagian-4-arsitektur/39-microservices/solusi \
             01-aspnet-core/bagian-4-arsitektur/40-graphql-dan-real-time/solusi \
             01-aspnet-core/bagian-4-arsitektur/41-performance-dan-scalability/solusi \
+            01-aspnet-core/bagian-5-devops/42-containerization-dan-local-development/solusi \
+            01-aspnet-core/bagian-5-devops/43-ci-cd-dan-supply-chain-security/solusi \
+            01-aspnet-core/bagian-5-devops/44-observability/solusi \
+            01-aspnet-core/bagian-5-devops/45-kubernetes/solusi \
+            01-aspnet-core/bagian-5-devops/46-cloud-deployment-dan-operasi-production/solusi \
             01-aspnet-core/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \
             01-aspnet-core/bagian-6-integrasi/49-ai-llm/solusi; do
             find "$dir" -name '*.cs' | sort | while read -r f; do
@@ -538,6 +543,11 @@ jobs:
             02-spring-boot/bagian-4-arsitektur/39-microservices/solusi \
             02-spring-boot/bagian-4-arsitektur/40-graphql-dan-real-time/solusi \
             02-spring-boot/bagian-4-arsitektur/41-performance-dan-scalability/solusi \
+            02-spring-boot/bagian-5-devops/42-containerization-dan-local-development/solusi \
+            02-spring-boot/bagian-5-devops/43-ci-cd-dan-supply-chain-security/solusi \
+            02-spring-boot/bagian-5-devops/44-observability/solusi \
+            02-spring-boot/bagian-5-devops/45-kubernetes/solusi \
+            02-spring-boot/bagian-5-devops/46-cloud-deployment-dan-operasi-production/solusi \
             02-spring-boot/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \
             02-spring-boot/bagian-6-integrasi/49-ai-llm/solusi; do
             find "$dir" -name '*.java' | sort | while read -r f; do
@@ -568,6 +578,11 @@ jobs:
             03-nestjs/bagian-4-arsitektur/39-microservices/solusi \
             03-nestjs/bagian-4-arsitektur/40-graphql-dan-real-time/solusi \
             03-nestjs/bagian-4-arsitektur/41-performance-dan-scalability/solusi \
+            03-nestjs/bagian-5-devops/42-containerization-dan-local-development/solusi \
+            03-nestjs/bagian-5-devops/43-ci-cd-dan-supply-chain-security/solusi \
+            03-nestjs/bagian-5-devops/44-observability/solusi \
+            03-nestjs/bagian-5-devops/45-kubernetes/solusi \
+            03-nestjs/bagian-5-devops/46-cloud-deployment-dan-operasi-production/solusi \
             03-nestjs/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \
             03-nestjs/bagian-6-integrasi/49-ai-llm/solusi; do
             find "$dir" -name '*.test.ts' | sort | while read -r f; do

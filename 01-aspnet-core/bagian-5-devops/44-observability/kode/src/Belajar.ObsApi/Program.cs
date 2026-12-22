@@ -1,8 +1,29 @@
+using System.Diagnostics;
+using System.Diagnostics.Metrics;
 using System.Text.RegularExpressions;
+using OpenTelemetry.Metrics;
+using OpenTelemetry.Trace;
 
 var builder = WebApplication.CreateBuilder(args);
 var state = new ObsState();
+var telemetry = new ObsTelemetry();
+var exportedActivities = new List<Activity>();
+var exportedMetrics = new List<OpenTelemetry.Metrics.Metric>();
+
 builder.Services.AddSingleton(state);
+builder.Services.AddSingleton(telemetry);
+builder.Services.AddSingleton(exportedActivities);
+builder.Services.AddSingleton(exportedMetrics);
+
+// Exporter in-memory: lab offline tanpa OTLP Collector. Di production ganti dengan AddOtlpExporter().
+builder.Services.AddOpenTelemetry()
+    .WithTracing(t => t
+        .AddSource(ObsTelemetry.SourceName)
+        .AddAspNetCoreInstrumentation()
+        .AddInMemoryExporter(exportedActivities))
+    .WithMetrics(m => m
+        .AddMeter(ObsTelemetry.SourceName)
+        .AddInMemoryExporter(exportedMetrics));
 
 var app = builder.Build();
 
@@ -19,11 +40,26 @@ app.MapPost("/api/v1/obs/db/toggle", (bool reachable, ObsState s) =>
     return Results.Ok(new { s.DbReachable });
 });
 
-app.MapPost("/api/v1/obs/so/trace", (SoTraceRequest req, HttpRequest http, ObsState s) =>
+app.MapPost("/api/v1/obs/so/trace", (SoTraceRequest req, HttpRequest http, ObsState s, ObsTelemetry tel) =>
 {
-    string traceId = ExtractTraceId(http.Headers["traceparent"].ToString());
-    Interlocked.Increment(ref s.ConfirmedCount);
+    string traceparent = http.Headers["traceparent"].ToString();
     string maskedPic = MaskPhone(req.PicPhone);
+
+    ActivityContext parentContext = default;
+    if (!string.IsNullOrEmpty(traceparent))
+    {
+        ActivityContext.TryParse(traceparent, null, out parentContext);
+    }
+
+    using Activity? span = tel.ActivitySource.StartActivity("so.confirm", ActivityKind.Server, parentContext);
+    // Hanya atribut non-PII: nomor telepon mentah TIDAK PERNAH masuk ke span.
+    span?.SetTag("so.number", req.SoNumber);
+    span?.SetTag("pic.phone.masked", maskedPic);
+
+    Interlocked.Increment(ref s.ConfirmedCount);
+    tel.ConfirmedOrders.Add(1);
+
+    string traceId = span?.TraceId.ToString() ?? ExtractTraceId(traceparent);
     return Results.Ok(new
     {
         traceId,
@@ -66,6 +102,21 @@ public sealed class ObsState
 {
     public bool DbReachable { get; set; } = true;
     public int ConfirmedCount;
+}
+
+public sealed class ObsTelemetry
+{
+    public const string SourceName = "MiniErp.ObsApi";
+
+    public ActivitySource ActivitySource { get; } = new(SourceName, "1.0.0");
+    public Meter Meter { get; }
+    public Counter<long> ConfirmedOrders { get; }
+
+    public ObsTelemetry()
+    {
+        Meter = new Meter(SourceName, "1.0.0");
+        ConfirmedOrders = Meter.CreateCounter<long>("minierp_sales_orders_confirmed_total");
+    }
 }
 
 public sealed record SoTraceRequest(string SoNumber, string PicPhone);

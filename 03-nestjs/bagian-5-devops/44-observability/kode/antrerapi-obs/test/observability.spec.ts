@@ -4,6 +4,7 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { INestApplication } from '@nestjs/common';
 import { AppModule } from '../src/app.module.js';
+import { ObservabilityService } from '../src/observability.service.js';
 
 describe('Modul 44 · Observability, Redaction, Prometheus & SLO', () => {
   let app: INestApplication;
@@ -29,6 +30,14 @@ describe('Modul 44 · Observability, Redaction, Prometheus & SLO', () => {
     expect(traceRes.body.traceId).toBe(traceId);
     expect(traceRes.body.log.trace_id).toBe(traceId);
     expect(traceRes.body.log.context.phone).toBe('[REDACTED]');
+
+    const obs = app.get(ObservabilityService);
+    const spans = obs.getFinishedSpans();
+    const bookingSpan = spans.find((s) => s.name === 'booking.trace');
+    expect(bookingSpan).toBeDefined();
+    expect(bookingSpan!.spanContext().traceId).toBe(traceId);
+    expect(bookingSpan!.attributes['tenant.slug']).toBe('salon-cantik');
+    expect(JSON.stringify(bookingSpan!.attributes)).not.toContain('081234567890');
 
     await request(app.getHttpServer()).get('/health/live').expect(200);
     await request(app.getHttpServer()).get('/health/ready').expect(200);
