@@ -307,7 +307,7 @@ jobs:
           EOF
 
   verify-nestjs-postgres-labs:
-    name: Verify NestJS M25 & M28 PostgreSQL Labs
+    name: Verify NestJS PostgreSQL Labs (M25, M28, M50, Capstone)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -355,6 +355,22 @@ jobs:
         run: |
           pnpm install --frozen-lockfile
           pnpm run test:rls
+
+      - name: Run NestJS M50 PostgreSQL Multi-Tenancy RLS Test
+        working-directory: 03-nestjs/bagian-7-topik-khusus/50-multi-tenancy-lanjutan/kode/antrerapi-multitenancy
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/belajar
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run test:pg
+
+      - name: Run NestJS Capstone PostgreSQL RLS, Locking & Idempotency Test
+        working-directory: 03-nestjs/capstone-saas-booking/kode
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/belajar
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run test:pg
 
   verify-nestjs-redis-labs:
     name: Verify NestJS M30 Redis Cache Lab
@@ -464,7 +480,7 @@ jobs:
         run: docker rm -f nats-ci || true
 
   verify-fase1-solusi:
-    name: Verify Solusi (M25-M47, M49)
+    name: Verify Solusi (M25-M53)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -515,7 +531,12 @@ jobs:
             01-aspnet-core/bagian-5-devops/45-kubernetes/solusi \
             01-aspnet-core/bagian-5-devops/46-cloud-deployment-dan-operasi-production/solusi \
             01-aspnet-core/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \
-            01-aspnet-core/bagian-6-integrasi/49-ai-llm/solusi; do
+            01-aspnet-core/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/solusi \
+            01-aspnet-core/bagian-6-integrasi/49-ai-llm/solusi \
+            01-aspnet-core/bagian-7-topik-khusus/50-ef-core-lanjutan/solusi \
+            01-aspnet-core/bagian-7-topik-khusus/51-aspire-lanjutan-dan-cloud-native-dotnet/solusi \
+            01-aspnet-core/bagian-7-topik-khusus/52-workflow-dan-approval-engine/solusi \
+            01-aspnet-core/bagian-7-topik-khusus/53-ui-internal-razor-pages-dan-blazor/solusi; do
             find "$dir" -name '*.cs' | sort | while read -r f; do
               echo "Running $f"
               dotnet run "$f"
@@ -549,7 +570,12 @@ jobs:
             02-spring-boot/bagian-5-devops/45-kubernetes/solusi \
             02-spring-boot/bagian-5-devops/46-cloud-deployment-dan-operasi-production/solusi \
             02-spring-boot/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \
-            02-spring-boot/bagian-6-integrasi/49-ai-llm/solusi; do
+            02-spring-boot/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/solusi \
+            02-spring-boot/bagian-6-integrasi/49-ai-llm/solusi \
+            02-spring-boot/bagian-7-topik-khusus/50-spring-batch-lanjutan/solusi \
+            02-spring-boot/bagian-7-topik-khusus/51-reactive-webflux-dan-r2dbc/solusi \
+            02-spring-boot/bagian-7-topik-khusus/52-jvm-internals-dan-troubleshooting-production/solusi \
+            02-spring-boot/bagian-7-topik-khusus/53-kotlin-untuk-developer-spring/solusi; do
             find "$dir" -name '*.java' | sort | while read -r f; do
               echo "Running $f"
               java -ea "$f"
@@ -584,7 +610,12 @@ jobs:
             03-nestjs/bagian-5-devops/45-kubernetes/solusi \
             03-nestjs/bagian-5-devops/46-cloud-deployment-dan-operasi-production/solusi \
             03-nestjs/bagian-6-integrasi/47-integrasi-layanan-indonesia/solusi \
-            03-nestjs/bagian-6-integrasi/49-ai-llm/solusi; do
+            03-nestjs/bagian-6-integrasi/48-integrasi-dan-modernisasi-legacy/solusi \
+            03-nestjs/bagian-6-integrasi/49-ai-llm/solusi \
+            03-nestjs/bagian-7-topik-khusus/50-multi-tenancy-lanjutan/solusi \
+            03-nestjs/bagian-7-topik-khusus/51-nodejs-internals/solusi \
+            03-nestjs/bagian-7-topik-khusus/52-monorepo-dan-shared-library/solusi \
+            03-nestjs/bagian-7-topik-khusus/53-serverless-nestjs/solusi; do
             find "$dir" -name '*.test.ts' | sort | while read -r f; do
               echo "Running $f"
               node --test "$f"

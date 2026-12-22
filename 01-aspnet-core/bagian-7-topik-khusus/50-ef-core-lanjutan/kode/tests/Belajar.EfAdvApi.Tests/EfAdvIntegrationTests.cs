@@ -45,7 +45,15 @@ public sealed class EfAdvIntegrationTests : IClassFixture<WebApplicationFactory<
         var bypass = await _client.GetAsync("/api/ef-adv/items?companyId=JATI&includeDeleted=true");
         Assert.Equal(HttpStatusCode.Forbidden, bypass.StatusCode);
 
+        // Bypass dengan izin audit mengembalikan baris soft-deleted melalui IgnoreQueryFilters()
+        var auditList = await _client.GetFromJsonAsync<JsonElement>("/api/ef-adv/items?companyId=JATI&includeDeleted=true&auditAuthorized=true");
+        Assert.Equal(1, auditList.GetArrayLength());
+        Assert.True(auditList[0].GetProperty("isDeleted").GetBoolean());
+        Assert.Equal("JATI-01", auditList[0].GetProperty("sku").GetString());
+
         var svc = _factory.Services.GetRequiredService<EfAdvancedCatalogService>();
+        Assert.Contains(svc.AuditTrail, a => a.StartsWith("INSERT:JATI:JATI-01"));
+        Assert.Contains(svc.AuditTrail, a => a.StartsWith("UPDATE:JATI:JATI-01"));
         Assert.Contains(svc.AuditTrail, a => a.StartsWith("SOFT_DELETE:JATI:JATI-01"));
     }
 }
