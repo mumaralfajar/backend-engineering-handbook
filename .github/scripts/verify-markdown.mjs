@@ -89,6 +89,9 @@ for (const filePath of files) {
   const nonFenceLines = [];
   const anchors = new Set();
   const slugCounts = new Map();
+  const proseWords = [];
+  const urls = [];
+  let kriteriaCount = 0;
 
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i];
@@ -117,6 +120,16 @@ for (const filePath of files) {
       if (/\b(TODO|TBD)\b/.test(lineNoCode)) {
         errors.push(`${relFile}:${lineNo} contains placeholder TODO/TBD`);
       }
+      if (!relFile.startsWith("_template/") && (/\bPT Jati Rekaan Furnitur(?!a)\b/.test(lineNoCode) || /\bPT Karya Logam\b/.test(lineNoCode))) {
+        errors.push(`${relFile}:${lineNo} contains non-canonical company name (use PT Jati Rekaan Furnitama)`);
+      }
+      const wordsInLine = line.match(/\S+/g);
+      if (wordsInLine) proseWords.push(...wordsInLine);
+      for (const u of line.matchAll(/https?:\/\/[^\s)>]+/g)) {
+        urls.push(u[0]);
+      }
+      const kritMatches = line.match(/Kriteria selesai/g);
+      if (kritMatches) kriteriaCount += kritMatches.length;
 
       for (const m of lineNoCode.matchAll(/<a\s+(?:id|name)=["']([^"']+)["'][^>]*>/gi)) {
         anchors.add(m[1]);
@@ -169,7 +182,73 @@ for (const filePath of files) {
   }
 
   anchorsByRel.set(relFile, anchors);
-  fileData.push({ filePath, relFile, nonFenceLines });
+  fileData.push({
+    filePath,
+    relFile,
+    nonFenceLines,
+    proseWordCount: proseWords.length,
+    urlCount: urls.length,
+    kriteriaCount,
+    normalized,
+  });
+}
+
+const REQUIRED_BAGIAN_3_7_H2 = [
+  "## Tujuan pembelajaran",
+  "## Konsep",
+  "## Praktik",
+  "## Konvensi & best practice production",
+  "## Kesalahan umum (anti-pattern)",
+  "## Latihan",
+  "## Ringkasan",
+  "## Referensi resmi",
+  "## Checkpoint capstone",
+];
+
+const REQUIRED_PERBANDINGAN_H2 = [
+  "## Tujuan pembelajaran",
+  "## Ringkasan",
+  "## Referensi resmi",
+];
+
+for (const { relFile, proseWordCount, urlCount, kriteriaCount, normalized } of fileData) {
+  const modMatch = relFile.match(/^0[123]-[^/]+\/bagian-[2-7][^/]*\/(\d+)-[^/]+\/README\.md$/);
+  if (modMatch) {
+    const modNum = Number(modMatch[1]);
+    if (proseWordCount < 3500) {
+      errors.push(`${relFile}: prose word count ${proseWordCount} < 3500`);
+    }
+    if (modNum >= 25) {
+      for (const heading of REQUIRED_BAGIAN_3_7_H2) {
+        if (!normalized.includes(heading)) {
+          errors.push(`${relFile}: missing required heading '${heading}'`);
+        }
+      }
+      if (kriteriaCount < 4) {
+        errors.push(`${relFile}: expected >= 4 'Kriteria selesai' bullets, found ${kriteriaCount}`);
+      }
+      if (urlCount < 3) {
+        errors.push(`${relFile}: expected >= 3 official URLs, found ${urlCount}`);
+      }
+    }
+  }
+
+  if (/^04-perbandingan\/P0[1-9]-[^/]+\/README\.md$/.test(relFile)) {
+    if (proseWordCount < 2500) {
+      errors.push(`${relFile}: prose word count ${proseWordCount} < 2500`);
+    }
+    for (const heading of REQUIRED_PERBANDINGAN_H2) {
+      if (!normalized.includes(heading)) {
+        errors.push(`${relFile}: missing required heading '${heading}'`);
+      }
+    }
+    if (kriteriaCount < 2) {
+      errors.push(`${relFile}: expected >= 2 'Kriteria selesai' bullets, found ${kriteriaCount}`);
+    }
+    if (urlCount < 3) {
+      errors.push(`${relFile}: expected >= 3 official URLs, found ${urlCount}`);
+    }
+  }
 }
 
 for (const { filePath, relFile, nonFenceLines } of fileData) {
@@ -240,4 +319,4 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
-console.log("All relative links, anchors, code fences, Mermaid diagrams, and placeholders verified OK.");
+console.log("All relative links, anchors, code fences, Mermaid diagrams, placeholders, company names, and module depth checks verified OK.");

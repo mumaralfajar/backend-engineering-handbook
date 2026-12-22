@@ -307,7 +307,7 @@ jobs:
           EOF
 
   verify-nestjs-postgres-labs:
-    name: Verify NestJS PostgreSQL Labs (M25, M28, M50, Capstone)
+    name: Verify NestJS PostgreSQL Labs (M23-M25, M28, M50, Capstone)
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -339,6 +339,31 @@ jobs:
           node-version: '26'
           cache: 'pnpm'
           cache-dependency-path: '03-nestjs/**/pnpm-lock.yaml'
+
+      - name: Run NestJS M23 Prisma ORM & Migrations Test
+        working-directory: 03-nestjs/bagian-2-fondasi-framework/23-data-access-orm-dan-migrations/kode/antrerapi-data
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/belajar
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run prisma:generate
+          pnpm run typecheck
+          pnpm run build
+          pnpm test
+
+      - name: Run NestJS M24 Prisma Relations & TypedSQL Test
+        working-directory: 03-nestjs/bagian-2-fondasi-framework/24-data-access-relasi-dan-performa-query/kode/antrerapi-data
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/belajar
+        run: |
+          pnpm install --frozen-lockfile
+          node -e "import('pg').then(async ({ Pool }) => { const p = new Pool({ connectionString: process.env.DATABASE_URL }); await p.query('DROP SCHEMA IF EXISTS m24_ci_gen CASCADE; CREATE SCHEMA m24_ci_gen;'); await p.end(); })"
+          DATABASE_URL="postgres://postgres:postgres@localhost:5432/belajar?schema=m24_ci_gen" pnpm run prisma:migrate:deploy
+          DATABASE_URL="postgres://postgres:postgres@localhost:5432/belajar?schema=m24_ci_gen" pnpm run prisma:generate
+          pnpm run typecheck
+          pnpm run build
+          pnpm test
+          node -e "import('pg').then(async ({ Pool }) => { const p = new Pool({ connectionString: process.env.DATABASE_URL }); await p.query('DROP SCHEMA IF EXISTS m24_ci_gen CASCADE;'); await p.end(); })"
 
       - name: Run NestJS M25 PostgreSQL Transaction & Locking Test
         working-directory: 03-nestjs/bagian-2-fondasi-framework/25-data-access-transaksi-concurrency-dan-idempotency/kode/antrerapi-transaksi

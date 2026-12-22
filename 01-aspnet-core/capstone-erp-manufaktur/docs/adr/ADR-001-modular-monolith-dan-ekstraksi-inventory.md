@@ -1,7 +1,7 @@
 # ADR-001 — Modular Monolith & Ekstraksi `inventory-service`
 
 - **Status:** Diterima (Milestone M3)
-- **Konteks:** Pada M1–M2, seluruh modul Mini ERP PT Karya Logam berjalan dalam satu Web API. Pada M3 (`M3-F01`, `M3-F04`), tim perlu menegakkan batas modul serta mengekstrak `Inventory` menjadi service terpisah.
+- **Konteks:** Pada M1–M2, seluruh modul Mini ERP PT Jati Rekaan Furnitama berjalan dalam satu Web API. Pada M3 (`M3-F01`, `M3-F04`), tim perlu menegakkan batas modul serta mengekstrak `Inventory` menjadi service terpisah.
 
 ## Keputusan
 
