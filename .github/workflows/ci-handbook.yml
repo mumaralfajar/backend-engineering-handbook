@@ -6,6 +6,22 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      run_all_code:
+        description: 'Jalankan seluruh job kode track (ASP.NET, Spring, NestJS) saat trigger manual'
+        required: false
+        type: boolean
+        default: true
+      run_labs:
+        description: 'Jalankan lab integrasi DB/Redis/Broker saat trigger manual'
+        required: false
+        type: boolean
+        default: true
+      run_solusi:
+        description: 'Jalankan verifikasi solusi (M25-M53) saat trigger manual'
+        required: false
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -15,6 +31,126 @@ concurrency:
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
+  detect-changes:
+    name: Detect Changed Tracks (Pure git diff)
+    runs-on: ubuntu-latest
+    outputs:
+      aspnet: ${{ steps.filter.outputs.aspnet }}
+      spring: ${{ steps.filter.outputs.spring }}
+      nestjs: ${{ steps.filter.outputs.nestjs }}
+      nestjs_pg: ${{ steps.filter.outputs.nestjs_pg }}
+      nestjs_redis: ${{ steps.filter.outputs.nestjs_redis }}
+      m32_brokers: ${{ steps.filter.outputs.m32_brokers }}
+      solusi: ${{ steps.filter.outputs.solusi }}
+    steps:
+      - name: Checkout repository (history for diff)
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Classify changed files
+        id: filter
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_ALL_CODE: ${{ inputs.run_all_code }}
+          RUN_LABS: ${{ inputs.run_labs }}
+          RUN_SOLUSI: ${{ inputs.run_solusi }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE_SHA: ${{ github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          write_outputs() {
+            echo "aspnet=$1" >> "$GITHUB_OUTPUT"
+            echo "spring=$2" >> "$GITHUB_OUTPUT"
+            echo "nestjs=$3" >> "$GITHUB_OUTPUT"
+            echo "nestjs_pg=$4" >> "$GITHUB_OUTPUT"
+            echo "nestjs_redis=$5" >> "$GITHUB_OUTPUT"
+            echo "m32_brokers=$6" >> "$GITHUB_OUTPUT"
+            echo "solusi=$7" >> "$GITHUB_OUTPUT"
+            echo "Changed flags: aspnet=$1 spring=$2 nestjs=$3 nestjs_pg=$4 nestjs_redis=$5 m32_brokers=$6 solusi=$7"
+          }
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            c="${RUN_ALL_CODE:-true}"
+            l="${RUN_LABS:-true}"
+            s="${RUN_SOLUSI:-true}"
+            write_outputs "$c" "$c" "$c" "$l" "$l" "$l" "$s"
+            exit 0
+          fi
+
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            DIFF_FILES="$(git diff --name-only "origin/${BASE_REF}...HEAD" || true)"
+          elif [ -n "${BEFORE_SHA:-}" ] && [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            if ! DIFF_FILES="$(git diff --name-only "${BEFORE_SHA}..${HEAD_SHA}")"; then
+              echo "Fallback: git diff gagal, jalankan semua job."
+              write_outputs true true true true true true true
+              exit 0
+            fi
+          else
+            echo "Fallback: before SHA kosong/all-zero, jalankan semua job."
+            write_outputs true true true true true true true
+            exit 0
+          fi
+
+          aspnet=false
+          spring=false
+          nestjs=false
+          nestjs_pg=false
+          nestjs_redis=false
+          m32_brokers=false
+          solusi=false
+
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            if [ "$f" = ".github/workflows/ci-handbook.yml" ]; then
+              echo "Workflow berubah ($f): aktifkan semua job (fail-safe)."
+              write_outputs true true true true true true true
+              exit 0
+            fi
+            case "$f" in
+              *.md) continue ;;
+            esac
+            if [ "$f" = "infra/docker-compose.yml" ]; then
+              nestjs_pg=true
+              nestjs_redis=true
+              m32_brokers=true
+              continue
+            fi
+            case "$f" in
+              */solusi/*)
+                solusi=true
+                continue
+                ;;
+            esac
+            case "$f" in
+              01-aspnet-core/*)
+                aspnet=true
+                case "$f" in
+                  *32-messaging-dan-event-driven/*) m32_brokers=true ;;
+                esac
+                ;;
+              02-spring-boot/*)
+                spring=true
+                ;;
+              03-nestjs/*)
+                nestjs=true
+                case "$f" in
+                  *23-data-access-*|*24-data-access-*|*25-data-access-*|*28-security-hardening-*|*50-multi-tenancy-*|*capstone-saas-booking/*)
+                    nestjs_pg=true
+                    ;;
+                esac
+                case "$f" in
+                  *30-caching/*) nestjs_redis=true ;;
+                  *32-messaging-dan-event-driven/*) m32_brokers=true ;;
+                esac
+                ;;
+            esac
+          done <<< "$DIFF_FILES"
+
+          write_outputs "$aspnet" "$spring" "$nestjs" "$nestjs_pg" "$nestjs_redis" "$m32_brokers" "$solusi"
+
   verify-kerangka-markdown:
     name: Verify Kerangka, Markdown & Infra Compose
     runs-on: ubuntu-latest
@@ -39,6 +175,8 @@ jobs:
 
   verify-aspnet-code:
     name: Verify ASP.NET Core (${{ matrix.batch }})
+    needs: detect-changes
+    if: needs.detect-changes.outputs.aspnet == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
@@ -123,6 +261,8 @@ jobs:
 
   verify-spring-code:
     name: Verify Spring Boot (${{ matrix.batch }})
+    needs: detect-changes
+    if: needs.detect-changes.outputs.spring == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
@@ -218,6 +358,8 @@ jobs:
 
   verify-nestjs-code:
     name: Verify NestJS (${{ matrix.batch }})
+    needs: detect-changes
+    if: needs.detect-changes.outputs.nestjs == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
@@ -308,6 +450,8 @@ jobs:
 
   verify-nestjs-postgres-labs:
     name: Verify NestJS PostgreSQL Labs (M23-M25, M28, M50, Capstone)
+    needs: detect-changes
+    if: needs.detect-changes.outputs.nestjs_pg == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -399,6 +543,8 @@ jobs:
 
   verify-nestjs-redis-labs:
     name: Verify NestJS M30 Redis Cache Lab
+    needs: detect-changes
+    if: needs.detect-changes.outputs.nestjs_redis == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -437,6 +583,8 @@ jobs:
 
   verify-m32-messaging-labs:
     name: Verify M32 Broker Labs (RabbitMQ & NATS JetStream)
+    needs: detect-changes
+    if: needs.detect-changes.outputs.m32_brokers == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     services:
@@ -506,6 +654,8 @@ jobs:
 
   verify-fase1-solusi:
     name: Verify Solusi (M25-M53)
+    needs: detect-changes
+    if: needs.detect-changes.outputs.solusi == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

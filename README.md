@@ -204,6 +204,16 @@ node scripts/generate-kerangka.mjs --check
 
 Jangan mengedit `SILABUS.md` atau README per bagian secara manual. Ubah `silabus-data.mjs`, lalu jalankan generator.
 
+### Maintenance & cek versi lokal
+
+Workflow CI memakai *path-filtering* berbasis `git diff`: perubahan dokumentasi (`*.md`) saja hanya menjalankan `verify-kerangka-markdown`, sedangkan job track/lab/solusi hanya berjalan bila area terkait berubah (atau lewat `workflow_dispatch`). Untuk memantau pembaruan versi dependency baseline tanpa biaya CI (membaca versi pinned 3 capstone dari NuGet, Maven Central, dan npm):
+
+```powershell
+node scripts/check-outdated-versions.mjs
+node scripts/check-outdated-versions.mjs --track=nestjs
+node scripts/check-outdated-versions.mjs --json
+```
+
 ### Penanda status
 
 Generator membaca penanda berupa komentar HTML di dalam file Markdown:
